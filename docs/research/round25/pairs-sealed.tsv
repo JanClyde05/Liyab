@@ -1,0 +1,81 @@
+first	then	kind	wants
+what is a sensor	give me 5 examples	same thing	sensors that are often used
+how do i make a function	and call it	same thing	calling it
+read temperature and humidity	only the temperature	change	the temperature alone
+if statement	with two conditions	same thing	and, or
+how to use an oled	it stays black	same thing	a display that shows nothing
+for loop in rust	from 10 down to 0	same thing	a range backwards
+which board should i buy	how do i comment a line	new	a comment
+read temperature and humidity	it shows nan	same thing	a DHT that does not answer
+connect esp32 to wifi	how do i know the ip	same thing	the address it prints
+what is Option	how do i get the value out	same thing	if let, match, unwrap_or
+how to use the soil sensor	water the plant automatically	change	a pump when it is dry
+what is Option	why not just null	same thing	why there is no null
+what is borrowing	and with mut	same thing	a mutable borrow
+what is a variable	how do i change it	same thing	mut
+when it is dark turn on the light	and off after 10 seconds	change	a time after which it goes off
+read temperature and humidity	put it on a web page	change	a page that shows the readings
+read temperature and humidity	turn on a fan if it is hot	change	a fan above a temperature
+what is pwm	what is the best frequency	same thing	a frequency for a light, a motor, a servo
+how long will a 2000 mah battery last at 80 ma	and at 20	change	the same sum with 20 mA
+my upload failed	it says no port	same thing	a port that is missing
+connect esp32 to wifi	can the pico do that	same thing	Wi-Fi on a Pico W, which Liyab does not build yet
+string in rust	how do i turn it to a number	same thing	parse
+how to measure distance	beep when it is close	change	a beep when something is near
+what is deep sleep	does it lose the variables	same thing	what is lost in deep sleep
+make a traffic light	add a button for people	change	a crossing with a button
+how do i save my sketch	how do i open it again	same thing	opening a sketch
+string in rust	how do i add two	same thing	joining texts
+how to use an oled	can i draw a circle	same thing	drawing shapes
+line follower robot	it goes too fast in curves	same thing	slower in curves, or PID
+how to measure distance	show it on an lcd	change	the distance on an LCD
+when it is dark turn on the light	use a relay instead	change	the relay in place of the light
+paano mag connect sa wifi	ayaw kumonekta	same thing	when it will not join
+blink an led	how do i fade it	same thing	fading with PWM
+how to read a button	how do i upload my code	new	uploading
+how to use an oled	bigger text	same thing	large letters
+ano ang variable	magbigay ka ng halimbawa	same thing	lines with let
+how to use the soil sensor	what number is dry	same thing	calibrating in air and in water
+how do i use a servo	what is a variable	new	a variable, nothing of a servo
+what resistor for a red led at 5v	is 1k ok	same thing	a larger resistor makes it dimmer
+blink an led	on pin 4	change	the blink on another pin
+how to measure distance	in inches	change	centimeters into inches
+E0382	what does moved mean	same thing	moved
+what resistor for a red led at 5v	and for 3.3v	change	the same sum with 3.3 V
+when someone passes, beep	only at night	change	motion and dark together
+my upload failed	i already installed the driver	same thing	what else: cable, BOOT
+how do i make a function	that returns a number	same thing	a function that gives back a value
+ano ang pwm	para saan yun	same thing	what PWM is for
+what is ownership	how do i use the oled	new	the OLED
+how to measure distance	it always says 0	same thing	a distance sensor that reads nothing
+which board should i buy	is the c3 good	same thing	the ESP32-C3
+what is an interrupt	how do i write one	same thing	lines of an interrupt
+how to use a buzzer	play happy birthday	change	a tune from notes
+ano ang i2c	ilan pwede ikabit	same thing	how many parts on one bus
+analogRead in rust	it only goes to 4095	same thing	the range of the converter, twelve bits
+how to read a button	i have 4 of them	same thing	several buttons
+how to use a relay	is it safe with 220v	same thing	mains voltage is dangerous
+connect esp32 to wifi	where do i put the password	same thing	the lines with the name and the password
+how do i print something	where can i see it	same thing	the serial monitor
+map function	from 0-4095 to 0-180	same thing	scale with these numbers
+how do i save my sketch	where does it go	same thing	the sketchbook folder
+connect esp32 to wifi	what is a struct	new	a struct
+how do i use a servo	what about a stepper	other thing	the stepper motor
+how to use the soil sensor	it is rusting	same thing	corrosion of the probe, or power it only for a reading
+what is deep sleep	how do i wake it with a button	same thing	waking by a pin
+blink an led	make it slower	change	a longer wait
+read temperature and humidity	how accurate is it	same thing	how exact a DHT is
+if statement	how about else if	same thing	else if
+string in rust	how do i compare it	same thing	comparing texts
+how do i make a function	where do i put it	same thing	outside main
+what is i2c	how many devices can i connect	same thing	many parts on one bus
+what is a variable	show me one	same thing	lines with let
+what is a variable	and a constant	same thing	const against let
+paano gumamit ng servo	bakit nanginginig	same thing	why it jitters
+what is an interrupt	do i need it for a button	same thing	a button by interrupt or by asking
+make a traffic light	how many resistors	same thing	one for each LED
+what is a pull up resistor	what value	same thing	10 kilohms, 4.7 for I2C
+how to measure distance	how far can it see	same thing	the range of the HC-SR04
+how do i make an array	add one more	same thing	an array does not grow: heapless Vec
+when someone passes, beep	twice	change	two beeps
+paano gumamit ng servo	paano kung dalawa	same thing	two servos

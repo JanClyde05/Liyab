@@ -35,6 +35,10 @@ static TAUGHT: &[u8] = include_bytes!("../answers/taught.bin");
 static IN_LESSONS: &[u8] = include_bytes!("../answers/in-lessons.bin");
 /// Round 24: which note of the window a question is about, made by `docs/research/round24/in_window.py`.
 static IN_WINDOW: &[u8] = include_bytes!("../answers/in-window.bin");
+/// Round 25: what is wanted of the answer before, made by `docs/research/round25/goes_on.py`.
+static GOES_ON: &[u8] = include_bytes!("../answers/goes-on.bin");
+/// Round 25: the numbers of the questions that are asked next about a thing, worked out by `liyab-check usual`.
+static NEXT: &[u8] = include_bytes!("../answers/next.bin");
 
 /// A network file that is used: the one built in, or the file of that name beside the program
 /// or in Liyab's home.
@@ -94,6 +98,12 @@ pub fn declared() -> Option<&'static Declared> {
     READ.get_or_init(|| Declared::read(DECLARED)).as_ref()
 }
 
+/// The usual next questions (`answers/next.toml`) as they were worked out, when the file reads.
+pub fn next() -> Option<&'static Declared> {
+    static READ: OnceLock<Option<Declared>> = OnceLock::new();
+    READ.get_or_init(|| Declared::read(NEXT)).as_ref()
+}
+
 /// What was learned from graded questions, when the file reads and the encoder made it.
 pub fn taught() -> Option<&'static Taught> {
     static READ: OnceLock<Option<Taught>> = OnceLock::new();
@@ -114,6 +124,14 @@ pub fn in_lessons() -> Option<&'static Spoken> {
 pub fn in_window() -> Option<&'static Subjects> {
     static READ: OnceLock<Option<Subjects>> = OnceLock::new();
     READ.get_or_init(|| Subjects::read(IN_WINDOW))
+        .as_ref()
+        .filter(|subjects| encoder().is_some_and(|encoder| encoder.weights_sha256 == subjects.model))
+}
+
+/// What tells the wishes about the answer before ("simpler please", "the full code"), when the file reads and is of this encoder.
+pub fn goes_on() -> Option<&'static Subjects> {
+    static READ: OnceLock<Option<Subjects>> = OnceLock::new();
+    READ.get_or_init(|| Subjects::read(GOES_ON))
         .as_ref()
         .filter(|subjects| encoder().is_some_and(|encoder| encoder.weights_sha256 == subjects.model))
 }

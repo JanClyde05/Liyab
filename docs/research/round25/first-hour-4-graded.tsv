@@ -1,0 +1,158 @@
+# The first hour, list 4: 155 questions kept back until the mending of lists 1 to 3 was done.
+# program: liyab-check 85s, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	my light is on all the time what should i do	right	A light that stays on
+2	i pressed upload and nothing	right	It builds, and nothing happens
+3	it says building for so long	offered	asks back: Why the first build is slow | Exit code 101 | A wall of red text | lesson: What a build says: Output and Problems
+4	the green check does nothing	wrong	asks back: When a sensor gives nothing | Is my wiring right? | lesson: Your first upload, and what to do when it will not go
+5	what is the bug button for	right	Debug: a board in the window
+6	where did the panel at the bottom go	offered	asks back: Focus: the editor alone | The whole screen, or a window | lesson: The editor
+7	how do i see the board pins	wrong	A drawing of the wires
+8	is there a picture of my board	wrong	asks back: A drawing of the wires | Which chip is on my board? | lesson: The six lists at the left
+9	which side is up on the board	wrong	asks back: Choosing the board | Ports | What the parts of the window are for
+10	do the pin numbers match the board	offered	asks back: Reading a pin map | PIN_A, SDA and other names | lesson: The sensors: make it, read it, check it
+11	what do the letters on the board mean	wrong	asks back: lesson: The six lists at the left
+12	can i use this pin	right	Which pin do I take?
+13	why can i not use this pin	right	A pin used twice
+14	how do i give a pin a name	right	Telling the program which pin
+15	how do i know if a pin is on	offered	asks back: Is my pin an output or an input? | When a pin does not work | Reading whether a pin is high or low | lesson: Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi
+16	how do i make a pin blink	right	Blinking an LED of your own
+17	how do i turn on something with 5 volts	wrong	3.3 volts and 5 volts
+18	how do i turn on something big	offered	asks back: When the program does not fit | Switching a motor, a pump or a fan
+19	how do i use a transistor as a switch	right	A transistor as a switch
+20	can the board power a motor	right	Power for a motor
+21	how do i power everything	offered	asks back: How much current does it all draw? | Power for the board | Switching a board on and off | lesson: Deep sleep, and what wakes the chip
+22	can i use two power supplies	offered	asks back: How much current does it all draw? | Power for the board | A common ground
+23	how do i use a battery holder	offered	asks back: Where the battery goes
+24	how long will my battery last	right	How long will the battery last?
+25	how do i save battery	right	Sleep and saving power
+26	how do i make it sleep at night	offered	asks back: Sleep and saving power | Light sleep or deep sleep? | Running from a battery | lesson: Deep sleep, and what wakes the chip
+27	how do i wake it up	right	Sleep and saving power
+28	how do i make it run at 7 in the morning	right	Something at a time of day
+29	how do i do something every day	right	Something at a time of day
+30	how do i do something once a minute	offered	asks back: Once an hour, or every ten minutes | Doing something every second | A Timer or a Ticker | lesson: Timers and tickers
+31	how do i do something after 10 seconds	offered	asks back: Doing something every second | Waiting | A timer for some minutes | lesson: join and select: waiting for several things
+32	how do i do something only once	right	Doing a thing once, and then nothing
+33	how do i do something when a number is big	wrong	When a number gets too big
+34	how do i do something if two buttons are pressed	offered	asks back: Several buttons | Reading a button | A button that does nothing | lesson: A button by interrupt
+35	how do i do something while the button is held	offered	asks back: Lit while the button is held | Waiting until a button is pressed | Telling a long press from a short one | lesson: Pins by their numbers
+36	how do i count how many times i press	right	Counting the presses of the button
+37	how do i show the count on the lcd	right	A count on the LCD
+38	how do i set the count back to zero	right	A counter with plus, minus and zero
+39	how do i make it count down	right	Counting down from 10 to 0
+40	how do i make a countdown with a beep	right	A timer for some minutes
+41	how do i make a beep when i press	right	When the button is pressed, it beeps
+42	how do i make different sounds	right	A beep and a tune
+43	how do i make a siren	offered	asks back: A beep and a tune
+44	how do i make the sound stop	offered	asks back: A buzzer that does not stop | A buzzer that clicks or stays quiet | Turning my voice off | lesson: Modules with a threshold: flame, obstacle, line, sound and rain
+45	how do i make the servo go back	offered	asks back: How a servo is told its angle | Sweeping a servo | A servo that does not stop | lesson: A servo: position from pulse width
+46	how do i stop the servo from shaking	wrong	When it is shaken, the servo turns
+47	how do i turn the servo with a knob	right	Turning a servo with a knob
+48	how do i read a knob	right	Reading a knob
+49	how do i turn a number into a percent	right	The percent of a total
+50	how do i limit a number	right	Keeping a value within bounds
+51	how do i make sure the number is not negative	right	Negative numbers from a sensor
+52	how do i check if a number is even	right	Even or odd, and every third time
+53	how do i find the average of my readings	right	Smoothing a reading by its average
+54	how do i ignore bad readings	offered	asks back: Readings that jump about | Smoothing a reading by its average | When an analog reading is wrong
+55	why does my reading jump around	right	Readings that jump about
+56	why is my reading always zero	right	A result that is always zero
+57	why is my reading wrong	offered	asks back: When an analog reading is wrong | When a sensor gives wrong numbers | When a sensor gives nothing
+58	how do i make the reading more exact	offered	asks back: Smoothing a reading by its average | When an analog reading is wrong
+59	how do i know if it is hot	right	When it is hotter than 30 degrees, it tells the computer
+60	how do i turn on a fan when it is hot	right	A fan that starts when it is hot
+61	how do i know if it is dark	right	When it is dark, it tells the computer
+62	how do i turn on a light when it is dark	right	When it is dark, the light goes on
+63	how do i know if somebody is near	right	When something is nearer than 20 cm, it tells the computer
+64	how do i know if the door is open	right	When the door is open, it tells the computer
+65	how do i know if it is raining	right	When it rains, it tells the computer
+66	how do i know if the plant needs water	right	When the soil is dry, it tells the computer
+67	how do i know if the tank is full	right	When the water is high, it tells the computer
+68	how do i know if there is gas	right	When there is gas, it tells the computer
+69	how do i know if it fell down	wrong	asks back: How much rain fell | It changes when I touch a wire
+70	how do i know which way is north	offered	asks back: lesson: micro:bit: a compass
+71	how do i know how fast it turns	offered	asks back: How fast a motor turns | A knob that sets a speed or a limit | Speed of a wheel or a bike | lesson: Part of the time: Pwm
+72	how do i know how much power it uses	offered	asks back: How much current does it all draw? | How long will the battery last? | How full is the battery? | lesson: Current and power (INA219)
+73	how do i show the temperature on the screen	right	The temperature on the OLED
+74	how do i show two lines on the lcd	offered	asks back: A reading on a display | Text that runs across a display | Writing on a small screen | lesson: A character LCD through an I2C backpack
+75	how do i clear the screen	wrong	Holding, clearing, saving the monitor
+76	how do i show my logo	wrong	asks back: What a button or a picture means
+77	how do i make the text move	offered	asks back: Text that runs across a display | A pin used twice | Keys | lesson: Edit: working on the text of a sketch
+78	how do i use more than one screen	wrong	asks back: A reading on a display | The whole screen, or a window | lesson: The bar at the top
+79	how do i use a color screen	wrong	asks back: Going through the colors | Giving the light a color | A screen that stays white or black | lesson: Colors: an RGB LED
+80	how do i make a menu	wrong	The menus at the top
+81	how do i ask for a password	offered	asks back: A page that asks for the Wi-Fi password | The name and the password | Keeping the Wi-Fi password on the board | lesson: A setup page that opens by itself
+82	how do i type numbers with a keypad	right	A number of several figures
+83	how do i open a lock with a card	offered	asks back: A lock that opens with a code | RFID: cards and tags | lesson: An RFID reader (RC522): reading a card
+84	how do i control the led from my phone	right	A web server on the board
+85	how do i see my sensor on my phone	right	Seeing it on the phone
+86	how do i make a page with a button	offered	asks back: A web page inside the program | A button of your own on a pin | lesson: A web page from files of its own
+87	how do i connect to my wifi	right	Joining Wi-Fi
+88	what if the wifi is gone	offered	asks back: When it will not join | The numbers Wi-Fi gives as a reason | Is the board on the Wi-Fi? | lesson: Joining Wi-Fi
+89	how do i send my reading to the internet	offered	asks back: WebSocket | A web server on the board | The internet of things | lesson: TCP: a connection, by hand
+90	how do i send a reading to my friend	wrong	asks back: Giving a sketch to somebody | Packing a sketch into one file | lesson: An RFID reader (RC522): reading a card
+91	how do i send data between two esp32	wrong	Two boards that talk by wire
+92	how do i use bluetooth with my phone	right	First steps with Bluetooth
+93	how do i send a message when something happens	offered	asks back: A message to your phone | lesson: TCP: a connection, by hand
+94	how do i store readings	right	Readings into Excel
+95	how do i save the last value	wrong	Keeping the last ten readings
+96	how do i keep the setting after power off	right	Keeping a value without power
+97	how do i read a file	offered	asks back: Files beside the sketch | Readings into Excel | lesson: Files beside the sketch: the data folder
+98	how do i use an sd card	right	Writing to a memory card
+99	how do i put more code in another file	right	Code in a second file
+100	how do i make my code shorter	wrong	When the program does not fit
+101	how do i make my code easier to read	right	Cleaning up messy code
+102	how do i use the same code twice	wrong	asks back: A pin used twice | Taking the peripherals of the chip, once | Putting two examples together | lesson: Shadowing, blocks, and scope
+103	how do i give a function a number	wrong	A function that gives a value back
+104	how do i get a number back from a function	right	A function that gives a value back
+105	how do i make a list of leds	wrong	LED: wires and code
+106	how do i turn on the third led	wrong	Three lights in turn
+107	how do i go through a list	right	A list of 5 numbers, printed one by one
+108	how do i put something at the end of a list	wrong	Reading a list without a crash
+109	how do i compare two words	right	Comparing values
+110	how do i check if a text has a word	right	Is a word in the text?
+111	how do i take one letter from a text	right	A text, letter by letter
+112	how do i make text big letters	right	A text in capital letters
+113	how do i make a number into text	right	A number as text, and back
+114	how do i write a condition	offered	asks back: Two conditions in one if | if and else
+115	how do i write or	offered	asks back: Two conditions in one if | Printing values: {} and {:?} | lesson: Borrowing: lending the light
+116	how do i write not	wrong	asks back: Option: a value, or nothing | Printing values: {} and {:?}
+117	what if i forget a semicolon	right	What the semicolon does
+118	what does expected mean	wrong	unwrap and expect
+119	what does cannot find value mean	wrong	asks back: Option: a value, or nothing | Seeing what a value is | lesson: Option: a value that may not be there
+120	what does mismatched types mean	right	Mismatched types
+121	why does it say unused variable	offered	asks back: Warnings | Scope: where a name lives | Ownership: one owner for each value | lesson: Warnings: what they are for
+122	why is this word red	offered	asks back: The lights on a board | A red line under my code | A wall of red text | lesson: When it goes red
+123	why does rust complain so much	right	Why Rust on a microcontroller?
+124	why do i have to write mut	right	mut: a value that may change
+125	why is there a star before the name	wrong	asks back: What takes the place of include | lesson: One line at the top
+126	what is the difference between let and const	right	Variable and constant
+127	what is the difference between a loop and a while	right	loop, while or for?
+128	what is the difference between a function and a macro	right	Macros: the words with a !
+129	what is a good first project	right	Ideas for a first project
+130	what can i do with an esp32	offered	asks back: Which board for which project? | ESP32, RP2040 or STM32: how they differ | Which board to buy first
+131	what is the easiest sensor	right	Sensors to begin with
+132	what can i do with a buzzer	wrong	Buzzer · a Liyab library
+133	what can i do with one led	wrong	Two LEDs, each at its own speed
+134	is there a lesson about buttons	offered	asks back: Finding a lesson | What the parts of the window are for | Where the lessons are | lesson: The button
+135	is there a lesson for wifi	offered	asks back: The lines that join Wi-Fi | Finding a lesson | Where the lessons are | lesson: Joining Wi-Fi
+136	which lesson teaches functions	offered	asks back: Finding a lesson | How to learn this | Where the lessons are
+137	how many lessons are there	right	Where the lessons are
+138	can i skip a lesson	offered	asks back: Leaving a lesson | Doing a lesson again | How far you are in the course | lesson: Tools, settings and the keys
+139	how do i start the lesson again	right	Doing a lesson again
+140	can i do the lessons without a board	right	Learning without a board
+141	how do i open an example	right	The examples
+142	can i change the example	right	The examples
+143	where did my changes go	offered	asks back: Undo and redo | The settings of Liyab | It worked before, and now it does not | lesson: Step through: watch a program run
+144	how do i save a copy	right	Where sketches are kept
+145	how do i put my sketch on a usb stick	offered	asks back: Upload and Verify | Where sketches are kept | lesson: Liyab in five minutes
+146	can i use liyab at home and at school	right	Liyab in a class
+147	how do i use another board	offered	asks back: Two boards at the same time | Choosing the board | Does this code run on my board? | lesson: One sketch, two boards
+148	what is that sound	offered	asks back: Turning my voice off | A beep and a tune | A buzzer that clicks or stays quiet | lesson: Modules with a threshold: flame, obstacle, line, sound and rain
+149	can you talk slower	right	How fast I speak
+150	can you repeat that	right	Hearing a step again
+151	do you remember what i asked	wrong	When I have no answer
+152	can you see my code	right	What I can see
+153	can you be wrong	right	When I am wrong
+154	who taught you	offered	asks back: Who I am | How far you are in the course | Where the lessons are
+155	what can you do	right	Who I am

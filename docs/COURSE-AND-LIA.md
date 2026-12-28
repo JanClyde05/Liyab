@@ -561,6 +561,46 @@ computer, and prints what it should.
 
 The lines are a language model's, and the reader was the AI assistant that develops Liyab. See the [round 24 study](research/35-what-only-looks-like-a-wish.md).
 
+## Round 25: a question goes on
+
+**Nobody says the name twice.** "How do I use a servo?" "Can I use two?" "It shakes." "Give me the full code." Lia knows now what was asked before. She reads a short question once by
+itself and once behind the one before it, and takes the surer reading. Over her answer stands what it goes on from.
+
+**She can do more with an answer than say it.** Shorter, in simpler words, line by line, the whole sketch, slower, on another pin, on the Pico, with a relay instead: 27 such wishes are
+known by a small judge of 12 KB, and the answer is worked out from the one before.
+
+**What is asked next about a thing stands in a table.** How many servos one board can move, how far a motion sensor sees, why a DS18B20 says 85 degrees: 426 usual questions about 100
+parts and 31 topics, 257 of them with words of their own. A question is compared only with those of its own thing.
+
+**Measured on 120 second questions in the words of students,** drawn by a rule and read by nobody before the program was frozen:
+
+| Of 120 | Round 24 | Round 25 |
+|---|---|---|
+| right at once | 30 | **74** |
+| asked back, with the right one among the rows | 29 | 17 |
+| on the subject, and not what was asked | 25 | 15 |
+| wrong | 36 | 14 |
+
+The questions are a language model's, and the reader was the AI assistant that develops Liyab. See the [round 25 study](research/37-a-question-goes-on.md).
+
+### The first hour, and a class with its parts on the table
+
+**The sets before had the wrong kind of question in them.** They came from language models and forums, and Lia was right at once in about 90 of 100. A class types five words: "servo and button code", "my stepper is not working",
+"which sensor detects smoke". On the first reading of three such lists she was right at once in 49, 51 and 58 of 100.
+
+**So each usual kind of question got a way of its own.** What a part is and how it works, for 109 parts. What measures a thing, for 47 things. Two parts in one breath, which become a program. A part that does not work. The library of a
+part, and its pins. Some 4,000 plain sentences were declared for 330 notes as well, and 15 notes are new: 998 in all.
+
+**"My best guess".** A note that is nearly sure is shown at once with an amber mark, and the others stand below it.
+
+| Lab class, read once with the program frozen | right at once | offered | wrong or nothing |
+|---|---|---|---|
+| 1, 2 and 3, of 100 | 49, 51, 58 | 20 to 24 | 21 to 29 |
+| 4, with all of this, of 100 | **72** | 18 | 10 |
+| 5, a robot, a page of the board, and 30 of 80 in Taglish and Bisaya, of 100 | **84** | 11 | 5 |
+
+The lists were written and graded by the AI assistant that develops Liyab. A real class will ask other things. See the [study](research/38-the-first-hour.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

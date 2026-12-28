@@ -1080,6 +1080,37 @@ lines and its wires, and `tutor/wishes.rs` takes a wish apart and puts its progr
 - **What she leaves:** two causes at once ("dark and somebody is near"), a number that is kept over a restart, a picture on the OLED, a strip of
   lights. These go to the notes.
 
+## She goes on from what was asked (28 December)
+
+A student who has asked about a servo asks "can I use two" and "it shakes", and says the name no more. Until Round 25 she saw the answer before,
+and not the question. ([Study 37](research/37-a-question-goes-on.md); `tutor/conversation.rs`, `tutor/next.rs`.)
+
+- **Every answer knows what was asked,** what it goes on from, and which notes were said. A thank you between two questions hands that on. Over the
+  answer the window says "goes on from ...", so that a wrong guess can be seen.
+- **Something is wanted of the last answer:** more, shorter, simpler, an example, the whole code, each line, the wires, the parts, another pin,
+  faster, slower, another board. A small judge knows 27 such wishes (`answers/goes-on.bin`, 12 KB, one line through the numbers of the encoder for each),
+  and a few more are known by a word or two. The answer is worked out: longer waits in the same lines, the pins of the other board, the projects that have
+  the part in them.
+- **Something new is asked of the same thing.** The question is read by itself and behind the one before it, and the surer reading is taken. What names
+  nothing counts little by itself. A question that stands by itself is never dragged along.
+- **What a thing is asked next is nearly always the same,** so the usual questions stand in `answers/next.toml` under their thing, with "it" in the
+  place of the name, and are compared only with each other. The nearest of a dozen is right from 0.72 on. A question that names the thing is read the same
+  way, from 0.8 on, where no note is surer. The cards of the parts offer the first two as rows.
+- **A row that is pressed stands by itself,** a build that failed comes before "it does not work", and a wish ("make it move") never gets the answer to a
+  trouble ("it does not move").
+
+## The kinds of question a class asks (28 December)
+
+Somebody with a part on the table types five words. The notes are written for whole questions, and on the first reading of three lists of a lab class she was right at once in 49, 51 and 58 of 100. So the usual kinds have ways of
+their own now: the part is taken out of the question, and what is left is one of a few dozen patterns. ([Study 38](research/38-the-first-hour.md).)
+
+- **What a part is** (`tutor/about_parts.rs`, `answers/about-parts.toml`): for 109 parts how it works in a few sentences, and a small table of its kind, supply, current, use, and what can stand in its place.
+- **What measures a thing** (`tutor/measures.rs`, `answers/measures.toml`): 47 things, from smoke to the turning of a wheel, and the parts that notice them.
+- **Two parts in one breath** (`tutor/pairs.rs`): "servo and button code". What one tells and what the other does are two short phrases, and `tutor/wishes.rs` makes the program of the wish they form. Where a note tells what two parts are
+  mostly joined for, that is said. Else both cards are shown, and how two programs become one. A part and Wi-Fi are read the same way.
+- **My best guess.** A note that is nearly sure, from 0.65 on, is shown at once with an amber mark, and the others stand below it. Under that bar she asks which one is meant.
+- **The library and the pins of a part** by its name: "which library for a stepper", "which pins for the RFID" (`tutor/wires.rs`).
+
 ## The serial monitor holds still (25 December)
 
 Some 140 of 20,161 gathered questions ask for four things it did not have. They are four small buttons beside the one that opens it

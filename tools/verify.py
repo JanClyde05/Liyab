@@ -615,7 +615,9 @@ def study_audit(run: Path, release: Path, env: dict) -> dict:
 
 
 def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
-    ask = talk.ask
+    def ask(board, turns):
+        return round9.as_an_offer(talk.ask(board, turns))
+
     checker = sha(release / 'liyab-check.exe')
     # Round 16: what she finds by words is given only when the question means it. That gate works only
     # in a program that carries her encoder: without it she would answer as in Round 13, unnoticed. The
@@ -636,7 +638,8 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     newest = round11.evaluate(ask, CORE)
     fresh = round12.evaluate(ask, CORE)
     current = round13.evaluate(ask, CORE)
-    often = common.evaluate(ask, CORE)
+    # Here a best guess counts for what it is: right, or an offer when the right note stands below it.
+    often = common.evaluate(talk.ask, CORE)
     drawn = formulas.evaluate(ask)
     small = json.loads(checked_cli(release, env, ['pieces']))
     alone = talk.agrees()

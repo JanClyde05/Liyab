@@ -1,0 +1,113 @@
+# 110 questions that name two parts, written for this on 28 December 2026. Graded by the AI assistant that develops Liyab: whole (a program with both parts, or the note or card for just the two), partly (a program that stops half way,
+# lines that switch another part, a note about one of them), both cards (she says she has no program for the two together), a choice or nothing.
+number	question	before, checker 86d	kind before	with tutor/pairs.rs, checker 87m	kind with it
+1	rfid and servo code	asks back: RFID: cards and tags | How a servo is told its angle | Sweeping a servo | lesson: Displays, sound and motion	a choice or nothing	A card that opens a door	partly
+2	servo and button code	asks back: Sweeping a servo | How a servo is told its angle | Turning a servo with a knob | lesson: One line at the top	a choice or nothing	When the button is pressed, the servo turns	whole
+3	servo motor with push button	asks back: lesson: A servo: position from pulse width	a choice or nothing	When the button is pressed, the servo turns	whole
+4	soil moisture sensor with relay	asks back: Soil moisture in percent | Watering when the soil is dry | lesson: Soil moisture: a reading you calibrate yourself	a choice or nothing	When the soil is dry, the relay goes on	whole
+5	keypad and servo	asks back: Which library for which part? | lesson: A servo: position from pulse width	a choice or nothing	A lock that opens with a code	partly
+6	keypad and relay code	asks back: Wiring a keypad with Liyab | How a keypad is read | lesson: A relay, and the diode across its coil	a choice or nothing	A lock that opens with a code	whole
+7	servo with bluetooth	asks back: nothing near	a choice or nothing	A light from the phone, by HC-05	partly
+8	hc-05 and relay	asks back: A relay | Wiring a relay module | lesson: A relay, and the diode across its coil	a choice or nothing	A light from the phone, by HC-05	partly
+9	control a relay with bluetooth	asks back: First steps with Bluetooth | A light from the phone, by HC-05 | Wiring a relay module | lesson: A relay, and the diode across its coil	a choice or nothing	A light from the phone, by HC-05	partly
+10	rfid with relay	asks back: RFID: cards and tags | Wiring a relay module | A relay | lesson: A relay, and the diode across its coil	a choice or nothing	A card that opens a door	partly
+11	rfid and lcd	asks back: RFID: cards and tags | Which screen to take | lesson: A character LCD through an I2C backpack	a choice or nothing	RC522 and LCD 1602	both cards
+12	rfid and buzzer	asks back: RFID: cards and tags | Wiring a buzzer | lesson: The sound of a buzzer: notes, tunes and silence	a choice or nothing	RC522 and buzzer	both cards
+13	fingerprint sensor with servo	asks back: A fingerprint sensor | How a servo is told its angle | lesson: Displays, sound and motion	a choice or nothing	A card that opens a door	partly
+14	fingerprint sensor and relay	A fingerprint sensor	partly	A fingerprint sensor	partly
+15	keypad and lcd	asks back: Putting two examples together | Wiring a keypad with Liyab | lesson: A keypad: rows and columns	a choice or nothing	Keypad and LCD 1602	both cards
+16	keypad with oled	asks back: Wiring a keypad with Liyab | How a keypad is read | lesson: A keypad: rows and columns	a choice or nothing	Keypad and OLED display	both cards
+17	servo and lcd	asks back: How a servo is told its angle | lesson: Displays, sound and motion	a choice or nothing	Servo and LCD 1602	both cards
+18	servo and oled	asks back: How a servo is told its angle | Turning a servo with a knob | Sweeping a servo | lesson: Displays, sound and motion	a choice or nothing	Servo and OLED display	both cards
+19	servo and ldr	When it is dark, the servo turns	whole	When it is dark, the servo turns	whole
+20	stepper motor and button	asks back: A stepper motor | A button of your own on a pin | lesson: A stepper motor	a choice or nothing	When the button is pressed: turn the stepper	partly
+21	stepper motor with ultrasonic sensor	asks back: A stepper motor | Measuring a distance | lesson: A stepper motor	a choice or nothing	When something is nearer than 20 cm: turn the stepper	partly
+22	stepper motor and joystick	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A stepper motor	a choice or nothing	Stepper motor and joystick	both cards
+23	stepper motor with potentiometer	asks back: A stepper motor | Knowing that a motor has stopped | Reading a knob | lesson: A stepper motor	a choice or nothing	When the knob is above 50: turn the stepper	partly
+24	ir remote and servo	When a key of the remote is pressed, the servo turns	whole	When a key of the remote is pressed, the servo turns	whole
+25	ir remote and relay	When a key of the remote is pressed, the relay goes on or off	whole	When a key of the remote is pressed, the relay goes on or off	whole
+26	ir remote with dc motor	asks back: Sending and reading a remote | Driving a motor | lesson: A DC motor through an H-bridge	a choice or nothing	When a key of the remote is pressed, the motor starts or stops	whole
+27	gas sensor and lcd	The gas level on the LCD	whole	The gas level on the LCD	whole
+28	gas sensor with relay	asks back: A relay | Wiring a relay module | lesson: A gas sensor (MQ-2): warming up, and a threshold	a choice or nothing	When there is gas, the relay goes on	whole
+29	gas sensor and fan	When there is gas, the fan runs	whole	When there is gas, the fan runs	whole
+30	flame sensor and buzzer	When it sees a flame, it beeps	whole	When it sees a flame, it beeps	whole
+31	flame sensor and water pump	When it sees a flame, the pump runs	whole	When it sees a flame, the pump runs	whole
+32	rain sensor and servo	When it rains, the servo turns	whole	When it rains, the servo turns	whole
+33	rain sensor with buzzer	asks back: Modules with a blue screw	a choice or nothing	When it rains, it beeps	whole
+34	water level sensor and buzzer	asks back: How full a tank is | Wiring a buzzer	a choice or nothing	When the water is low, it beeps	whole
+35	water level sensor with pump	asks back: How full a tank is | Joining a small pump	a choice or nothing	When the water is low, the pump runs	whole
+36	soil moisture sensor and lcd	The soil moisture on the LCD	whole	The soil moisture on the LCD	whole
+37	soil moisture and pump	Watering when the soil is dry	whole	Watering when the soil is dry	whole
+38	dht11 and relay	When it is hotter than 30 degrees, the relay goes on	whole	When it is hotter than 30 degrees, the relay goes on	whole
+39	dht11 and fan	When it is hotter than 30 degrees, the fan runs	whole	When it is hotter than 30 degrees, the fan runs	whole
+40	dht11 and buzzer	When it is hotter than 30 degrees, it beeps	whole	When it is hotter than 30 degrees, it beeps	whole
+41	dht11 and sd card	asks back: Writing to a memory card | When the SD card is not found | lesson: An SD card: reading and writing files	a choice or nothing	A data logger	partly
+42	ds18b20 and relay	asks back: 1-Wire | The temperature of water, milk or dough | Wiring a relay module | lesson: 1-Wire: a DS18B20 thermometer	a choice or nothing	DS18B20 and relay module	both cards
+43	ds18b20 and lcd	The temperature on the LCD	whole	The temperature on the LCD	whole
+44	ultrasonic sensor and lcd	The distance on the LCD	whole	The distance on the LCD	whole
+45	ultrasonic sensor and relay	When something is nearer than 20 cm, the relay goes on	whole	When something is nearer than 20 cm, the relay goes on	whole
+46	ultrasonic sensor with oled	The distance on the OLED	whole	The distance on the OLED	whole
+47	ultrasonic sensor and led	When something is nearer than 20 cm, the light goes on	whole	When something is nearer than 20 cm, the light goes on	whole
+48	ultrasonic sensor and motor	When something is nearer than 20 cm, the motor runs	whole	When something is nearer than 20 cm, the motor runs	whole
+49	ultrasonic sensor with vibration motor	asks back: Measuring a distance | When a motor upsets everything else	a choice or nothing	asks back: Measuring a distance | When a motor upsets everything else	a choice or nothing
+50	pir and buzzer	When somebody moves, it beeps	whole	When somebody moves, it beeps	whole
+51	pir and relay	When somebody moves, the relay goes on	whole	When somebody moves, the relay goes on	whole
+52	pir and servo	When somebody moves, the servo turns	whole	When somebody moves, the servo turns	whole
+53	pir and camera	asks back: A motion sensor (PIR) | A camera on a board | lesson: A camera (OV2640)	a choice or nothing	asks back: A motion sensor (PIR) | A camera on a board | lesson: A camera (OV2640)	a choice or nothing
+54	ldr and led	When it is dark, the light goes on	whole	When it is dark, the light goes on	whole
+55	ldr and relay	When it is dark, the relay goes on	whole	When it is dark, the relay goes on	whole
+56	ldr with servo	The light sensor sets where the servo stands	whole	The light sensor sets where the servo stands	whole
+57	sound sensor and relay	When it hears a clap, the relay goes on or off	whole	When it hears a clap, the relay goes on or off	whole
+58	sound sensor and led	When it hears a clap, the light goes on or off	whole	When it hears a clap, the light goes on or off	whole
+59	touch sensor and led	When it is touched, the light goes on	whole	When it is touched, the light goes on	whole
+60	touch sensor and relay	When it is touched, the relay goes on	whole	When it is touched, the relay goes on	whole
+61	vibration sensor and buzzer	When it is shaken, it beeps	whole	When it is shaken, it beeps	whole
+62	hall sensor and led	When a magnet is near, the light goes on	whole	When a magnet is near, the light goes on	whole
+63	joystick and dc motor	The joystick sets how fast the motor turns	whole	The joystick sets how fast the motor turns	whole
+64	joystick and stepper	asks back: A stepper motor | The kinds of motors | lesson: A joystick	a choice or nothing	Joystick and stepper motor	both cards
+65	potentiometer and stepper	asks back: A stepper motor | Reading a knob | lesson: A potentiometer as a knob	a choice or nothing	When the knob is above 50: turn the stepper	partly
+66	potentiometer and led	The knob sets how bright the light is	whole	The knob sets how bright the light is	whole
+67	potentiometer and lcd	The knob on the LCD	whole	The knob on the LCD	whole
+68	load cell and lcd	asks back: nothing near	a choice or nothing	The weight on the LCD	whole
+69	load cell and buzzer	asks back: lesson: A load cell and the HX711: weighing	a choice or nothing	HX711 and buzzer	both cards
+70	hx711 and oled	The weight on the OLED	whole	The weight on the OLED	whole
+71	mpu6050 and servo	asks back: How a servo is told its angle | More than one servo | Which library for which part? | lesson: A servo: position from pulse width	a choice or nothing	MPU6050 and servo	both cards
+72	mpu6050 and oled	The tilt on the OLED	whole	The tilt on the OLED	whole
+73	mpu6050 and buzzer	asks back: Wiring a buzzer	a choice or nothing	MPU6050 and buzzer	both cards
+74	gps and lcd	The place on the LCD	whole	The place on the LCD	whole
+75	gps and oled	The place on the OLED	whole	The place on the OLED	whole
+76	gps and sim800l	asks back: Reading a GPS module | A text message with a SIM800L | lesson: Talking to a GPS module (NMEA)	a choice or nothing	GPS module and SIM800L	both cards
+77	rtc and lcd	The time on the LCD	whole	The time on the LCD	whole
+78	rtc and relay	asks back: A relay | A clock that keeps the time | Using a clock module: DS3231	a choice or nothing	Something at a time of day	whole
+79	rtc and buzzer	asks back: Using a clock module: DS3231 | A clock that keeps the time | lesson: A buzzer, notes and a tune	a choice or nothing	Something at a time of day	partly
+80	ds3231 and oled	The time on the OLED	whole	The time on the OLED	whole
+81	bme280 and oled	The weather on the OLED	whole	The weather on the OLED	whole
+82	bme280 and lcd	The weather on the LCD	whole	The weather on the LCD	whole
+83	led and buzzer	asks back: Active and passive buzzers | Wiring a buzzer | A beep and a tune | lesson: A buzzer, notes and a tune	a choice or nothing	LED and buzzer	both cards
+84	led and relay	asks back: A relay | A transistor, a MOSFET or a relay | Wiring a relay module | lesson: A relay, and the diode across its coil	a choice or nothing	LED and relay module	both cards
+85	servo and buzzer	asks back: How a servo is told its angle | More than one servo | lesson: Displays, sound and motion	a choice or nothing	Servo and buzzer	both cards
+86	servo and dc motor	DC motor and servo	partly	DC motor and servo	partly
+87	relay and buzzer	asks back: Wiring a buzzer | lesson: Displays, sound and motion	a choice or nothing	Relay module and buzzer	both cards
+88	two servos and a joystick	asks back: More than one servo | How a servo is told its angle | lesson: A joystick	a choice or nothing	asks back: More than one servo | How a servo is told its angle | lesson: A joystick	a choice or nothing
+89	button and lcd	asks back: A menu on the display, with two buttons	a choice or nothing	When the button is pressed, it says so on the LCD	whole
+90	button and relay	When the button is pressed, the relay goes on or off	whole	When the button is pressed, the relay goes on or off	whole
+91	button and led strip	asks back: A button that lights an LED of your own | Lit while the button is held | A button of your own on a pin | lesson: More pins over I2C (PCF8574)	a choice or nothing	When the button is pressed: change the color of the led strip	partly
+92	encoder and lcd	asks back: Large letters on the OLED | lesson: A rotary encoder	a choice or nothing	Rotary encoder and LCD 1602	both cards
+93	encoder and stepper	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A rotary encoder	a choice or nothing	Rotary encoder and stepper motor	both cards
+94	color sensor and servo	asks back: What the colors of wires mean | How a servo is told its angle | lesson: A color sensor (TCS34725)	a choice or nothing	TCS34725 and servo	both cards
+95	color sensor and lcd	asks back: Which screen to take | lesson: A color sensor (TCS34725)	a choice or nothing	TCS34725 and LCD 1602	both cards
+96	heart rate sensor and oled	asks back: nothing near	a choice or nothing	MAX30102 and OLED display	both cards
+97	fingerprint and lcd	asks back: A fingerprint sensor | Which screen to take | lesson: A character LCD through an I2C backpack	a choice or nothing	Fingerprint sensor and LCD 1602	both cards
+98	dc motor and l298n	asks back: Driving a motor | How much a pin can drive | lesson: A DC motor through an H-bridge	a choice or nothing	L298N: wires and code	whole
+99	motor with l298n	Motor · a Liyab library	whole	Motor · a Liyab library	whole
+100	stepper with a4988	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A stepper motor	a choice or nothing	A4988: wires and code	whole
+101	servo with pca9685	asks back: More than one servo | How a servo is told its angle	a choice or nothing	PCA9685: wires and code	whole
+102	relay with transistor	A transistor, a MOSFET or a relay	partly	A transistor, a MOSFET or a relay	partly
+103	led with transistor	asks back: A transistor as a switch | Many LEDs at once | A transistor, a MOSFET or a relay | lesson: An LED of your own: the resistor, worked out	a choice or nothing	Transistor: wires and code	whole
+104	lcd with i2c module	LCD 1602: wires and code	whole	LCD 1602: wires and code	whole
+105	connect an esp32 cam with a pir sensor	asks back: Where does this wire go? | A motion sensor (PIR)	a choice or nothing	A camera on a board	partly
+106	line follower with ir sensor and l298n	asks back: A robot that follows a line | Sending and reading a remote	a choice or nothing	asks back: A robot that follows a line | Sending and reading a remote	a choice or nothing
+107	interface keypad and lcd with esp32	asks back: Wiring a keypad with Liyab | Putting two examples together	a choice or nothing	Keypad and LCD 1602	both cards
+108	how do i use a servo and a dht11 together	asks back: More than one servo | How a servo is told its angle	a choice or nothing	When it is hotter than 30 degrees, the servo turns	whole
+109	how do i connect dht11 and lcd to esp32	The temperature and the humidity on the LCD	whole	The temperature and the humidity on the LCD	whole
+110	can i connect a servo and a relay at the same time	asks back: More than one servo | Changing a speed little by little | lesson: Displays, sound and motion	a choice or nothing	Servo and relay module	both cards

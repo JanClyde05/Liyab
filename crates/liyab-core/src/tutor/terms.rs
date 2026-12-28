@@ -100,6 +100,10 @@ const TERMS: &[(&str, &str, &str)] = &[
 
 /// Two things that are asked about together: both, what tells them apart, and the note that goes on.
 const PAIRS: &[(&str, &str, &str, &str)] = &[
+    ("sensor|sensors|input device|input devices", "actuator|actuators|output device|output devices", "A sensor tells the program something about the world: warmth, light, a press. An actuator does something in the world: it turns, shines, sounds or switches. The first is an input of the board, and the second an output.", "sensor-code"),
+    ("LCD|LCD display", "OLED|OLED display", "An LCD has a lamp behind it and wants 5 volts, and its letters are large and stand in two lines. An OLED has no lamp: each of its points shines by itself, so it is smaller and sharper, draws pictures as well, and runs from 3.3 volts.", "which-screen"),
+    ("18650|18650 battery", "LiPo|lipo battery", "Both are lithium cells of 3.7 volts. An 18650 is a round can of steel, sturdy and easy to change in a holder. A LiPo is a flat bag, light and of any shape, and it must not be bent or pierced.", "battery"),
+    ("function|functions", "variable|variables", "A variable holds a value, such as a number, under a name. A function holds lines of code under a name, and does them each time you call it.", "functions"),
     ("NPN", "PNP", "An NPN transistor sits between the part and ground, and a high pin switches it on. A PNP sits between the supply and the part, and a low pin switches it on. For a board, take the NPN.", "transistor"),
     ("series", "parallel", "In series, parts stand one after the other: the same current flows through all of them, and they share the voltage. In parallel they stand side by side: each has the full voltage, and the currents add up.", "ohms-law"),
     ("AC", "DC", "DC flows in one direction, as from a battery or a USB socket, and boards run on it. AC changes its direction 50 or 60 times a second, as in the wall, and a power supply makes DC out of it.", "safe-to-touch"),
@@ -324,6 +328,11 @@ pub(super) fn reply(question: &str) -> Option<Answer> {
         related: note.map(|note| (note.title.clone(), note.title.clone())).into_iter().collect(),
         ..Answer::new(title_of(&names), says).said_as(voice_of(&names))
     })
+}
+
+/// The words of a first course: the ways to write each, what she says, and the note that goes on.
+pub(super) fn table() -> &'static [(&'static str, &'static str, &'static str)] {
+    TERMS
 }
 
 /// Everything here with the name of its recording: what she says, and the note that goes on.

@@ -7,7 +7,7 @@
 use super::*;
 
 /// Words in a row that make a question, a complaint or another thing of it.
-const PHRASES: [&str; 52] = [
+const PHRASES: [&str; 53] = [
     // Whether something is needed is no order.
     "do i need",
     "do i have to",
@@ -58,6 +58,7 @@ const PHRASES: [&str; 52] = [
     "off always",
     "only one way",
     "only one direction",
+    "only in one direction",
     "noise help",
     "switch noise",
     // A radio by its name. Both of its words are known as something else.
@@ -73,7 +74,7 @@ const PHRASES: [&str; 52] = [
 
 /// Words that mean something else together, in the form of `ways`: one word of each group, in whatever order. Behind them stand those
 /// that make a wish of it all the same.
-const TOGETHER: [(&str, &str); 20] = [
+const TOGETHER: [(&str, &str); 21] = [
     ("read reads reading + file files", "save saves write writes log logs store put export make create into to print"),
     ("save saves + screen", ""),
     ("fade fades fading + over + minute minutes hour hours", ""),
@@ -94,6 +95,12 @@ const TOGETHER: [(&str, &str); 20] = [
     ("show + me + pin pins", "value values state high low voltage read reads reading"),
     ("set + alarm + rust", "am pm oclock at for morning noon midnight when if minute minutes hour hours"),
     ("alarm alarms siren + always", ""),
+    // "How do I stop the servo from shaking" is a complaint, and no wish for something that is shaken.
+    (
+        "stop stops prevent prevents avoid keep keeps + from + shaking vibrating moving turning falling jumping blinking flickering beeping heating \
+         overheating burning spinning running restarting resetting twitching buzzing humming",
+        "when if",
+    ),
 ];
 
 /// "The light is very bright then fades", "red light on board blinking": somebody tells what there is.
@@ -150,6 +157,7 @@ mod tests {
             "help the buzzer is always on",
             "alarm go off always",
             "the motor spin only one way please help",
+            "motor spins only in one direction",
             "Red light on board blinking",
             "this board red light blink",
             "the red light keep flashing fast",
@@ -182,6 +190,9 @@ mod tests {
             "can you show me how to connect the sensor",
             "can i blink and read sensor",
             "add sound to the blink",
+            "how do i stop the servo from shaking",
+            "keep the motor from overheating",
+            "stop the led from flickering",
             // The other direction, or another place.
             "how do i save data to a file on the board",
             "write sensor data to csv file on board",

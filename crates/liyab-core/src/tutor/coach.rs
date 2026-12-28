@@ -1229,7 +1229,16 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         | "ask/wish-follow" | "ask/wish-set" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" | "ask/wish-sleep" => {}
         _ => return None,
     }
-    let body = &answer.more;
+    // What waits until something is so leaves its loop.
+    whole_sketch(&answer.more, board, answer.voice.as_deref() == Some("ask/wish-until"))
+}
+
+/// A few lines as a whole sketch: the frame, the board that is started, and the lines inside main. Nothing where that
+/// would not be Rust. `is_left` says that the last loop of the lines ends.
+pub(super) fn whole_sketch(body: &str, board: &crate::boards::Board, is_left: bool) -> Option<super::Practice> {
+    if !board.can_build() || !crate::project::has_kit(board) || body.trim().is_empty() {
+        return None;
+    }
     let binding = if body.contains("board.") {
         "mut board"
     } else {
@@ -1246,8 +1255,8 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         code.push_str(line);
         code.push('\n');
     }
-    // What waits until something is so leaves its loop, and so does what reads once. Then nothing goes round any more.
-    let is_left = answer.voice.as_deref() == Some("ask/wish-until") || body.contains("break;  // once is enough");
+    // And so does what reads once. Then nothing goes round any more.
+    let is_left = is_left || body.contains("break;  // once is enough");
     // Behind a sleep the program begins again, and nothing stands there.
     let goes_on = body.lines().any(|line| line == "loop {") && !is_left || body.contains("deep_sleep(");
     if !goes_on {

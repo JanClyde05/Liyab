@@ -161,3 +161,8 @@ final	arduino	80546	b7a731620e888dda233027919439984c1d8bd089ef892c24efa1be637a2f
 dev	electronics	28091	bd59cceb0c307251acd663d83bf4e2ed118d65131dc2c9d985c606848a414f45	helpful	helpful	The modes of a pin
 final	arduino	40	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
 dev	arduino	179	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?
+# Round 25: answers that changed with the candidate of Round 25 (liyab-check 87m, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+dev	electronics	44912	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?

@@ -1283,7 +1283,7 @@ fn answer_json(board: &boards::Board, answer: &liyab_core::tutor::Answer) -> ser
         "practice": answer.practice.as_ref().map(|draft| &draft.code),
         "target": answer.practice.as_ref().map(|draft| draft.board_id),
         "lessons": answer.lessons.iter().map(|one| (&one.lesson.id, &one.lesson.title, one.step, one.teaches)).collect::<Vec<_>>(),
-        "related": answer.related, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
+        "related": answer.related, "guess": answer.guess, "put": answer.put, "unknown": answer.manner == liyab_core::answers::Manner::Unknown,
         "wires": answer.wires.iter().map(|wire| (&wire.leg, &wire.to, &wire.beside, wire.carries.word())).collect::<Vec<_>>(),
         "rows": answer.rows.iter().map(|row| (&row.name, &row.value)).collect::<Vec<_>>(),
         "bands": answer.bands,
@@ -1309,6 +1309,8 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     let fits = args.iter().any(|word| word == "--fits");
     // Round 22, with --by-rule: only what the rules answer before a note is weighed, for study.
     let by_rule = args.iter().any(|word| word == "--by-rule");
+    // Round 25, with --sure: how probable it is that each of the best notes helps, for study.
+    let sure = args.iter().any(|word| word == "--sure");
     // Round 24, with --by-half: only the wishes of which one half is known, whatever the notes say.
     let by_half = args.iter().any(|word| word == "--by-half");
     for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
@@ -1337,6 +1339,9 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
         // how well it fits and how much of the question it covers, for study.
         if fits {
             report["fits"] = serde_json::json!(tutor::why(question).1);
+        }
+        if sure {
+            report["sure"] = serde_json::json!(tutor::how_sure(question, board));
         }
         println!("{report}");
     }
@@ -1374,6 +1379,52 @@ fn talk() -> Result<bool, String> {
             .and_then(|()| out.flush())
             .map_err(|error| error.to_string())?;
     }
+    Ok(true)
+}
+
+/// Round 25: how the second of two questions reads, a line of JSON for each. The file has the two with a tab between them,
+/// and what stands behind a second tab is handed on as it is.
+fn go_on(args: &[String]) -> Result<bool, String> {
+    use liyab_core::tutor::{self, Context};
+    let file = args.get(1).filter(|word| !word.starts_with("--")).ok_or("go-on wants a file: a question, a tab, the next one")?;
+    let rows = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let board = match argument(args, "--board") {
+        Some(_) => board_named(args)?,
+        None => boards::find("esp32-c3-supermini").ok_or("the first board is gone from the list")?,
+    };
+    let source = examples::first(board).unwrap_or_default();
+    for row in rows.lines().filter(|row| !row.trim().is_empty() && !row.starts_with('#')) {
+        let mut fields = row.split('\t');
+        let (Some(first), Some(then)) = (fields.next(), fields.next()) else {
+            return Err(format!("{row}: where is the second question?"));
+        };
+        let context = Context { board, source: &source, help: None, problem: None, lesson: None };
+        let mut report = tutor::how_it_goes_on(first, then, &context);
+        report["beside"] = fields.collect::<Vec<_>>().into();
+        println!("{report}");
+    }
+    Ok(true)
+}
+
+/// Round 25: the numbers the encoder gives for each line of a file: 384 of four bytes, one line after another, for the
+/// scripts that train a small judge on them.
+fn numbers(args: &[String]) -> Result<bool, String> {
+    use std::io::Write;
+    let (Some(file), Some(out)) = (args.get(1), args.get(2)) else {
+        return Err("numbers wants a file of texts, one a line, and a file to write".to_string());
+    };
+    let encoder = liyab_core::sense::encoder().ok_or("this liyab-check was built without assets/lia-sense.bin")?;
+    let texts = std::fs::read_to_string(file).map_err(|error| format!("{file}: {error}"))?;
+    let mut written = std::io::BufWriter::new(std::fs::File::create(out).map_err(|error| format!("{out}: {error}"))?);
+    let mut count = 0;
+    for text in texts.lines() {
+        for number in encoder.embed(text) {
+            written.write_all(&number.to_le_bytes()).map_err(|error| error.to_string())?;
+        }
+        count += 1;
+    }
+    written.flush().map_err(|error| error.to_string())?;
+    println!("{count} lines, model {}", encoder.weights_sha256);
     Ok(true)
 }
 
@@ -1475,6 +1526,19 @@ fn declared(args: &[String]) -> Result<bool, String> {
         started.elapsed().as_secs_f64(),
         sense::texts_sha256(&texts)
     );
+    Ok(true)
+}
+
+/// Round 25: works out the numbers of the usual next questions (`answers/next.toml`) and writes them to a file:
+/// `answers/next.bin`, which the program is built with.
+fn usual(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    let file = args.get(1).ok_or("usual wants the file to write: liyab-check usual crates\\liyab-core\\answers\\next.bin")?;
+    let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
+    let texts = liyab_core::tutor::usual_questions();
+    let bytes = sense::Declared::write(encoder, &texts);
+    std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
+    println!("{file}: {} usual questions, {} bytes, texts {}", texts.len(), bytes.len(), sense::texts_sha256(&texts));
     Ok(true)
 }
 
@@ -1717,7 +1781,10 @@ fn main() -> ExitCode {
         Some("ask-each") => ask_each(&args),
         Some("sense") => sense(&args),
         Some("study") => study(&args),
+        Some("go-on") => go_on(&args),
+        Some("numbers") => numbers(&args),
         Some("declared") => declared(&args),
+        Some("usual") => usual(&args),
         Some("taught") => taught(&args),
         Some("steps") => steps(&args),
         // The small pieces of a program and what each prints, for tools/lia_pieces.py.
@@ -1746,7 +1813,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] [--by-rule] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] [--by-rule] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | go-on FILE | numbers FILE OUT | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

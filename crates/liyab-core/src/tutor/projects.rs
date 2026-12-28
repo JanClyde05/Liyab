@@ -5,7 +5,7 @@
 //! `answers/projects.toml` has some ninety of them, each with its wires and a whole small program, in the form that
 //! `wires.rs` shows.
 
-use super::wires::{is_in, plain, shown, Part, Table};
+use super::wires::{is_in, plain, shown, title_of, Part, Table};
 use super::*;
 
 /// What people make.
@@ -82,6 +82,27 @@ pub(super) fn wants_an_idea(question: &str) -> Option<&'static Note> {
         return None;
     }
     answers::find(if says("thesis capstone research final dissertation engineering") { "thesis-ideas" } else { "project-ideas" })
+}
+
+/// Round 25: projects that have one of these parts in them, those of the fewest parts first.
+pub(super) fn ideas_with(names: &[&str]) -> Option<Answer> {
+    let mut found: Vec<(usize, &Part)> = projects().cards.iter().filter_map(|card| Some((card.is_made_with(names)?, card))).collect();
+    found.sort_by_key(|(size, _)| *size);
+    let rows: Vec<(String, String)> = found.into_iter().take(4).map(|(_, card)| (title_of(card), format!("how do I make a {}", card.name))).collect();
+    (!rows.is_empty()).then(|| Answer { related: rows, ..begun("What people build with it", "projects-with-it").in_the_manner(Manner::Idea) })
+}
+
+/// "What can I build with a servo", "projects with an ultrasonic sensor".
+pub(super) fn wants_ideas_with_a_part(question: &str) -> Option<Answer> {
+    let words = plain(question);
+    let says = |list: &str| words.iter().any(|word| is_in(word, list));
+    let asks = says("what") && says("can could should") && says("build make create do") || says("project projects idea ideas");
+    let (part, rest, _) = wires::parts().named_in(&words)?;
+    let is_beside = |word: &String| is_in(word, BESIDE) || is_in(word, MAKES) || is_in(word, WANTS) || is_in(word, "do any with use uses");
+    if words.len() > 14 || !asks || !says("with using use uses for") || says(TROUBLE) || !rest.iter().all(is_beside) {
+        return None;
+    }
+    ideas_with(&[part.name.as_str()])
 }
 
 /// Things that are made of electronics, whatever they are.

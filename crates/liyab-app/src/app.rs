@@ -2738,10 +2738,10 @@ impl App {
     /// worked by a script hears nothing, and waits only as long as the script says.
     fn give_an_answer(&mut self, reply: liyab_core::tutor::Answer) {
         let now = self.now();
-        let recorded = reply
-            .voice
-            .clone()
-            .filter(|key| crate::voice::seconds(key).is_some());
+        // Round 25: of a guess she says that it is one. The words of the note itself are heard on a press.
+        let spoken = if reply.guess { Some("ask/best-guess".to_string()) } else { reply.voice.clone() };
+        let manner = if reply.guess { liyab_core::answers::Manner::Choose } else { reply.manner };
+        let recorded = spoken.filter(|key| crate::voice::seconds(key).is_some());
         let seconds = recorded
             .as_deref()
             .and_then(crate::voice::seconds)
@@ -2760,7 +2760,7 @@ impl App {
         }
         self.studio.reset_caption();
         self.studio
-            .answer(reply.manner, recorded.filter(|_| heard), seconds, thinks_for, now);
+            .answer(manner, recorded.filter(|_| heard), seconds, thinks_for, now);
         self.studio.reply = Some(reply);
     }
 
@@ -3729,7 +3729,7 @@ impl App {
                     let titles: Vec<&str> = r.related.iter().map(|(title, _)| title.as_str()).collect();
                     let offers = matches!(r.manner, Manner::Choose | Manner::Unknown) && !titles.is_empty();
                     format!(
-                        "{} {} {} {}{}{}{}{}{}{}{}",
+                        "{} {} {} {}{}{}{}{}{}{}{}{}",
                         r.title,
                         r.text,
                         r.also,
@@ -3741,6 +3741,7 @@ impl App {
                         if r.put { "\n(these lines can be put in)" } else { "" },
                         r.change.as_ref().map_or(String::new(), |value| format!("\n{value}")),
                         if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() },
+                        if r.guess { format!("\n(my best guess, or did you mean: {})", titles.join(" | ")) } else { String::new() },
                         r.lessons
                             .iter()
                             .map(|one| format!("\nlesson: {}, step {}", one.lesson.title, one.step + 1))
@@ -3751,9 +3752,10 @@ impl App {
             // What stands in the box of Ask, where only the student types, and the
             // question the answer is to.
             "ask.box" => format!(
-                "box: {}; asked: {}",
+                "box: {}; asked: {}; goes on from: {}",
                 if self.studio.question.is_empty() { "empty" } else { &self.studio.question },
-                self.studio.asked
+                self.studio.asked,
+                self.studio.reply.as_ref().and_then(|reply| reply.goes_on_from.as_deref()).unwrap_or("nothing")
             ),
             "debug" => {
                 let dbg = &self.studio.debug;

@@ -2192,3 +2192,37 @@ hours of packaging, certifying and verifying it.
 - **A new judge has to be allowed to say "not mine", and to mean it.** Its note was said at 0.46 where "none of these" stood at 0.53, for a question about baud rates. *Rule: compare with "none" first, and only then
   with the bar.*
 - **A search through the whole scratch folder took ten minutes, again.** *Rule: a log is read from the folder where logs go.*
+- **Every test had one question in it, and nobody asks one question.** Lia had been measured with thousands of single questions, and ten talks of five minutes showed that every second question of a talk was
+  lost. *Rule: measure a thing the way it is used. For a helper that answers, that is a talk.*
+- **A thousand notes are a worse place to look than a dozen.** "How far does it see" found the range of ESP-NOW and of LoRa before that of the motion sensor that was spoken of. *Rule: when the subject is known,
+  compare only within the subject.*
+- **The usual was missing under the special.** There were notes on PIO, on the vector table and on priority inversion, and none on how many servos one board can move. Typing the six questions a
+  beginner has right after "how do I use a ..." for 36 things showed it in five minutes. *Rule: for each thing, write down what is asked next before writing what is interesting.*
+- **A word stood inside another word.** "Ilang", how many, is also in the middle of "kailangan", need. The 600 common questions caught it, one of them. *Rule: words are looked for as whole words, and
+  the guards are run after every change of a list of words.*
+- **A wish and a trouble lie side by side in the numbers of the encoder.** "Make it move" got the note on a motor that does not move. *Rule: what an encoder cannot tell apart, not, never and only, has to be looked at
+  in the words.*
+- **A sealed file was wrong, and its mark was right.** The first column held how often a question is asked instead of the question. A hash says that nobody changed a file, and not that it is the right one. *Rule: print
+  three lines of the form of a sealed file, with the words blotted out, before it is sealed.*
+- **A test set by the same hand flatters.** The first pairs were written by whoever wrote the program. *Rule: draw the test by a rule from what others wrote, and say so beside the number.*
+- **The plainest question was the first to fail.** "How do I print something" was answered with "Liyab does not print on paper": the judge for questions about the window had heard "print" and taken it. No set of questions had
+  that one in it, because nobody writes it to a stranger. *Rule: ask first what somebody types in the first five minutes, in five words, before anything clever.*
+- **Nine in ten, but of the wrong questions.** Sets from language models and forums stood at 90 of 100, and three lists of a lab class at 49, 51 and 58 on their first reading. *Rule: a number belongs to the kind of question it was
+  measured with, and stands beside that kind wherever it is written.*
+- **More of the same did not help.** 478 taught sentences changed 8 of 155 answers that had been kept back. Tables with the parts in them, and with the few dozen things a class asks of any part, brought the next list from 58 to 72.
+  *Rule: when a kind of question fails, teach the kind and not the sentence: take the part out, and answer the pattern that is left.*
+- **A card can be the answer to something else.** "How does a servo work" got the words of its library, and "how do I test a relay" its wires. The second is right and the first is not. *Rule: judge an answer by what was asked for, and
+  not by whether it is about the thing.*
+- **Between "sure" and "which of these" a step was missing.** Of 66 notes that were nearly sure, 48 were right, and all of them had been hidden behind a question back. *Rule: show the nearly sure one at once, and call it a guess.*
+- **An old name was taken from memory.** Rows were to lead to `pin-current` and `meter-check`, and neither exists: the notes are called `output-current` and `multimeter`. The check of the table said so before a build did. *Rule: a list
+  that names other lists has a test that follows every name.*
+- **Numbers were typed from memory, and looked like numbers.** A table of a study got the shares of "offered" and "wrong" for three lists, and those of the pairs of parts, though only the shares of "right" had ever been written down.
+  A grade that is not kept cannot be checked. *Rule: every number in a study comes from a file, and names it. A list is graded into a file before its count is written anywhere.*
+- **A guess that only showed itself on the first question.** "My best guess" had been measured with single questions, and in a talk the same question came back as a choice with one row. A picture of the window showed it, and no test
+  had. *Rule: what is measured alone is asked once more behind another question, because in the window nearly every question stands behind one.*
+- **Advice about power is read as if somebody will do it.** Three rows would have cost parts: a relay for 12 volts whose IN may pull 12 volts to a pin, a driver for a motor without brushes, and a 9 volt block for a servo. *Rule: whatever
+  joins a supply to a pin or a motor is read against the voltages on both ends of the wire before it is recorded.*
+- **A shorter check asked another question than the long one.** The quick contracts of older rounds saw a best guess as a changed answer, and the official run sees it as the question back it stands for. *Rule: a quick check calls the
+  same function as the long one, or it is not a check.*
+- **A scene that disagrees asks both sides.** Two of thirteen scenes failed. One expected a question back where she knows the answer by now. The other had found that "yellow violet red gold resistor", behind a sum about a red LED, was
+  read as the same sum for a yellow one. *Rule: find out who is right before one of them is changed. A scene that is made to pass without that hides a fault.*

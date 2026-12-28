@@ -1,0 +1,81 @@
+first	then	kind	wants
+how do i use a keypad	how do i make a password with it	same thing	a code that is typed on the keypad
+how do i use a keypad	it types the same key twice	same thing	a key that is counted twice
+how do i use a neopixel	how many can i chain	same thing	how many colored lights on one wire
+how do i use a neopixel	make it rainbow	change	a rainbow
+how do i use a neopixel	only the first one is on	same thing	why only the first light works
+how to use rfid	open a door with it	change	a door lock with a card
+how to use rfid	how do i know the card number	same thing	reading the number of a card
+stepper motor code	turn it 90 degrees	change	a stepper by 90 degrees
+stepper motor code	it only vibrates	same thing	a stepper that hums and does not turn
+stepper motor code	how is it different from a servo	same thing	stepper against servo
+dc motor with l298n	change direction	change	turning the motor the other way
+dc motor with l298n	half speed	change	a motor at 50 percent
+dc motor with l298n	the board restarts when it spins	same thing	a motor that resets the board
+lcd 16x2 code	it only shows boxes	same thing	an LCD that shows blocks
+lcd 16x2 code	second line	same thing	writing on the second row
+lcd 16x2 code	how do i clear it	same thing	clearing the display
+make a web server on the esp32	how do i open it	same thing	the address in a browser
+make a web server on the esp32	add a button to turn on the led	change	a page with a button for the light
+make a web server on the esp32	does it work without internet	same thing	it needs the network at home and no internet
+send data with mqtt	what is a broker	same thing	the broker
+send data with mqtt	how do i receive	same thing	subscribing
+send data with mqtt	every minute	change	sending once a minute
+what is esp-now	how far does it reach	same thing	the range of ESP-NOW
+what is esp-now	do i need a router	same thing	no router is needed
+what is esp-now	can the pico use it	same thing	a Pico has no radio for it
+what is a struct	with a function inside	same thing	methods: impl
+what is a struct	how do i print it	same thing	printing a struct with Debug
+what is a struct	how is it different from an enum	same thing	struct against enum
+match in rust	what is the underscore	same thing	the underscore takes every other case
+match in rust	several values in one arm	same thing	values joined with a bar
+while loop	how do i stop it	same thing	break
+while loop	is it the same as loop	same thing	loop against while
+random number in rust	between 1 and 6	change	a random number from 1 to 6
+random number in rust	it gives the same number every time	same thing	a random number that repeats
+timer on esp32	do something every 10 minutes	change	an Every of ten minutes
+timer on esp32	what is the difference to delay	same thing	a timer against a wait
+read a potentiometer	turn the servo with it	change	a servo that follows the knob
+read a potentiometer	the value jumps around	same thing	readings that jump: an average
+read a potentiometer	in percent	change	the reading in percent
+pir motion sensor	it triggers all the time	same thing	a motion sensor that is never quiet
+pir motion sensor	turn on the light for 30 seconds	change	a light for 30 seconds after motion
+pir motion sensor	what is its range	same thing	how far a motion sensor sees
+ldr sensor	why do i need a resistor there	same thing	the divider with an LDR
+ldr sensor	turn on a relay at night	change	a relay when it is dark
+error E0499	what does that mean	same thing	borrowed twice as mutable
+error E0499	how do i solve it	same thing	how to mend it
+error E0308	in simple words	more	mismatched types, simply
+the board is not detected	i tried another cable	same thing	what else: BOOT, driver, port
+the board is not detected	where do i find the driver	same thing	the driver of the USB chip
+how do i add a library	which ones are there	same thing	the list of libraries
+how do i add a library	how do i remove it	same thing	taking a library out
+power the esp32 with a battery	which one	same thing	which battery
+power the esp32 with a battery	how long will it last	same thing	working out how long
+power the esp32 with a battery	can i charge it	same thing	charging a lithium cell
+what is a breadboard	how are the holes connected	same thing	rows and rails of a breadboard
+what is a breadboard	do i need to solder	same thing	soldering is not needed
+voltage divider	what values do i take	same thing	the resistors of a divider
+voltage divider	for 5v to 3.3v	change	a divider from 5 V to 3.3 V
+what is uart	how do i connect two boards	same thing	TX to RX, and the ground
+what is uart	what speed	same thing	the baud rate
+gps module	it shows no position	same thing	a GPS without satellites
+gps module	how do i get the time from it	same thing	the time from the satellites
+save a value in flash	how many times can i write	same thing	how often flash can be written
+save a value in flash	is it still there after upload	same thing	what an upload keeps
+paano gumamit ng lcd	walang lumalabas	same thing	an LCD that shows nothing
+paano gumamit ng lcd	ilagay ang temperature	change	the temperature on the LCD
+paano gamitin ang ultrasonic	bakit mali ang sukat	same thing	distances that are wrong
+paano gamitin ang ultrasonic	tumunog kapag malapit	change	a beep when something is near
+ano ang function	paano tawagin	same thing	calling a function
+ano ang loop	paano itigil	same thing	leaving a loop
+what is a state machine	give me an example with leds	same thing	lines of a state machine
+what is async	why not just use delay	same thing	async against waiting
+what is async	is it hard	same thing	what to know before async
+how do i debug my sketch	can i see the variables	same thing	names and values in Debug
+how do i debug my sketch	how do i set a breakpoint	same thing	marking a line to stop at
+temperature sensor for outside	is it waterproof	same thing	a DS18B20 in a steel tube
+temperature sensor for outside	how long can the cable be	same thing	how long the wire of a DS18B20 may be
+how do i connect 8 leds	with fewer pins	same thing	a shift register or colored lights
+how do i connect 8 leds	how much current is that	same thing	the current of eight LEDs
+what is gpio	how many does my board have	same thing	the pins of the board

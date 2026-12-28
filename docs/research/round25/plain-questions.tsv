@@ -1,0 +1,1385 @@
+list	program	question	what she said at the first reading	number on Arduino Stack Exchange
+first hour 1	85r	how do i print something	A sketch on paper	
+first hour 1	85r	how to print	A sketch on paper	
+first hour 1	85r	how do i print	asks back: A sketch on paper | Saying hello to the computer | Printing a value with words round it | lesson: Time and printing	
+first hour 1	85r	print hello	Saying hello to the computer	
+first hour 1	85r	print a number	Printing values: {} and {:?}	
+first hour 1	85r	how do i show text	asks back: Writing on a small screen | Saying hello to the computer | Drawing with embedded-graphics | lesson: Text on a chip: str, bytes, and why there is no String yet	
+first hour 1	85r	how do i show a value	Seeing what a value is	
+first hour 1	85r	where do i see the output	The serial monitor	
+first hour 1	85r	how do i see what it prints	The serial monitor	
+first hour 1	85r	how to run the code	Upload and Verify	
+first hour 1	85r	how do i run my program	Upload and Verify	
+first hour 1	85r	how do i run this	Upload and Verify	
+first hour 1	85r	how do i start	From the box to the first light	
+first hour 1	85r	how do i start the program	Upload and Verify	
+first hour 1	85r	where do i start	How to learn this	
+first hour 1	85r	what do i do first	From the box to the first light	
+first hour 1	85r	i am new to this	How to learn this	
+first hour 1	85r	i know nothing about programming	How to learn this	
+first hour 1	85r	what is this app	What Liyab is	
+first hour 1	85r	what can i do here	What the parts of the window are for	
+first hour 1	85r	how do i use this	asks back: Putting my lines into your sketch | What the parts of the window are for | Adding a part to a working sketch | lesson: What the kit does for you, and what it costs	
+first hour 1	85r	how do i write code	What I mend and write for you	
+first hour 1	85r	how do i write my first program	asks back: A new sketch | How to learn this | Planning a project | lesson: Liyab in five minutes	
+first hour 1	85r	what is a program	What a program is	
+first hour 1	85r	what is code	What a program is	
+first hour 1	85r	what is a sketch	What a sketch is	
+first hour 1	85r	what is a loop	loop: again and again for ever	
+first hour 1	85r	how do i make a loop	Counting from 1 to 10	
+first hour 1	85r	how do i repeat something	Hearing a step again	
+first hour 1	85r	how do i repeat 10 times	Something done 10 times	
+first hour 1	85r	how to loop forever	loop: again and again for ever	
+first hour 1	85r	how do i stop a loop	Doing a thing once, and then nothing	
+first hour 1	85r	what is a variable	A name for a value	
+first hour 1	85r	how do i make a variable	A name for a value	
+first hour 1	85r	how do i change a variable	mut: a value that may change	
+first hour 1	85r	how do i save a value	Keeping a value without power	
+first hour 1	85r	how do i store a number	asks back: Keeping a value without power | Keeping a value within bounds | lesson: const and static: values that live for the whole program	
+first hour 1	85r	how do i add two numbers	Two numbers added	
+first hour 1	85r	how do i divide	asks back: Division and remainder | A voltage divider | Which resistors for a divider? | lesson: Numbers with fractions on a chip that has no hardware for them	
+first hour 1	85r	how do i compare two numbers	Comparing values	
+first hour 1	85r	how do i check something	asks back: Is my code right? | A multimeter | Upload and Verify | lesson: Temperature and humidity, with a check (SHT31)	
+first hour 1	85r	how do i make a decision	asks back: if and else | A hint	
+first hour 1	85r	how to use if	if and else	
+first hour 1	85r	what is a function	Functions	
+first hour 1	85r	how do i make a function	Functions	
+first hour 1	85r	how do i call a function	Calling a function	
+first hour 1	85r	what is main	What every sketch begins with	
+first hour 1	85r	what is a library	Crates and Cargo	
+first hour 1	85r	how do i add a library	Adding a library	
+first hour 1	85r	how do i import something	asks back: Adding a library | Where sketches are kept | Files beside the sketch | lesson: Crates: using other people's work	
+first hour 1	85r	what does use mean	Modules and use	
+first hour 1	85r	what is a comment	Comments	
+first hour 1	85r	how do i write a comment	Comments	
+first hour 1	85r	what does the semicolon do	What the semicolon does	
+first hour 1	85r	what are the curly brackets for	The brackets and signs of Rust	
+first hour 1	85r	what is a string	Text: &str and String	
+first hour 1	85r	how do i join text	Two texts put together	
+first hour 1	85r	what is an array	Arrays: a fixed row of values	
+first hour 1	85r	how do i make a list	A list of names, printed one by one	
+first hour 1	85r	what is a pin	GPIO: the pins	
+first hour 1	85r	which pin do i use	Pins you may use on the ESP32-C3 Super Mini	
+first hour 1	85r	how do i use a pin	asks back: Setting a pin high or low | A pin used twice | Telling the program which pin | lesson: Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi	
+first hour 1	85r	how do i turn on a pin	Setting a pin high or low	
+first hour 1	85r	how do i turn on a light	Switching the light of the board	
+first hour 1	85r	how do i turn on an led	Switching the light of the board	
+first hour 1	85r	how do i turn off the led	Switching the light of the board	
+first hour 1	85r	how do i blink	Blinking the light	
+first hour 1	85r	how do i make it blink faster	The timing of your sketch	
+first hour 1	85r	how do i read a button	Reading a button	
+first hour 1	85r	how do i use a button	Button: wires and code	
+first hour 1	85r	what is a resistor	Resistor	
+first hour 1	85r	do i need a resistor	Where a resistor belongs	
+first hour 1	85r	what is a breadboard	A breadboard	
+first hour 1	85r	how do i use a breadboard	A breadboard	
+first hour 1	85r	what is ground	A common ground	
+first hour 1	85r	what is voltage	Ohm's law	
+first hour 1	85r	what is current	Ohm's law	
+first hour 1	85r	what is a sensor	Sensor	
+first hour 1	85r	how do i read a sensor	The code for a sensor	
+first hour 1	85r	how do i use a sensor	The code for a sensor	
+first hour 1	85r	how do i connect a sensor	Wiring a sensor: read its pins	
+first hour 1	85r	which sensor should i use	asks back: Sensors to begin with | Which pin do I take? | lesson: Temperature and humidity, with a check (SHT31)	
+first hour 1	85r	what is a motor driver	Motor · a Liyab library	
+first hour 1	85r	how do i move a motor	The speed of a motor	
+first hour 1	85r	how do i control a motor	Driving a motor	
+first hour 1	85r	how do i make a sound	A beep and a tune	
+first hour 1	85r	how do i play a tone	A beep and a tune	
+first hour 1	85r	how do i show something on a screen	Writing on a small screen	
+first hour 1	85r	how do i wait	Waiting	
+first hour 1	85r	how do i make a delay	Waiting	
+first hour 1	85r	how do i wait 5 seconds	Waiting	
+first hour 1	85r	what is a delay	Waiting	
+first hour 1	85r	how do i count	Counting up, and printing the count	
+first hour 1	85r	how do i count up	Counting up, and printing the count	
+first hour 1	85r	how do i make a timer	asks back: A timer for some minutes | Timers | A Timer or a Ticker | lesson: Timers and tickers	
+first hour 1	85r	how do i measure time	Measuring how long something takes	
+first hour 1	85r	how do i get the time	asks back: Measuring how long something takes | The time of day | Setting the clock of a board | lesson: The time, from the internet (SNTP)	
+first hour 1	85r	how do i connect my board	asks back: From the box to the first light | Where does this wire go? | Ports	
+first hour 1	85r	how do i choose my board	Choosing the board	
+first hour 1	85r	which board do i have	ESP32-C3 Super Mini	
+first hour 1	85r	my board is not showing	Ports	
+first hour 1	85r	what is a port	Choosing the port	
+first hour 1	85r	which port	Ports	
+first hour 1	85r	no port	Ports	
+first hour 1	85r	how do i upload	Upload and Verify	
+first hour 1	85r	upload failed	When an upload fails	
+first hour 1	85r	it does not upload	When an upload fails	
+first hour 1	85r	what is an upload	Upload and Verify	
+first hour 1	85r	how do i verify	Upload and Verify	
+first hour 1	85r	what does verify do	Upload and Verify	
+first hour 1	85r	what is compiling	What the compiler does	
+first hour 1	85r	it takes too long	Why an upload takes so long	
+first hour 1	85r	why is it so slow	Why an upload takes so long	
+first hour 1	85r	i got an error	A wall of red text	
+first hour 1	85r	what does this error mean	Check the current sketch	
+first hour 1	85r	how do i fix an error	Check the current sketch	
+first hour 1	85r	red text	A wall of red text	
+first hour 1	85r	there is a red line	Check the current sketch	
+first hour 1	85r	my code does not work	Tell me what you see	
+first hour 1	85r	nothing happens	It builds, and nothing happens	
+first hour 1	85r	the light does not turn on	An LED that stays dark	
+first hour 1	85r	it stopped working	It worked before, and now it does not	
+first hour 1	85r	how do i save	Where sketches are kept	
+first hour 1	85r	how do i open a file	Where sketches are kept	
+first hour 1	85r	how do i make a new sketch	A new sketch	
+first hour 1	85r	how do i delete a sketch	Renaming, copying and deleting a sketch	
+first hour 1	85r	where are my files	Where sketches are kept	
+first hour 1	85r	how do i find my sketch	A sketch that is gone	
+first hour 1	85r	how do i copy	Copy and paste	
+first hour 1	85r	how do i undo	Undo and redo	
+first hour 1	85r	how do i make the text bigger	The size of the text	
+first hour 1	85r	how do i change the color	Giving the light a color	
+first hour 1	85r	how do i close this	Closing Liyab	
+first hour 1	85r	how do i get help	asks back: Who I am | When I have no answer | Asking a good question	
+first hour 1	85r	can you help me	Of course	
+first hour 1	85r	can you write code for me	What I mend and write for you	
+first hour 1	85r	write a program	What I mend and write for you	
+first hour 1	85r	give me an example	The examples	
+first hour 1	85r	show me an example	The examples	
+first hour 1	85r	where are the examples	The examples	
+first hour 1	85r	where are the lessons	Where the lessons are	
+first hour 1	85r	which lesson first	How to learn this	
+first hour 1	85r	how do i learn rust	How to begin with Rust	
+first hour 1	85r	is rust hard	How to begin with Rust	
+first hour 1	85r	what is rust	What Rust is	
+first hour 1	85r	why rust	Why Rust on a microcontroller?	
+first hour 1	85r	what is embedded	asks back: embedded-hal: one driver, every chip | What Rust is | embedded-hal is not a HAL	
+first hour 1	85r	what is a microcontroller	What a microcontroller is	
+first hour 1	85r	what is an esp32	The ESP32 family: which is which	
+first hour 1	85r	what is arduino	Coming from Arduino: setup and loop	
+first hour 1	85r	is this like arduino	asks back: Coming from Arduino: setup and loop | Can I use an Arduino library? | Liyab beside the Arduino IDE | lesson: One line at the top	
+first hour 1	85r	what is wifi	Joining Wi-Fi	
+first hour 1	85r	how do i use wifi	The lines that join Wi-Fi	
+first hour 1	85r	how do i use bluetooth	asks back: First steps with Bluetooth | A light from the phone, by HC-05 | ESP-NOW, Bluetooth or Wi-Fi? | lesson: nRF52840: Bluetooth LE with TrouBLE	
+first hour 1	85r	how do i make a website	asks back: A web page inside the program | A web server on the board	
+first hour 1	85r	how do i control it with my phone	Seeing it on the phone	
+first hour 1	85r	how do i send data	asks back: WebSocket | lesson: UDP: messages with no connection	
+first hour 1	85r	how do i receive data	asks back: Readings into Excel | MQTT or HTTP? | lesson: UDP: messages with no connection	
+first hour 1	85r	how do i use the internet	Does Liyab need the internet?	
+first hour 1	85r	how do i get data from the internet	Getting data from a website	
+first hour 1	85r	what is iot	The internet of things	
+first hour 1	85r	how do i make a robot	A project: robot	
+first hour 1	85r	how do i make a clock	A project: clock	
+first hour 1	85r	how do i make a game	A project: reaction game	
+first hour 1	85r	how do i make an alarm	An alarm that beeps until you press	
+first hour 1	85r	what should i build	Ideas for a first project	
+first hour 1	85r	give me a project	Ideas for a first project	
+first hour 1	85r	what can i make	Ideas for a first project	
+first hour 1	85r	i need an idea	Ideas for a first project	
+first hour 1	85r	i have an exam tomorrow	Help with homework	
+first hour 1	85r	i have a project in school	asks back: Help with homework | Liyab in a class	
+first hour 2	85r	can i print something	asks back: A sketch on paper | println on a chip | Printing a value with words round it | lesson: The serial monitor: the board talks	
+first hour 2	85r	i want to print my name	asks back: Seeing what a value is | The serial monitor | Printing a value with words round it | lesson: The chip talks back	
+first hour 2	85r	how do i print my name	asks back: Seeing what a value is | The serial monitor | Printing a value with words round it | lesson: The chip talks back	
+first hour 2	85r	how do i print the value of a variable	Seeing what a value is	
+first hour 2	85r	how do i print a new line	asks back: Printing a value with words round it | A bar for a value | A sketch on paper | lesson: Time and printing	
+first hour 2	85r	how do i print every second	When the board prints too fast	
+first hour 2	85r	how do i write to the screen	Writing on a small screen	
+first hour 2	85r	how do i write text	asks back: Writing on a small screen | Printing values: {} and {:?} | Saying hello to the computer | lesson: Text on a chip: str, bytes, and why there is no String yet	
+first hour 2	85r	how do i display a number	A count on the OLED	
+first hour 2	85r	how can i start programming	How to learn this	
+first hour 2	85r	i want to learn programming	How to learn this	
+first hour 2	85r	i want to make a program	What I mend and write for you	
+first hour 2	85r	teach me how to code	How to learn this	
+first hour 2	85r	teach me rust	How to begin with Rust	
+first hour 2	85r	teach me	How to learn this	
+first hour 2	85r	show me how to blink	Blinking the light	
+first hour 2	85r	what do i need to start	Which board to buy first	
+first hour 2	85r	what do i need to buy	What to buy first	
+first hour 2	85r	do i need a board	Learning without a board	
+first hour 2	85r	can i use this without a board	Learning without a board	
+first hour 2	85r	can i use my arduino uno	Arduino Uno in Liyab	
+first hour 2	85r	does it work with arduino nano	Arduino Nano in Liyab	
+first hour 2	85r	what boards can i use	Which boards Liyab programs	
+first hour 2	85r	how many boards does it support	Which boards Liyab programs	
+first hour 2	85r	what is the best board	Which board to buy first	
+first hour 2	85r	which board for beginners	Which board to buy first	
+first hour 2	85r	what is the difference between esp32 and arduino	Arduino and ESP32	
+first hour 2	85r	how do i know if my board works	Is it working?	
+first hour 2	85r	how do i test my board	Testing on the computer, without the chip	
+first hour 2	85r	is my board dead	Is my board broken?	
+first hour 2	85r	the board gets hot	A board that gets warm	
+first hour 2	85r	my computer does not see the board	Ports	
+first hour 2	85r	where do i plug the board	asks back: From the box to the first light | Where does this wire go? | Where the battery goes | lesson: Tools, line by line	
+first hour 2	85r	which cable do i need	asks back: USB on these boards | Ports | From the box to the first light | lesson: Plugging a board in: cables, ports and drivers	
+first hour 2	85r	what cable	USB on these boards	
+first hour 2	85r	does the cable matter	USB on these boards	
+first hour 2	85r	what is usb	USB on these boards	
+first hour 2	85r	what is 3v3	asks back: When the voltage is wrong | 3.3 volts and 5 volts | Power for the board	
+first hour 2	85r	what is 5v	3.3 volts and 5 volts	
+first hour 2	85r	what is gnd	A common ground	
+first hour 2	85r	what is vin	Power for the board	
+first hour 2	85r	where is pin 13	GPIO13 on the ESP32-C3 Super Mini	
+first hour 2	85r	where is the led	ESP32-C3 Super Mini	
+first hour 2	85r	what is gpio	GPIO: the pins	
+first hour 2	85r	what is high and low	HIGH and LOW in Rust	
+first hour 2	85r	what is digital	Digital and analog	
+first hour 2	85r	what is analog	ADC: measuring a voltage	
+first hour 2	85r	what is a signal	Channels and signals between tasks	
+first hour 2	85r	what is a byte	Bits, bytes and kilobytes	
+first hour 2	85r	what is a bit	Working on single bits	
+first hour 2	85r	what is binary	Binary and hexadecimal	
+first hour 2	85r	how do i convert to binary	Print in hex in Rust	
+first hour 2	85r	how do i convert a string to a number	atoi in Rust	
+first hour 2	85r	how do i convert a number to a string	sprintf in Rust	
+first hour 2	85r	how do i round a number	Round a number in Rust	
+first hour 2	85r	how do i make a random number	random in Rust	
+first hour 2	85r	how do i roll a dice	A dice that rolls on a press	
+first hour 2	85r	how do i do math	Fractions without floats	
+first hour 2	85r	how do i multiply	Adding, taking away, multiplying, dividing	
+first hour 2	85r	how do i subtract	asks back: Adding, taking away, multiplying, dividing | A reading that is always off by the same	
+first hour 2	85r	how do i get the remainder	Division and remainder	
+first hour 2	85r	how do i use pi	A Raspberry Pi with Linux	
+first hour 2	85r	how do i calculate the average	Sum, highest and mean of a list	
+first hour 2	85r	how do i find the biggest number	The highest of 5 numbers	
+first hour 2	85r	how do i sort numbers	Sorting: putting values in order	
+first hour 2	85r	how do i count letters	The length of a text	
+first hour 2	85r	how do i reverse a string	A text read from the back	
+first hour 2	85r	how do i ask the user for input	Typing to the board: heard	
+first hour 2	85r	how do i read what i type	Typing to the board: heard	
+first hour 2	85r	how do i get input from the keyboard	Typing to the board: heard	
+first hour 2	85r	how do i use the serial monitor	The serial monitor	
+first hour 2	85r	where is the serial monitor	The menus at the top	
+first hour 2	85r	what is the serial monitor	The serial monitor	
+first hour 2	85r	the serial monitor is empty	When the serial monitor stays empty	
+first hour 2	85r	i see strange characters	Strange characters in the Serial tab	
+first hour 2	85r	what is baud rate	Strange characters in the Serial tab	
+first hour 2	85r	what is a compiler	What the compiler does	
+first hour 2	85r	what is cargo	Crates and Cargo	
+first hour 2	85r	what is a crate	Crates and Cargo	
+first hour 2	85r	what is a package	Crates and Cargo	
+first hour 2	85r	what is unsafe	unsafe	
+first hour 2	85r	what is mut	mut: a value that may change	
+first hour 2	85r	what is let	A name for a value	
+first hour 2	85r	what is fn	Functions	
+first hour 2	85r	what is println	Printing values: {} and {:?}	
+first hour 2	85r	what does the exclamation mark mean	main never returns: -> !	
+first hour 2	85r	what does & mean	Borrowing: & and &mut	
+first hour 2	85r	what does -> mean	asks back: main never returns: -> ! | A function that gives a value back	
+first hour 2	85r	what does :: mean	asks back: Modules and use | Methods and impl | Printing values: {} and {:?} | lesson: Numbers have sizes	
+first hour 2	85r	what does ! mean	asks back: main never returns: -> ! | Macros: the words with a !	
+first hour 2	85r	what does # mean	asks back: #[entry]: where the chip starts | Attributes: #[...] | #![no_std]: no operating system	
+first hour 2	85r	what is no_std	#![no_std]: no operating system	
+first hour 2	85r	what is unwrap	unwrap and expect	
+first hour 2	85r	what is a panic	A panic: the program stops	
+first hour 2	85r	why does it panic	A panic: the program stops	
+first hour 2	85r	what is a warning	Warnings	
+first hour 2	85r	can i ignore warnings	Warnings	
+first hour 2	85r	what is an error	Reading a compiler error	
+first hour 2	85r	why is there an error	A wall of red text	
+first hour 2	85r	i do not understand the error	A wall of red text	
+first hour 2	85r	fix my code	What I mend and write for you	
+first hour 2	85r	check my code	Is my code right?	
+first hour 2	85r	is my code right	Is my code right?	
+first hour 2	85r	what is wrong with my code	Tell me what you see	
+first hour 2	85r	explain my code	Your sketch · simulation	
+first hour 2	85r	what does this code do	Your sketch · simulation	
+first hour 2	85r	what does this line do	Understanding a line	
+first hour 2	85r	how do i comment out a line	Switching lines off and on	
+first hour 2	85r	how do i delete a line	asks back: Switching lines off and on | Holding, clearing, saving the monitor | Undo and redo	
+first hour 2	85r	how do i select everything	Copy and paste	
+first hour 2	85r	how do i find a word	Finding and replacing	
+first hour 2	85r	how do i replace a word	Finding and replacing	
+first hour 2	85r	how do i zoom in	The size of the text	
+first hour 2	85r	how do i change the theme	Light or dark	
+first hour 2	85r	how do i turn off the sound	Turning my voice off	
+first hour 2	85r	how do i stop you from talking	Turning my voice off	
+first hour 2	85r	who are you	Who I am	
+first hour 2	85r	are you a robot	What I am	
+first hour 2	85r	are you an ai	Who I am	
+first hour 2	85r	who made this	Who made me	
+first hour 2	85r	what is your name	My name	
+first hour 2	85r	are you real	Who I am	
+first hour 2	85r	do you know python	From Python to Rust	
+first hour 2	85r	can you speak tagalog	Which languages I understand	
+first hour 2	85r	marunong ka ba mag tagalog	Which languages I understand	
+first hour 2	85r	paano mag print	A sketch on paper	
+first hour 2	85r	paano mag umpisa	asks back: How to learn this | From the box to the first light | Starting over | lesson: The board: start it once	
+first hour 2	85r	paano gumamit nito	asks back: Modules and use | Upload and Verify | Putting my lines into your sketch | lesson: Reading documentation on docs.rs	
+first hour 2	85r	ano ang gagawin ko	asks back: Ideas for a first project | lesson: Displays, sound and motion	
+first hour 2	85r	paano gumawa ng program	Upload and Verify	
+first hour 2	85r	hindi gumagana	Tell me what you see	
+first hour 2	85r	ayaw mag upload	When an upload fails	
+first hour 2	85r	ano ang ibig sabihin ng error	A wall of red text	
+first hour 2	85r	gusto ko matuto	How to learn this	
+first hour 2	85r	unsaon pag print	A sketch on paper	
+first hour 2	85r	unsaon ni pag gamit	asks back: Modules and use | Upload and Verify | Putting my lines into your sketch | lesson: Reading documentation on docs.rs	
+first hour 2	85r	how do i turn on two leds	Two LEDs, each at its own speed	
+first hour 2	85r	how do i use two buttons	Several buttons	
+first hour 2	85r	how do i use two sensors	Two drivers on one bus	
+first hour 2	85r	how do i do two things at once	Waiting for two things: join and select	
+first hour 2	85r	how do i run two loops	Putting two examples together	
+first hour 2	85r	how do i make it faster	The timing of your sketch	
+first hour 2	85r	how do i make it stop	Stopping the program on the board	
+first hour 2	85r	how do i make it stop after 10 seconds	asks back: A blink that stops after a while | On for a while, and then off | Waiting | lesson: join and select: waiting for several things	
+first hour 2	85r	how do i start again	Starting over	
+first hour 2	85r	how do i restart the board	Switching a board on and off	
+first hour 2	85r	how do i reset	asks back: Restarting from the program | Switching a board on and off | Starting over | lesson: Start-up code: your own reset handler	
+first hour 2	85r	how do i turn off the board	Switching a board on and off	
+first hour 2	85r	does the program stay on the board	Upload and Verify	
+first hour 2	85r	what happens when i unplug it	Switching a board on and off	
+first hour 2	85r	can i run it without a computer	Learning without a board	
+first hour 2	85r	how do i power it with a battery	asks back: Where the battery goes | Running from a battery | From 12 volts to a board | lesson: Current and power (INA219)	
+first hour 2	85r	how do i use a power bank	Wiring: Power bank	
+first hour 2	85r	is it safe	asks back: Can I break the board? | When unsafe is right | lesson: DMA, safely	
+first hour 2	85r	can i break the board	Can I break the board?	
+first hour 2	85r	can i get shocked	asks back: Can it hurt me? | Smoke, a burnt smell, or a hot part	
+first hour 2	85r	what happens if i connect it wrong	asks back: Is my wiring right? | Can I break the board? | A short circuit	
+first hour 2	85r	i smell something burning	Smoke, a burnt smell, or a hot part	
+first hour 2	85r	how much does it cost	What a project costs	
+first hour 2	85r	is this free	May I use what I build?	
+first hour 2	85r	do i need internet	Does Liyab need the internet?	
+first hour 2	85r	can i use it on my phone	Which computer Liyab needs	
+first hour 2	85r	does it work on mac	Which computer Liyab needs	
+first hour 2	85r	how do i update	Updating Liyab	
+first hour 2	85r	how do i install	asks back: Where to get Liyab | What is installed on this computer | Rust for a board without Liyab | lesson: Liyab in five minutes	
+first hour 2	85r	how do i uninstall	Taking Liyab off this computer	
+first hour 2	85r	thank you	You are welcome	
+first hour 2	85r	goodbye	See you!	
+first hour 2	85r	good morning	Good morning!	
+first hour 2	85r	hello	Hello!	
+first hour 2	85r	i am tired	Take a break	
+first hour 2	85r	this is hard	I know	
+first hour 2	85r	i give up	When you are stuck	
+first hour 2	85r	i am stuck	When you are stuck	
+first hour 2	85r	i am bored	Something small and fun	
+first hour 2	85r	tell me a joke	A joke	
+first hour 3	85s	what do i click first	What the parts of the window are for	
+first hour 3	85s	how do i get started with my board	From the box to the first light	
+first hour 3	85s	i just installed this what now	asks back: From the box to the first light | The settings of Liyab | Adding a library | lesson: Tools, settings and the keys	
+first hour 3	85s	i opened the app now what	asks back: What the parts of the window are for | Telling the maker of Liyab | lesson: Your sketches, and the project behind them	
+first hour 3	85s	where do i type	asks back: Where to write the code | Keys for editing | Typing to the board: heard | lesson: Words that are offered, and slips that are mended	
+first hour 3	85s	what do i type here	asks back: Typing to the board: heard | Words that are offered as you type | Where to write the code | lesson: Words that are offered, and slips that are mended	
+first hour 3	85s	do i have to type all of this	asks back: What is installed on this computer | Types: what kind of value | Words that are offered as you type | lesson: Words that are offered, and slips that are mended	
+first hour 3	85s	can i copy the code from the lesson	asks back: Giving a sketch to somebody | Doing a lesson again | lesson: Your sketches, and the project behind them	
+first hour 3	85s	how do i put the lesson code in my editor	asks back: What the parts of the window are for | Putting my lines into your sketch | Leaving a lesson | lesson: The editor	
+first hour 3	85s	what is the big button at the top	What a button or a picture means	
+first hour 3	85s	what is that number on the left	asks back: What the numbers in the Serial tab mean | Which pin is this? | lesson: A load cell and the HX711: weighing	
+first hour 3	85s	what are the colors in the code	The colors in the editor	
+first hour 3	85s	why are some words orange	The colors in the editor	
+first hour 3	85s	why is there a dot next to the line	asks back: Changes that are not saved | A red line under my code | Stopping at a line: breakpoints | lesson: Several values together: tuples and arrays	
+first hour 3	85s	what does the light bulb do	asks back: Switching the light of the board	
+first hour 3	85s	i pressed something and the window changed	The whole screen, or a window	
+first hour 3	85s	how do i get back to my code	Getting the code back from a board	
+first hour 3	85s	my code disappeared	A sketch that is gone	
+first hour 3	85s	i closed the tab by mistake	asks back: A sketch that is gone | Several sketches at once | Closing Liyab	
+first hour 3	85s	how do i see two files	asks back: Code in a second file | Files beside the sketch | Several sketches at once | lesson: Files beside the sketch: the data folder	
+first hour 3	85s	how do i print two things	asks back: Printing values: {} and {:?} | Printing a value with words round it | Saying hello to the computer | lesson: Time and printing	
+first hour 3	85s	how do i print a sentence	asks back: Printing a value with words round it | A sketch on paper | Saying hello to the computer | lesson: The chip talks back	
+first hour 3	85s	how do i print the temperature	The temperature in the Serial tab	
+first hour 3	85s	how do i print the time	The time in the Serial tab	
+first hour 3	85s	how do i print many times	asks back: When the board prints too fast | Counting up, and printing the count | Printing a value with words round it | lesson: Time and printing	
+first hour 3	85s	it prints only once	It tells the computer once	
+first hour 3	85s	it prints too much	When the board prints too fast	
+first hour 3	85s	it prints weird symbols	Strange characters in the Serial tab	
+first hour 3	85s	how do i stop printing	asks back: When the board prints too fast | Stopping the program on the board | A blink that stops after a while | lesson: Debug mode: stop where you choose	
+first hour 3	85s	how do i make a number bigger every second	asks back: Doing something every second | Counting up, and printing the count	
+first hour 3	85s	how do i remember a number	asks back: Keeping a value without power | Typing to the board: heard | The highest and the lowest so far	
+first hour 3	85s	how do i remember if the button was pressed	asks back: Reading a button | A button that does nothing | A button of your own on a pin | lesson: Pins by their numbers	
+first hour 3	85s	how do i keep the light on after i let go	A light that stays on	
+first hour 3	85s	how do i turn on the light when i press	When the button is pressed, the light goes on or off	
+first hour 3	85s	how do i turn it off when i press again	When the button is pressed, the light goes off	
+first hour 3	85s	how do i press for 3 seconds	Telling a long press from a short one	
+first hour 3	85s	how do i make two lights take turns	Two LEDs, each at its own speed	
+first hour 3	85s	how do i make the light brighter	How bright an LED is	
+first hour 3	85s	how do i fade	Fading an LED	
+first hour 3	85s	how do i make it blink sos	asks back: Blinking the light | SOS in Morse code | lesson: Looking inside a word	
+first hour 3	85s	how do i make it blink forever	asks back: Blinking the light | A light that blinks by itself | lesson: A potentiometer as a knob	
+first hour 3	85s	how do i make it blink only 3 times	Blinking a number of times	
+first hour 3	85s	how do i use more than one led	asks back: Two LEDs, each at its own speed | Many LEDs at once | Several lights on together | lesson: More outputs with a shift register (74HC595)	
+first hour 3	85s	how do i know which leg of the led is plus	Which leg of an LED is plus	
+first hour 3	85s	why did my led burn	asks back: Smoke, a burnt smell, or a hot part | An LED and its resistor | When a blink does not blink | lesson: An LED of your own: the resistor, worked out	
+first hour 3	85s	my led is very weak	asks back: An LED that stays dark | An LED that is dim, or gets dim | lesson: An LED of your own: the resistor, worked out	
+first hour 3	85s	can i connect an led without a resistor	Why an LED needs a resistor	
+first hour 3	85s	how do i choose a resistor	An LED and its resistor	
+first hour 3	85s	how do i read the colors of a resistor	Which resistor is this?	
+first hour 3	85s	how do i connect the wires	Where does this wire go?	
+first hour 3	85s	where does the red wire go	Where does this wire go?	
+first hour 3	85s	where does the black wire go	What the colors of wires mean	
+first hour 3	85s	can i use any color of wire	What the colors of wires mean	
+first hour 3	85s	do i need to solder	Soldering	
+first hour 3	85s	how do i solder	Soldering	
+first hour 3	85s	how do i measure voltage	ADC: measuring a voltage	
+first hour 3	85s	how do i use a multimeter	A multimeter	
+first hour 3	85s	how do i read temperature	Reading temperature and humidity	
+first hour 3	85s	how do i measure distance	Measuring a distance	
+first hour 3	85s	how do i measure light	The light in the Serial tab	
+first hour 3	85s	how do i detect motion	asks back: A motion sensor (PIR) | A light that goes on when somebody moves | lesson: A PIR motion sensor	
+first hour 3	85s	how do i detect sound	asks back: A microphone on a board | Measuring distance by sound | A beep and a tune | lesson: A buzzer, notes and a tune	
+first hour 3	85s	how do i detect water	asks back: How full a tank is | lesson: Soil moisture: a reading you calibrate yourself	
+first hour 3	85s	how do i detect fire	asks back: Smoke, a burnt smell, or a hot part | Modules with a blue screw	
+first hour 3	85s	how do i weigh something	Weighing with an HX711	
+first hour 3	85s	how do i read a card	asks back: Wiring an RC522 card reader | RFID: cards and tags | Writing to a memory card | lesson: An RFID reader (RC522): reading a card	
+first hour 3	85s	how do i use a keypad	Keypad: wires and code	
+first hour 3	85s	how do i use a joystick	Joystick: wires and code	
+first hour 3	85s	how do i use a remote control	asks back: Sending and reading a remote | Reaching it from outside your home | lesson: ESP-NOW: a remote control	
+first hour 3	85s	how do i use a relay	Relay module: wires and code	
+first hour 3	85s	how do i turn on a lamp	Switching the light of the board	
+first hour 3	85s	how do i turn on a fan	Switching a motor, a pump or a fan	
+first hour 3	85s	how do i turn on a pump	Switching a motor, a pump or a fan	
+first hour 3	85s	how do i open a door	asks back: A lock that opens with a code | What the parts of the window are for | lesson: Switches of other kinds: reed, tilt, hall and touch	
+first hour 3	85s	how do i lock a door	asks back: Wiring an electric door lock | A lock that opens with a code | lesson: A mutex that waits	
+first hour 3	85s	how do i move a servo	Sweeping a servo	
+first hour 3	85s	how do i make a car	A project: robot	
+first hour 3	85s	how do i make an elevator	A project: elevator	
+first hour 3	85s	how do i make a traffic light	Three lights in turn	
+first hour 3	85s	how do i make a scoreboard	A project: scoreboard	
+first hour 3	85s	how do i make a counter	asks back: Counting up, and printing the count | A counter with plus, minus and zero | A count that is wrong | lesson: Iterators: going through things without counting	
+first hour 3	85s	how do i make a thermometer	A project: thermometer	
+first hour 3	85s	how do i make a doorbell	A door bell	
+first hour 3	85s	how do i make a piano	A project: piano	
+first hour 3	85s	how do i make a voting machine	A project: voting machine	
+first hour 3	85s	how do i water plants	asks back: What to buy first | Watering when the soil is dry	
+first hour 3	85s	how do i feed my cat	asks back: Where to feed the watchdog | One message, many listeners	
+first hour 3	85s	how do i send a text message	asks back: Typing to the board: heard | A text message with a SIM800L | A message to your phone | lesson: HTTP, read as text: a GET request by hand	
+first hour 3	85s	how do i send an email	asks back: A message to your phone | Giving a sketch to somebody	
+first hour 3	85s	how do i save data to a file	The sensor into a file	
+first hour 3	85s	how do i put data in excel	The sensor into a file	
+first hour 3	85s	how do i show a graph	The serial plotter: numbers as lines	
+first hour 3	85s	how do i use a map	asks back: Turning one range into another | Iterators: map, filter, sum | memory.x: where flash and RAM are | lesson: The memory map: everything has an address	
+first hour 3	85s	how do i know where i am	asks back: Choosing the port | How far you are in the course | Reading a GPS module | lesson: A part that talks: Serial	
+first hour 3	85s	how do i connect two boards	Two boards that talk by wire	
+first hour 3	85s	how do i talk to another board	Two boards that talk by wire	
+first hour 3	85s	what does const do	const and static	
+first hour 3	85s	what does static do	static in Rust	
+first hour 3	85s	what is a type	Types: what kind of value	
+first hour 3	85s	what is u8	Whole numbers and their sizes	
+first hour 3	85s	what is i32	Whole numbers and their sizes	
+first hour 3	85s	what is a bool	true and false	
+first hour 3	85s	what is true and false	true and false	
+first hour 3	85s	what is a number with a point	asks back: Numbers with a fraction | Fractions without floats | A result that is always zero | lesson: Numbers with fractions on a chip that has no hardware for them	
+first hour 3	85s	what does as do	async and await	
+first hour 3	85s	what is a struct for	Structs: values that belong together	
+first hour 3	85s	what is an enum for	Enums: one of several	
+first hour 3	85s	what is a match	match: one arm for each case	
+first hour 3	85s	what is a tuple	Tuples: a few values together	
+first hour 3	85s	what is a reference	Borrowing: & and &mut	
+first hour 3	85s	what does borrow mean	Borrowing: & and &mut	
+first hour 3	85s	what does moved mean	Ownership: one owner for each value	
+first hour 3	85s	why can i not use it again	asks back: When the program crashes | A sketch that is gone | Starting over | lesson: Shadowing, blocks, and scope	
+first hour 3	85s	what is a lifetime	Lifetimes	
+first hour 3	85s	what is async	async and await	
+first hour 3	85s	what is an interrupt	Interrupts	
+first hour 3	85s	what is a register	Registers	
+first hour 3	85s	what is memory	Flash and RAM	
+first hour 3	85s	what is flash	Flash and RAM	
+first hour 3	85s	what is ram	Flash and RAM	
+first hour 3	85s	how much memory do i have	ESP32-C3 Super Mini	
+first hour 3	85s	is my program too big	When the program does not fit	
+first hour 3	85s	how fast is my board	ESP32-C3 Super Mini	
+first hour 3	85s	how many pins does it have	How many pins can I use?	
+first hour 3	85s	what is i2c	I2C	
+first hour 3	85s	what is spi	SPI	
+first hour 3	85s	what is uart	UART: serial	
+first hour 3	85s	what is pwm	PWM	
+first hour 3	85s	what is adc	ADC: measuring a voltage	
+first hour 3	85s	what is dac	Analog output	
+first hour 3	85s	what is a driver	embedded-hal: one driver, every chip	
+first hour 3	85s	what is a module	Modules and use	
+first hour 3	85s	what is a datasheet	Reading a datasheet	
+first hour 3	85s	where do i find the datasheet	asks back: Where the documentation is | The numbers in memory.x | Reading a datasheet | lesson: One line at the top	
+first hour 3	85s	how do i read a datasheet	Reading a datasheet	
+first hour 3	85s	how do i draw the circuit	A drawing of the wires	
+first hour 3	85s	how do i share my code	Giving a sketch to somebody	
+first hour 3	85s	how do i give my code to my teacher	Giving a sketch to somebody	
+first hour 3	85s	how do i work with my classmate	asks back: Giving a sketch to somebody | Who I am	
+first hour 3	85s	how do i write a report	asks back: Writing about your project | Help with homework | Printing a value with words round it | lesson: Reading a compiler error from top to bottom	
+first hour 3	85s	can you do my homework	Help with homework	
+first hour 3	85s	is this allowed in school	asks back: Help with homework | Liyab in a class | Giving a sketch to somebody	
+first hour 3	85s	how long does it take to learn	How long the lessons take	
+first hour 3	85s	do i need math	asks back: Adding, taking away, multiplying, dividing | Fractions without floats | A result that is always zero	
+first hour 3	85s	do i need english	Which languages I understand	
+first hour 3	85s	i do not understand anything	When I have no answer	
+first hour 3	85s	explain it simply	asks back: A hint	
+first hour 3	85s	can you explain that again	asks back: Borrowing: & and &mut | Hearing a step again | Understanding a line	
+first hour 3	85s	what should i do next	asks back: A hint | Planning a project | When you are stuck | lesson: What a build says: Output and Problems	
+first hour 4, sealed	85s	my light is on all the time what should i do	A light that stays on	
+first hour 4, sealed	85s	i pressed upload and nothing	It builds, and nothing happens	
+first hour 4, sealed	85s	it says building for so long	asks back: Why the first build is slow | Exit code 101 | A wall of red text | lesson: What a build says: Output and Problems	
+first hour 4, sealed	85s	the green check does nothing	asks back: When a sensor gives nothing | Is my wiring right? | lesson: Your first upload, and what to do when it will not go	
+first hour 4, sealed	85s	what is the bug button for	Debug: a board in the window	
+first hour 4, sealed	85s	where did the panel at the bottom go	asks back: Focus: the editor alone | The whole screen, or a window | lesson: The editor	
+first hour 4, sealed	85s	how do i see the board pins	A drawing of the wires	
+first hour 4, sealed	85s	is there a picture of my board	asks back: A drawing of the wires | Which chip is on my board? | lesson: The six lists at the left	
+first hour 4, sealed	85s	which side is up on the board	asks back: Choosing the board | Ports | What the parts of the window are for	
+first hour 4, sealed	85s	do the pin numbers match the board	asks back: Reading a pin map | PIN_A, SDA and other names | lesson: The sensors: make it, read it, check it	
+first hour 4, sealed	85s	what do the letters on the board mean	asks back: lesson: The six lists at the left	
+first hour 4, sealed	85s	can i use this pin	Which pin do I take?	
+first hour 4, sealed	85s	why can i not use this pin	A pin used twice	
+first hour 4, sealed	85s	how do i give a pin a name	Telling the program which pin	
+first hour 4, sealed	85s	how do i know if a pin is on	asks back: Is my pin an output or an input? | When a pin does not work | Reading whether a pin is high or low | lesson: Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi	
+first hour 4, sealed	85s	how do i make a pin blink	Blinking an LED of your own	
+first hour 4, sealed	85s	how do i turn on something with 5 volts	3.3 volts and 5 volts	
+first hour 4, sealed	85s	how do i turn on something big	asks back: When the program does not fit | Switching a motor, a pump or a fan	
+first hour 4, sealed	85s	how do i use a transistor as a switch	A transistor as a switch	
+first hour 4, sealed	85s	can the board power a motor	Power for a motor	
+first hour 4, sealed	85s	how do i power everything	asks back: How much current does it all draw? | Power for the board | Switching a board on and off | lesson: Deep sleep, and what wakes the chip	
+first hour 4, sealed	85s	can i use two power supplies	asks back: How much current does it all draw? | Power for the board | A common ground	
+first hour 4, sealed	85s	how do i use a battery holder	asks back: Where the battery goes	
+first hour 4, sealed	85s	how long will my battery last	How long will the battery last?	
+first hour 4, sealed	85s	how do i save battery	Sleep and saving power	
+first hour 4, sealed	85s	how do i make it sleep at night	asks back: Sleep and saving power | Light sleep or deep sleep? | Running from a battery | lesson: Deep sleep, and what wakes the chip	
+first hour 4, sealed	85s	how do i wake it up	Sleep and saving power	
+first hour 4, sealed	85s	how do i make it run at 7 in the morning	Something at a time of day	
+first hour 4, sealed	85s	how do i do something every day	Something at a time of day	
+first hour 4, sealed	85s	how do i do something once a minute	asks back: Once an hour, or every ten minutes | Doing something every second | A Timer or a Ticker | lesson: Timers and tickers	
+first hour 4, sealed	85s	how do i do something after 10 seconds	asks back: Doing something every second | Waiting | A timer for some minutes | lesson: join and select: waiting for several things	
+first hour 4, sealed	85s	how do i do something only once	Doing a thing once, and then nothing	
+first hour 4, sealed	85s	how do i do something when a number is big	When a number gets too big	
+first hour 4, sealed	85s	how do i do something if two buttons are pressed	asks back: Several buttons | Reading a button | A button that does nothing | lesson: A button by interrupt	
+first hour 4, sealed	85s	how do i do something while the button is held	asks back: Lit while the button is held | Waiting until a button is pressed | Telling a long press from a short one | lesson: Pins by their numbers	
+first hour 4, sealed	85s	how do i count how many times i press	Counting the presses of the button	
+first hour 4, sealed	85s	how do i show the count on the lcd	A count on the LCD	
+first hour 4, sealed	85s	how do i set the count back to zero	A counter with plus, minus and zero	
+first hour 4, sealed	85s	how do i make it count down	Counting down from 10 to 0	
+first hour 4, sealed	85s	how do i make a countdown with a beep	A timer for some minutes	
+first hour 4, sealed	85s	how do i make a beep when i press	When the button is pressed, it beeps	
+first hour 4, sealed	85s	how do i make different sounds	A beep and a tune	
+first hour 4, sealed	85s	how do i make a siren	asks back: A beep and a tune	
+first hour 4, sealed	85s	how do i make the sound stop	asks back: A buzzer that does not stop | A buzzer that clicks or stays quiet | Turning my voice off | lesson: Modules with a threshold: flame, obstacle, line, sound and rain	
+first hour 4, sealed	85s	how do i make the servo go back	asks back: How a servo is told its angle | Sweeping a servo | A servo that does not stop | lesson: A servo: position from pulse width	
+first hour 4, sealed	85s	how do i stop the servo from shaking	When it is shaken, the servo turns	
+first hour 4, sealed	85s	how do i turn the servo with a knob	Turning a servo with a knob	
+first hour 4, sealed	85s	how do i read a knob	Reading a knob	
+first hour 4, sealed	85s	how do i turn a number into a percent	The percent of a total	
+first hour 4, sealed	85s	how do i limit a number	Keeping a value within bounds	
+first hour 4, sealed	85s	how do i make sure the number is not negative	Negative numbers from a sensor	
+first hour 4, sealed	85s	how do i check if a number is even	Even or odd, and every third time	
+first hour 4, sealed	85s	how do i find the average of my readings	Smoothing a reading by its average	
+first hour 4, sealed	85s	how do i ignore bad readings	asks back: Readings that jump about | Smoothing a reading by its average | When an analog reading is wrong	
+first hour 4, sealed	85s	why does my reading jump around	Readings that jump about	
+first hour 4, sealed	85s	why is my reading always zero	A result that is always zero	
+first hour 4, sealed	85s	why is my reading wrong	asks back: When an analog reading is wrong | When a sensor gives wrong numbers | When a sensor gives nothing	
+first hour 4, sealed	85s	how do i make the reading more exact	asks back: Smoothing a reading by its average | When an analog reading is wrong	
+first hour 4, sealed	85s	how do i know if it is hot	When it is hotter than 30 degrees, it tells the computer	
+first hour 4, sealed	85s	how do i turn on a fan when it is hot	A fan that starts when it is hot	
+first hour 4, sealed	85s	how do i know if it is dark	When it is dark, it tells the computer	
+first hour 4, sealed	85s	how do i turn on a light when it is dark	When it is dark, the light goes on	
+first hour 4, sealed	85s	how do i know if somebody is near	When something is nearer than 20 cm, it tells the computer	
+first hour 4, sealed	85s	how do i know if the door is open	When the door is open, it tells the computer	
+first hour 4, sealed	85s	how do i know if it is raining	When it rains, it tells the computer	
+first hour 4, sealed	85s	how do i know if the plant needs water	When the soil is dry, it tells the computer	
+first hour 4, sealed	85s	how do i know if the tank is full	When the water is high, it tells the computer	
+first hour 4, sealed	85s	how do i know if there is gas	When there is gas, it tells the computer	
+first hour 4, sealed	85s	how do i know if it fell down	asks back: How much rain fell | It changes when I touch a wire	
+first hour 4, sealed	85s	how do i know which way is north	asks back: lesson: micro:bit: a compass	
+first hour 4, sealed	85s	how do i know how fast it turns	asks back: How fast a motor turns | A knob that sets a speed or a limit | Speed of a wheel or a bike | lesson: Part of the time: Pwm	
+first hour 4, sealed	85s	how do i know how much power it uses	asks back: How much current does it all draw? | How long will the battery last? | How full is the battery? | lesson: Current and power (INA219)	
+first hour 4, sealed	85s	how do i show the temperature on the screen	The temperature on the OLED	
+first hour 4, sealed	85s	how do i show two lines on the lcd	asks back: A reading on a display | Text that runs across a display | Writing on a small screen | lesson: A character LCD through an I2C backpack	
+first hour 4, sealed	85s	how do i clear the screen	Holding, clearing, saving the monitor	
+first hour 4, sealed	85s	how do i show my logo	asks back: What a button or a picture means	
+first hour 4, sealed	85s	how do i make the text move	asks back: Text that runs across a display | A pin used twice | Keys | lesson: Edit: working on the text of a sketch	
+first hour 4, sealed	85s	how do i use more than one screen	asks back: A reading on a display | The whole screen, or a window | lesson: The bar at the top	
+first hour 4, sealed	85s	how do i use a color screen	asks back: Going through the colors | Giving the light a color | A screen that stays white or black | lesson: Colors: an RGB LED	
+first hour 4, sealed	85s	how do i make a menu	The menus at the top	
+first hour 4, sealed	85s	how do i ask for a password	asks back: A page that asks for the Wi-Fi password | The name and the password | Keeping the Wi-Fi password on the board | lesson: A setup page that opens by itself	
+first hour 4, sealed	85s	how do i type numbers with a keypad	A number of several figures	
+first hour 4, sealed	85s	how do i open a lock with a card	asks back: A lock that opens with a code | RFID: cards and tags | lesson: An RFID reader (RC522): reading a card	
+first hour 4, sealed	85s	how do i control the led from my phone	A web server on the board	
+first hour 4, sealed	85s	how do i see my sensor on my phone	Seeing it on the phone	
+first hour 4, sealed	85s	how do i make a page with a button	asks back: A web page inside the program | A button of your own on a pin | lesson: A web page from files of its own	
+first hour 4, sealed	85s	how do i connect to my wifi	Joining Wi-Fi	
+first hour 4, sealed	85s	what if the wifi is gone	asks back: When it will not join | The numbers Wi-Fi gives as a reason | Is the board on the Wi-Fi? | lesson: Joining Wi-Fi	
+first hour 4, sealed	85s	how do i send my reading to the internet	asks back: WebSocket | A web server on the board | The internet of things | lesson: TCP: a connection, by hand	
+first hour 4, sealed	85s	how do i send a reading to my friend	asks back: Giving a sketch to somebody | Packing a sketch into one file | lesson: An RFID reader (RC522): reading a card	
+first hour 4, sealed	85s	how do i send data between two esp32	Two boards that talk by wire	
+first hour 4, sealed	85s	how do i use bluetooth with my phone	First steps with Bluetooth	
+first hour 4, sealed	85s	how do i send a message when something happens	asks back: A message to your phone | lesson: TCP: a connection, by hand	
+first hour 4, sealed	85s	how do i store readings	Readings into Excel	
+first hour 4, sealed	85s	how do i save the last value	Keeping the last ten readings	
+first hour 4, sealed	85s	how do i keep the setting after power off	Keeping a value without power	
+first hour 4, sealed	85s	how do i read a file	asks back: Files beside the sketch | Readings into Excel | lesson: Files beside the sketch: the data folder	
+first hour 4, sealed	85s	how do i use an sd card	Writing to a memory card	
+first hour 4, sealed	85s	how do i put more code in another file	Code in a second file	
+first hour 4, sealed	85s	how do i make my code shorter	When the program does not fit	
+first hour 4, sealed	85s	how do i make my code easier to read	Cleaning up messy code	
+first hour 4, sealed	85s	how do i use the same code twice	asks back: A pin used twice | Taking the peripherals of the chip, once | Putting two examples together | lesson: Shadowing, blocks, and scope	
+first hour 4, sealed	85s	how do i give a function a number	A function that gives a value back	
+first hour 4, sealed	85s	how do i get a number back from a function	A function that gives a value back	
+first hour 4, sealed	85s	how do i make a list of leds	LED: wires and code	
+first hour 4, sealed	85s	how do i turn on the third led	Three lights in turn	
+first hour 4, sealed	85s	how do i go through a list	A list of 5 numbers, printed one by one	
+first hour 4, sealed	85s	how do i put something at the end of a list	Reading a list without a crash	
+first hour 4, sealed	85s	how do i compare two words	Comparing values	
+first hour 4, sealed	85s	how do i check if a text has a word	Is a word in the text?	
+first hour 4, sealed	85s	how do i take one letter from a text	A text, letter by letter	
+first hour 4, sealed	85s	how do i make text big letters	A text in capital letters	
+first hour 4, sealed	85s	how do i make a number into text	A number as text, and back	
+first hour 4, sealed	85s	how do i write a condition	asks back: Two conditions in one if | if and else	
+first hour 4, sealed	85s	how do i write or	asks back: Two conditions in one if | Printing values: {} and {:?} | lesson: Borrowing: lending the light	
+first hour 4, sealed	85s	how do i write not	asks back: Option: a value, or nothing | Printing values: {} and {:?}	
+first hour 4, sealed	85s	what if i forget a semicolon	What the semicolon does	
+first hour 4, sealed	85s	what does expected mean	unwrap and expect	
+first hour 4, sealed	85s	what does cannot find value mean	asks back: Option: a value, or nothing | Seeing what a value is | lesson: Option: a value that may not be there	
+first hour 4, sealed	85s	what does mismatched types mean	Mismatched types	
+first hour 4, sealed	85s	why does it say unused variable	asks back: Warnings | Scope: where a name lives | Ownership: one owner for each value | lesson: Warnings: what they are for	
+first hour 4, sealed	85s	why is this word red	asks back: The lights on a board | A red line under my code | A wall of red text | lesson: When it goes red	
+first hour 4, sealed	85s	why does rust complain so much	Why Rust on a microcontroller?	
+first hour 4, sealed	85s	why do i have to write mut	mut: a value that may change	
+first hour 4, sealed	85s	why is there a star before the name	asks back: What takes the place of include | lesson: One line at the top	
+first hour 4, sealed	85s	what is the difference between let and const	Variable and constant	
+first hour 4, sealed	85s	what is the difference between a loop and a while	loop, while or for?	
+first hour 4, sealed	85s	what is the difference between a function and a macro	Macros: the words with a !	
+first hour 4, sealed	85s	what is a good first project	Ideas for a first project	
+first hour 4, sealed	85s	what can i do with an esp32	asks back: Which board for which project? | ESP32, RP2040 or STM32: how they differ | Which board to buy first	
+first hour 4, sealed	85s	what is the easiest sensor	Sensors to begin with	
+first hour 4, sealed	85s	what can i do with a buzzer	Buzzer · a Liyab library	
+first hour 4, sealed	85s	what can i do with one led	Two LEDs, each at its own speed	
+first hour 4, sealed	85s	is there a lesson about buttons	asks back: Finding a lesson | What the parts of the window are for | Where the lessons are | lesson: The button	
+first hour 4, sealed	85s	is there a lesson for wifi	asks back: The lines that join Wi-Fi | Finding a lesson | Where the lessons are | lesson: Joining Wi-Fi	
+first hour 4, sealed	85s	which lesson teaches functions	asks back: Finding a lesson | How to learn this | Where the lessons are	
+first hour 4, sealed	85s	how many lessons are there	Where the lessons are	
+first hour 4, sealed	85s	can i skip a lesson	asks back: Leaving a lesson | Doing a lesson again | How far you are in the course | lesson: Tools, settings and the keys	
+first hour 4, sealed	85s	how do i start the lesson again	Doing a lesson again	
+first hour 4, sealed	85s	can i do the lessons without a board	Learning without a board	
+first hour 4, sealed	85s	how do i open an example	The examples	
+first hour 4, sealed	85s	can i change the example	The examples	
+first hour 4, sealed	85s	where did my changes go	asks back: Undo and redo | The settings of Liyab | It worked before, and now it does not | lesson: Step through: watch a program run	
+first hour 4, sealed	85s	how do i save a copy	Where sketches are kept	
+first hour 4, sealed	85s	how do i put my sketch on a usb stick	asks back: Upload and Verify | Where sketches are kept | lesson: Liyab in five minutes	
+first hour 4, sealed	85s	can i use liyab at home and at school	Liyab in a class	
+first hour 4, sealed	85s	how do i use another board	asks back: Two boards at the same time | Choosing the board | Does this code run on my board? | lesson: One sketch, two boards	
+first hour 4, sealed	85s	what is that sound	asks back: Turning my voice off | A beep and a tune | A buzzer that clicks or stays quiet | lesson: Modules with a threshold: flame, obstacle, line, sound and rain	
+first hour 4, sealed	85s	can you talk slower	How fast I speak	
+first hour 4, sealed	85s	can you repeat that	Hearing a step again	
+first hour 4, sealed	85s	do you remember what i asked	When I have no answer	
+first hour 4, sealed	85s	can you see my code	What I can see	
+first hour 4, sealed	85s	can you be wrong	When I am wrong	
+first hour 4, sealed	85s	who taught you	asks back: Who I am | How far you are in the course | Where the lessons are	
+first hour 4, sealed	85s	what can you do	Who I am	
+titles of a forum	85r	How do I erase the memory of my board?	asks back: When the program does not fit | lesson: Flash memory: pages, erasing, and wearing out	460
+titles of a forum	85r	Can I use Visual Studio instead of my board?	asks back: Learning without a board | Rust for a board without Liyab	23631
+titles of a forum	85r	What are the other IDEs for my board?	asks back: Liyab beside the Arduino IDE | Which chip is on my board? | What Liyab is | lesson: Pico 2: what is new, and its RISC-V cores	40
+titles of a forum	85r	Is setup and loop provided for convenience?	Coming from Arduino: setup and loop	4039
+titles of a forum	85r	Is there a color LCD display for my board?	asks back: Which screen to take | A screen that stays white or black | An LCD with blocks or no letters | lesson: A character LCD through an I2C backpack	91
+titles of a forum	85r	How do interrupts work on my board and similar boards?	asks back: Interrupts | Writing an interrupt handler | Which pins can raise an interrupt | lesson: A button by interrupt	30968
+titles of a forum	85r	How much code can my board run?	asks back: How many tasks | How much memory a chip has | lesson: How large is my program, and why	23455
+titles of a forum	85r	Is it possible to run a binary from EEPROM?	asks back: Getting the code back from a board	3828
+titles of a forum	85r	How do I use my board and node.js?	asks back: nothing near	1087
+titles of a forum	85r	How to show the º character in a LCD?	The temperature on the LCD	46828
+titles of a forum	85r	Can we burn my board bootloader into any microcontroller chip?	asks back: Do I have to write a bootloader? | Can I break the board? | lesson: The bootloader, and what flashing really does	72606
+titles of a forum	85r	How do functions outside of void loop work?	asks back: Coming from Arduino: setup and loop	4681
+titles of a forum	85r	Does a delay in a loop save energy?	asks back: Blocking: waiting that holds everything up | Doing two things without waiting | Waiting	49824
+titles of a forum	85r	How to use breakpoints for debugging	Stopping at a line: breakpoints	31766
+titles of a forum	85r	How can I differentiate between multiple circuits?	asks back: nothing near	54311
+titles of a forum	85r	What is the real lifetime of EEPROM?	Keeping a value without power	226
+titles of a forum	85r	Can I write to Flash Memory using PROGMEM?	asks back: A web page inside the program | lesson: Memory layout: writing a linker script	1260
+titles of a forum	85r	Why can't my IF statement see a global?	Why not just a global variable?	48991
+titles of a forum	85r	Why does an LED sometimes flash when increasing brightness?	asks back: How bright an LED is	17946
+titles of a forum	85r	What happens if there is a runtime error?	asks back: When the program crashes | Result: it worked, or why not	189
+titles of a forum	85r	How is stack memory used for fuctions and local variables?	The stack	3175
+titles of a forum	85r	How can I communicate from my board to MATLAB	asks back: Two boards that talk by wire | Typing to the board: heard	140
+titles of a forum	85r	What are the benfits of global variables over static class members?	Why not just a global variable?	6690
+titles of a forum	85r	How can I reduce the size of my sketch?	When the program does not fit	22542
+titles of a forum	85r	How can I get the source files for my board libraries?	Adding a library	860
+titles of a forum	85r	Why is the regulator very hot?	asks back: Smoke, a burnt smell, or a hot part | A board that gets warm | Before you switch it on | lesson: Wear leveling	96
+titles of a forum	85r	Can a stepper motor be controlled directly from my board?	A stepper motor	332
+titles of a forum	85r	How to call C functions from my board sketch?	Using C code from Rust	946
+titles of a forum	85r	Why is there a clock in my board?	asks back: The clock of a chip | Setting the clock of a board | The clock tree of a chip | lesson: A real-time clock (DS3231)	20314
+titles of a forum	85r	How do I burn the bootloader?	asks back: Do I have to write a bootloader? | The BOOT button | Is my board broken? | lesson: The bootloader, and what flashing really does	473
+titles of a forum	85r	How to compile, upload and monitor via the Linux command line?	asks back: Upload and Verify | Liyab beside the Arduino IDE	15893
+titles of a forum	85r	What type of connector does the GROVE system use?	asks back: Where does this wire go? | Which pin do I take?	9030
+titles of a forum	85r	What I should be aware before I touch my board?	asks back: It changes when I touch a wire | Can it hurt me? | A board that gets warm	143
+titles of a forum	85r	How to avoid that my board clicks eternally?	asks back: nothing near	12664
+titles of a forum	85r	How to connect Android phone to my board?	asks back: First steps with Bluetooth | Testing Bluetooth from a phone | Seeing it on the phone | lesson: A live page: WebSocket	964
+titles of a forum	85r	How can I detect a disconnected pin?	asks back: When a pin does not work | Reading whether a pin is high or low	14647
+titles of a forum	85r	Is it possible to find the time taken by millis?	asks back: Measuring how long something takes | Timers | When the millisecond counter starts again	113
+titles of a forum	85r	How do I split a number into individual digits?	asks back: Letters as numbers	28092
+titles of a forum	85r	How to measure total energy usage of my board	asks back: How long will the battery last? | How much current does it all draw? | How full is the battery?	943
+titles of a forum	85r	How does my board handle serial buffer overflow?	A buffer	1726
+titles of a forum	85r	Can you use Serial Port as a variable?	asks back: lesson: USB: the board as a serial device	78719
+titles of a forum	85r	How do I get an accurate time?	asks back: Measuring how long something takes | Something at a time of day | Setting the clock of a board	27
+titles of a forum	85r	How do you use SPI on my board?	The steps to use SPI	16348
+titles of a forum	85r	How do I split an incoming string?	asks back: Text: &str and String | lesson: Talking to a GPS module (NMEA)	1013
+titles of a forum	85r	Is it possible to upload a program from a tablet?	asks back: Upload and Verify | espflash: the tool that uploads | Do I have to write a bootloader? | lesson: Getting a program onto a board	104
+titles of a forum	85r	How to output a true analog voltage at output pin	Analog output	31664
+titles of a forum	85r	Why does an RGB LED between VCC and PWM work?	asks back: LEDC and MCPWM | PWM | lesson: PWM: a pin that is on part of the time	20053
+titles of a forum	85r	How does the reset button work on my board?	asks back: Switching a board on and off | The BOOT button | The reset handler | lesson: Download mode, BOOT and EN: how a program gets in	12882
+titles of a forum	85r	Can I have backup power for my board device?	asks back: Power for the board | Sleep and saving power	4447
+titles of a forum	85r	Are all my board shields compatible with all my board boards?	asks back: Which boards Liyab programs	4456
+titles of a forum	85r	Can you fry my board with nothing plugged in to it?	asks back: Can I break the board? | Is my board broken?	464
+titles of a forum	85r	Is it possible to connect many my board in one pc?	asks back: How many can connect at once? | More than one servo | Two boards at the same time	9181
+titles of a forum	85r	Is there any way to run binary code from RAM?	asks back: Running straight from the flash | Getting the code back from a board | Flash and RAM	13145
+titles of a forum	85r	How to trigger an alarm when toilet paper is low?	asks back: An alarm that beeps until you press | A door that reports	564
+titles of a forum	85r	Are global variables evil in my board?	Why not just a global variable?	41493
+titles of a forum	85r	Is my board dead or is it just its processor?	Is my board broken?	602
+titles of a forum	85r	How to reset my board from software	Restarting from the program	4696
+titles of a forum	85r	What's the difference between a clone and a counterfeit my board?	asks back: Copy and Clone | A board that is not in the list	294
+titles of a forum	85r	How to see log from my board?	The serial monitor	11601
+titles of a forum	85r	How to really shrink a sketch	When the program does not fit	193
+titles of a forum	85r	How to know positive and negative in breadboard	asks back: Negative numbers from a sensor | Measuring a negative voltage	38129
+titles of a forum	85r	Can you access the EEPROM of an ATtiny with my board Code?	asks back: Rust on an ATtiny85 | Which boards Liyab programs	25080
+titles of a forum	85r	Can a function be called automatically when an input changes?	asks back: nothing near	316
+titles of a forum	85r	How to stop my board from drawing power through USB	asks back: Power for the board | Switching a board on and off | USB on these boards | lesson: Deep sleep, and what wakes the chip	5400
+titles of a forum	85r	Why do sketches take up so much space and memory?	asks back: What a sketch is	343
+titles of a forum	85r	How to simply close a tab?	asks back: Closing Liyab | Several sketches at once	25733
+titles of a forum	85r	How to detect my board serial port programmatically on different platforms?	asks back: Ports | Choosing the port | More than one serial port	30808
+titles of a forum	85r	Why analogue pins affect each other?	asks back: Analog pins and Wi-Fi | Digital and analog | When an analog reading is wrong | lesson: Analog input: how much, not only whether	37266
+titles of a forum	85r	Is the C++ STL fully supported on my board?	asks back: #![no_std]: no operating system | Python, C++ or blocks in here	24790
+titles of a forum	85r	How cold or hot can my board get?	A board that gets warm	633
+titles of a forum	85r	Is my board hackable when using communication shields?	asks back: Can I break the board? | Two boards that talk by wire	49749
+titles of a forum	85r	Why are my board clones cheap?	asks back: What a project costs | Copy and Clone	17835
+titles of a forum	85r	How to check my board is working or dead?	Is my board broken?	153
+titles of a forum	85r	How to manage dependencies?	asks back: Crates and Cargo | Where the libraries are | Adding a library | lesson: What Liyab writes for you: Cargo.toml	38531
+titles of a forum	85r	How to get weight data from glass electronic bathroom scale sensors?	asks back: Weighing with an HX711 | A scale that shows nonsense | lesson: A load cell and the HX711: weighing	11946
+titles of a forum	85r	What is the default setting for a digital output pin	asks back: Setting a pin high or low | Is my pin an output or an input? | One pin, first output and then input	66654
+titles of a forum	85r	How to update a variable in an ISR using Timers	asks back: An interrupt from a timer	5431
+titles of a forum	85r	How to expand program memory on my board?	When the program does not fit	28794
+titles of a forum	85r	Can I program for my board without having a real board?	Learning without a board	61
+titles of a forum	85r	What killed it? my board in resin	asks back: Is my board broken? | Smoke, a burnt smell, or a hot part | When the program crashes	18018
+titles of a forum	85r	Why does increasing resistance make a capacitive sensor more sensitive?	asks back: Readings that jump about	1717
+titles of a forum	85r	How do I repurpose my board reset button	asks back: Switching a board on and off | Restarting from the program | The BOOT button	32378
+titles of a forum	85r	How to measure voltage with my board analog input	Reading a knob	1832
+titles of a forum	85r	How to loop over analog pins?	asks back: Reading a knob | Analog pins and Wi-Fi | lesson: Analog input: how much, not only whether	1615
+titles of a forum	85r	How do I know the sampling frequency?	asks back: Seeing the signals of a bus | lesson: The clock: what makes the chip tick, and how fast	699
+titles of a forum	85r	How to move from my board to physical prototype	asks back: Upload and Verify	6618
+titles of a forum	85r	How do I print multiple variables in a string?	asks back: Printing values: {} and {:?} | Printing a value with words round it | println on a chip | lesson: The chip talks back	176
+titles of a forum	85r	Are there any reasons to pick Nano over Micro?	asks back: nothing near	4480
+titles of a forum	85r	How can I convert my board String to C string type?	asks back: A number as text, and back | Text: &str and String | lesson: Text on a chip: str, bytes, and why there is no String yet	1272
+titles of a forum	85r	What are these stray resistors on my board schematic?	asks back: Which resistor is this?	72104
+titles of a forum	85r	Are function pointer assignments atomic in my board?	asks back: Why not just a global variable?	1802
+titles of a forum	85r	How to organize my board projects' structure for easy source control?	asks back: Keeping main short: where functions go | Cleaning up messy code	348
+titles of a forum	85r	Can my board emulate a USB mass storage device?	asks back: Writing to a memory card	34887
+titles of a forum	85r	Can you query the current serial port's speed?	asks back: Strange characters in the Serial tab | UART: serial | lesson: UART: two wires, one byte at a time	8962
+titles of a forum	85r	How do you handle sensor drift?	asks back: Readings that jump about | Smoothing a reading by its average | A Timer or a Ticker	85422
+titles of a forum	85r	How to connect two my board without shields?	asks back: Two boards that talk by wire | Two boards at the same time | ESP-NOW	182
+titles of a forum	85r	How does my board 'Get Board Info'?	Which chip is on my board?	39137
+titles of a forum	85r	How to add hysteresis to threshold values?	Switching at a level, without flicker	9115
+titles of a forum	85r	Can I use notepad++ for writing sketches?	Python, C++ or blocks in here	3266
+titles of a forum	85r	How to retrieve the data type of a variable?	asks back: Types: what kind of value	3079
+titles of a forum	85r	How many total digital pin outs does my board Yun have	asks back: How many pins can I use? | More outputs from three pins	1534
+titles of a forum	85r	How do I extract code from my board?	Getting the code back from a board	68711
+titles of a forum	85r	How can I sense when someone is sleeping with my board?	Sleep and saving power	588
+titles of a forum	85r	How precise can I get my board using rotary encoders?	asks back: Reading the encoder of a motor | lesson: A rotary encoder	598
+titles of a forum	85r	Why does my board need two GND ports?	asks back: A common ground | Choosing the port	3992
+titles of a forum	85r	How does serial communications work on my board?	asks back: UART: serial | Two boards that talk by wire | lesson: A serial echo, and reading a line	19756
+titles of a forum	85r	How can I sense very high temperatures with my board?	asks back: A board that gets warm | The thermometer inside the chip	615
+titles of a forum	85r	Why need a delay between readings?	asks back: A sensor that needs a moment | When the loop is too slow | Readings that jump about | lesson: An SD card as a data logger	20774
+titles of a forum	85r	Can two LEDs attached to different pins share their resistor?	asks back: Many LEDs at once | Two LEDs, each at its own speed | lesson: More pins over I2C (PCF8574)	3826
+titles of a forum	85r	How to get HTTPS on my board?	asks back: HTTPS and encryption | Getting data from a website | lesson: HTTP, read as text: a GET request by hand	4
+titles of a forum	85r	Are there any signal smoothing libraries for my board?	asks back: Smoothing a reading by its average | Readings that jump about | Which library for which part?	246
+titles of a forum	85r	Is it better to use #define or const int for constants?	asks back: const and static | int, void and String in Rust | static in Rust | lesson: const and static: values that live for the whole program	506
+titles of a forum	85r	Is there a way to upload precompiled code to my board?	Upload and Verify	20978
+titles of a forum	85r	What are the steps involved in porting my board library?	asks back: Where the libraries are	122
+titles of a forum	85r	What is the cheapest way to add wifi to my board?	asks back: Which board to buy first | ESP-NOW, Bluetooth or Wi-Fi? | lesson: Choosing a board: what the chips are and what they cost	1752
+titles of a forum	85r	How to prevent breaking my board by mistake?	Can I break the board?	60
+titles of a forum	85r	How many interrupt pins can an Uno handle?	asks back: How many interrupts can there be? | Which pins can raise an interrupt | How many pins can I use? | lesson: Uno: interrupts	1784
+titles of a forum	85r	How to write makefile-compatible sketches?	asks back: nothing near	1374
+titles of a forum	85r	What happens when code is uploaded using the bootloader?	asks back: Do I have to write a bootloader? | The BOOT button | Upload and Verify | lesson: The long way: the same light without the libraries	15936
+titles of a forum	85r	What will happen when I use an invalid pin number?	asks back: A pin used twice | When a pin does not work	274
+titles of a forum	85r	How can my board control with a servo with only one wire?	asks back: More than one servo | How a servo is told its angle | lesson: Displays, sound and motion	1158
+titles of a forum	85r	How to handle multiple simultaneous my board development environments?	asks back: async and await | Two boards at the same time | How many tasks	24677
+titles of a forum	85r	What good designs are available for Geiger counters using my board?	asks back: nothing near	44528
+titles of a forum	85r	What is an ICSP pin?	asks back: lesson: Uno: I2C and SPI	40098
+titles of a forum	85r	What's the fastest way to periodically communicate via serial?	asks back: When the board prints too fast	1186
+titles of a forum	85r	Which shield to use for GPRS?	asks back: nothing near	1194
+titles of a forum	85r	Does my board have two crystals?	asks back: nothing near	30964
+titles of a forum	85r	What are the fundemental differences of different Bluetooth modules for beginners?	asks back: Bluetooth or Wi-Fi?	6541
+titles of a forum	85r	How to measure electrical conductivity using my board?	asks back: Measuring resistance and current | Measure small currents with an INA219 | ADC: measuring a voltage | lesson: Measuring current, and where it goes	49895
+titles of a forum	85r	How to stop uno from running program when powered on?	asks back: Stopping the program on the board | Switching a board on and off | When the program crashes	21289
+lab class 1	85v	how do i open lab 1	asks back: The examples | What is installed on this computer	
+lab class 1	85v	where do i put my name	asks back: The name and the password | Where sketches are kept | lesson: The right mouse button: a menu for one word	
+lab class 1	85v	do we need to install drivers	Does the board need a driver?	
+lab class 1	85v	board not found help	Ports	
+lab class 1	85v	which com port	Choosing the port	
+lab class 1	85v	com3 or com4	asks back: Choosing the port | Ports	
+lab class 1	85v	the board is plugged in but nothing appears	Ports	
+lab class 1	85v	upload stuck at connecting	When an upload fails	
+lab class 1	85v	it says permission denied	asks back: Ownership: one owner for each value	
+lab class 1	85v	it says port is busy	Ports	
+lab class 1	85v	do i have to close the serial monitor before upload	The monitor closes by itself	
+lab class 1	85v	the led blinks but i did not upload yet	When a blink does not blink	
+lab class 1	85v	the red light is always on	The lights on a board	
+lab class 1	85v	which light is the user led	asks back: Switching the light of the board | PIN_A, SDA and other names | lesson: An LED of your own: the resistor, worked out	
+lab class 1	85v	led is reversed	ESP32-C3 Super Mini	
+lab class 1	85v	which side of the led goes to ground	asks back: An LED that stays dark | An LED of your own on a pin | lesson: An LED of your own: the resistor, worked out	
+lab class 1	85v	long leg or short leg	asks back: An LED and its resistor | An LED of your own on a pin	
+lab class 1	85v	my resistor is 220 or 2.2k how do i know	asks back: An LED and its resistor | Is my resistor the right size?	
+lab class 1	85v	can i use 1k instead	asks back: Is my resistor the right size?	
+lab class 1	85v	can i put two leds in one pin	Two LEDs, each at its own speed	
+lab class 1	85v	the leds are not the same brightness	How bright an LED is	
+lab class 1	85v	how do i make the traffic light change faster	asks back: Three lights in turn | Blinking the light | Fading an LED | lesson: A part of your own	
+lab class 1	85v	the yellow light should be shorter	asks back: nothing near	
+lab class 1	85v	how do i make red 5 seconds and green 3 seconds	asks back: Going through the colors | A timer for some minutes | lesson: Colors: an RGB LED	
+lab class 1	85v	the button works backwards	asks back: A button that does nothing | Reading a button | Debouncing	
+lab class 1	85v	the button reads pressed when not pressed	A button that reads the wrong way round	
+lab class 1	85v	what is debounce in simple words	Debouncing	
+lab class 1	85v	do i need a pull up for my button	Pull-up and pull-down	
+lab class 1	85v	how many legs does a button have	The four legs of a button	
+lab class 1	85v	my button has 4 legs which ones	The four legs of a button	
+lab class 1	85v	the counter jumps by 2	asks back: Readings that jump about | Smoothing a reading by its average | A count that is wrong | lesson: Integer overflow: checked, wrapping, saturating	
+lab class 1	85v	how do i show the count on serial	Counting up, and printing the count	
+lab class 1	85v	how do i put a comma between two numbers	asks back: Going through a row of values | Values in columns, like a table | Is a number between two others? | lesson: Talking to a GPS module (NMEA)	
+lab class 1	85v	how do i print celsius sign	asks back: Celsius into Fahrenheit | The degree sign | Printing a value with words round it | lesson: Time and printing	
+lab class 1	85v	temperature shows nan	asks back: nothing near	
+lab class 1	85v	temperature is 85	asks back: When a sensor gives wrong numbers | Celsius into Fahrenheit | lesson: Temperature and humidity, with a check (SHT31)	
+lab class 1	85v	humidity is 0	asks back: What the moisture number means | lesson: Structs: your own kind of value	
+lab class 1	85v	the sensor gets hot	asks back: Smoke, a burnt smell, or a hot part | A board that gets warm | Before you switch it on | lesson: A gas sensor (MQ-2): warming up, and a threshold	
+lab class 1	85v	i put the sensor backwards	asks back: When a sensor gives nothing | When a sensor gives wrong numbers	
+lab class 1	85v	how often should i read the sensor	asks back: How often an ADC can measure | Once an hour, or every ten minutes | A DHT22 that will not read | lesson: MQTT: a sensor that reports	
+lab class 1	85v	the reading is late	asks back: A sensor that needs a moment | When the timing is off | When the loop is too slow | lesson: A DHT22, and why its timing is hard	
+lab class 1	85v	how do i turn on the led when temperature is above 30	When it is hotter than 30 degrees, the light goes on	
+lab class 1	85v	how do i turn on the buzzer when gas is detected	When there is gas, it beeps	
+lab class 1	85v	how do i make the buzzer beep 3 times	It beeps 3 times	
+lab class 1	85v	the buzzer is always beeping	A buzzer that does not stop	
+lab class 1	85v	lcd shows nothing	An LCD with blocks or no letters	
+lab class 1	85v	lcd shows black boxes	asks back: A screen that stays white or black | An LCD with blocks or no letters | A small screen that stays dark | lesson: A character LCD through an I2C backpack	
+lab class 1	85v	how do i put text on the second row	asks back: Writing on a small screen | A list of names, printed one by one | Text that runs across a display	
+lab class 1	85v	the text overlaps	asks back: The size of the text | lesson: Edit: working on the text of a sketch	
+lab class 1	85v	how do i put the temperature on the lcd	The temperature on the LCD	
+lab class 1	85v	what is the i2c address of my lcd	The address of an LCD	
+lab class 1	85v	0x27 not working	asks back: A small screen that stays dark | Tell me what you see | When a LoRa module does not start	
+lab class 1	85v	how do i scan the i2c address	Finding a part on the bus	
+lab class 1	85v	servo is shaking	A servo that shakes	
+lab class 1	85v	servo only goes to one side	asks back: How a servo is told its angle | A servo that does not stop | More than one servo | lesson: A servo: position from pulse width	
+lab class 1	85v	how do i move the servo slowly	Sweeping a servo	
+lab class 1	85v	can i power the servo from the board	Power for a servo	
+lab class 1	85v	the board restarts when the servo moves	When a motor upsets everything else	
+lab class 1	85v	motor does not spin but hums	A robot that does not move	
+lab class 1	85v	motor spins only in one direction	The motor at 70 percent	
+lab class 1	85v	how do i control two motors	asks back: Driving a motor | Switching a motor, a pump or a fan | More than one servo | lesson: MCPWM: PWM for motors	
+lab class 1	85v	how do i make the car turn left	Driving and turning a robot	
+lab class 1	85v	the car does not go straight	asks back: Driving and turning a robot | A robot that does not move	
+lab class 1	85v	ultrasonic always shows 0	An ultrasonic sensor that gives nothing	
+lab class 1	85v	ultrasonic shows wrong distance	Distances that are wrong	
+lab class 1	85v	how do i convert cm to inches	Which unit it is, and how to change it	
+lab class 1	85v	how do i make it beep faster when it gets closer	asks back: Blinking the light | When this happens, do that	
+lab class 1	85v	how do i connect to the school wifi	asks back: The lines that join Wi-Fi | Joining Wi-Fi | lesson: Joining Wi-Fi	
+lab class 1	85v	wifi does not connect	When it will not join	
+lab class 1	85v	wrong password but it is correct	asks back: When it will not join | The numbers Wi-Fi gives as a reason | lesson: A setup page that opens by itself	
+lab class 1	85v	how do i get the ip address	asks back: IP addresses and DHCP | A fixed address for the board | Is the board on the Wi-Fi? | lesson: DNS: from a name to an address	
+lab class 1	85v	i cannot open the web page	Connection refused, or no answer	
+lab class 1	85v	the page does not load on my phone	asks back: Seeing it on the phone | A captive portal | A setup page that opens again and again | lesson: A setup page that opens by itself	
+lab class 1	85v	how do i put a button on the web page	A button on a page of the board	
+lab class 1	85v	how do i change the color of the page	asks back: Giving the light a color | Going through the colors | Light or dark | lesson: A web page from files of its own	
+lab class 1	85v	how do i send data to google sheets	Readings into Excel	
+lab class 1	85v	how do i send a message to telegram	A message to your phone	
+lab class 1	85v	how do i use my phone as hotspot	asks back: ESP-NOW, Bluetooth or Wi-Fi? | First steps with Bluetooth | The board as its own network | lesson: Joining Wi-Fi	
+lab class 1	85v	do i need internet for esp now	ESP-NOW and the internet	
+lab class 1	85v	how far can two boards talk	asks back: Two boards that talk by wire | ESP-NOW | Two boards at the same time | lesson: The serial monitor: the board talks	
+lab class 1	85v	how do i save the highest score	asks back: The highest and the lowest so far | How far you are in the course | Holding, clearing, saving the monitor	
+lab class 1	85v	how do i make a random number from 1 to 6	A random number from 1 to 6	
+lab class 1	85v	how do i make a simple game with buttons	A project: reaction game	
+lab class 1	85v	how do i make a password lock	A project: door lock	
+lab class 1	85v	how do i use the keypad and lcd together	asks back: Wiring a keypad with Liyab | How a keypad is read	
+lab class 1	85v	too many pins used	How many pins can I use?	
+lab class 1	85v	i ran out of pins	asks back: More outputs from three pins | How many pins can I use? | More pins over the bus: a port expander | lesson: Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi	
+lab class 1	85v	no more 3.3v pins	asks back: When the voltage is wrong | 3.3 volts and 5 volts | More pins over the bus: a port expander	
+lab class 1	85v	how do i connect 3 sensors to 3.3v	asks back: When the voltage is wrong | Wiring a sensor: read its pins | Two sensors on one bus | lesson: I2C: two wires, many devices	
+lab class 1	85v	can i use a powerbank for my project	asks back: Where the battery goes	
+lab class 1	85v	how long will a 9v battery last	How long will the battery last?	
+lab class 1	85v	is a 9v battery ok	A 9 volt block for a board	
+lab class 1	85v	the wires are too short	asks back: A short circuit | How many parts, and how fast, on I2C | It changes when I touch a wire | lesson: A character LCD through an I2C backpack	
+lab class 1	85v	do i need to solder the pins	Soldering	
+lab class 1	85v	how do i put my project in a box	asks back: Packing a sketch into one file | Upload and Verify | lesson: Tools, line by line	
+lab class 1	85v	how do i draw the block diagram	asks back: A drawing of the wires | The serial plotter: numbers as lines	
+lab class 1	85v	what is the algorithm of my program	An algorithm	
+lab class 1	85v	how do i make a flowchart	The serial plotter: numbers as lines	
+lab class 1	85v	how do i explain my code in the defense	asks back: Is my code right?	
+lab class 1	85v	what is the scope and limitation	Scope: where a name lives	
+lab class 1	85v	what questions will the panel ask	asks back: Who I am | Asking a good question | Is it good enough to show? | lesson: Lia, and asking her	
+lab class 1	85v	how do i cite this app	asks back: Telling the maker of Liyab	
+lab class 1	85v	my groupmate has a different board	asks back: Choosing the board	
+lab class 1	85v	will it work on arduino uno	Arduino Uno in Liyab	
+lab class 1	85v	can i copy my friends code	asks back: Giving a sketch to somebody | Packing a sketch into one file | Putting my lines into your sketch | lesson: Tools, line by line	
+lab class 1	85v	the code is too long	When the program does not fit	
+lab class 1	85v	my code worked yesterday	It worked before, and now it does not	
+lab class 1	85v	it works on my laptop but not in school	asks back: Which computer Liyab needs | It works in Debug and not on the board | Tell me what you see	
+lab class 1	85v	how do i zoom out	The size of the text	
+lab class 1	85v	the screen is too small	asks back: The whole screen, or a window | The size of the text | Light or dark | lesson: Liyab on a second screen, and at other sizes of text	
+lab class 1	85v	the words are cut off	asks back: The size of the text | A red line under my code | lesson: Edit: working on the text of a sketch	
+lab class 1	85v	lia is not talking	asks back: Turning my voice off | lesson: The board listens: heard	
+lab class 1	85v	lia is too slow	When the loop is too slow	
+lab class 1	85v	how do i ask you a question	Who I am	
+lab class 1	85v	can you check my wiring from a picture	Is my wiring right?	
+lab class 1	85v	can you see my board	Ports	
+lab class 1	85v	can you upload it for me	Upload and Verify	
+lab class 1	85v	what is the shortcut for upload	Keys	
+lab class 1	85v	how do i stop the upload	Stopping the program on the board	
+lab class 1	85v	is it saved already	Changes that are not saved	
+lab class 1	85v	pano mag save	Where sketches are kept	
+lab class 1	85v	paano gumawa ng function	Functions	
+lab class 1	85v	ano ang gamit ng loop	loop: again and again for ever	
+lab class 1	85v	bakit ayaw umilaw ng led	An LED that stays dark	
+lab class 1	85v	paano ikabit ang button	Button: wires and code	
+lab class 1	85v	ilang volts ang kailangan	asks back: 3.3 volts and 5 volts | When the voltage is wrong | How much current does it all draw? | lesson: ADC: measuring a voltage	
+lab class 1	85v	pwede ba 5v sa sensor	3.3 volts and 5 volts	
+lab class 1	85v	bakit mainit ang board	A board that gets warm	
+lab class 1	85v	paano gawing mas mabilis	asks back: When the loop is too slow | Changing a speed little by little | Making the chip run faster or slower | lesson: Fading an LED	
+lab class 1	85v	paano magdagdag ng library	Adding a library	
+lab class 1	85v	unsaon pag connect sa wifi	Joining Wi-Fi	
+lab class 1	85v	ngano dili mo siga ang led	An LED that stays dark	
+lab class 2	85y	what do i do in this lab	asks back: Writing about your project	
+lab class 2	85y	how do i check my answer	asks back: When I have no answer | Is my code right? | When I am wrong | lesson: Option: a value that may not be there	
+lab class 2	85y	how do i submit this to my instructor	Giving a sketch to somebody	
+lab class 2	85y	the instructor said to use pin 8 where is it	asks back: nothing near	
+lab class 2	85y	my board has no pin 8	asks back: When a pin does not work | Does the board need a driver? | lesson: Pins by their numbers	
+lab class 2	85y	which pin is a0	asks back: Which pin is this? | Reading a pin map | PIN_A, SDA and other names	
+lab class 2	85y	my board only has numbers	asks back: Reading a pin map | The serial monitor | lesson: Scanning for networks	
+lab class 2	85y	where is the 5v on this board	5 volts on the ESP32-C3 Super Mini	
+lab class 2	85y	can i use 3.3v for the lcd	asks back: When the voltage is wrong | An LCD with blocks or no letters | Does this part work with my board? | lesson: A character LCD through an I2C backpack	
+lab class 2	85y	the lcd is too dim	The light behind an LCD	
+lab class 2	85y	the lcd is blinking	A screen that flickers	
+lab class 2	85y	how do i clear the lcd before printing	Holding, clearing, saving the monitor	
+lab class 2	85y	how do i center the text	asks back: Text that runs across a display | The size of the text | Keys	
+lab class 2	85y	how do i print my name on the lcd	A text on the LCD	
+lab class 2	85y	how do i make a scrolling name	asks back: Text that runs across a display | Holding, clearing, saving the monitor	
+lab class 2	85y	how do i count people entering	How often somebody moves, in the Serial tab	
+lab class 2	85y	how do i make the count go down	asks back: A timer for some minutes | Counting up, and printing the count | lesson: A rotary encoder	
+lab class 2	85y	how do i stop the count at 10	asks back: for: once for each | Counting up, and printing the count | lesson: Iterators: going through things without counting	
+lab class 2	85y	how do i reset when i press for 3 seconds	guesses: Telling a long press from a short one | On for a while, and then off | A press that switches the light	
+lab class 2	85y	how do i know which button was pressed	asks back: A button of your own on a pin | Reading a button | Several buttons | lesson: A button by interrupt	
+lab class 2	85y	button does nothing when i press fast	A button that does nothing	
+lab class 2	85y	the led turns on by itself	asks back: A light that goes off by itself | An LED that stays dark | An LED of your own on a pin | lesson: Closures: a function you can carry about	
+lab class 2	85y	the led is on even if i did not press	asks back: An LED that stays dark | A press that switches the light | Lit while the button is held | lesson: A button, and why pressed reads as low	
+lab class 2	85y	how do i make the led remember	asks back: Keeping a value without power | An LED and its resistor | lesson: A keypad: rows and columns	
+lab class 2	85y	how do i blink without delay	Doing two things without waiting	
+lab class 2	85y	how do i use two delays	guesses: Waiting | Blocking: waiting that holds everything up | Doing two things without waiting	
+lab class 2	85y	the delay is not accurate	guesses: When the timing is off | Blocking: waiting that holds everything up | Doing two things without waiting	
+lab class 2	85y	how do i make a 24 hour clock	A project: clock	
+lab class 2	85y	how do i set the date	Setting the clock of a board	
+lab class 2	85y	the clock shows the wrong time	asks back: The clock tree of a chip | Using a clock module: DS3231 | A clock that runs fast or slow | lesson: The serial monitor: the board talks	
+lab class 2	85y	what is a real time clock for	A clock that keeps the time	
+lab class 2	85y	temperature is not changing	asks back: When a sensor gives wrong numbers | When the plotter shows nothing | When a sensor gives nothing | lesson: A thermistor: from resistance to temperature	
+lab class 2	85y	temperature is too high	guesses: A board that gets warm | When a sensor gives wrong numbers | How exact a sensor is	
+lab class 2	85y	how do i change celsius to fahrenheit	25 degrees Celsius in Fahrenheit	
+lab class 2	85y	how do i show only one decimal	Rounding a number	
+lab class 2	85y	the sensor is slow	guesses: When the loop is too slow | A sensor that needs a moment | A screen that updates slowly	
+lab class 2	85y	dht11 or dht22 which is better	DHT11, DHT22 or something newer?	
+lab class 2	85y	where is the data pin of the dht11	DHT22: wires and code	
+lab class 2	85y	my dht has 3 pins only	The resistor of a DHT	
+lab class 2	85y	the relay is always clicking	On and off all the time	
+lab class 2	85y	the relay turns on when it should be off	A relay that is on when it should be off	
+lab class 2	85y	can the relay turn on an electric fan	guesses: Switching a motor, a pump or a fan | A fan that does not turn | A fan that starts when it is hot	
+lab class 2	85y	is it safe to use 220v	asks back: An LED and its resistor | 3.3 volts and 5 volts | When the voltage is wrong	
+lab class 2	85y	how do i connect the bulb to the relay	Wiring a relay module	
+lab class 2	85y	the pump does not stop	A pump that does not run	
+lab class 2	85y	how do i turn on the pump for 5 seconds	The pump runs for 5 seconds	
+lab class 2	85y	soil sensor shows 100 percent always	guesses: Soil moisture in percent | When a sensor gives nothing | When an analog reading is wrong	
+lab class 2	85y	what value is dry	What the moisture number means	
+lab class 2	85y	how do i calibrate the sensor	A reading that is always off by the same	
+lab class 2	85y	the ultrasonic sensor reads 999	asks back: Distances that are wrong | Measuring a distance | When a sensor gives wrong numbers | lesson: An ultrasonic distance sensor (HC-SR04)	
+lab class 2	85y	the reading is negative	Negative numbers from a sensor	
+lab class 2	85y	how do i ignore readings below 10	asks back: Keeping the last ten readings | Readings that jump about | Keeping a value within bounds	
+lab class 2	85y	how do i take the average of 5 readings	Smoothing a reading by its average	
+lab class 2	85y	how do i find the largest	Maximum of an array in Rust	
+lab class 2	85y	servo does not go to 180	A servo that does not stop	
+lab class 2	85y	how do i open and close with a servo	asks back: Sweeping a servo | How a servo is told its angle | lesson: A servo: position from pulse width	
+lab class 2	85y	servo makes noise	A servo that hums	
+lab class 2	85y	servo moves by itself when i plug in	A servo that jumps at the start	
+lab class 2	85y	how do i make a barrier gate	A project: automatic gate	
+lab class 2	85y	how do i make a dustbin that opens	asks back: A case against dust, water and heat	
+lab class 2	85y	how do i make a smart light	A project: wifi light	
+lab class 2	85y	how do i make a fire alarm	A project: fire alarm	
+lab class 2	85y	how do i make a gas leak detector	A project: fire alarm	
+lab class 2	85y	how do i make a line following robot	A project: line follower robot	
+lab class 2	85y	the robot spins in place	asks back: Driving and turning a robot | A robot that turns before the wall | A robot that does not move | lesson: A stepper motor	
+lab class 2	85y	the robot is too fast	asks back: When the board prints too fast | A robot that turns before the wall | lesson: A DC motor through an H-bridge	
+lab class 2	85y	how do i control the robot with my phone	asks back: Seeing it on the phone | First steps with Bluetooth | A web server on the board | lesson: Boards that talk with no router: ESP-NOW	
+lab class 2	85y	how do i drive motors with pwm	Driving a motor	
+lab class 2	85y	l298n gets hot	A motor driver that gets hot	
+lab class 2	85y	what is ena and enb	guesses: Enums: one of several | What Liyab is | An enum or a struct?	
+lab class 2	85y	what are in1 and in2	asks back: Is a number between two others?	
+lab class 2	85y	do i need a separate battery for the motors	Power for a motor	
+lab class 2	85y	the battery drains fast	asks back: Wi-Fi and the battery | An ATtiny85 on a battery | Sleep and saving power	
+lab class 2	85y	my battery is swollen	asks back: How full is the battery? | Smoke, a burnt smell, or a hot part	
+lab class 2	85y	which battery should i buy	asks back: Which chip for a battery? | Running from a battery | lesson: BLE: a GATT server with a battery service	
+lab class 2	85y	how do i check if the battery is dead	When the battery is below 3400 mV, it tells the computer	
+lab class 2	85y	how do i charge the battery	Charging a lithium cell	
+lab class 2	85y	wifi keeps disconnecting	A connection that drops	
+lab class 2	85y	the esp32 does not see my wifi	When it will not join	
+lab class 2	85y	is it 2.4ghz or 5ghz	asks back: When it will not join | Joining Wi-Fi	
+lab class 2	85y	how do i show the sensor on a web page	A sensor on a page of the board	
+lab class 2	85y	how do i refresh the page automatically	asks back: WebSocket	
+lab class 2	85y	how do i put two buttons on the page	guesses: Several buttons | A menu on the display, with two buttons | Two conditions in one if	
+lab class 2	85y	how do i add a password to the page	guesses: A page that asks for the Wi-Fi password | Keeping the Wi-Fi password on the board	
+lab class 2	85y	can other people open my page	asks back: How many can connect at once? | A captive portal	
+lab class 2	85y	how do i use a domain name	asks back: DNS: names into addresses | mDNS: reaching the board by name | lesson: DNS: from a name to an address	
+lab class 2	85y	how do i send data every 10 seconds	Once an hour, or every ten minutes	
+lab class 2	85y	how do i save the data in a database	Readings into Excel	
+lab class 2	85y	how do i connect to firebase	asks back: From the box to the first light	
+lab class 2	85y	how do i use an api	asks back: HTTP | Getting data from a website	
+lab class 2	85y	what is json	JSON	
+lab class 2	85y	what is a server	Server	
+lab class 2	85y	what is a client	Client	
+lab class 2	85y	what is http	HTTP	
+lab class 2	85y	what is the difference of wifi and bluetooth	Bluetooth or Wi-Fi?	
+lab class 2	85y	how do i pair with bluetooth	guesses: Pairing and bonding | First steps with Bluetooth | A light from the phone, by HC-05	
+lab class 2	85y	rfid does not read my card	A reader that finds no card	
+lab class 2	85y	how do i add a new card	asks back: Adding a part to a working sketch	
+lab class 2	85y	how do i make an attendance system	A project: RFID attendance system	
+lab class 2	85y	how do i save the names	guesses: Where sketches are kept | Keeping a value without power	
+lab class 2	85y	how do i play a sound file	asks back: A beep and a tune | Commands by voice | lesson: I2S: playing sound	
+lab class 2	85y	the speaker is noisy	guesses: A buzzer that clicks or stays quiet | Turning my voice off | A microphone on a board	
+lab class 2	85y	how do i use a microphone to turn on a light	When it hears a clap, the light goes on or off	
+lab class 2	85y	how do i connect a camera	guesses: A trigger for a camera | A camera on a board	
+lab class 2	85y	can it do face recognition	A project: security camera	
+lab class 2	85y	can i use ai on the esp32	asks back: Who I am | Learning without a board	
+lab class 2	85y	how do i make it wireless	Running from a battery	
+lab class 2	85y	how do i make it smaller	When the program does not fit	
+lab class 2	85y	how do i make a pcb	From the breadboard to a board of your own	
+lab class 2	85y	what is a schematic	Schematics and circuit boards	
+lab class 2	85y	how do i read a circuit diagram	guesses: A drawing of the wires | Reading a pin map	
+lab class 2	85y	what does this symbol mean in the diagram	asks back: What a button or a picture means | A function that gives a value back	
+lab class 2	85y	how do i test my circuit	guesses: A multimeter | Testing on the computer, without the chip | Testing a driver without the part	
+lab class 2	85y	is my wiring correct	Is my wiring right?	
+lab class 2	85y	the breadboard is loose	asks back: A multimeter | It changes when I touch a wire	
+lab class 2	85y	which side of the breadboard is connected	asks back: A breadboard | Where does this wire go?	
+lab class 2	85y	why are there two rows with red and blue	asks back: Going through the colors | A red line under my code | Two colors in turn, like the police | lesson: A keypad: rows and columns	
+lab class 2	85y	can i connect everything to one ground	A common ground	
+lab class 2	85y	what is a jumper wire	A breadboard	
+lab class 2	85y	what is a header	What takes the place of include	
+lab class 2	85y	what tools do i need	What is installed on this computer	
+lab class 2	85y	what is a pull down	Pull-up and pull-down	
+lab class 2	85y	what is floating	Numbers with a fraction	
+lab class 2	85y	why do we use 10k	asks back: Is my resistor the right size? | A thermistor: heat as resistance	
+lab class 2	85y	what does ohm mean	Ohm's law	
+lab class 2	85y	how do i compute the resistor	An LED and its resistor	
+lab class 2	85y	what is the difference of series and parallel	Series and parallel	
+lab class 2	85y	what is ac and dc	AC and DC	
+lab class 2	85y	what is polarity	asks back: nothing near	
+lab class 2	85y	what is a cathode	An LED and its resistor	
+lab class 2	85y	how do i debug	Finding a mistake	
+lab class 2	85y	how do i know which line is wrong	asks back: Finding a mistake | A wall of red text | A red line under my code | lesson: Liyab in five minutes	
+lab class 2	85y	the error is in line 20 what do i do	Check the current sketch	
+lab class 2	85y	expected semicolon where	What the semicolon does	
+lab class 2	85y	it says cannot find value led	guesses: An LED that stays dark | 404 from your own board	
+lab class 2	85y	it says unused variable is that bad	guesses: Warnings | Scope: where a name lives	
+lab class 2	85y	my program is stuck	A blink that stops after a while	
+lab class 2	85y	the board keeps restarting	Why a board restarts	
+lab class 2	85y	the serial monitor shows weird characters	Strange characters in the Serial tab	
+lab class 2	85y	how do i write this in rust	asks back: Rust at a glance | Two conditions in one if | A function of your own, handed a value | lesson: Structs: your own kind of value	
+lab class 2	85y	what is the rust version of this	guesses: Which version this is | The same build every time	
+lab class 2	85y	how do i convert my arduino project	Bringing an Arduino sketch over	
+lab class 2	85y	can we use c++ instead	From C to Rust	
+lab class 2	85y	why do we use rust	Why Rust on a microcontroller?	
+lab class 2	85y	is rust used in jobs	asks back: Why Rust on a microcontroller? | What Rust is	
+lab class 2	85y	what company uses rust	guesses: Python, C++ or blocks in here | What Rust is | Why Rust on a microcontroller?	
+lab class 2	85y	how do i get better at coding	guesses: How to learn this | Learning without a board	
+lab class 3	86b	how do i light three leds one by one	asks back: Several lights on together | A light that runs along a row | Three lights in turn | lesson: Colors: an RGB LED	
+lab class 3	86b	how do i make the leds move left and right	asks back: A light that runs along a row | Driving and turning a robot | lesson: More outputs with a shift register (74HC595)	
+lab class 3	86b	how do i make a disco light	Planning a project	
+lab class 3	86b	how do i make the led brighter when it is dark	How bright an LED is	
+lab class 3	86b	how do i make a night light	A project: night light	
+lab class 3	86b	how do i turn on the light at 6pm and off at 10pm	Something at a time of day	
+lab class 3	86b	how do i blink without stopping the motor	asks back: Doing two things without waiting | Stopping the program on the board | A press that starts and stops the blink | lesson: Part of the time: Pwm	
+lab class 3	86b	how do i count the seconds	The seconds in the Serial tab	
+lab class 3	86b	how do i show minutes and seconds	asks back: A timer for some minutes | How long the board has been running | Measuring how long something takes | lesson: A four-digit display (TM1637)	
+lab class 3	86b	how do i make a stopwatch with two buttons	A stopwatch with one button	
+lab class 3	86b	how do i set an alarm with buttons	When the button is pressed, it beeps	
+lab class 3	86b	how do i beep every hour	Every hour, it beeps	
+lab class 3	86b	how do i play a doorbell sound	guesses: A door bell | A beep and a tune	
+lab class 3	86b	how do i play jingle bells	guesses: A beep and a tune | What the parts of the window are for	
+lab class 3	86b	why is my buzzer making a clicking sound	A buzzer that clicks or stays quiet	
+lab class 3	86b	my speaker has no sound	asks back: A buzzer that clicks or stays quiet | Turning my voice off	
+lab class 3	86b	how do i change the pitch	A beep and a tune	
+lab class 3	86b	how do i know if my button is broken	A button that does nothing	
+lab class 3	86b	what happens if two buttons are pressed together	Several buttons	
+lab class 3	86b	how do i make a combination lock	A project: door lock	
+lab class 3	86b	how do i limit wrong tries to 3	asks back: Changing one number type to another | lesson: Converting between types: From, Into, TryFrom, as	
+lab class 3	86b	how do i ask the user to type a number	Typing to the board: heard	
+lab class 3	86b	how do i read a number from the serial monitor	Typing to the board: heard	
+lab class 3	86b	how do i send a command from the computer	asks back: Typing to the board: heard | Saying hello to the computer | lesson: A part that talks: Serial	
+lab class 3	86b	how do i turn on the led by typing on	When a line comes from the computer, the light goes on or off	
+lab class 3	86b	how do i show a menu in the serial monitor	The serial monitor	
+lab class 3	86b	how do i show the values in one line	guesses: The serial plotter: numbers as lines | Seeing what a value is | Printing values: {} and {:?}	
+lab class 3	86b	how do i make columns	asks back: Values in columns, like a table | Wiring a keypad with Liyab | Arrays: a fixed row of values | lesson: A keypad: rows and columns	
+lab class 3	86b	how do i save the serial data	Holding, clearing, saving the monitor	
+lab class 3	86b	how do i plot two values	The serial plotter: numbers as lines	
+lab class 3	86b	why is my graph going up and down	asks back: The serial plotter: numbers as lines | Readings that jump about	
+lab class 3	86b	how do i measure the voltage of a battery	The battery in the Serial tab	
+lab class 3	86b	how do i measure the current of a motor	guesses: Measure small currents with an INA219 | Measuring resistance and current | How much current does it all draw?	
+lab class 3	86b	how do i measure how much power it uses	How much current does it all draw?	
+lab class 3	86b	how do i measure water flow	asks back: How full a tank is | Measure small currents with an INA219 | Measuring resistance and current	
+lab class 3	86b	how do i measure air pressure	The weather in the Serial tab	
+lab class 3	86b	how do i measure altitude	asks back: Measuring a distance | How full a tank is | lesson: An ultrasonic distance sensor (HC-SR04)	
+lab class 3	86b	how do i measure heartbeat	asks back: Capture and compare in a timer | Measuring how long something takes	
+lab class 3	86b	how do i measure vibration	asks back: nothing near	
+lab class 3	86b	how do i measure angle	asks back: Measuring a distance | Reading a knob | lesson: A compass (QMC5883L)	
+lab class 3	86b	how do i measure speed	guesses: Speed of a wheel or a bike | A knob that sets a speed or a limit | Reading the encoder of a motor	
+lab class 3	86b	how do i measure rain	How much rain fell	
+lab class 3	86b	how do i measure wind	asks back: Measuring the air	
+lab class 3	86b	how do i measure dust	asks back: Dust in the air: PMS5003 | Measuring the air | lesson: Dust in the air (PMS5003)	
+lab class 3	86b	how do i measure ph	Measuring pH	
+lab class 3	86b	how do i measure weight	The weight in the Serial tab	
+lab class 3	86b	how do i measure height	asks back: How full a tank is | Weighing with an HX711	
+lab class 3	86b	how do i measure body temperature	The temperature in the Serial tab	
+lab class 3	86b	how do i measure sound level	How loud it is in the Serial tab	
+lab class 3	86b	how do i sense touch	Touch pins	
+lab class 3	86b	how do i sense a magnet	asks back: Reed, tilt and hall switches | The code for a sensor | lesson: A compass (QMC5883L)	
+lab class 3	86b	how do i sense a color	guesses: Giving the light a color | Going through the colors | What the colors of wires mean	
+lab class 3	86b	how do i sense an obstacle	asks back: Modules with a blue screw | A robot that turns before the wall	
+lab class 3	86b	how do i sense if someone sits on a chair	asks back: nothing near	
+lab class 3	86b	how do i sense a hand	guesses: Touch pins | A fingerprint sensor	
+lab class 3	86b	how do i detect a fall	asks back: It changes when I touch a wire | A motion sensor (PIR)	
+lab class 3	86b	how do i detect if the window is open	When the window is open, it tells the computer	
+lab class 3	86b	how do i detect a car	asks back: nothing near	
+lab class 3	86b	how do i detect smoke in the room	Measuring the air	
+lab class 3	86b	how do i detect if the plant is thirsty	When the soil is dry, it tells the computer	
+lab class 3	86b	how do i know if the lights are on	asks back: An LED that stays dark | The lights on a board | lesson: Your first light	
+lab class 3	86b	how do i turn off the lights when nobody is there	asks back: A light that goes on when somebody moves | A light that goes off by itself	
+lab class 3	86b	how do i open the curtain automatically	asks back: What the parts of the window are for	
+lab class 3	86b	how do i lock the door with my phone	asks back: nothing near	
+lab class 3	86b	how do i open the gate with a card	asks back: lesson: An RFID reader (RC522): reading a card	
+lab class 3	86b	how do i turn on the aircon	asks back: nothing near	
+lab class 3	86b	how do i control a tv	asks back: Sending and reading a remote | Switching a motor, a pump or a fan	
+lab class 3	86b	how do i learn the code of my remote	asks back: Sending and reading a remote | How to learn this | Where the lessons are | lesson: An infrared remote: receiving a code	
+lab class 3	86b	how do i control 8 relays	asks back: Switching a motor, a pump or a fan | Wiring a relay module | A relay | lesson: A relay, and the diode across its coil	
+lab class 3	86b	how do i control 16 leds	asks back: Several lights on together | Many LEDs at once | lesson: An LED matrix (MAX7219)	
+lab class 3	86b	how do i control many servos	More than one servo	
+lab class 3	86b	how do i add more analog pins	asks back: More pins over the bus: a port expander | Analog pins and Wi-Fi | How many pins can I use? | lesson: Analog input: how much, not only whether	
+lab class 3	86b	how do i connect two i2c devices	Wiring a part on I2C	
+lab class 3	86b	how do i use two spi devices	Several parts on one SPI bus	
+lab class 3	86b	how do i connect a 5v sensor to a 3.3v board	guesses: 3.3 volts and 5 volts | When the voltage is wrong | Does this part work with my board?	
+lab class 3	86b	how do i convert 5v to 3.3v	guesses: 3.3 volts and 5 volts | When the voltage is wrong | Does this part work with my board?	
+lab class 3	86b	how do i get 5v from a battery	asks back: Where the battery goes | 3.3 volts and 5 volts | How full is the battery?	
+lab class 3	86b	how do i use a voltage divider	A voltage divider	
+lab class 3	86b	which capacitor do i need	asks back: The small capacitor by a chip | Brownout: the power dips	
+lab class 3	86b	which diode do i need	asks back: The diode across a coil | A transistor, a MOSFET or a relay	
+lab class 3	86b	which transistor do i use	asks back: A transistor, a MOSFET or a relay | A transistor as a switch	
+lab class 3	86b	how do i drive a big motor	guesses: Driving a motor | Switching a motor, a pump or a fan | How much a pin can drive	
+lab class 3	86b	how do i stop the motor quickly	Stopping a motor at once	
+lab class 3	86b	how do i make the motor turn back	The motor at 70 percent backwards	
+lab class 3	86b	how do i make a conveyor belt	asks back: nothing near	
+lab class 3	86b	how do i make a drone	A project: drone	
+lab class 3	86b	how do i make a robotic arm	A project: robot arm	
+lab class 3	86b	how do i make a self balancing robot	A robot that balances on two wheels	
+lab class 3	86b	how do i make a smart trash can	A project: smart trash can	
+lab class 3	86b	how do i make an automatic fish feeder	A project: pet feeder	
+lab class 3	86b	how do i make a smart mirror	A project: smart mirror	
+lab class 3	86b	how do i make a weather station	A project: weather station	
+lab class 3	86b	how do i make a greenhouse	A project: greenhouse	
+lab class 3	86b	how do i make a security alarm	A project: burglar alarm	
+lab class 3	86b	how do i make a parking system	A project: smart parking system	
+lab class 3	86b	how do i make a water level monitor	A project: water level monitor	
+lab class 3	86b	how do i make an egg incubator	A project: thermostat	
+lab class 3	86b	how do i make a heart rate monitor	A project: heart rate monitor	
+lab class 3	86b	how do i make a digital scale	A project: kitchen scale	
+lab class 3	86b	how do i make a tachometer	A project: speedometer	
+lab class 3	86b	how do i make a remote controlled car	A project: remote controlled car	
+lab class 3	86b	how do i make a wireless doorbell	A project: wireless doorbell	
+lab class 3	86b	how do i make a chat between two boards	guesses: Two boards that talk by wire | Two boards at the same time | ESP-NOW	
+lab class 3	86b	how do i show data from another board	asks back: Two boards that talk by wire | Two boards at the same time | ESP-NOW	
+lab class 3	86b	how do i update the code without a cable	Updating over the air	
+lab class 3	86b	how do i make my board a hotspot	Planning a project	
+lab class 3	86b	how do i let the user type the wifi password	guesses: Keeping the Wi-Fi password on the board | A page that asks for the Wi-Fi password | The name and the password	
+lab class 3	86b	how do i show a graph on the web page	The serial plotter: numbers as lines	
+lab class 3	86b	how do i make a slider on the web page	asks back: A web page inside the program | Files beside the sketch | lesson: A web server: switching an LED from a phone	
+lab class 3	86b	how do i make the web page look good	A web page inside the program	
+lab class 3	86b	how do i make an app for my project	asks back: What the parts of the window are for | What Liyab is | From the box to the first light	
+lab class 3	86b	how do i control it from anywhere	Reaching it from outside your home	
+lab class 3	86b	how do i get the time from the internet	Setting the clock of a board	
+lab class 3	86b	how do i get the weather	The weather in the Serial tab	
+lab class 3	86b	how do i send an sms	guesses: A message to your phone | A text message with a SIM800L	
+lab class 3	86b	how do i make a call	asks back: A function of your own, handed a value | lesson: Functions: giving a job a name	
+lab class 3	86b	how do i store the data when there is no internet	asks back: Keeping a value without power | Does Liyab need the internet? | Getting data from a website | lesson: Joining Wi-Fi	
+lab class 3	86b	how do i use a memory card to save data	Writing to a memory card	
+lab class 3	86b	how do i make the battery last a month	How long will the battery last?	
+lab class 3	86b	how do i wake the board with a button	asks back: Sleep and saving power | lesson: Deep sleep, and what wakes the chip	
+lab class 3	86b	how do i know how much battery is left	How full is the battery?	
+lab class 3	86b	how do i use solar power	Running from the sun	
+lab class 3	86b	how do i protect the board from water	A board outdoors	
+lab class 3	86b	how do i know why it restarted	Why a board restarts	
+lab class 3	86b	how do i find a loose wire	It changes when I touch a wire	
+lab class 3	86b	how do i find which part is broken	asks back: Is my sensor broken? | Finding a part on the bus | A multimeter	
+lab class 3	86b	how do i know if my sensor is fake	asks back: Testing a driver without the part | Is my sensor broken? | A mock or a fake? | lesson: A thermometer that does not touch (MLX90614)	
+lab class 3	86b	how do i fix a burnt board	Smoke, a burnt smell, or a hot part	
+lab class 3	86b	what does brownout mean	Brownout: the power dips	
+lab class 3	86b	what does stack overflow mean	The stack	
+lab class 3	86b	what does index out of bounds mean	Arrays: a fixed row of values	
+lab class 3	86b	what does cannot borrow mean	When the borrow checker complains	
+lab class 3	86b	what does unwrap on none mean	unwrap and expect	
+lab class 3	86b	why is my variable gone	Scope: where a name lives	
+lab class 3	86b	why can i not change my array	Changing one place of an array	
+lab class 3	86b	how do i add to a list	Growing list in Rust	
+lab class 3	86b	how do i remove from a list	Growing list in Rust	
+lab class 3	86b	how do i make a table of numbers	asks back: Holding, clearing, saving the monitor | Values in columns, like a table | Readings into Excel | lesson: A four-digit display (TM1637)	
+lab class 3	86b	how do i use a struct for my sensor	Do I need a struct?	
+lab class 3	86b	how do i return two values	Multiple return values in Rust	
+lab class 3	86b	how do i use enum for states	Enums: one of several	
+lab class 3	86b	how do i write a state machine	A state machine	
+lab class 3	86b	how do i split my code into files	Code in a second file	
+lab class 3	86b	how do i write a test	Testing on the computer, without the chip	
+lab class 3	86b	how do i make the code run faster	The timing of your sketch	
+lab class 3	86b	how do i use both cores	Using the second core	
+lab class 3	86b	how do i use an interrupt for my button	Writing an interrupt handler	
+lab class 3	86b	how do i use dma	Using DMA in a program	
+lab class 3	86b	how do i read a register	Registers	
+lab class 3	86b	how do i write my own driver	Writing a driver of your own	
+lab class 3	86b	how do i use a crate from the internet	asks back: Crates and Cargo | Adding a library | Does Liyab need the internet? | lesson: A crate of your own: structure and documentation	
+lab class 3	86b	how do i know which version to use	Which version this is	
+lab class 3	86b	how do i use github	asks back: Where to get Liyab | The project behind a sketch | Keeping versions of your work	
+lab class 3	86b	how do i publish my project	Publishing a crate	
+lab class 4	87c	how do i make a traffic light	Three lights in turn	
+lab class 4	87c	how do i make the yellow light stay for 2 seconds	The LED goes on for 2 seconds	
+lab class 4	87c	how do i add a second traffic light	Three lights in turn	
+lab class 4	87c	how do i know which leg of the led is positive	asks back: An LED that stays dark | An LED and its resistor | An LED of your own on a pin | lesson: An LED of your own: the resistor, worked out	
+lab class 4	87c	my led is very dim	How bright an LED is	
+lab class 4	87c	the led is on all the time even if the button is not pressed	asks back: A button that does nothing | Lit while the button is held | A light that stays on | lesson: The button	
+lab class 4	87c	why does my button print many times when i press it once	Debouncing	
+lab class 4	87c	how do i count how many people enter the room	How often somebody moves, in the Serial tab	
+lab class 4	87c	how do i make the count go back to zero	guesses: A counter with plus, minus and zero | A result that is always zero | Keeping a value within bounds	
+lab class 4	87c	how do i show the count on the lcd	A count on the LCD	
+lab class 4	87c	how do i make the servo go back after 3 seconds	After 3 seconds, the servo turns	
+lab class 4	87c	my servo moves by itself when i turn it on	A servo that jumps at the start	
+lab class 4	87c	how do i open the trash can when my hand is near	asks back: nothing near	
+lab class 4	87c	the ultrasonic sensor says 0 all the time	An ultrasonic sensor that gives nothing	
+lab class 4	87c	what does echo mean	Measuring distance by sound	
+lab class 4	87c	how do i convert cm to inches	Which unit it is, and how to change it	
+lab class 4	87c	how do i print only when the value changes	Only when the value changes	
+lab class 4	87c	how do i print two values in one line	Printing a value with words round it	
+lab class 4	87c	how do i put a new line	asks back: Putting my lines into your sketch | Copy and paste | lesson: The menus at the top	
+lab class 4	87c	how do i make the temperature show only one decimal	guesses: Rounding a number | Fractions without floats | Numbers with a fraction	
+lab class 4	87c	what does this error mean cannot find value in this scope	Scope: where a name lives	
+lab class 4	87c	it says expected semicolon	What the semicolon does	
+lab class 4	87c	it says mismatched types what do i do	Mismatched types	
+lab class 4	87c	why is my variable not changing	mut: a value that may change	
+lab class 4	87c	how do i use the same variable in the loop	asks back: Scope: where a name lives | mut: a value that may change | A value that does not change | lesson: Uno: EEPROM	
+lab class 4	87c	what is the difference between let and let mut	mut: a value that may change	
+lab class 4	87c	how do i make a function for the blink	A function of your own, handed a value	
+lab class 4	87c	where do i put my function	Keeping main short: where functions go	
+lab class 4	87c	how do i run two things at the same time	Waiting for two things: join and select	
+lab class 4	87c	the board does not show up on the computer	Ports	
+lab class 4	87c	which cable should i use	USB on these boards	
+lab class 4	87c	the upload stops at connecting	When an upload fails	
+lab class 4	87c	where is the serial monitor	The menus at the top	
+lab class 4	87c	the serial monitor shows weird characters	Strange characters in the Serial tab	
+lab class 4	87c	how do i stop the program	Stopping the program on the board	
+lab class 4	87c	does the code stay when i unplug the board	Switching a board on and off	
+lab class 4	87c	how do i power it without the computer	asks back: Switching a board on and off | Running from a battery | lesson: An accelerometer and gyroscope (MPU-6050)	
+lab class 4	87c	can i use a powerbank	Running from a battery	
+lab class 4	87c	how long will the battery last	How long will the battery last?	
+lab class 4	87c	how do i read an analog value	Reading a knob	
+lab class 4	87c	what is the highest value of analog read	asks back: When an analog reading is wrong | Reading a knob | ADC: measuring a voltage | lesson: The ADC of an ESP32: attenuation, and why readings bend	
+lab class 4	87c	how do i convert the value to percent	The percent of a total	
+lab class 4	87c	how do i make the fan turn on when it is hot	A fan that starts when it is hot	
+lab class 4	87c	how do i change the temperature limit with a button	asks back: A knob that sets a speed or a limit | Which limit for my sensor? | lesson: A thermistor: from resistance to temperature	
+lab class 4	87c	how do i turn on the buzzer only once	It beeps once	
+lab class 4	87c	how do i stop the buzzer with a button	asks back: A buzzer that does not stop | A door bell | Stopping the program on the board | lesson: The sound of a buzzer: notes, tunes and silence	
+lab class 4	87c	how do i make a password with the keypad	A lock that opens with a code	
+lab class 4	87c	how do i hide the password on the lcd	asks back: Keeping the Wi-Fi password on the board | The name and the password	
+lab class 4	87c	how do i add a new rfid card	Adding a card	
+lab class 4	87c	how do i know the uid of my card	asks back: RFID: cards and tags | Which chip is on my board? | Wiring an RC522 card reader | lesson: An RFID reader (RC522): reading a card	
+lab class 4	87c	how do i send the data to google sheets	asks back: Readings into Excel | Readings into a database	
+lab class 4	87c	how do i see the data on my phone	Seeing it on the phone	
+lab class 4	87c	how do i connect to the school wifi	asks back: The lines that join Wi-Fi | Joining Wi-Fi | When it will not join | lesson: Joining Wi-Fi	
+lab class 4	87c	why does it not connect to the wifi	When it will not join	
+lab class 4	87c	what is an ip address	IP addresses and DHCP	
+lab class 4	87c	how do i make the motor go slower	The motor at 35 percent	
+lab class 4	87c	my motor only turns in one direction	Turning a motor the other way	
+lab class 4	87c	the board restarts when the motor starts	Brownout: the power dips	
+lab class 4	87c	how do i draw the circuit	A drawing of the wires	
+lab class 4	87c	how do i present this project	asks back: Writing about your project | Giving a sketch to somebody	
+two parts	86d	rfid and servo code	asks back: RFID: cards and tags | How a servo is told its angle | Sweeping a servo | lesson: Displays, sound and motion	
+two parts	86d	servo and button code	asks back: Sweeping a servo | How a servo is told its angle | Turning a servo with a knob | lesson: One line at the top	
+two parts	86d	servo motor with push button	asks back: lesson: A servo: position from pulse width	
+two parts	86d	soil moisture sensor with relay	asks back: Soil moisture in percent | Watering when the soil is dry | lesson: Soil moisture: a reading you calibrate yourself	
+two parts	86d	keypad and servo	asks back: Which library for which part? | lesson: A servo: position from pulse width	
+two parts	86d	keypad and relay code	asks back: Wiring a keypad with Liyab | How a keypad is read | lesson: A relay, and the diode across its coil	
+two parts	86d	servo with bluetooth	asks back: nothing near	
+two parts	86d	hc-05 and relay	asks back: A relay | Wiring a relay module | lesson: A relay, and the diode across its coil	
+two parts	86d	control a relay with bluetooth	asks back: First steps with Bluetooth | A light from the phone, by HC-05 | Wiring a relay module | lesson: A relay, and the diode across its coil	
+two parts	86d	rfid with relay	asks back: RFID: cards and tags | Wiring a relay module | A relay | lesson: A relay, and the diode across its coil	
+two parts	86d	rfid and lcd	asks back: RFID: cards and tags | Which screen to take | lesson: A character LCD through an I2C backpack	
+two parts	86d	rfid and buzzer	asks back: RFID: cards and tags | Wiring a buzzer | lesson: The sound of a buzzer: notes, tunes and silence	
+two parts	86d	fingerprint sensor with servo	asks back: A fingerprint sensor | How a servo is told its angle | lesson: Displays, sound and motion	
+two parts	86d	fingerprint sensor and relay	A fingerprint sensor	
+two parts	86d	keypad and lcd	asks back: Putting two examples together | Wiring a keypad with Liyab | lesson: A keypad: rows and columns	
+two parts	86d	keypad with oled	asks back: Wiring a keypad with Liyab | How a keypad is read | lesson: A keypad: rows and columns	
+two parts	86d	servo and lcd	asks back: How a servo is told its angle | lesson: Displays, sound and motion	
+two parts	86d	servo and oled	asks back: How a servo is told its angle | Turning a servo with a knob | Sweeping a servo | lesson: Displays, sound and motion	
+two parts	86d	servo and ldr	When it is dark, the servo turns	
+two parts	86d	stepper motor and button	asks back: A stepper motor | A button of your own on a pin | lesson: A stepper motor	
+two parts	86d	stepper motor with ultrasonic sensor	asks back: A stepper motor | Measuring a distance | lesson: A stepper motor	
+two parts	86d	stepper motor and joystick	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A stepper motor	
+two parts	86d	stepper motor with potentiometer	asks back: A stepper motor | Knowing that a motor has stopped | Reading a knob | lesson: A stepper motor	
+two parts	86d	ir remote and servo	When a key of the remote is pressed, the servo turns	
+two parts	86d	ir remote and relay	When a key of the remote is pressed, the relay goes on or off	
+two parts	86d	ir remote with dc motor	asks back: Sending and reading a remote | Driving a motor | lesson: A DC motor through an H-bridge	
+two parts	86d	gas sensor and lcd	The gas level on the LCD	
+two parts	86d	gas sensor with relay	asks back: A relay | Wiring a relay module | lesson: A gas sensor (MQ-2): warming up, and a threshold	
+two parts	86d	gas sensor and fan	When there is gas, the fan runs	
+two parts	86d	flame sensor and buzzer	When it sees a flame, it beeps	
+two parts	86d	flame sensor and water pump	When it sees a flame, the pump runs	
+two parts	86d	rain sensor and servo	When it rains, the servo turns	
+two parts	86d	rain sensor with buzzer	asks back: Modules with a blue screw	
+two parts	86d	water level sensor and buzzer	asks back: How full a tank is | Wiring a buzzer	
+two parts	86d	water level sensor with pump	asks back: How full a tank is | Joining a small pump	
+two parts	86d	soil moisture sensor and lcd	The soil moisture on the LCD	
+two parts	86d	soil moisture and pump	Watering when the soil is dry	
+two parts	86d	dht11 and relay	When it is hotter than 30 degrees, the relay goes on	
+two parts	86d	dht11 and fan	When it is hotter than 30 degrees, the fan runs	
+two parts	86d	dht11 and buzzer	When it is hotter than 30 degrees, it beeps	
+two parts	86d	dht11 and sd card	asks back: Writing to a memory card | When the SD card is not found | lesson: An SD card: reading and writing files	
+two parts	86d	ds18b20 and relay	asks back: 1-Wire | The temperature of water, milk or dough | Wiring a relay module | lesson: 1-Wire: a DS18B20 thermometer	
+two parts	86d	ds18b20 and lcd	The temperature on the LCD	
+two parts	86d	ultrasonic sensor and lcd	The distance on the LCD	
+two parts	86d	ultrasonic sensor and relay	When something is nearer than 20 cm, the relay goes on	
+two parts	86d	ultrasonic sensor with oled	The distance on the OLED	
+two parts	86d	ultrasonic sensor and led	When something is nearer than 20 cm, the light goes on	
+two parts	86d	ultrasonic sensor and motor	When something is nearer than 20 cm, the motor runs	
+two parts	86d	ultrasonic sensor with vibration motor	asks back: Measuring a distance | When a motor upsets everything else	
+two parts	86d	pir and buzzer	When somebody moves, it beeps	
+two parts	86d	pir and relay	When somebody moves, the relay goes on	
+two parts	86d	pir and servo	When somebody moves, the servo turns	
+two parts	86d	pir and camera	asks back: A motion sensor (PIR) | A camera on a board | lesson: A camera (OV2640)	
+two parts	86d	ldr and led	When it is dark, the light goes on	
+two parts	86d	ldr and relay	When it is dark, the relay goes on	
+two parts	86d	ldr with servo	The light sensor sets where the servo stands	
+two parts	86d	sound sensor and relay	When it hears a clap, the relay goes on or off	
+two parts	86d	sound sensor and led	When it hears a clap, the light goes on or off	
+two parts	86d	touch sensor and led	When it is touched, the light goes on	
+two parts	86d	touch sensor and relay	When it is touched, the relay goes on	
+two parts	86d	vibration sensor and buzzer	When it is shaken, it beeps	
+two parts	86d	hall sensor and led	When a magnet is near, the light goes on	
+two parts	86d	joystick and dc motor	The joystick sets how fast the motor turns	
+two parts	86d	joystick and stepper	asks back: A stepper motor | The kinds of motors | lesson: A joystick	
+two parts	86d	potentiometer and stepper	asks back: A stepper motor | Reading a knob | lesson: A potentiometer as a knob	
+two parts	86d	potentiometer and led	The knob sets how bright the light is	
+two parts	86d	potentiometer and lcd	The knob on the LCD	
+two parts	86d	load cell and lcd	asks back: nothing near	
+two parts	86d	load cell and buzzer	asks back: lesson: A load cell and the HX711: weighing	
+two parts	86d	hx711 and oled	The weight on the OLED	
+two parts	86d	mpu6050 and servo	asks back: How a servo is told its angle | More than one servo | Which library for which part? | lesson: A servo: position from pulse width	
+two parts	86d	mpu6050 and oled	The tilt on the OLED	
+two parts	86d	mpu6050 and buzzer	asks back: Wiring a buzzer	
+two parts	86d	gps and lcd	The place on the LCD	
+two parts	86d	gps and oled	The place on the OLED	
+two parts	86d	gps and sim800l	asks back: Reading a GPS module | A text message with a SIM800L | lesson: Talking to a GPS module (NMEA)	
+two parts	86d	rtc and lcd	The time on the LCD	
+two parts	86d	rtc and relay	asks back: A relay | A clock that keeps the time | Using a clock module: DS3231	
+two parts	86d	rtc and buzzer	asks back: Using a clock module: DS3231 | A clock that keeps the time | lesson: A buzzer, notes and a tune	
+two parts	86d	ds3231 and oled	The time on the OLED	
+two parts	86d	bme280 and oled	The weather on the OLED	
+two parts	86d	bme280 and lcd	The weather on the LCD	
+two parts	86d	led and buzzer	asks back: Active and passive buzzers | Wiring a buzzer | A beep and a tune | lesson: A buzzer, notes and a tune	
+two parts	86d	led and relay	asks back: A relay | A transistor, a MOSFET or a relay | Wiring a relay module | lesson: A relay, and the diode across its coil	
+two parts	86d	servo and buzzer	asks back: How a servo is told its angle | More than one servo | lesson: Displays, sound and motion	
+two parts	86d	servo and dc motor	DC motor and servo	
+two parts	86d	relay and buzzer	asks back: Wiring a buzzer | lesson: Displays, sound and motion	
+two parts	86d	two servos and a joystick	asks back: More than one servo | How a servo is told its angle | lesson: A joystick	
+two parts	86d	button and lcd	asks back: A menu on the display, with two buttons	
+two parts	86d	button and relay	When the button is pressed, the relay goes on or off	
+two parts	86d	button and led strip	asks back: A button that lights an LED of your own | Lit while the button is held | A button of your own on a pin | lesson: More pins over I2C (PCF8574)	
+two parts	86d	encoder and lcd	asks back: Large letters on the OLED | lesson: A rotary encoder	
+two parts	86d	encoder and stepper	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A rotary encoder	
+two parts	86d	color sensor and servo	asks back: What the colors of wires mean | How a servo is told its angle | lesson: A color sensor (TCS34725)	
+two parts	86d	color sensor and lcd	asks back: Which screen to take | lesson: A color sensor (TCS34725)	
+two parts	86d	heart rate sensor and oled	asks back: nothing near	
+two parts	86d	fingerprint and lcd	asks back: A fingerprint sensor | Which screen to take | lesson: A character LCD through an I2C backpack	
+two parts	86d	dc motor and l298n	asks back: Driving a motor | How much a pin can drive | lesson: A DC motor through an H-bridge	
+two parts	86d	motor with l298n	Motor · a Liyab library	
+two parts	86d	stepper with a4988	asks back: A stepper motor | Knowing that a motor has stopped | lesson: A stepper motor	
+two parts	86d	servo with pca9685	asks back: More than one servo | How a servo is told its angle	
+two parts	86d	relay with transistor	A transistor, a MOSFET or a relay	
+two parts	86d	led with transistor	asks back: A transistor as a switch | Many LEDs at once | A transistor, a MOSFET or a relay | lesson: An LED of your own: the resistor, worked out	
+two parts	86d	lcd with i2c module	LCD 1602: wires and code	
+two parts	86d	connect an esp32 cam with a pir sensor	asks back: Where does this wire go? | A motion sensor (PIR)	
+two parts	86d	line follower with ir sensor and l298n	asks back: A robot that follows a line | Sending and reading a remote	
+two parts	86d	interface keypad and lcd with esp32	asks back: Wiring a keypad with Liyab | Putting two examples together	
+two parts	86d	how do i use a servo and a dht11 together	asks back: More than one servo | How a servo is told its angle	
+two parts	86d	how do i connect dht11 and lcd to esp32	The temperature and the humidity on the LCD	
+two parts	86d	can i connect a servo and a relay at the same time	asks back: More than one servo | Changing a speed little by little | lesson: Displays, sound and motion	

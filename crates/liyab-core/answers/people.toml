@@ -1652,7 +1652,7 @@ points = [
 say = "The probe gives a voltage, and knows nothing of plants. In dry air it is about 2,400 millivolts and in water about 1,000, and yours will differ by some hundred. So lower is wetter. Make a percentage of it with your own two numbers. Then look at the plant: water it as you always do, read the number the next day, and you know what is good in this pot. Most green plants like 40 to 70 percent, a cactus far less."
 lesson = "soil-moisture"
 manner = "count"
-see = ["soil-calibrate", "how-water-when-dry", "sensor-limit"]
+see = ["soil-calibrate", "how-water-when-dry", "sensor-limit", "how-probe-lasts"]
 
 [[note]]
 id = "distance-wrong"
@@ -3398,7 +3398,7 @@ loop {
 put = true
 lesson = "the-sensors"
 manner = "code"
-see = ["how-temperature", "how-distance", "which-driver", "wire-a-sensor"]
+see = ["how-temperature", "how-distance", "which-driver", "wire-a-sensor", "first-sensors"]
 
 [[note]]
 id = "buzzer-stop"
@@ -5363,7 +5363,6 @@ title = "More pins over the bus: a port expander"
 ask = "port expander|i2c port expander|io expander|gpio expander|more pins over i2c|read from a port expander|write to a port expander|make an expander pin high|blink an led on an expander|eight leds with an expander|mcp23017 or pcf8574|get more pins with i2c"
 points = [
     "How do I get more pins with I2C?",
-    "How do I use a PCF8574?",
     "How do I read a button on a port expander?",
     "How do I connect an LED to a PCF8574?",
 ]
@@ -5619,3 +5618,263 @@ println!("{} of 1023", reading);
 lesson = "spi"
 manner = "code"
 see = ["spi", "adc-bits", "spi-wrong"]
+
+[[note]]
+id = "sensor-exact"
+title = "How exact a sensor is"
+ask = "how accurate is the dht22|how accurate is the dht11|sensor accuracy|how exact is a temperature sensor|accuracy of temperature sensors|which temperature sensor is most accurate|can i trust the temperature"
+points = [
+    "How accurate is a DHT22?",
+    "How accurate is my temperature sensor?",
+    "Why do two temperature sensors show different numbers?",
+    "Is a DHT11 good enough?",
+]
+say = "Good to about half a degree is what most small temperature sensors promise, and a DHT11 may be off by two. For humidity count on two to five in a hundred. Where it sits matters as much: beside a warm chip or in the sun every one of them reads too high. Put two side by side for an hour before you trust the last figure, and take away what they differ by."
+manner = "count"
+see = ["how-temperature", "sensor-wrong", "how-average"]
+
+[[note.figures]]
+text = "DHT22: 0.5 degrees and 2 % humidity, 5 % at the most. DHT11: 2 degrees and 5 %. AHT20: 0.3 degrees and 2 %. DS18B20: 0.5 degrees between -10 and 85."
+source = "the datasheets of Aosong (AM2302, DHT11), ASAIR (AHT20) and Analog Devices (DS18B20)"
+
+[[note]]
+id = "first-sensors"
+title = "Sensors to begin with"
+ask = "examples of sensors|list of sensors|types of sensors|kinds of sensors|which sensors are easy|sensors for beginners|what sensors can i use|common sensors"
+points = [
+    "What are some examples of sensors?",
+    "Which sensors are good for a beginner?",
+    "What kinds of sensors are there?",
+    "Can you name five sensors?",
+]
+say = "Six that are cheap and easy: a knob, which is the best to begin with, for you see at once what its number does. A light sensor, which is one part and a resistor. A DHT22 for warmth and humidity. An HC-SR04, which measures a distance by sound. A motion sensor, which says yes or no. And a probe for the soil. Each of them has a library or an example here, with its wires."
+manner = "wire"
+see = ["sensor-code", "how-temperature", "how-distance"]
+
+[[note]]
+id = "pwm-for"
+title = "What PWM is good for"
+ask = "what is pwm used for|uses of pwm|why use pwm|what can i do with pwm|pwm applications|when do i need pwm"
+points = [
+    "What is PWM used for?",
+    "Why would I need PWM?",
+    "What can I do with a PWM pin?",
+]
+say = "A pin knows only high and low, and with PWM it behaves as if there were steps between. So it dims a light, sets how fast a motor turns, tells a servo its angle, and makes a buzzer sound a tone. The chip does it by itself, and the program is free for other things. It is no real voltage in between, though: a part that wants one needs an analog output, or a filter behind the pin."
+lesson = "part-of-the-time"
+manner = "chip"
+see = ["pwm", "how-fade", "motor-speed"]
+
+[[note]]
+id = "polarity"
+title = "Which way round: polarity"
+ask = "polarity|what is polarity|which parts have a direction|which way round does it go|plus and minus of a part|is it polarized"
+points = [
+    "What is polarity?",
+    "Which parts must go in the right way round?",
+    "What happens when a part is connected the wrong way round?",
+]
+say = "Polarity says which side of a part is plus. It counts for LEDs, diodes, batteries, most buzzers, and round capacitors, where a stripe marks minus. Resistors, buttons and the small flat capacitors may go in either way. Turned round, an LED only stays dark. But a round capacitor can burst, and a chip or a sensor gets hot and dies, so look twice before you plug the cable in."
+manner = "wire"
+see = ["led", "can-it-break", "before-power"]
+
+[[note]]
+id = "which-tools"
+title = "Tools for the first projects"
+ask = "what tools do i need|which tools do i need|do i need a soldering iron|tools for electronics|what do i need on my desk|what tools should i buy"
+points = [
+    "What tools do I need for electronics?",
+    "Do I need a soldering iron to begin?",
+]
+say = "For the first months a USB cable that carries data, a breadboard with jumper wires, and a cheap multimeter are enough. The multimeter finds most faults. A small screwdriver and a pair of side cutters help. A soldering iron can wait until a project leaves the breadboard. And keep the parts sorted in a box with small rooms, or you will buy them twice."
+manner = "wire"
+see = ["multimeter", "starter-kit", "soldering"]
+
+[[note]]
+id = "header-pins"
+title = "Header pins and jumper wires"
+ask = "what is a header|header pins|what is a jumper wire|jumper wires|male or female jumper wires|pin header|male and female wires|which jumper wires do i need|the pins came loose with the board"
+points = [
+    "What is a pin header?",
+    "What are male and female jumper wires?",
+    "Which jumper wires do I need?",
+]
+say = "A header is a row of metal pins, as far apart as the holes of a breadboard. Boards often come with the rows loose beside them: they have to be soldered in, or the contact comes and goes. Jumper wires end in a pin, which is called male, or in a socket, which is called female. From a breadboard to the pins of a module you need one with one of each."
+manner = "wire"
+see = ["breadboard", "soldering", "loose-wire"]
+
+[[note]]
+id = "cite-liyab"
+title = "Naming Liyab in a paper"
+ask = "how do i cite this app|how do i cite liyab|reference for liyab|citation for liyab|who do i credit|bibliography entry for this app|how do i mention liyab in my thesis"
+points = [
+    "How do I cite Liyab IDE in my paper?",
+    "Who do I credit for Liyab?",
+]
+say = "Give its maker, the year, the name and the version: Talosig, Jan Clyde T., 2026, Liyab IDE. The version stands in the last line of the Help menu. Behind it goes the address of its page on GitHub, and the day you looked at it. In the text one sentence does: the program was written in Liyab IDE. If I helped you, say that too, for most schools want to know."
+manner = "tool"
+see = ["licence", "window-which-version-this-is", "report-writing"]
+
+[[note]]
+id = "ai-on-a-chip"
+title = "AI on a microcontroller"
+ask = "can i use ai on the esp32|machine learning on a microcontroller|can it run chatgpt|tinyml|neural network on the esp32|artificial intelligence on a board|can the board learn"
+points = [
+    "Can I use AI on an ESP32?",
+    "Can a microcontroller run a neural network?",
+    "Can my board talk to ChatGPT?",
+]
+say = "Small nets fit: telling a clap from a word, or a circle from a wave of the hand. A computer trains them, and the chip only uses what they learned. A model you can talk with is many thousand times too large for a chip. A board can ask one over the internet, with a key and an encrypted connection. And I am a small one too, but I run on your computer, and not on the board."
+manner = "chip"
+see = ["voice-command", "chip-memory", "https"]
+
+[[note]]
+id = "to-a-database"
+title = "Readings into a database"
+ask = "save data in a database|connect to firebase|send data to google sheets|store data online|mysql with esp32|upload readings to a server|firebase with esp32|google sheets from the board"
+points = [
+    "How do I save my readings in a database?",
+    "How do I connect a board to Firebase?",
+    "How do I send readings to Google Sheets?",
+]
+say = "The board sends a number to an address by HTTP, and a service behind that address writes it down. Begin with one that is made for boards, such as ThingSpeak: it needs one address with a key in it, and draws the curve as well. Firebase and Google Sheets want an encrypted connection and more steps. With a laptop beside the board none of it is needed: the Serial tab writes a file that Excel opens."
+manner = "radio"
+see = ["thingspeak", "readings-to-excel", "https"]
+
+[[note]]
+id = "rust-jobs"
+title = "Who uses Rust"
+ask = "who uses rust|what company uses rust|is rust used in jobs|can i get a job with rust|is rust popular|which companies use rust|is rust worth learning"
+points = [
+    "Who uses Rust?",
+    "Can I get a job with Rust?",
+    "Is Rust worth learning?",
+]
+say = "The Linux kernel has taken code in Rust since 2022, and parts of Android, Windows and Firefox are written in it. Amazon, Cloudflare and Microsoft build with it, and Volvo has it in a car. There are fewer jobs for it than for C or Python, and more every year. And what you learn here counts in any of them: how a pin works, who owns a value, and how to find a mistake."
+manner = "idea"
+see = ["why-rust", "what-is-rust", "learn"]
+
+[[note]]
+id = "need-math"
+title = "Do I have to be good at math?"
+ask = "do i need math|do i need to be good at math|is math needed for programming|how much math do i need|i am bad at math|do i need physics"
+points = [
+    "Do I need to be good at math to program?",
+    "How much math do I need for electronics?",
+]
+say = "No more than a shop does: plus, minus, times, divide and percent. For the electronics comes one line, Ohm's law, and I work it out for you when you ask which resistor you need. What counts more is patience, and saying a thing in small steps. The math that a robot or a filter wants can be learned on the day you build one, and then you know what it is for."
+manner = "idea"
+see = ["how-arithmetic", "ohms-law", "learn"]
+
+[[note]]
+id = "how-skip-reading"
+title = "Leaving out a reading"
+ask = "ignore readings below 10|ignore bad readings|skip a wrong value|leave out a reading|throw away wrong values|ignore zero|only use good readings"
+points = [
+    "How do I ignore a reading that cannot be right?",
+    "How do I skip values below a limit?",
+    "How do I leave out outliers?",
+]
+say = "Ask whether the reading lies between two limits that make sense, and use it only then. Two dots between two numbers make a range, and contains asks whether a value is in it. Take the limits from the real thing: a room has no 85 degrees. For a value that jumps now and then, an average of a few readings is the better way."
+more = '''
+let mut knob = board.analog(ANALOG);
+loop {
+    let value = knob.kilo();
+    if (50..950).contains(&value) {
+        println!("{value}");
+    }
+    wait_ms(200);
+}
+'''
+put = true
+lesson = "choosing-and-repeating"
+manner = "count"
+see = ["how-between", "how-average", "sensor-wrong"]
+
+[[note]]
+id = "unknown-name"
+title = "A name that Rust does not know"
+ask = "cannot find value in this scope|cannot find function in this scope|not found in this scope|it does not know my variable|undeclared variable|undefined variable|name is not defined"
+points = [
+    "What does cannot find value in this scope mean?",
+    "Why does Rust not know my variable?",
+    "Why does Rust not find my function?",
+]
+say = "At this place Rust knows nothing by the name that is red. Look for three things. A slip of the keys: the compiler often says which word comes near. The place: a name that was made inside braces is gone after them, so make it further up, before the loop. And the first lines: a word of a library needs its use line, and the one that ends in prelude brings in all of Liyab."
+lesson = "shadowing-and-scope"
+manner = "fix"
+see = ["scope", "missing-library", "did-you-mean"]
+
+[[note]]
+id = "units-of-electricity"
+title = "The units of electricity"
+ask = "what is the unit of resistance|unit of current|unit of voltage|unit of power|unit of capacitance|units of electricity|what is measured in ohms"
+points = [
+    "What is the unit of resistance?",
+    "What is the unit of electric current?",
+    "What do volt, ampere, ohm and watt measure?",
+]
+say = "Voltage is counted in volts, current in amperes, resistance in ohms, and power in watts. A capacitor has farads, a coil has henries, and what repeats has hertz. A milli before it makes a thousandth of it, a micro a millionth, a kilo a thousand and a mega a million. So 20 milliamperes are 0.02 amperes."
+lesson = "an-led-of-your-own"
+manner = "count"
+see = ["ohms-law", "explain-more-simply", "resistor-size"]
+
+[[note]]
+id = "input-output-devices"
+title = "Input and output devices"
+ask = "examples of input devices|examples of output devices|what is an input device|what is an output device|list of output devices|types of input devices|name some output devices"
+points = [
+    "What are examples of input devices?",
+    "What are examples of output devices?",
+    "What is the difference between an input and an output device?",
+]
+say = "Look at it from the board. An input device tells the board something: a button, a knob, a keypad, and every sensor. An output device does what the board says: an LED, a buzzer, a display, a motor, a relay. Some are both, such as a memory card or a radio module. What moves, switches or heats is also called an actuator."
+lesson = "a-sensor-in-three-lines"
+manner = "wire"
+see = ["pin-in-or-out", "first-sensors", "digital-or-analog"]
+
+[[note]]
+id = "kinds-of-motors"
+title = "The kinds of motors"
+ask = "types of motors|kinds of motors|what motors are there|which motors are there|different motors|list of motors"
+points = [
+    "What types of motors are there?",
+    "Which motor is used for what?",
+]
+say = "Four are used with a board. A DC motor just turns, fast and cheaply: wheels, fans, pumps. A servo turns to an angle and holds it: arms, lids, steering. A stepper turns by exact steps: printers and sleds. A brushless motor is strong and very fast: drones. The first two are enough for nearly every first project."
+lesson = "a-dc-motor"
+manner = "wire"
+see = ["motor", "servo", "stepper"]
+
+[[note]]
+id = "esp32-good-for"
+title = "What an ESP32 is good for"
+ask = "advantages of the esp32|what is the esp32 used for|where is the esp32 used|why do we use an esp32|what is an esp32 good for|uses of the esp32|disadvantages of the esp32"
+points = [
+    "What are the advantages of an ESP32?",
+    "What is an ESP32 used for?",
+    "Where is the ESP32 used in real life?",
+]
+say = "It brings Wi-Fi and Bluetooth with it, it is fast, and it costs about as much as a lunch. So it sits in smart plugs, lamps, weather stations, door bells and small robots, and asleep it takes only some millionths of an ampere. It is less good at exact analog readings, and its pins give only 3.3 volts. For a project without a radio a Pico does as well."
+lesson = "the-esp32-family"
+manner = "chip"
+see = ["esp32-kinds", "which-chip", "board-for-project"]
+
+[[note]]
+id = "how-new-line"
+title = "A new line, and an empty one"
+ask = "how do I put a new line|new line in the serial monitor|go to the next line|print on a new line|leave an empty line|line break in the text|newline"
+points = ["How do I put a new line?", "How do I print an empty line?"]
+say = "println ends its line by itself, so whatever you print next stands below it. An empty println leaves an empty line. Inside a text, a backslash and the letter n begin a new line in the middle of it. And print, without the letters ln, stays in its line: what you write after it stands right behind."
+more = '''
+println!("one line");
+println!("the next line");
+println!();  // an empty line
+print!("this and ");
+println!("that in one line");
+println!("up here\ndown here");
+'''
+put = true
+lesson = "time-and-printing"
+manner = "code"
+see = ["how-print-value", "how-bar", "format"]

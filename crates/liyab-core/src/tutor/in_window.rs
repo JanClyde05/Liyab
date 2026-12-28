@@ -50,9 +50,18 @@ fn beside(near: Vec<&'static Note>, note: &'static Note, chance: f32) -> Vec<&'s
 /// "Which lesson teaches Wi-Fi": how lessons are looked for is no answer when she can name them.
 const HOW_TO_FIND_ONE: &str = "window-finding-lesson";
 
+/// "How do I print something" is asked of println. Only who speaks of paper, or of the sketch itself, wants it on paper.
+const ON_PAPER: &str = "window-sketch-on-paper";
+
+fn wants_paper(words: &[String]) -> bool {
+    const SAID_OF_PAPER: &str = "paper printer page pages pdf sketch sketches code program lesson lessons file homework report hardcopy";
+    words.iter().any(|word| SAID_OF_PAPER.split_ascii_whitespace().any(|known| known == word))
+}
+
 /// What she does with a question, once the window has been heard. `names_lessons` says that she has lessons to name for it.
 pub(super) fn heard(asked: &Asked, weighed: &[Weighed], decided: Reply, names_lessons: bool) -> Reply {
-    let Some((note, chance, none)) = likely(asked).filter(|(note, ..)| !(names_lessons && note.id == HOW_TO_FIND_ONE)) else {
+    let may_be_it = |note: &Note| !(names_lessons && note.id == HOW_TO_FIND_ONE) && (note.id != ON_PAPER || wants_paper(&asked.words));
+    let Some((note, chance, none)) = likely(asked).filter(|(note, ..)| may_be_it(note)) else {
         return decided;
     };
     let says = |least: f32| chance > none && chance >= least;

@@ -1,0 +1,272 @@
+# What measures a thing: "which sensor detects smoke", "how do I measure wind", "sensor for a heartbeat".
+#
+# Round 25, 28 December 2026. Of thirty such questions she answered eight: a note is about a part, and who asks like this does
+# not know yet which part it is. Each entry has the parts of answers/wires.toml that do it, the usual one for a beginning first.
+#
+#   of      what is measured, as it stands in the title behind "A sensor for"
+#   ask     the words for it, the longest match counts
+#   parts   the parts, by their names in answers/wires.toml
+#   also    a sentence or two that is shown below and not spoken
+
+[[measure]]
+of = "a distance"
+ask = "distance|distances|how far|how near|proximity|range"
+parts = ["HC-SR04", "VL53L0X", "IR obstacle sensor"]
+also = "Sound measures from 2 centimeters to about 4 meters. A laser is exact to some millimeters, up to 2 meters. The infrared one only says yes or no."
+
+[[measure]]
+of = "a height"
+ask = "height|heights|how tall|how high|size|length|depth"
+parts = ["HC-SR04", "VL53L0X"]
+also = "Fix it above, looking down. Measure once to the floor and once to the top of the thing: the difference is its height."
+
+[[measure]]
+of = "people"
+ask = "person|persons|people|human|humans|somebody|someone|anybody|nobody|motion|movement|movements|intruder|presence|visitor|visitors|thief|cat|dog|animal|animals|automatic door|automatic doors"
+parts = ["PIR sensor", "HC-SR04", "IR obstacle sensor"]
+also = "A PIR notices warm bodies that move, up to some 7 meters away. It does not see somebody who sits still."
+
+[[measure]]
+of = "a hand"
+ask = "hand|hands|gesture|gestures|finger|fingers|wave of a hand"
+parts = ["IR obstacle sensor", "APDS9960", "touch sensor"]
+
+[[measure]]
+of = "an obstacle"
+ask = "obstacle|obstacles|wall|walls|object|objects|item|items|product|products|bottle|bottles|package|packages"
+parts = ["IR obstacle sensor", "HC-SR04", "VL53L0X"]
+
+[[measure]]
+of = "a car"
+ask = "car|cars|vehicle|vehicles|parking|parking slot|parking space|parking system"
+parts = ["HC-SR04", "IR obstacle sensor"]
+also = "One over each place looks down and sees whether a car stands there: the distance is short then."
+
+[[measure]]
+of = "a touch"
+ask = "touch|touches|touching"
+parts = ["touch sensor", "button"]
+
+[[measure]]
+of = "a line on the floor"
+ask = "black line|white line|line on the floor|line follower|line following|tape on the floor"
+parts = ["line sensor"]
+also = "Two of them, one on each side of the line, are enough for a robot to follow it."
+
+[[measure]]
+of = "a magnet"
+ask = "magnet|magnets|magnetic field|magnetism"
+parts = ["hall sensor", "reed switch"]
+
+[[measure]]
+of = "metal"
+ask = "metal|metals|iron|steel|coin|coins"
+parts = []
+also = "Its name is inductive proximity sensor: an LJ12A3 sees iron from about 4 millimeters. It runs from 6 volts or more, so its output goes to the pin through a level shifter or a divider. The kits of a beginner have none, and I have no card with its wires."
+
+[[measure]]
+of = "a color"
+ask = "color|colors|colour|colours|ripe|ripeness"
+parts = ["TCS34725", "TCS3200"]
+also = "Hold it close, and keep the light of the room away: its own lamp has to be the only one."
+
+[[measure]]
+of = "light"
+ask = "light|brightness|sunlight|daylight|darkness|dark|lux|day or night|day and night"
+parts = ["LDR", "BH1750"]
+also = "An LDR says brighter or darker. A BH1750 gives a number in lux that can be compared with that of others."
+
+[[measure]]
+of = "fire"
+ask = "fire|fires|flame|flames"
+parts = ["flame sensor", "gas sensor"]
+also = "A flame sensor has to see the fire. For a room take a bought smoke alarm as well: neither of these is made to save a life."
+
+[[measure]]
+of = "smoke or gas"
+ask = "smoke|gas|gases|gas leak|leaking gas|lpg|alcohol|methane|propane|carbon monoxide|fumes"
+parts = ["gas sensor"]
+also = "The MQ-2 takes smoke and cooking gas, the MQ-3 alcohol, and the MQ-7 carbon monoxide. All of them have to warm up first, and none of them is made to save a life."
+
+[[measure]]
+of = "carbon dioxide"
+ask = "co2|carbon dioxide|stale air|breath"
+parts = ["SCD40", "MH-Z19"]
+
+[[measure]]
+of = "the quality of the air"
+ask = "air quality|quality of the air|quality of air|pollution|air pollution|bad air|clean air"
+parts = ["gas sensor", "SCD40", "dust sensor"]
+
+[[measure]]
+of = "dust"
+ask = "dust|particles|smog|pollen"
+parts = ["dust sensor"]
+
+[[measure]]
+of = "the temperature and humidity"
+ask = "temperature and humidity|humidity and temperature|temperature humidity|humidity temperature|temp and humidity|humidity and temp"
+parts = ["DHT22", "BME280", "AHT20"]
+also = "A BME280 measures the air pressure as well. A DS18B20 knows nothing of humidity."
+
+[[measure]]
+of = "the temperature"
+ask = "temperature|temperatures|heat|warmth|cold|room temperature|how hot|how warm|how cold"
+parts = ["DHT22", "DS18B20", "BME280"]
+also = "A DHT22 gives the humidity as well. A DS18B20 in its steel tube goes into water and outdoors."
+
+[[measure]]
+of = "the temperature of a body"
+ask = "body temperature|temperature of a body|temperature of a person|fever|forehead|skin temperature"
+parts = ["MLX90614", "DS18B20"]
+also = "An MLX90614 measures the skin from a finger away. It is no medical thermometer: check it against one."
+
+[[measure]]
+of = "the temperature of water"
+ask = "water temperature|temperature of water|temperature of the water|temperature of a liquid|liquid temperature"
+parts = ["DS18B20"]
+
+[[measure]]
+of = "very high temperatures"
+ask = "high temperature|high temperatures|very high temperatures|oven|furnace|kiln|soldering iron|stove"
+parts = ["thermocouple"]
+also = "A thermocouple stands several hundred degrees. The usual sensors end at 80 to 125."
+
+[[measure]]
+of = "the humidity"
+ask = "humidity|air humidity|damp air|moist air"
+parts = ["DHT22", "AHT20", "BME280"]
+
+[[measure]]
+of = "the pressure of the air"
+ask = "air pressure|pressure|atmospheric pressure|barometric pressure|altitude|elevation|which floor"
+parts = ["BME280"]
+also = "Three meters higher the pressure is about 0.4 hectopascals lower: enough to tell one floor from the next."
+
+[[measure]]
+of = "rain"
+ask = "rain|rainfall|raining|raindrops"
+parts = ["rain sensor"]
+also = "It says that it rains. How much fell is told by a bucket that tips, which gives a pulse each time."
+
+[[measure]]
+of = "the water in the soil"
+ask = "soil|soil moisture|moisture|moisture of the soil|dry soil|plant|plants"
+parts = ["soil moisture sensor"]
+
+[[measure]]
+of = "the level of water"
+ask = "water level|water levels|level of water|level of the water|level|flood|floods|tank|bin|trash can|garbage|water|leak|water leak"
+parts = ["HC-SR04", "water level sensor"]
+also = "Sound from above works for a tank and for a bin, and nothing of it gets wet. The strip with bare lines rusts within weeks when it stays in water."
+
+[[measure]]
+of = "the flow of water"
+ask = "water flow|flow of water|flow|flow rate|liters per minute|water consumption|how much water"
+parts = ["water flow sensor"]
+also = "A small wheel in it turns with the water and gives a pulse for each part of a turn. Count the pulses."
+
+[[measure]]
+of = "clean or dirty water"
+ask = "water quality|quality of water|quality of the water|clean water|dirty water|turbidity|clear water"
+parts = ["turbidity sensor", "TDS sensor", "pH sensor"]
+
+[[measure]]
+of = "acid"
+ask = "ph|ph level|ph value|acid|acidity"
+parts = ["pH sensor"]
+
+[[measure]]
+of = "a weight"
+ask = "weight|weights|how heavy|mass|force|load|sits|sitting|sit|chair|seat"
+parts = ["HX711"]
+also = "The bar for small things carries 1 to 20 kilograms. For a person take four cells of 50 kilograms, one under each corner."
+
+[[measure]]
+of = "sound"
+ask = "sound|sounds|noise|noises|clap|claps|clapping|loudness|sound level|noise level|voice|snoring|baby cry"
+parts = ["sound sensor", "microphone", "INMP441"]
+
+[[measure]]
+of = "vibration"
+ask = "vibration|vibrations|shaking|shock|shocks|knock|knocks|knocking|earthquake|earthquakes|tremor|impact"
+parts = ["vibration sensor", "MPU6050"]
+also = "An SW-420 says that something shook. An MPU6050 says how much, and in which direction."
+
+[[measure]]
+of = "an angle"
+ask = "angle|angles|tilt|tilted|inclination|slope|leaning|rotation|orientation"
+parts = ["MPU6050", "potentiometer", "rotary encoder"]
+also = "An MPU6050 measures against the pull of the earth. A potentiometer measures how far its own axle is turned."
+
+[[measure]]
+of = "a fall"
+ask = "fall|falls|falling|fell|fell down|falling person|dropped"
+parts = ["MPU6050"]
+also = "While it falls all three axes read nearly zero, and then comes a strong push."
+
+[[measure]]
+of = "acceleration"
+ask = "acceleration|g force|braking"
+parts = ["ADXL345", "MPU6050"]
+
+[[measure]]
+of = "the direction"
+ask = "direction|north|heading|which way it points|compass direction"
+parts = ["compass"]
+
+[[measure]]
+of = "the place on the map"
+ask = "location|position|where it is|coordinates|tracking|gps position|place"
+parts = ["GPS module"]
+
+[[measure]]
+of = "how fast something turns"
+ask = "speed|rpm|speed of a wheel|speed of a motor|speed of a fan|how fast|turns per minute|revolutions|speed of a bike"
+parts = ["hall sensor", "IR obstacle sensor", "rotary encoder"]
+also = "Fix a small magnet on the wheel and count how often it passes the hall sensor in a second."
+
+[[measure]]
+of = "wind"
+ask = "wind|wind speed|speed of the wind|speed of wind"
+parts = ["hall sensor", "reed switch"]
+also = "An anemometer is a small windmill with a magnet in it, which passes a switch once in a turn. Count the turns in ten seconds. Its sheet says how fast the wind is then."
+
+[[measure]]
+of = "a heartbeat"
+ask = "heartbeat|heart beat|heart rate|heart|pulse rate|pulse of a person|bpm|oxygen|spo2|blood oxygen|stress"
+parts = ["MAX30102", "pulse sensor"]
+also = "Hold the finger still on it. It is for learning, and no medical device."
+
+[[measure]]
+of = "the signal of the heart"
+ask = "ecg|ekg|heart signal"
+parts = ["AD8232"]
+
+[[measure]]
+of = "a current"
+ask = "current|electric current|amps|amperes|milliamps"
+parts = ["INA219", "ACS712", "SCT-013"]
+also = "An INA219 is for small direct currents, up to 3 amperes. A clamp goes round one wire of the mains and touches nothing."
+
+[[measure]]
+of = "power and energy"
+ask = "power|power consumption|energy|energy consumption|watts|electricity|electric bill|electricity consumption"
+parts = ["INA219", "PZEM-004T"]
+also = "The PZEM hangs on the mains, and its screws carry 220 volts: only with somebody who knows that work."
+
+[[measure]]
+of = "an open door"
+ask = "door|doors|door is open|window is open|open door|open window|window|lid|drawer|gate|cabinet"
+parts = ["reed switch", "limit switch"]
+also = "The magnet goes on the door and the switch on the frame."
+
+[[measure]]
+of = "a fingerprint"
+ask = "fingerprint|fingerprints"
+parts = ["fingerprint sensor"]
+
+[[measure]]
+of = "a card or a tag"
+ask = "rfid card|rfid tag|id card|student id|cards and tags|nfc tag"
+parts = ["RC522", "PN532"]

@@ -227,6 +227,19 @@ def offers(reply, *voices) -> bool:
     return any(row[0] in wanted for row in reply.get('related', ()))
 
 
+ASKS = 'I am not sure which of these you mean. Press the one that comes nearest, or ask it in other words.'
+
+
+def as_an_offer(reply):
+    """Round 25: a note that is more probable than not is shown at once, as her best guess, with the others below it.
+    The contracts of the earlier rounds take it for the question back that it stands for: its note is the first offer."""
+    if not reply.get('guess'):
+        return reply
+    return reply | dict(title='Which of these do you mean?', text=ASKS, also='', code='', voice='ask/which-one', put=False,
+                        practice=None, unknown=False, guess=False, rows=[], bands=[], wires=[],
+                        related=[[reply['title'], reply['title']], *reply.get('related', [])])
+
+
 def check_guard(spec, reply):
     want = spec['want']
     if 'voice' in want and offers(reply, want['voice']):
@@ -404,4 +417,4 @@ def release_reasons(summary):
 FIELD_SHA = 'a26c9a11a1046ee03af85df6db142460145e47c244531eaf017b81cb59b4ad60'
 FIELD_TOTAL = 104
 GRADES_SHA = 'b54c08a631c1224b911199af9f9ba1806ed9ed04b102887fb532a12657dbe682'
-REGRADES_SHA = 'b6a9a3a1cb4fce10f0528cfbd51b674dc0058b1ab5e1f5665aa27a922fbdaf6b'
+REGRADES_SHA = '4a6554f8cf3401cd2ea87174ddf459a75a9da58eddf817858ca37a34c846987d'

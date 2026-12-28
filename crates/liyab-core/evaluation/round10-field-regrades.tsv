@@ -165,3 +165,8 @@ dev	electronics	32257	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7
 dev	stackoverflow	65722396	b1e81072a359797df316476af5009bc4fe3b529ec22ddb26591f41c199d7b547	outside	helpful	A crate the program names is not there
 dev	stackoverflow	72791679	558c08f2891a38cd762785c95e04d6a8579f69aa88a8e8184701190082dbeb53	key	helpful	The heap
 final	stackoverflow	70883797	593b31294f6b16e420d4d886db50f1c26b2f38476e4a0c8d97baafbdab3e63bc	outside	helpful	Serial.print in Rust
+# Round 25: answers that changed with the candidate of Round 25 (liyab-check 87m, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	736	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet

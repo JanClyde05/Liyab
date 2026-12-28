@@ -700,7 +700,9 @@ pub fn more_below<R>(ui: &Ui, scrolled: &egui::scroll_area::ScrollAreaOutput<R>,
 /// them. A line that is too long for the room is broken where a person would break it.
 pub fn code_box(ui: &mut Ui, code: &str) -> Response {
     let width = ui.available_width();
-    let letter = ui.fonts(|fonts| fonts.glyph_width(&theme::mono(11.0), 'm')).max(1.0);
+    // As the letters are laid out: each of them on a whole point of the screen, which is a little wider than what the font says
+    // of one. With that a line ran over by its last letter now and then, and went on at the very left.
+    let letter = (text_width(ui, &"m".repeat(40), theme::mono(11.0)) / 40.0).max(1.0);
     let code = crate::fit_code::fitted(code, ((width - 18.0) / letter) as usize);
     let mut job = crate::highlight::job(&code, theme::mono(11.0), None, &[]);
     job.wrap.max_width = (width - 18.0).max(60.0);
@@ -1076,6 +1078,21 @@ pub fn words(ui: &mut Ui, text: &str, font: FontId, color: Color32) -> Response 
     )
 }
 
+/// Remarks that stand below each other, as what each line of a program does: a paragraph for each, with a little room between
+/// them. In one piece they ran together, and every one but the first began a little to the right.
+pub fn paragraphs(ui: &mut Ui, text: &str, font: FontId, color: Color32) {
+    for (at, piece) in pieces_of(text).enumerate() {
+        if at > 0 {
+            ui.add_space(3.0);
+        }
+        words(ui, piece, font.clone(), color);
+    }
+}
+
+fn pieces_of(text: &str) -> impl Iterator<Item = &str> {
+    text.split('\n').map(str::trim_end).filter(|piece| !piece.is_empty())
+}
+
 /// Words with every piece between two backticks in the letters of the editor, on a faint
 /// ground and without the marks. A mark that is never closed stays what it is.
 fn with_code(text: &str, font: FontId, color: Color32) -> LayoutJob {
@@ -1352,6 +1369,13 @@ mod tests {
         let lines = ["    a();", ""].map(|text| line(Does::Goes, text, &[]));
         assert_eq!(margin_of(&lines), 4);
         assert_eq!(job_of(&lines[1], 4).text, "");
+    }
+
+    #[test]
+    fn remarks_below_each_other_are_paragraphs() {
+        let told = "`let mut ldr` keeps a pin.\n`loop` does it again.\n\nAnd so on. ";
+        assert_eq!(pieces_of(told).collect::<Vec<_>>(), ["`let mut ldr` keeps a pin.", "`loop` does it again.", "And so on."]);
+        assert_eq!(pieces_of("one line").count(), 1);
     }
 
     #[test]

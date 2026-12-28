@@ -1,0 +1,121 @@
+first	then	asked
+how do i use a result	how to use it for sensor error	How to use result for sensor error
+how do i use i2c	why is my sensor not showing on it	why is my sensor not showing on i2c
+how do i use borrowing	error message say something about it	error message say something about borrow checker
+how do i use an led	my simulated it stays on forever	my simulated led stays on forever
+how do i use a kept value	where is it	Where is flash memory
+how do i use an mosfet	which works with 3 3v signal	which mosfet works with 3.3v signal
+how do i use a button	why is it not capturing anything when i press it	why is it not capturing anything when I press the button
+how do i use a variable	it tells me it does not live long enough	it tells me the variable does not live long enough
+how do i use borrowing	too many mutable it error	too many mutable reference error
+how do i use a dht22	it start signal duration timing	dht11 start signal duration timing
+how do i use pwm	does the plotter show it	does the plotter show the pwm
+how do i use a button	why is the blinker ignoring it press	Why is the blinker ignoring my button press
+how do i use a button	how does code read it state	how does code read button state
+how do i use a variable	how to make it live longer	how to make the variable live longer
+how do i use an ldr	what is the simplest way to wire it	what is the simplest way to wire a light sensor
+how do i use a dc motor	where is the pin for it	Where is the pin for motor
+how do i use a variable	is it okay to use global it here	is it okay to use global variables here
+how do i use a dht22	how to turn it pulses to numbers	how to turn dht11 pulses to numbers
+how do i use i2c	which pins for it on the little board	which pins for i2c on the little board
+how do i use a button	it not closing circuit	My button not closing circuit
+how do i use a bme280	pen it code	pen pressure sensor code
+how do i use a variable	it is different from before	This variable is different from before
+how do i use a struct	need help with library it	Need help with library structure
+how do i use uart	it sends bytes but they come out as weird symbols	serial port sends bytes but they come out as weird symbols
+how do i use wi-fi	how to start it	how to start wifi
+how do i use spi	how to make sure only one thing talk to it	how to make sure only one thing talk to spi
+how do i use async	can i run it without executor	can I run embassy without executor
+how do i use a water level sensor	how to measure it	how to measure water level
+how do i use borrowing	rust it error in my test	Rust borrow error in my test
+how do i use an oled display	how to initialize it	how to initialize oled
+how do i use pwm	it input generic type	pwm input generic type
+how do i use an led	what ohm for it	what ohm for led
+how do i use a loop	does the blinker task need to it	does the blinker task need to loop
+how do i use a dc motor	it no turn on	motor no turn on
+how do i use an led	which pin should it go to	Which pin should the led go to
+how do i use a dht22	how to read it	how to read dht22
+how do i use a relay module	is it broken or wired bad	is my relay broken or wired bad
+how do i use an led	it is not blinking but the board light is on	My led is not blinking but the board light is on.
+how do i use an oled display	rust code for it	rust code for oled
+how do i use spi	it device addressing logic	spi device addressing logic
+how do i use an hc-sr04	is it 5v or 3 3v	is ultrasonic sensor 5v or 3.3v
+how do i use async	how to use delay in it	how to use delay in async
+how do i use i2c	is this wiring correct for it	is this wiring correct for i2c
+how do i use i2c	need to wire it sensor where does it go	need to wire i2c sensor where does it go
+how do i use borrowing	cannot it buffer as mutable because it is already borrowed	Cannot borrow buffer as mutable because it is already borrowed
+how do i use a transistor	can i use it for this load	can i use a transistor for this load
+how do i use a dht22	rust code for it	rust code for dht11
+how do i use a buzzer	it code stop when blink run	my buzzer code stop when blink run
+how do i use pwm	rust code it blink	rust code pwm blink
+how do i use a servo	how set duty cycle for it	how set duty cycle for servo
+how do i use a loop	what happens if the power cuts it the firmware is writing	what happens if the power cuts while the firmware is writing
+how do i use an oled display	display rice time on it	Display rice time on oled
+how do i use pwm	pin for it candle	pin for pwm candle
+how do i use a function	rust interrupt it attribute	rust interrupt function attribute
+how do i use an array	can i put static it in interrupt	can i put static array in interrupt
+how do i use a loop	why the timing is all shaky when i use it	why the timing is all shaky when i use loop
+how do i use a battery	how save it morning	how save battery morning
+how do i use a function	make my embroidery it work in the sketch	make my embroidery functions work in the sketch
+how do i use a loop	why is the serial print slowing down the timing it	Why is the serial print slowing down the timing loop
+how do i use a dc motor	how write test it	how write test fan
+how do i use a function	how to call pub it from another module	how to call pub function from another module
+how do i use a function	how to access it from other module	How to access functions from other module
+how do i use a bme280	is it value an integer or float	is my pressure sensor value an integer or float
+how do i use async	it rust no digitalwrite	embassy rust no digitalWrite
+how do i use a struct	rust file it for projects	rust file structure for projects
+how do i use a servo	it is jumping	my servo is jumping
+how do i use a struct	how to it a big project in rust	how to structure a big project in rust
+how do i use a servo	is it safe to share it pin	is it safe to share servo pin
+how do i use async	my blinky code is stuck on it what do i do	My blinky code is stuck on await what do I do.
+how do i use a string	rust it to number	rust string to number
+how do i use a kept value	is it forever	Is flash memory forever
+how do i use an hc-sr04	what resistors for it	what resistors for ultrasonic sensor
+how do i use a servo	which resistor for it	Which resistor for this servo
+how do i use a state machine	is it generated at compile time	is state machine generated at compile time
+how do i use spi	it master slave help	spi bus master slave help
+how do i use a l298n	the wiring for it wrong	the wiring for the motor driver wrong
+how do i use a dc motor	show me code for it	show me code for motor
+how do i use an option	why does the value say it	Why does the value say None
+how do i use a ws2812 strip	are these it too long for the board power	are these led strips too long for the board power
+how do i use spi	no data on it	no data on spi
+how do i use a water level sensor	need pullup for it pin	Need pullup for water level pin.
+how do i use an ldr	can you show me the pins for it	can you show me the pins for the light sensor
+how do i use a battery	too much energy for it	Too much energy for the battery.
+how do i use a match	what do i put in it field for auto detect	What do I put in the match field for auto detect
+how do i use uart	it is printing nothing but weird characters	My UART is printing nothing but weird characters
+how do i use a string	how to format i32 as it	How to format i32 as a string?
+how do i use uart	rust it buffer size	rust uart buffer size
+how do i use a buzzer	rice it no port	rice buzzer no port
+how do i use a match	need to change pin mapping to it pcb	need to change pin mapping to match pcb
+how do i use a relay module	suggest a better component for it	Suggest a better component for this relay.
+how do i use a level shifter	sensor echo pin it	Sensor echo pin level converter
+how do i use wi-fi	is this pin used by it	Is this pin used by wifi
+how do i use an array	can i use it of pointers here	can i use array of pointers here
+how do i use a result	is it just for errors	is Result just for errors
+how do i use wi-fi	how to keep it credentials hidden	how to keep wifi credentials hidden
+how do i use a buzzer	why it sound bad on gp17	Why buzzer sound bad on gp17
+how do i use a water level sensor	it not working	water level sensor not working
+how do i use a transistor	is it wired backwards	is my transistor wired backwards
+how do i use a match	what is it field for	what is the match field for
+how do i use a battery	can a weak it cause restarts	Can a weak battery cause restarts
+how do i use a camera module	it needs usb adapter	esp32-cam needs usb adapter
+how do i use a result	how to make it type stop the board from crashing	how to make result type stop the board from crashing
+how do i use an ldr	timing issue with it	Timing issue with the light sensor
+how do i use wi-fi	it keeps dropping	my wifi keeps dropping
+how do i use an oled display	can rust write to it	can rust write to ssd1306
+how do i use a soil moisture sensor	how to make it signal	how to make the moisture sensor signal
+how do i use a soil moisture sensor	it pin	my moisture sensor pin
+how do i use a struct	folder it for rust project	folder structure for rust project
+how do i use a string	how to encode it for serial monitor	how to encode string for serial monitor
+how do i use a water level sensor	i need to fix it	i need to fix the water level
+how do i use a kept value	the 512kb it how to use	the 512kb flash memory how to use
+how do i use a ws2812 strip	it not bright enough is supply weak	Led strip not bright enough is supply weak
+how do i use an nrf24l01	it power from 3v or 5v	nrf24 power from 3v or 5v
+how do i use a battery	how to fix brownout on it	how to fix brownout on battery
+how do i use a string	is the serial input it	is the serial input a string
+how do i use an mosfet	need common ground for it	need common ground for mosfet
+how do i use a soil moisture sensor	is it connected to the right pin	Is the moisture sensor connected to the right pin
+how do i use an hc-sr04	how to connect it	How to connect HC-SR04
+how do i use uart	how do i check it settings in my code	How do I check the UART settings in my code?
+how do i use a result	is it error bad	is this result error bad

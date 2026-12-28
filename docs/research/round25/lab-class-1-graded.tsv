@@ -1,0 +1,135 @@
+# A lab class, list 1: 132 questions written before they were asked.
+# program: liyab-check 85v, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	how do i open lab 1	wrong	asks back: The examples | What is installed on this computer
+2	where do i put my name	wrong	asks back: The name and the password | Where sketches are kept | lesson: The right mouse button: a menu for one word
+3	do we need to install drivers	right	Does the board need a driver?
+4	board not found help	right	Ports
+5	which com port	right	Choosing the port
+6	com3 or com4	offered	asks back: Choosing the port | Ports
+7	the board is plugged in but nothing appears	right	Ports
+8	upload stuck at connecting	right	When an upload fails
+9	it says permission denied	wrong	asks back: Ownership: one owner for each value
+10	it says port is busy	right	Ports
+11	do i have to close the serial monitor before upload	right	The monitor closes by itself
+12	the led blinks but i did not upload yet	wrong	When a blink does not blink
+13	the red light is always on	right	The lights on a board
+14	which light is the user led	offered	asks back: Switching the light of the board | PIN_A, SDA and other names | lesson: An LED of your own: the resistor, worked out
+15	led is reversed	wrong	ESP32-C3 Super Mini
+16	which side of the led goes to ground	offered	asks back: An LED that stays dark | An LED of your own on a pin | lesson: An LED of your own: the resistor, worked out
+17	long leg or short leg	offered	asks back: An LED and its resistor | An LED of your own on a pin
+18	my resistor is 220 or 2.2k how do i know	wrong	asks back: An LED and its resistor | Is my resistor the right size?
+19	can i use 1k instead	offered	asks back: Is my resistor the right size?
+20	can i put two leds in one pin	wrong	Two LEDs, each at its own speed
+21	the leds are not the same brightness	right	How bright an LED is
+22	how do i make the traffic light change faster	offered	asks back: Three lights in turn | Blinking the light | Fading an LED | lesson: A part of your own
+23	the yellow light should be shorter	wrong	asks back: nothing near
+24	how do i make red 5 seconds and green 3 seconds	wrong	asks back: Going through the colors | A timer for some minutes | lesson: Colors: an RGB LED
+25	the button works backwards	wrong	asks back: A button that does nothing | Reading a button | Debouncing
+26	the button reads pressed when not pressed	right	A button that reads the wrong way round
+27	what is debounce in simple words	right	Debouncing
+28	do i need a pull up for my button	right	Pull-up and pull-down
+29	how many legs does a button have	right	The four legs of a button
+30	my button has 4 legs which ones	right	The four legs of a button
+31	the counter jumps by 2	offered	asks back: Readings that jump about | Smoothing a reading by its average | A count that is wrong | lesson: Integer overflow: checked, wrapping, saturating
+32	how do i show the count on serial	right	Counting up, and printing the count
+33	how do i put a comma between two numbers	offered	asks back: Going through a row of values | Values in columns, like a table | Is a number between two others? | lesson: Talking to a GPS module (NMEA)
+34	how do i print celsius sign	offered	asks back: Celsius into Fahrenheit | The degree sign | Printing a value with words round it | lesson: Time and printing
+35	temperature shows nan	wrong	asks back: nothing near
+36	temperature is 85	wrong	asks back: When a sensor gives wrong numbers | Celsius into Fahrenheit | lesson: Temperature and humidity, with a check (SHT31)
+37	humidity is 0	wrong	asks back: What the moisture number means | lesson: Structs: your own kind of value
+38	the sensor gets hot	offered	asks back: Smoke, a burnt smell, or a hot part | A board that gets warm | Before you switch it on | lesson: A gas sensor (MQ-2): warming up, and a threshold
+39	i put the sensor backwards	wrong	asks back: When a sensor gives nothing | When a sensor gives wrong numbers
+40	how often should i read the sensor	offered	asks back: How often an ADC can measure | Once an hour, or every ten minutes | A DHT22 that will not read | lesson: MQTT: a sensor that reports
+41	the reading is late	offered	asks back: A sensor that needs a moment | When the timing is off | When the loop is too slow | lesson: A DHT22, and why its timing is hard
+42	how do i turn on the led when temperature is above 30	right	When it is hotter than 30 degrees, the light goes on
+43	how do i turn on the buzzer when gas is detected	right	When there is gas, it beeps
+44	how do i make the buzzer beep 3 times	right	It beeps 3 times
+45	the buzzer is always beeping	right	A buzzer that does not stop
+46	lcd shows nothing	right	An LCD with blocks or no letters
+47	lcd shows black boxes	offered	asks back: A screen that stays white or black | An LCD with blocks or no letters | A small screen that stays dark | lesson: A character LCD through an I2C backpack
+48	how do i put text on the second row	offered	asks back: Writing on a small screen | A list of names, printed one by one | Text that runs across a display
+49	the text overlaps	wrong	asks back: The size of the text | lesson: Edit: working on the text of a sketch
+50	how do i put the temperature on the lcd	right	The temperature on the LCD
+51	what is the i2c address of my lcd	right	The address of an LCD
+52	0x27 not working	wrong	asks back: A small screen that stays dark | Tell me what you see | When a LoRa module does not start
+53	how do i scan the i2c address	right	Finding a part on the bus
+54	servo is shaking	right	A servo that shakes
+55	servo only goes to one side	offered	asks back: How a servo is told its angle | A servo that does not stop | More than one servo | lesson: A servo: position from pulse width
+56	how do i move the servo slowly	right	Sweeping a servo
+57	can i power the servo from the board	right	Power for a servo
+58	the board restarts when the servo moves	right	When a motor upsets everything else
+59	motor does not spin but hums	right	A robot that does not move
+60	motor spins only in one direction	wrong	The motor at 70 percent
+61	how do i control two motors	offered	asks back: Driving a motor | Switching a motor, a pump or a fan | More than one servo | lesson: MCPWM: PWM for motors
+62	how do i make the car turn left	right	Driving and turning a robot
+63	the car does not go straight	wrong	asks back: Driving and turning a robot | A robot that does not move
+64	ultrasonic always shows 0	right	An ultrasonic sensor that gives nothing
+65	ultrasonic shows wrong distance	right	Distances that are wrong
+66	how do i convert cm to inches	right	Which unit it is, and how to change it
+67	how do i make it beep faster when it gets closer	wrong	asks back: Blinking the light | When this happens, do that
+68	how do i connect to the school wifi	offered	asks back: The lines that join Wi-Fi | Joining Wi-Fi | lesson: Joining Wi-Fi
+69	wifi does not connect	right	When it will not join
+70	wrong password but it is correct	offered	asks back: When it will not join | The numbers Wi-Fi gives as a reason | lesson: A setup page that opens by itself
+71	how do i get the ip address	offered	asks back: IP addresses and DHCP | A fixed address for the board | Is the board on the Wi-Fi? | lesson: DNS: from a name to an address
+72	i cannot open the web page	right	Connection refused, or no answer
+73	the page does not load on my phone	offered	asks back: Seeing it on the phone | A captive portal | A setup page that opens again and again | lesson: A setup page that opens by itself
+74	how do i put a button on the web page	right	A button on a page of the board
+75	how do i change the color of the page	wrong	asks back: Giving the light a color | Going through the colors | Light or dark | lesson: A web page from files of its own
+76	how do i send data to google sheets	wrong	Readings into Excel
+77	how do i send a message to telegram	right	A message to your phone
+78	how do i use my phone as hotspot	wrong	asks back: ESP-NOW, Bluetooth or Wi-Fi? | First steps with Bluetooth | The board as its own network | lesson: Joining Wi-Fi
+79	do i need internet for esp now	right	ESP-NOW and the internet
+80	how far can two boards talk	offered	asks back: Two boards that talk by wire | ESP-NOW | Two boards at the same time | lesson: The serial monitor: the board talks
+81	how do i save the highest score	offered	asks back: The highest and the lowest so far | How far you are in the course | Holding, clearing, saving the monitor
+82	how do i make a random number from 1 to 6	right	A random number from 1 to 6
+83	how do i make a simple game with buttons	right	A project: reaction game
+84	how do i make a password lock	right	A project: door lock
+85	how do i use the keypad and lcd together	wrong	asks back: Wiring a keypad with Liyab | How a keypad is read
+86	too many pins used	right	How many pins can I use?
+87	i ran out of pins	offered	asks back: More outputs from three pins | How many pins can I use? | More pins over the bus: a port expander | lesson: Pins that are not free: strapping, flash, input-only, ADC2 with Wi-Fi
+88	no more 3.3v pins	wrong	asks back: When the voltage is wrong | 3.3 volts and 5 volts | More pins over the bus: a port expander
+89	how do i connect 3 sensors to 3.3v	wrong	asks back: When the voltage is wrong | Wiring a sensor: read its pins | Two sensors on one bus | lesson: I2C: two wires, many devices
+90	can i use a powerbank for my project	offered	asks back: Where the battery goes
+91	how long will a 9v battery last	right	How long will the battery last?
+92	is a 9v battery ok	right	A 9 volt block for a board
+93	the wires are too short	wrong	asks back: A short circuit | How many parts, and how fast, on I2C | It changes when I touch a wire | lesson: A character LCD through an I2C backpack
+94	do i need to solder the pins	right	Soldering
+95	how do i put my project in a box	wrong	asks back: Packing a sketch into one file | Upload and Verify | lesson: Tools, line by line
+96	how do i draw the block diagram	wrong	asks back: A drawing of the wires | The serial plotter: numbers as lines
+97	what is the algorithm of my program	right	An algorithm
+98	how do i make a flowchart	wrong	The serial plotter: numbers as lines
+99	how do i explain my code in the defense	wrong	asks back: Is my code right?
+100	what is the scope and limitation	wrong	Scope: where a name lives
+101	what questions will the panel ask	wrong	asks back: Who I am | Asking a good question | Is it good enough to show? | lesson: Lia, and asking her
+102	how do i cite this app	wrong	asks back: Telling the maker of Liyab
+103	my groupmate has a different board	offered	asks back: Choosing the board
+104	will it work on arduino uno	right	Arduino Uno in Liyab
+105	can i copy my friends code	offered	asks back: Giving a sketch to somebody | Packing a sketch into one file | Putting my lines into your sketch | lesson: Tools, line by line
+106	the code is too long	right	When the program does not fit
+107	my code worked yesterday	right	It worked before, and now it does not
+108	it works on my laptop but not in school	offered	asks back: Which computer Liyab needs | It works in Debug and not on the board | Tell me what you see
+109	how do i zoom out	right	The size of the text
+110	the screen is too small	offered	asks back: The whole screen, or a window | The size of the text | Light or dark | lesson: Liyab on a second screen, and at other sizes of text
+111	the words are cut off	offered	asks back: The size of the text | A red line under my code | lesson: Edit: working on the text of a sketch
+112	lia is not talking	offered	asks back: Turning my voice off | lesson: The board listens: heard
+113	lia is too slow	wrong	When the loop is too slow
+114	how do i ask you a question	right	Who I am
+115	can you check my wiring from a picture	right	Is my wiring right?
+116	can you see my board	right	Ports
+117	can you upload it for me	right	Upload and Verify
+118	what is the shortcut for upload	right	Keys
+119	how do i stop the upload	wrong	Stopping the program on the board
+120	is it saved already	right	Changes that are not saved
+121	pano mag save	right	Where sketches are kept
+122	paano gumawa ng function	right	Functions
+123	ano ang gamit ng loop	right	loop: again and again for ever
+124	bakit ayaw umilaw ng led	right	An LED that stays dark
+125	paano ikabit ang button	right	Button: wires and code
+126	ilang volts ang kailangan	offered	asks back: 3.3 volts and 5 volts | When the voltage is wrong | How much current does it all draw? | lesson: ADC: measuring a voltage
+127	pwede ba 5v sa sensor	right	3.3 volts and 5 volts
+128	bakit mainit ang board	right	A board that gets warm
+129	paano gawing mas mabilis	offered	asks back: When the loop is too slow | Changing a speed little by little | Making the chip run faster or slower | lesson: Fading an LED
+130	paano magdagdag ng library	right	Adding a library
+131	unsaon pag connect sa wifi	right	Joining Wi-Fi
+132	ngano dili mo siga ang led	right	An LED that stays dark

@@ -737,7 +737,7 @@ loop {
 put = true
 lesson = "the-sensors"
 manner = "wire"
-see = ["temperature", "option", "match"]
+see = ["temperature", "option", "match", "sensor-exact"]
 
 [[note]]
 id = "how-screen"
@@ -907,7 +907,7 @@ loop {
 put = true
 lesson = "pins-by-number"
 manner = "wire"
-see = ["how-own-led", "led", "pins-by-name"]
+see = ["how-crossing", "how-own-led", "led", "pins-by-name"]
 
 [[note]]
 id = "how-button-light"
@@ -1145,3 +1145,64 @@ put = true
 lesson = "displays-sound-and-motion"
 manner = "wire"
 see = ["how-servo-sweep", "how-read-knob", "how-scale", "servo"]
+
+[[note]]
+id = "how-crossing"
+title = "A crossing with a button"
+ask = "traffic light with a button|pedestrian crossing|pedestrian light|crosswalk button|traffic light for people walking|add a button to the traffic light"
+points = [
+    "How do I add a button for pedestrians to a traffic light?",
+    "How do I make a crossing where people press a button?",
+    "How does the traffic light change when somebody presses the button?",
+]
+say = "The cars have green until somebody presses the button. Then it goes to yellow, to red while people walk, and back to green. The last wait gives the cars their turn, or one person could stop them for ever. While the program waits it hears no button. For a crossing that remembers a press, keep the wish in a variable and take an Every in place of the waits."
+more = '''
+let mut red = Light::at(board.pin(PIN_A));
+let mut yellow = Light::at(board.pin(PIN_B));
+let mut green = Light::at(board.pin(PIN_C));
+green.on();
+loop {
+    if board.button.was_pressed() {
+        green.off();
+        yellow.on();
+        wait_ms(2000);
+        yellow.off();
+        red.on();
+        wait_ms(8000);  // people walk
+        red.off();
+        green.on();
+        wait_ms(5000);  // the cars have their turn
+    }
+    wait_ms(10);
+}
+'''
+put = true
+lesson = "every-so-often"
+manner = "wire"
+see = ["how-traffic-light", "state-machine", "how-every"]
+
+[[note]]
+id = "how-probe-lasts"
+title = "A soil probe that rusts"
+ask = "soil sensor rusting|soil sensor corroded|moisture sensor rust|soil probe corrosion|my soil sensor turned brown|soil sensor stops working after a while"
+points = [
+    "Why does my soil moisture sensor rust?",
+    "How do I keep a soil sensor from corroding?",
+    "How long does a soil moisture probe last?",
+]
+say = "A probe with two bare legs of metal sends a current through wet soil, and that eats the metal away within weeks. So give it power from a pin, and only for the moment of a reading, as the lines below do. A capacitive probe has no bare metal and lasts for years, and it is read in the same way. Do not trust the numbers of a probe that has turned brown."
+more = '''
+let mut power = board.output(PIN_A);  // to the VCC of the probe
+let mut soil = board.analog(ANALOG);
+loop {
+    power.high();
+    wait_ms(50);
+    println!("{} of 1000", soil.kilo());
+    power.low();
+    wait_ms(60_000);
+}
+'''
+put = true
+lesson = "soil-moisture"
+manner = "wire"
+see = ["soil-calibrate", "how-water-when-dry", "soil-values"]

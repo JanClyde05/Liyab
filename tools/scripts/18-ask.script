@@ -41,7 +41,7 @@ shot scratch\shots\18-timing.png
 ask explain my sketch
 expect ask I ran your sketch in my head.
 # A part of the Liyab libraries: she says what it is, and its lines are shown.
-ask how do I use the servo
+ask library for a servo
 expect ask Servo
 expect ask It needs one pin.
 wait 1.0

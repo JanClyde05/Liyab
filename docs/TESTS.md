@@ -11,6 +11,53 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## A question goes on from the one before, 28 December 2026
+
+What changed in the program: a second question may leave out the name of the thing (`tutor/conversation.rs`), 27 wishes about the last answer are known by a small judge
+(`answers/goes-on.bin`, 12 KB), and 426 questions that are usually asked next stand under the 100 parts and 31 topics they are about (`answers/next.toml`, `tutor/next.rs`). Twenty notes more, 998 in all. The studies are
+[37. A question goes on](research/37-a-question-goes-on.md) and [38. The first hour, and a class with its parts on the table](research/38-the-first-hour.md).
+
+| Set, read after the program was frozen | | right at once | offered | on the subject | wrong |
+|---|---|---|---|---|---|
+| 80 pairs, the second set | before (`liyab-check` of Round 24) | 20 | 18 | 8 | 34 |
+| | with the judge and two readings | 35 | 15 | 8 | 22 |
+| 120 that name nothing, from OpenAssistant and WildChat | before | 28 | 3 | 15 | 74 |
+| | with them | 73 | 1 | 20 | 26 |
+| 100 titles of Arduino Stack Exchange, "it" for the name | before | 8 | 26 | 7 | 59 |
+| | with the table as well | 27 | 15 | 23 | 35 |
+| 120 in the words of students, "it" for the name | before | 30 | 29 | 25 | 36 |
+| | with the table as well | 74 | 17 | 15 | 14 |
+
+And single questions in the words of somebody who has just begun. Each list was written before it was asked, and read once with the program frozen:
+
+| List | Questions | right at once, of 100 | offered | wrong or nothing |
+|---|---|---|---|---|
+| The first hour, four lists; only the fourth has a grade beside each answer | 651 | 84, 78, 63, 52 | 12, 13, 27, 29 | 4, 9, 10, 19 |
+| 130 titles of Arduino Stack Exchange, counted, grades not kept | 130 | 29 | 42 | 29 |
+| A lab class, three lists, before there were tables for it | 433 | 49, 51, 58 | 24, 20, 21 | 27, 29, 21 |
+| A lab class, a fourth list, with them | 60 | 72 | 18 | 10 |
+| And a fifth, 30 of its 80 in Taglish and Bisaya | 80 | 84 | 11 | 5 |
+
+And 110 questions that name two parts, "rfid and servo code": before `tutor/pairs.rs` 46 got a whole program or the note for both, 3 part of one, and 61 a question back or nothing. With it 63, 18 and 4, and 25 get
+both cards with the words on how two programs become one (`docs/research/round25/two-parts-graded.tsv`).
+
+An AI assistant drew up the rules, wrote the lists and the program, and graded the replies. No person did.
+
+- **Single questions stay as they were, or better.** The 600 common questions: 583 right, 17 offered, none lost. The 300 about Liyab: 256 right, 42 offered, 2 stopped, none lost. The 576 second questions, each behind its first: 567 right,
+  3 offered, 6 stopped, none lost. For seven questions a second answer is accepted now, such as the card of the nRF24L01, which names its crate, for "rust library for nrf24l01". And one more: "my motor not turning" gets
+  "A motor that does not turn" in the place of a note on robots. 420 single questions asked behind another one: 17 came out differently from alone, three of them for the worse.
+- **The contracts of Rounds 2 to 13 pass** with the frozen program. 13 field answers of Rounds 9 to 13 had changed, and were graded again by reading in `evaluation/round*-field-regrades.tsv`: six of them helpful now, seven a stop. A best guess is
+  read there as the question back it stands for. One guard of Round 13 takes the more exact answer to "how do I reverse a dc motor" as well.
+- **Every list of lines builds** for each of the ten boards, with 0 warnings: 2,186 of the notes, the cards, the wishes and the table (`liyab-check recipes`).
+- **"How do I use a servo"** gets its wires on the board that is chosen and a loop that turns it, and no longer the list of the words of its library. That list still answers "servo" and "library for a servo".
+- **Found in the pictures and mended:** "give me the full code" after "line by line" showed the lines explained once more and not the sketch; it shows the whole sketch now, from its first line. And a remark went on at the left edge with
+  its last word, because a letter on the screen is a little wider than the font says of it.
+- **Tests:** 651 of the core, 9 of `liyab-sense`, 153 of the window. All pass.
+- **A slip found by the guards:** "ilang" (how many) was read inside "kailangan" (need), and "kailangan ba ng resistor" lost its note. Phrases are found as whole words now.
+- **Two new scenes,** `42-it-goes-on` for a talk and `43-a-class-asks` for what a class asks. They and the eleven others with Ask in them pass at 1366 by 705, and their pictures were looked at. They found three faults that no test had:
+  a best guess was lost behind an earlier question, "yellow violet red gold resistor" behind a sum about a red LED was read as the same sum for a yellow one, and what each line of a program does stood in one piece, with every line but the
+  first a little to the right. All three are mended, the first two with tests.
+
 ## What looking at the pictures found, 28 December 2026
 
 The app was built with everything of Rounds 22 to 24 in it, all 41 scenes were run at 1366 by 705, and their pictures were looked at, those of the Ask panel in their own size.

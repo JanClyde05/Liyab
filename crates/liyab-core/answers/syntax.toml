@@ -1903,7 +1903,7 @@ see = ["integers", "arrays", "casting"]
 
 [[word]]
 name = "Escape characters"
-also = "escape character|escape sequence|escape sequences|newline|new line|newline character|new line character|backslash n|tab character|quotes inside a string|quote in a string|quotes in a string|string with quotes|raw string|raw strings|multiline string|multi line string|degree symbol|special characters in a string|curly braces in println|print curly braces|print a curly brace|print quotes"
+also = "escape character|escape sequence|escape sequences|newline character|new line character|backslash n|tab character|quotes inside a string|quote in a string|quotes in a string|string with quotes|raw string|raw strings|multiline string|multi line string|degree symbol|special characters in a string|curly braces in println|print curly braces|print a curly brace|print quotes"
 say = "A backslash inside a text gives the letter behind it a meaning: n begins a new line, t is a tab, and a quote stays a quote. A raw text, with an r in front, takes every letter as it is. To print a curly bracket, write it twice."
 lines = '''
 println!("two\nlines, a\ttab and a \"quote\"");

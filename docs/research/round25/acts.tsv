@@ -1,0 +1,1725 @@
+# What a student types after an answer, without naming anything: the act, the words, and where they are from.
+# written: by the AI assistant that develops Liyab, 28 December 2026. oasst2: OpenAssistant Conversations, release 2 (Apache-2.0).
+# wildchat: WildChat-1M of the Allen Institute for AI (ODC-BY 1.0). memory: a question of training/taught.tsv that names nothing.
+# 120 more forms of oasst2 and WildChat were set aside unread: go-on-sealed.tsv.
+more	tell me more	written
+more	more please	written
+more	more details please	written
+more	go on	written
+more	continue	written
+more	keep going	written
+more	and then	written
+more	what else about it	written
+more	elaborate	written
+more	can you elaborate	written
+more	explain it more	written
+more	explain more	written
+more	a bit more detail	written
+more	give me more info	written
+more	more info	written
+more	is there more to it	written
+more	what else should i know	written
+more	what else do i need to know	written
+more	go deeper	written
+more	in more depth	written
+more	expand on that	written
+more	can you go into detail	written
+more	tell me everything about it	written
+more	i want to know more	written
+more	more about this	written
+more	more about that	written
+more	next	written
+more	then what	written
+more	what comes next	written
+more	dagdagan mo pa	written
+more	ano pa	written
+more	ano pa ba	written
+more	sige pa	written
+more	kwento mo pa	written
+more	explain mo pa	written
+more	mas detailed pa	written
+more	pa explain pa ng konti	written
+more	more explanation	written
+more	full explanation please	written
+more	explain in detail	written
+more	explain deeply	written
+more	deeper explanation	written
+more	can you say more	written
+more	go on please	written
+more	please continue	written
+more	more on that	written
+more	unsa pa	written
+more	dugangi pa	written
+simpler	simpler please	written
+simpler	in simple words	written
+simpler	explain it simply	written
+simpler	i dont get it	written
+simpler	i don't get it	written
+simpler	i still dont get it	written
+simpler	i dont understand	written
+simpler	i do not understand	written
+simpler	didnt get that	written
+simpler	im confused	written
+simpler	i am confused	written
+simpler	im lost	written
+simpler	too hard for me	written
+simpler	too difficult	written
+simpler	too complicated	written
+simpler	explain like im five	written
+simpler	eli5	written
+simpler	explain it to a beginner	written
+simpler	explain it like i am new	written
+simpler	im a beginner explain it easier	written
+simpler	easier explanation	written
+simpler	say it easier	written
+simpler	say that again in other words	written
+simpler	in other words	written
+simpler	what do you mean	written
+simpler	huh	written
+simpler	what	written
+simpler	i did not get it	written
+simpler	can you explain it in a simpler way	written
+simpler	dumb it down	written
+simpler	make it easier to understand	written
+simpler	plain english please	written
+simpler	hindi ko gets	written
+simpler	di ko gets	written
+simpler	di ko maintindihan	written
+simpler	hindi ko naintindihan	written
+simpler	ang hirap naman	written
+simpler	mas simple naman	written
+simpler	pasimplehin mo	written
+simpler	pwede mas madali	written
+simpler	paki explain ulit	written
+simpler	ulitin mo nga	written
+simpler	ano daw	written
+simpler	ha	written
+simpler	nalilito ako	written
+simpler	naguguluhan ako	written
+simpler	wala akong naintindihan	written
+simpler	libog kaayo	written
+simpler	wala ko kasabot	written
+simpler	dili ko kasabot	written
+simpler	explain again	written
+simpler	once more please	written
+simpler	repeat that	written
+simpler	say it again	written
+shorter	shorter please	written
+shorter	too long	written
+shorter	make it short	written
+shorter	short answer please	written
+shorter	summarize	written
+shorter	summarize it	written
+shorter	sum it up	written
+shorter	tldr	written
+shorter	tl dr	written
+shorter	in one sentence	written
+shorter	in short	written
+shorter	just the short version	written
+shorter	give me the main point	written
+shorter	main points only	written
+shorter	the gist	written
+shorter	briefly	written
+shorter	be brief	written
+shorter	too much text	written
+shorter	just tell me quickly	written
+shorter	short version	written
+shorter	make it concise	written
+shorter	key points	written
+shorter	paiksiin mo	written
+shorter	maikli lang	written
+shorter	ang haba naman	written
+shorter	buod lang	written
+shorter	in a nutshell	written
+shorter	just the important part	written
+shorter	bullet points please	written
+shorter	quick summary	written
+shorter	what is the bottom line	written
+shorter	yung importante lang	written
+shorter	less words please	written
+example	give me an example	written
+example	example please	written
+example	show me an example	written
+example	for example	written
+example	like what	written
+example	can i see an example	written
+example	another example	written
+example	one more example	written
+example	give me another example	written
+example	more examples	written
+example	any sample	written
+example	sample please	written
+example	example code	written
+example	show example code	written
+example	show me one	written
+example	give me a real example	written
+example	an example with code	written
+example	do you have an example	written
+example	is there an example	written
+example	halimbawa	written
+example	magbigay ka ng halimbawa	written
+example	bigyan mo ako ng example	written
+example	may halimbawa ba	written
+example	pahingi ng example	written
+example	example nga	written
+example	isa pang example	written
+example	isa pa	written
+example	pananglitan	written
+example	hatagi ko og example	written
+example	show me how it looks in code	written
+example	examples	written
+example	other examples	written
+example	simple example please	written
+example	different example	written
+code	give me the code	written
+code	show me the code	written
+code	can you write the code	written
+code	write the code for me	written
+code	write it for me	written
+code	give me the full code	written
+code	full code please	written
+code	complete code	written
+code	whole program	written
+code	give me the whole sketch	written
+code	the complete sketch please	written
+code	write the program	written
+code	can you code it	written
+code	make the code	written
+code	i need the code for that	written
+code	code please	written
+code	what is the code for that	written
+code	what would the code look like	written
+code	how do i write that in code	written
+code	how do i code that	written
+code	show me in code	written
+code	put it all together	written
+code	the final code	written
+code	send me the code	written
+code	can i have the code	written
+code	make a sketch for it	written
+code	write a sketch for that	written
+code	write me the sketch	written
+code	ibigay mo yung code	written
+code	pahingi ng code	written
+code	gawan mo ako ng code	written
+code	buong code	written
+code	yung buong program	written
+code	isulat mo yung code	written
+code	ano code nyan	written
+code	paano sya i code	written
+code	code nga	written
+code	give me code i can copy	written
+code	ready to upload code	written
+code	complete program please	written
+code	do it for me	written
+code	can you do it for me	written
+code	just give me the code	written
+code	code only	written
+explain-code	explain the code	written
+explain-code	explain this code	written
+explain-code	explain the lines	written
+explain-code	what does the code do	written
+explain-code	what does this code do	written
+explain-code	explain it line by line	written
+explain-code	line by line please	written
+explain-code	explain each line	written
+explain-code	what does each line do	written
+explain-code	what is the first line for	written
+explain-code	what does the second line do	written
+explain-code	what does the last line do	written
+explain-code	what does line 2 do	written
+explain-code	what do these lines do	written
+explain-code	how does the code work	written
+explain-code	how does that code work	written
+explain-code	walk me through the code	written
+explain-code	go through the code	written
+explain-code	step by step what does it do	written
+explain-code	can you explain the program	written
+explain-code	explain the program	written
+explain-code	explain your code	written
+explain-code	why is that line there	written
+explain-code	what is that line for	written
+explain-code	ipaliwanag mo yung code	written
+explain-code	ano ginagawa ng code	written
+explain-code	ano ginagawa ng bawat linya	written
+explain-code	explain mo yung code	written
+explain-code	para saan yung line na yan	written
+explain-code	ano yung pangalawang line	written
+explain-code	isa isahin mo yung code	written
+explain-code	unsa gibuhat sa code	written
+explain-code	what happens in the code	written
+explain-code	read the code to me	written
+explain-code	comment the code	written
+explain-code	add comments to the code	written
+why	why	written
+why	but why	written
+why	why is that	written
+why	why so	written
+why	how come	written
+why	why not	written
+why	what is the reason	written
+why	for what reason	written
+why	why would i do that	written
+why	why do i have to	written
+why	why does it do that	written
+why	why is it like that	written
+why	what makes you say that	written
+why	and why is that	written
+why	why should i	written
+why	bakit	written
+why	bakit ganun	written
+why	bakit naman	written
+why	bakit kailangan	written
+why	ngano	written
+why	ngano man	written
+why	what for	written
+why	para saan	written
+why	reason	written
+why	and the reason	written
+why	whats the point	written
+why	what is the point of it	written
+why	why does that work	written
+why	why does it work	written
+why	why does it happen	written
+why	why that way	written
+meaning	what does that mean	written
+meaning	what does it mean	written
+meaning	what does this mean	written
+meaning	meaning	written
+meaning	what is the meaning of that	written
+meaning	ano ibig sabihin nun	written
+meaning	ano ibig sabihin	written
+meaning	anong meaning nyan	written
+meaning	what is meant by that	written
+meaning	define that	written
+meaning	what are you talking about	written
+meaning	what is that	written
+meaning	what is it	written
+meaning	ano yun	written
+meaning	ano yan	written
+meaning	unsa na	written
+meaning	what do those words mean	written
+meaning	translate that	written
+how-to-use	how do i use it	written
+how-to-use	how do i use that	written
+how-to-use	how do i do that	written
+how-to-use	how would i do that	written
+how-to-use	how can i do that	written
+how-to-use	how to do it	written
+how-to-use	how to use it	written
+how-to-use	how do i try it	written
+how-to-use	how can i try this	written
+how-to-use	how do i test it	written
+how-to-use	how can i test this	written
+how-to-use	how do i check if it works	written
+how-to-use	how do i know it works	written
+how-to-use	how do i start	written
+how-to-use	where do i start	written
+how-to-use	what do i do first	written
+how-to-use	how do i begin	written
+how-to-use	what are the steps	written
+how-to-use	give me the steps	written
+how-to-use	step by step please	written
+how-to-use	show me how	written
+how-to-use	show me how to do it	written
+how-to-use	teach me how	written
+how-to-use	how do i apply it	written
+how-to-use	how do i set it up	written
+how-to-use	paano gamitin	written
+how-to-use	paano gawin	written
+how-to-use	paano yun	written
+how-to-use	paano ko gagawin yun	written
+how-to-use	paano ko malalaman kung gumagana	written
+how-to-use	turuan mo ako	written
+how-to-use	unsaon man	written
+how-to-use	unsaon paggamit	written
+how-to-use	where do i put it	written
+how-to-use	where do i put that	written
+how-to-use	where does it go	written
+how-to-use	where should i put the code	written
+how-to-use	saan ko ilalagay	written
+how-to-use	can i use it now	written
+how-to-use	when do i use it	written
+how-to-use	when should i use it	written
+how-to-use	when would i use that	written
+how-to-use	kelan ko gagamitin yan	written
+another-way	is there another way	written
+another-way	any other way	written
+another-way	another way	written
+another-way	is there a different way	written
+another-way	other options	written
+another-way	any alternatives	written
+another-way	alternative	written
+another-way	what else can i use	written
+another-way	what else can i do	written
+another-way	what else could i try	written
+another-way	anything else i can try	written
+another-way	other solutions	written
+another-way	is there a better way	written
+another-way	a better way	written
+another-way	can it be done differently	written
+another-way	what are my options	written
+another-way	may iba pa bang paraan	written
+another-way	iba naman	written
+another-way	ibang paraan	written
+another-way	may alternative ba	written
+another-way	other suggestions	written
+another-way	give me other ideas	written
+another-way	something different	written
+another-way	instead of that	written
+another-way	can i do it another way	written
+another-way	is that the only way	written
+another-way	is that the best way	written
+another-way	naa bay laing paagi	written
+wrong	that is wrong	written
+wrong	wrong	written
+wrong	you are wrong	written
+wrong	thats not right	written
+wrong	that is not correct	written
+wrong	that is not what i asked	written
+wrong	thats not what i meant	written
+wrong	not what i need	written
+wrong	that did not answer my question	written
+wrong	you didnt answer my question	written
+wrong	that does not help	written
+wrong	not helpful	written
+wrong	no that is not it	written
+wrong	no i mean something else	written
+wrong	that has nothing to do with it	written
+wrong	this is not about my question	written
+wrong	off topic	written
+wrong	try again	written
+wrong	mali	written
+wrong	mali yan	written
+wrong	hindi yan	written
+wrong	hindi yan tinatanong ko	written
+wrong	di yan yung tanong ko	written
+wrong	hindi yan ang ibig kong sabihin	written
+wrong	dili mao	written
+wrong	that makes no sense	written
+wrong	you misunderstood	written
+wrong	you misunderstood me	written
+wrong	you got it wrong	written
+wrong	bad answer	written
+wrong	are you sure	written
+wrong	is that right	written
+wrong	is that correct	written
+wrong	sure ka ba	written
+wrong	sigurado ka	written
+wrong	i dont think so	written
+wrong	that cant be right	written
+wrong	i dont think that is right	written
+not-working	it does not work	written
+not-working	it doesnt work	written
+not-working	it still does not work	written
+not-working	still not working	written
+not-working	its not working	written
+not-working	not working	written
+not-working	it is not working for me	written
+not-working	didnt work	written
+not-working	i tried it and it does not work	written
+not-working	nothing happens	written
+not-working	nothing happened	written
+not-working	still nothing	written
+not-working	same problem	written
+not-working	same error	written
+not-working	i still get the error	written
+not-working	it gives an error	written
+not-working	i get an error	written
+not-working	it has an error	written
+not-working	there is an error	written
+not-working	now it has an error	written
+not-working	now i get another error	written
+not-working	still the same	written
+not-working	ayaw gumana	written
+not-working	ayaw pa rin	written
+not-working	di gumagana	written
+not-working	hindi gumagana	written
+not-working	hindi pa rin gumagana	written
+not-working	may error	written
+not-working	nag error	written
+not-working	walang nangyayari	written
+not-working	wala pa rin	written
+not-working	dili mugana	written
+not-working	it stopped working	written
+not-working	it worked before but not now	written
+not-working	it only works sometimes	written
+not-working	it does not do anything	written
+not-working	i did that and nothing changed	written
+not-working	i already did that	written
+not-working	i tried that already	written
+not-working	that did not fix it	written
+not-working	how do i fix it	written
+not-working	fix it	written
+not-working	how to fix	written
+wires	how do i wire it	written
+wires	how do i connect it	written
+wires	where do the wires go	written
+wires	show me the wiring	written
+wires	wiring please	written
+wires	wiring diagram	written
+wires	circuit diagram	written
+wires	can you draw the circuit	written
+wires	draw the circuit	written
+wires	show the circuit	written
+wires	schematic	written
+wires	schematic please	written
+wires	show me the schematic	written
+wires	the connections	written
+wires	what are the connections	written
+wires	pin connections	written
+wires	which wire goes where	written
+wires	how to connect the wires	written
+wires	which pins do i connect	written
+wires	draw it	written
+wires	can you draw it	written
+wires	picture of the wiring	written
+wires	breadboard view	written
+wires	paano i wire	written
+wires	paano ikabit	written
+wires	paano ang connection	written
+wires	saan ikokonekta	written
+wires	saan nakakabit ang wires	written
+wires	yung wiring	written
+wires	unsaon pag connect	written
+wires	how is it connected	written
+wires	where do i plug it in	written
+wires	what goes to what	written
+wires	what do i connect to what	written
+parts	what parts do i need	written
+parts	what do i need	written
+parts	what do i need for that	written
+parts	parts list	written
+parts	list of parts	written
+parts	what components do i need	written
+parts	components needed	written
+parts	what materials do i need	written
+parts	what should i buy	written
+parts	what do i have to buy	written
+parts	which parts	written
+parts	what hardware do i need	written
+parts	do i need anything else	written
+parts	anything else i need	written
+parts	ano kailangan	written
+parts	ano mga kailangan ko	written
+parts	anong parts kailangan	written
+parts	anong bibilhin ko	written
+parts	ano ano ang components	written
+parts	materials needed	written
+parts	bill of materials	written
+parts	unsay kinahanglan	written
+parts	what do i need to make it	written
+parts	do i need extra parts	written
+lesson	is there a lesson about it	written
+lesson	is there a lesson on that	written
+lesson	do you have a lesson for this	written
+lesson	which lesson is that	written
+lesson	what lesson covers this	written
+lesson	take me to the lesson	written
+lesson	open the lesson	written
+lesson	show me the lesson	written
+lesson	teach me that	written
+lesson	teach me this step by step	written
+lesson	can you teach me	written
+lesson	where can i learn this	written
+lesson	where can i learn more	written
+lesson	tutorial please	written
+lesson	is there a tutorial	written
+lesson	a tutorial for that	written
+lesson	may lesson ba nyan	written
+lesson	may tutorial ba	written
+lesson	anong lesson yan	written
+lesson	dalhin mo ako sa lesson	written
+lesson	turuan mo ako nyan	written
+lesson	naa bay lesson ana	written
+lesson	a course on that	written
+lesson	where do i learn that	written
+other-pin	can i use another pin	written
+other-pin	can i use a different pin	written
+other-pin	use another pin	written
+other-pin	change the pin	written
+other-pin	which pin is that	written
+other-pin	what pin	written
+other-pin	which pin	written
+other-pin	on another pin	written
+other-pin	can i change the pin	written
+other-pin	does it have to be that pin	written
+other-pin	any pin	written
+other-pin	will any pin do	written
+other-pin	pwede ba ibang pin	written
+other-pin	ibang pin	written
+other-pin	anong pin	written
+other-pin	sa anong pin	written
+other-pin	palitan ang pin	written
+other-pin	which pins can i use for it	written
+other-pin	what if that pin is taken	written
+other-pin	that pin is already used	written
+other-pin	how do i change the pin	written
+faster	make it faster	written
+faster	faster	written
+faster	faster please	written
+faster	speed it up	written
+faster	too slow	written
+faster	it is too slow	written
+faster	can it go faster	written
+faster	how do i make it faster	written
+faster	twice as fast	written
+faster	double the speed	written
+faster	a bit faster	written
+faster	much faster	written
+faster	shorter wait	written
+faster	less delay	written
+faster	quicker	written
+faster	bilisan mo	written
+faster	mas mabilis	written
+faster	pabilisin mo	written
+faster	bilisan	written
+faster	ang bagal	written
+faster	paspasi	written
+faster	it should be faster	written
+faster	i want it faster	written
+slower	make it slower	written
+slower	slower	written
+slower	slower please	written
+slower	slow it down	written
+slower	too fast	written
+slower	it is too fast	written
+slower	can it go slower	written
+slower	how do i make it slower	written
+slower	twice as slow	written
+slower	half the speed	written
+slower	a bit slower	written
+slower	much slower	written
+slower	longer wait	written
+slower	more delay	written
+slower	bagalan mo	written
+slower	mas mabagal	written
+slower	pabagalin mo	written
+slower	bagalan	written
+slower	ang bilis naman	written
+slower	hinayi	written
+slower	it should be slower	written
+slower	i want it slower	written
+which-better	which is better	written
+which-better	which one is better	written
+which-better	which one should i use	written
+which-better	which one do you recommend	written
+which-better	what do you recommend	written
+which-better	which one is best	written
+which-better	what would you choose	written
+which-better	which one is easier	written
+which-better	which should i pick	written
+which-better	alin ang mas maganda	written
+which-better	alin mas okay	written
+which-better	ano mas maganda	written
+which-better	which is faster	written
+which-better	which is cheaper	written
+which-better	whats the difference	written
+which-better	what is the difference	written
+which-better	what is the difference between them	written
+which-better	how are they different	written
+which-better	ano pinagkaiba	written
+which-better	ano ang pagkakaiba nila	written
+which-better	compare them	written
+which-better	pros and cons	written
+which-better	advantages and disadvantages	written
+which-better	what are the pros and cons	written
+cost	how much does it cost	written
+cost	how much is it	written
+cost	is it expensive	written
+cost	price	written
+cost	what is the price	written
+cost	how much	written
+cost	magkano	written
+cost	magkano yan	written
+cost	mahal ba yan	written
+cost	is it cheap	written
+cost	tagpila	written
+cost	cheap one	written
+cost	where can i buy it	written
+cost	where do i buy that	written
+cost	saan makakabili	written
+cost	saan nabibili yan	written
+necessary	is it necessary	written
+necessary	do i need it	written
+necessary	do i really need it	written
+necessary	do i have to	written
+necessary	is that needed	written
+necessary	can i skip it	written
+necessary	can i leave it out	written
+necessary	what if i leave it out	written
+necessary	what happens without it	written
+necessary	what if i dont	written
+necessary	is it required	written
+necessary	is it important	written
+necessary	kailangan ba yan	written
+necessary	kailangan ba talaga	written
+necessary	pwede ba wala nyan	written
+necessary	pwede bang wala	written
+necessary	what happens if i remove it	written
+necessary	can it work without it	written
+necessary	is it optional	written
+will-it-work	will it work	written
+will-it-work	would it work	written
+will-it-work	will that work	written
+will-it-work	does it work on my board	written
+will-it-work	will it work on mine	written
+will-it-work	does this work on every board	written
+will-it-work	can i use it on another board	written
+will-it-work	will it work with my board	written
+will-it-work	gagana ba yan	written
+will-it-work	gagana ba sa board ko	written
+will-it-work	is it safe	written
+will-it-work	is that safe	written
+will-it-work	can it break something	written
+will-it-work	will it burn	written
+will-it-work	can i break it	written
+will-it-work	safe ba yan	written
+will-it-work	delikado ba	written
+new-topic	i have another question	written
+new-topic	another question	written
+new-topic	new question	written
+new-topic	different question	written
+new-topic	something else	written
+new-topic	i want to ask something else	written
+new-topic	can you help me with something else	written
+new-topic	lets talk about something else	written
+new-topic	next question	written
+new-topic	change topic	written
+new-topic	may tanong ako	written
+new-topic	may iba akong tanong	written
+new-topic	ibang tanong naman	written
+new-topic	i have a question	written
+new-topic	can i ask something	written
+new-topic	can i ask you something	written
+new-topic	question	written
+new-topic	help me with another thing	written
+new-topic	naa koy lain nga pangutana	written
+first	the first one	written
+first	the first	written
+first	first	written
+first	number one	written
+first	1	written
+first	the first one please	written
+first	yung una	written
+first	una	written
+first	option 1	written
+first	the one on top	written
+first	the top one	written
+second	the second one	written
+second	the second	written
+second	second	written
+second	number two	written
+second	2	written
+second	yung pangalawa	written
+second	pangalawa	written
+second	option 2	written
+second	the middle one	written
+second	the other one	written
+third	the third one	written
+third	the third	written
+third	third	written
+third	number three	written
+third	3	written
+third	yung pangatlo	written
+third	pangatlo	written
+third	option 3	written
+third	the last one	written
+third	the last	written
+third	the bottom one	written
+how-to-use	How can I check if this works?	oasst2
+how-to-use	How do I change that?	oasst2
+how-to-use	and how would I do that?	oasst2
+none	how to use you	oasst2
+how-to-use	can you explain how to run this code?	oasst2
+how-to-use	Can you please explain how to use it	oasst2
+how-to-use	and how do I use it?	oasst2
+simpler	Can you make it simpler?	oasst2
+simpler	I'm five. I don't understand all the words you used.	oasst2
+simpler	Explain it in simple words	wildchat
+simpler	Can you explain to me in simple terms how this works?	oasst2
+simpler	Explain with simple terms	oasst2
+simpler	Can you explain this for a 5 year old	oasst2
+simpler	Too hard	oasst2
+simpler	I don't understand, sorry?	oasst2
+simpler	Can you explain it in simpler terms?	oasst2
+simpler	What does this mean? I don't understand.	oasst2
+simpler	I don't understand please help	oasst2
+simpler	I don't understand it, simplify.	oasst2
+simpler	Could you explain that in a way that a 5-year-old would understand?	oasst2
+simpler	Can you explain it to me like im 5?	oasst2
+simpler	I don't understand	oasst2
+simpler	Can you simplify your answer?	oasst2
+simpler	Can you simplify the answer?	oasst2
+simpler	Can you explain it in a simpler way?	oasst2
+simpler	Can you simplify your explanation?	oasst2
+simpler	Please explain it like I'm 5.	oasst2
+simpler	Can you please make it easier to understand?	oasst2
+simpler	I am now confused on what to do.	oasst2
+simpler	Can you explain this in simple terms?	oasst2
+simpler	i see , simplify it more please	oasst2
+simpler	Could you explain it to me like I'm 5.	oasst2
+simpler	Well done. Can you give a complete beginner script for me?	oasst2
+simpler	can you simplify that a bit? I'm only five.	oasst2
+simpler	I don't understand what that means	oasst2
+simpler	Can you simplify your answer a bit?	oasst2
+simpler	Can you make it more simple to understand?	oasst2
+simpler	Can you simplify it a little bit?	oasst2
+wrong	I think you're wrong	oasst2
+wrong	That is not helpful.	oasst2
+wrong	I meant the question, please.	oasst2
+wrong	Sorry your answer makes no sense to me	oasst2
+wrong	No, you're wrong	oasst2
+wrong	This is wrong	oasst2
+wrong	That doesn't answer my question. Please try again	oasst2
+wrong	That doesn't answer my question. Can you answer it please?	oasst2
+wrong	That is not true!	oasst2
+wrong	I meant the question, please. Full explained.	oasst2
+wrong	That is not very helpful, please try again.	oasst2
+wrong	That doesn't make any sense. Try again.	oasst2
+wrong	That doesn't make sense.	oasst2
+wrong	This did not answer the question at all.	oasst2
+wrong	You didn't answer my question.	oasst2
+wrong	This does not answer my question.	oasst2
+wrong	now explain why you are wrong	oasst2
+wrong	So your previous answer was wrong, right?	oasst2
+example	Can you give me a code example for each?	oasst2
+example	Could you provide me with some examples?	oasst2
+example	Can you please provide more examples?	oasst2
+example	could you show an example using go	oasst2
+example	Can you give me a simple example for both?	oasst2
+example	Can you please help me understand using an example?	oasst2
+example	please give me an example	oasst2
+example	Could you give me some other example?	oasst2
+example	so give me an example	oasst2
+example	Give me another.	oasst2
+example	Can you provide a sample code?	oasst2
+example	Can you give me a specific example?	oasst2
+example	can you explain with more specific examples ?	oasst2
+example	Could you give me some examples of both words being used?	oasst2
+example	Can you give me an example?	oasst2
+example	Could you give me a specific example?	oasst2
+example	give me more examples	oasst2
+example	Can you give me examples?	oasst2
+example	Provide more specific examples	oasst2
+example	give me example to check it	wildchat
+example	This is great but can you provide more examples please.	oasst2
+example	Give me some examples where each is used.	oasst2
+example	Can you give me some examples to show me how it works?	oasst2
+example	Can you give me a few simple, yet real life, examples?	oasst2
+example	Tell me another one.	oasst2
+example	Can you give me more detailed example?	oasst2
+example	Another please?	wildchat
+example	Thanks. Can you please give me an example?	oasst2
+example	What are some examples?	oasst2
+example	could you show me an example of this ?	oasst2
+example	Do you have other examples?	oasst2
+example	Could you provide me with examples?	oasst2
+example	Give me an example.	oasst2
+example	Can you give me a short example?	oasst2
+example	Can you provide a few examples of each?	oasst2
+example	i dont like this one, can you do another one?	wildchat
+example	How exactly does it work? Give me an example	oasst2
+example	Please write an example.	oasst2
+example	Any other examples?	oasst2
+example	Could you give me another example please?	oasst2
+example	Great thanks! Please write another one.	oasst2
+example	Can you explain it with a practical example?	oasst2
+example	make another one	oasst2
+example	Could you give an example?	oasst2
+example	Can you make another one?	oasst2
+example	thanks but get me another one	oasst2
+example	That was a good one, do you have another one?	oasst2
+example	another one	wildchat
+good	Thanks! You help me very much!	oasst2
+none	now tell what is 2-1	oasst2
+good	It works, thank you!	oasst2
+none	Is there anything else you need help with?	oasst2
+good	This is much better, thank you.	oasst2
+good	You have been of great help.	oasst2
+none	nothing	oasst2
+faster	it's to slow	wildchat
+none	how are you doing?	oasst2
+good	ah thank you	oasst2
+good	Thank you for explaining this	oasst2
+good	Thanks for the code! That looks perfect.	oasst2
+simpler	Right, but can you explain about it? Please?	oasst2
+good	I think you're correct.	oasst2
+none	Well, are there any way?	oasst2
+good	Thank you! The script works great!	oasst2
+simpler	But can you explain it to me then?	oasst2
+which-better	What are some of the advantages and disadvantages of each of these?	oasst2
+good	I'm good with that, thanks.	oasst2
+why	...Why?	oasst2
+good	Ok.Good answer.Will try.	oasst2
+good	Thank you this helps.	oasst2
+none	How could I know if she is too?	oasst2
+none	what would be the second sentence?	oasst2
+none	No, I don't think so. Do you have any questions for me?	oasst2
+none	Do we know at least how old is she?	oasst2
+will-it-work	So would it work?	wildchat
+good	Hm, well explained. Thank you!	oasst2
+none	can you help me or not	wildchat
+none	Thanks! Also tell me who are you?	oasst2
+none	was an answer this long really necessary	oasst2
+good	thanks for your answer i will think about that	oasst2
+good	Thanks! That helps	oasst2
+good	Oh, I'm sorry. :(	oasst2
+good	Thanks a lot, it makes me a lot of help	oasst2
+none	Do both, please!	oasst2
+example	Please just suggest some?	oasst2
+good	yes it correct answers .	oasst2
+none	Could you tell me what you can do?	oasst2
+how-to-use	what should i do then?	oasst2
+good	Thanks you, I will try it out	oasst2
+none	How old was she when I was 2?	oasst2
+none	I am. You got a problem with that?	oasst2
+good	Understood, thanks!	oasst2
+simpler	Do it again	oasst2
+good	Thank you, much better.	oasst2
+none	This is a good start. Can you make it even more confusing?	oasst2
+none	How are you made?	oasst2
+good	Okay, I see. Thanks.	oasst2
+good	Thanks for your suggestions.	oasst2
+none	ok but in real life?	oasst2
+none	No. I need your help.	oasst2
+good	I'm good for now thank you.	oasst2
+good	Much better, thank you!	oasst2
+good	Thanks, those are some great ideas!	oasst2
+good	Nice try, thanks.	oasst2
+none	This sentence is false.	oasst2
+good	Looks good! Well Done!	oasst2
+none	Can you do it better?	oasst2
+good	Thank you so much! This might be useful.	oasst2
+none	is it something I can do now ?	oasst2
+simpler	Can you rewrite this to make more sense?	oasst2
+good	looks good	oasst2
+none	How can we get you out of there?	oasst2
+none	How can I make a difference?	oasst2
+good	it did help. thanks	oasst2
+none	Yes I should. You know nothing about it.	oasst2
+good	Oh thank you very much!	oasst2
+none	I don't know. You tell me!	oasst2
+good	thank you that makes sense	oasst2
+good	Thank you! This worked well!	oasst2
+another-way	is this the only use for it ?	oasst2
+none	I will go a1.	oasst2
+good	looks right	oasst2
+none	whats up	oasst2
+good	The answers are correct 💯 way to go.	oasst2
+good	ah thanks its better now	oasst2
+good	I see, thanks	oasst2
+none	What if I don't want to get down to it?	oasst2
+good	Thank you! I really don't have any more questions.	oasst2
+good	Thanks again, but that should be "You're" or "You are".	oasst2
+good	Ah, much better. Thank you.	oasst2
+none	Okay... then answer my question now. What can you do?	oasst2
+none	Please explain to me what you can do.	oasst2
+none	how long will that take?	oasst2
+good	OK, I got it.	oasst2
+none	Wow, how do you know so much?	oasst2
+good	This is much better, thank you very much.	oasst2
+wrong	okay please answer the question	oasst2
+good	okay, thank you. it helps me a lot	oasst2
+good	Ok, I will try that.	oasst2
+good	Ah, I get it now.	oasst2
+good	No more questions. Thank you!	oasst2
+good	Yes would be great	oasst2
+good	Thank you for the code, you have done well	oasst2
+good	i see, thank you.	oasst2
+good	Ok, no problem	oasst2
+good	Oh okay, tell me when you are	oasst2
+good	Ah, thanks a lot!	oasst2
+good	A lot better, thanks.	oasst2
+good	That helps, thanks!	oasst2
+none	Like what exactly	oasst2
+good	Thanks for your explanation, it will help me a lot.	oasst2
+none	No i don't have any idea's, can you give me some?	oasst2
+none	Is it any good?	oasst2
+none	How do you work?	oasst2
+simpler	Can you explain your answer?	oasst2
+none	Are you real	oasst2
+good	Thanks that worked!	oasst2
+good	This is better, thank you.	oasst2
+none	How can I be more specific?	oasst2
+good	I will! Thanks for the amazing explanation.	oasst2
+good	Good one, thanks!	oasst2
+good	Oh.	oasst2
+good	Right, that makes sense. Thanks.	oasst2
+none	I think those would do the same thing.	oasst2
+example	Give me three more	oasst2
+none	Is he any good?	oasst2
+good	The code looks good. Thanks.	oasst2
+good	Oh, okay. I see now, thanks.	oasst2
+good	i see	oasst2
+none	Ok but can you try?	oasst2
+none	What did they say?	oasst2
+good	Thank you. That is nice to know.	oasst2
+good	I will, thanks again!	oasst2
+none	No, I do not have any other questions.	oasst2
+good	Oh right, I see..	oasst2
+good	ah ok thank you I get it now	oasst2
+good	Thank you for the suggestions.	oasst2
+none	what are they doing now?	oasst2
+none	what's 3 + 3 ?	oasst2
+none	How are things with you?	oasst2
+good	Ok, go for it.	oasst2
+none	How would you answer that?	oasst2
+good	Thanks very much, this is better!..	oasst2
+none	Could you finish your last sentence?	oasst2
+none	Sometimes maybe yes, sometimes maybe no.	oasst2
+good	i see.. ok. thank you!	oasst2
+good	That did it, thanks!	oasst2
+none	You don't have to be so mean...	oasst2
+good	Oh, okay! I now understand it more than i did! Thanks!	oasst2
+none	replace “ and ” with "	wildchat
+good	Hm, well explained. Thanks.	oasst2
+good	cool, i got it!	oasst2
+good	That is awesome. Many thanks!	oasst2
+good	Thank you for your clear answer.	oasst2
+good	Thanks, it helps	oasst2
+none	Is there anything else I can help you with?	oasst2
+none	What are they made of?	oasst2
+none	Is it possible for me to help in any way?	oasst2
+simpler	PLEASE EXPLAIN IT :(	oasst2
+none	I don't know at all.	oasst2
+none	What do you think is the most important one?	oasst2
+none	This looks much better.	oasst2
+good	You’re right!	oasst2
+none	Please provide the question.	oasst2
+good	Thank you very much for the explanation!	oasst2
+none	Thanks. Can you help me with step 7	oasst2
+good	Okay, I see now. Thanks!	oasst2
+good	Oh, I see! That makes sense.	oasst2
+how-to-use	yes but how	wildchat
+good	Thank you for the method.	oasst2
+will-it-work	Will this work?	oasst2
+good	okay, i get it now	oasst2
+good	great, thank you for the explanation.	oasst2
+none	Tell me what you are good at?	oasst2
+good	oh, ok thanks	oasst2
+none	What am I doing here?	oasst2
+good	Good, this is better.	oasst2
+none	Who is there?	oasst2
+none	Me?	oasst2
+good	Thanks. That worked great!	oasst2
+more	Be more specific	oasst2
+good	thank you again	oasst2
+good	Oh I see.	oasst2
+shorter	Please less!	oasst2
+none	Run	oasst2
+none	What do you want?	oasst2
+good	Thank, you. I understand now.	oasst2
+none	try at least..	oasst2
+explain-code	What does the code do and how does it work?	oasst2
+good	I think you are right	oasst2
+good	Yes, you did! Thanks!	oasst2
+good	Thank you. I will try that out.	oasst2
+none	where is the "how to"?	oasst2
+none	or maybe its none of that	oasst2
+another-way	is that the best way ?	oasst2
+none	What could you help me with than?	oasst2
+none	I don't know. What?	oasst2
+another-way	What can you do instead?	oasst2
+good	okay, thanks for explaining me	oasst2
+none	What CAN'T you do?	oasst2
+none	Oh no! What can I do now?	oasst2
+wrong	Could you just answer the question please?	oasst2
+good	No, but thanks	oasst2
+wrong	you sure about that?	oasst2
+none	Is there something you don't know a lot about?	oasst2
+good	Ah, right. I see now!	oasst2
+none	how do you say each of these words?	oasst2
+good	Thanks! You help me a lot!	oasst2
+none	i see, is that the only use ?	oasst2
+none	Will it run faster too?	oasst2
+wrong	How do you know?	oasst2
+none	Can you still go there and see it?	oasst2
+none	What are some things you can’t help me with?	oasst2
+good	thanks! it works now	oasst2
+none	Who are they?	oasst2
+code	Please provide me code.	oasst2
+good	Ok, i am sorry.	oasst2
+none	What was she known for?	oasst2
+shorter	What are the most important ones?	oasst2
+why	Reasons ?	oasst2
+which-better	What are the pros and cons of each?	oasst2
+good	works great, Thanks!	wildchat
+example	Can you give me a few more?	oasst2
+none	Don't tell me what to do.	oasst2
+none	what about now?	oasst2
+how-to-use	And, what are the steps?	oasst2
+good	Thank you. It was exactly what I wanted.	oasst2
+good	Oh, I see. Thank you!	oasst2
+none	Answer all of the questions you have given.	oasst2
+none	What would be a good reason?	oasst2
+simpler	Write it clearer, I have no idea what any of that means	oasst2
+none	Yes I do. What is your problem?	oasst2
+good	That makes sense. Thanks for the answer.	oasst2
+more	more	wildchat
+how-to-use	I don't know where to start! What should I do first?	oasst2
+explain-code	Can you please explain to me how this code is working?	oasst2
+good	You did it. Thank you.	oasst2
+simpler	Yes. Sorry can you explain it to me?	oasst2
+none	How do I see better?	oasst2
+good	Very well explained, thank you.	oasst2
+wrong	Please answer my question.	oasst2
+none	How old is he?	oasst2
+how-to-use	OK, how do I begin?	oasst2
+more	Please give more details.	oasst2
+more	Hmm that is very short. Can you give me more details?	oasst2
+more	Can you expand it even more?	oasst2
+more	Tell me more about that	oasst2
+more	Elaborate?	oasst2
+more	Can you be more in depth	oasst2
+good	Very detailed and explained there. Thank you!	oasst2
+more	Make it long please.	oasst2
+more	Please make it longer	oasst2
+more	Go on?	oasst2
+more	Can you go more in-depth on step #7?	oasst2
+more	Could you elaborate on that?	oasst2
+good	Short and detailed.. Thanks!	oasst2
+more	Could you please continue.	oasst2
+more	Tell me more please, give me details	oasst2
+more	Please continue.	oasst2
+more	Expand more	oasst2
+more	Can you give more details?	oasst2
+more	Could you elaborate on the first point ?	oasst2
+more	I'd like some more please.	oasst2
+more	Yes, can you explain this better with detailed steps?	oasst2
+good	Thanks for your detailed answer!	oasst2
+more	Could you elaborate?	oasst2
+more	Sure, I need some more details on it.	oasst2
+more	Please go into more detail.	oasst2
+more	explain in more detail	oasst2
+more	Elaborate pls	oasst2
+more	Can you elaborate on that?	oasst2
+more	Thank You, Please continue	oasst2
+more	May you explain in more details.	oasst2
+more	Can you explain in detail how this works?	oasst2
+more	Can you give me the details on that method?	oasst2
+more	Can you expand on point 4?	oasst2
+more	Tell me more about them	oasst2
+more	Thank you! Can you please expand on the first idea?	oasst2
+more	Can you expand on them please?	oasst2
+more	can you explain that in more detail?	oasst2
+more	Can you elaborate?	oasst2
+more	Can you give me some details as well?	oasst2
+more	That was awesome! Can you make it longer?	oasst2
+more	Add some more details	oasst2
+more	Please elaborate.	oasst2
+more	A bit longer than that, please.	oasst2
+good	Thank you for the detailed explanation.	oasst2
+good	thanks, the answer were in details which helps me a lot!	oasst2
+good	Thank you very much for the detailed explanation!	oasst2
+more	Could you please go into more detail.	oasst2
+more	Can you elaborate your answer?	oasst2
+new-topic	I want to talk about something else	oasst2
+good	I don't have a question yet, but thanks!	oasst2
+new-topic	Ok great can you help me with something else?	oasst2
+shorter	Can you make some shorter ones?	oasst2
+shorter	Thanks but can you make explain it more briefly and simply please?	oasst2
+shorter	Too long. Give me a 5 sentence summary	oasst2
+shorter	Can you give me a more concise answer?	oasst2
+shorter	Give me a short run down of your answer...	oasst2
+shorter	is there are more concise way?	oasst2
+shorter	Yes please. Can you summarize it for me?	oasst2
+shorter	Summarize what you just said into 3 points	oasst2
+shorter	Can you summarize this in a few sentences?	oasst2
+shorter	Could you please summarize this and explain it in simpler terms?	oasst2
+shorter	Could you summarize that in a way that a 5-year-old could understand?	oasst2
+shorter	Please provide a more detailed summary using two or three sentences.	oasst2
+shorter	Can you try to summarize it in only one sentence?	oasst2
+shorter	Could you make it shorter?	oasst2
+shorter	Sure I'd like for a more detailed summary	oasst2
+shorter	Thanks. Can you please explain it again, but shorter?	oasst2
+shorter	Please answer again in a shorter sentence	oasst2
+shorter	Can you rewrite this to be more concise?	oasst2
+shorter	Can you explain it shorter and simpler?	oasst2
+none	Very good. Now please a not more concise.	oasst2
+shorter	Can you summarize that?	oasst2
+shorter	but how to do it for 3 points?	oasst2
+shorter	Try to explain it in one sentence.	oasst2
+shorter	Could you explain it in simple terms and shorter?	oasst2
+meaning	What does that mean?	oasst2
+meaning	What do you mean by your suggestion?	oasst2
+meaning	What do you mean no?	oasst2
+none	Very good. Now tell me, what is the meaning of life?	oasst2
+none	Tell me what is the meaning of life?	oasst2
+meaning	What do you mean by we?	oasst2
+meaning	What does it mean?	oasst2
+none	What is the meaning of life?	oasst2
+meaning	What do you mean by "no."?	oasst2
+why	But why?	oasst2
+why	Why so?	oasst2
+none	Why do you want to help?	oasst2
+why	why do you think so?	oasst2
+why	Why not? I mean you know right?	oasst2
+why	Yes, but why?	oasst2
+why	what makes you say so?	oasst2
+why	is there any other reason ??	oasst2
+why	Why not?	oasst2
+why	Why is that not a thing you can help me with?	oasst2
+why	why is it not a good idea?	oasst2
+cost	How much does it cost?	oasst2
+cost	How expensive would it be?	oasst2
+cost	What about its cost	wildchat
+none	What does that mean how much does it cost to run you?	oasst2
+which-better	How would I want to use them? Which is better?	oasst2
+which-better	Which one do you think would be best?	oasst2
+which-better	Which one is faster?	oasst2
+which-better	but which one is more true?	oasst2
+which-better	Which one do you like best?	oasst2
+code	Can you write me an correct piece of code?	oasst2
+code	what code would I write to do that?	oasst2
+code	do the complete code with the added fix	wildchat
+none	Do you write code?	oasst2
+code	can you also write the code for this?	wildchat
+another-way	Do you have any other suggestions?	oasst2
+another-way	anything else I could try?	oasst2
+another-way	Ok, what else can help?	oasst2
+another-way	Great! Can you give me some more ideas?	oasst2
+another-way	Is there any other way to do it?	oasst2
+another-way	What else could I try. Thanks for the help by the way	oasst2
+another-way	Do you have more suggestions?	oasst2
+another-way	It still wont work what else should I do?	oasst2
+another-way	What else would you recommend, then?	oasst2
+another-way	If these steps don't work what else could I do?	oasst2
+explain-code	Please describe each step you made.	oasst2
+explain-code	Can you explain how the first one works line-by-line.	oasst2
+explain-code	Could you please explain to me how that code works.	oasst2
+explain-code	Could you describe how this code works?	oasst2
+explain-code	Explain step 2 and 3 in detail	wildchat
+explain-code	Please explain that to me line by line.	oasst2
+explain-code	Explain to me how the code works	oasst2
+not-working	Doesn't worked.	oasst2
+not-working	How do I fix this?	oasst2
+good	that is correct	oasst2
+good	awesome thank you	oasst2
+good	great answer thanks a lot	oasst2
+good	yes thank you very much	oasst2
+good	thank you	oasst2
+good	cool	oasst2
+good	great thanks	oasst2
+good	yes please	oasst2
+good	thank you that was a very helpful answer	oasst2
+good	yes this right answer	oasst2
+good	ok	oasst2
+good	you are correct thanks	oasst2
+good	correct	oasst2
+good	thanks that was very helpful	oasst2
+good	that was very good	oasst2
+good	okay good thanks	oasst2
+good	it is ok	oasst2
+good	okay thank you	oasst2
+good	good	oasst2
+good	okay	oasst2
+good	thanks you this is very helpful	oasst2
+good	nice answer thanks	oasst2
+good	thank you for this	oasst2
+good	ok thanks	oasst2
+good	perfect thank you	oasst2
+good	thank you for your help	oasst2
+good	thanks	oasst2
+good	thank you so much	oasst2
+good	thx great answer	oasst2
+good	no thank you for the answer	oasst2
+good	no thank you	oasst2
+good	wow that is awesome	oasst2
+good	thanks for your help	oasst2
+good	thanks for the great answer	oasst2
+good	very cool thank you very much	oasst2
+good	that is correct thank you	oasst2
+good	yes that was great thank you	oasst2
+good	awesome thx	oasst2
+good	perfect answer	oasst2
+good	great thank you	oasst2
+good	nice	oasst2
+good	okay great thank you	oasst2
+good	yes	oasst2
+good	wow thank you for that amazing answer	oasst2
+good	no thank you that was perfect	oasst2
+good	thank you that was correct	oasst2
+good	yes the answer is correct	oasst2
+good	cool thank you for that	oasst2
+good	all right thanks	oasst2
+good	ok thank you	oasst2
+good	no thanks	oasst2
+good	thank you very much	oasst2
+good	yes thank you	oasst2
+good	thank you for the answer it was very helpful	oasst2
+good	thank you that was very helpful	oasst2
+good	perfect	oasst2
+good	thank you for your answer	oasst2
+good	thanks for your answer	oasst2
+good	yeah good answer thank you	oasst2
+good	thank you that is correct	oasst2
+good	sure	oasst2
+good	this is cool	oasst2
+good	thank you that is very helpful	oasst2
+good	thank you for that	oasst2
+good	very good	oasst2
+good	i will do it for sure thank you so much	oasst2
+good	cool thanks	oasst2
+good	very nice thank you	oasst2
+good	okay thanks	oasst2
+good	thankyou so much	oasst2
+good	thanks a lot	oasst2
+good	thanks this is helpful	oasst2
+good	great	oasst2
+good	very good thanks	oasst2
+good	yeah that is great	oasst2
+good	okay thank you for the answer	oasst2
+good	that is the correct answer thank you	oasst2
+good	good thanks	oasst2
+good	thank you for the help	oasst2
+good	thank you for help	oasst2
+good	the answer is correct	oasst2
+good	this is very helpful thank you	oasst2
+good	good answer	oasst2
+good	yes i am	oasst2
+good	yes thanks	oasst2
+good	what was the correct answer	oasst2
+good	yes correct	oasst2
+good	that is great thanks for the help	oasst2
+good	that was really helpful thank you so much	oasst2
+good	thank you this is helpful	oasst2
+good	thanks for the answer	oasst2
+good	awesome thanks	oasst2
+good	thanks this is very helpful	oasst2
+good	amazing thank you	oasst2
+good	thank you that was helpful	oasst2
+good	thanks it is so helpful	oasst2
+good	thankyou	oasst2
+good	wow okay	oasst2
+good	you are right	oasst2
+good	thanks your answer is really helpful	oasst2
+good	i will thanks	oasst2
+good	thanks for the help	oasst2
+good	awesome	oasst2
+good	that was a good answer thank you	oasst2
+good	thank you you are very helpful	oasst2
+good	okay so please do	oasst2
+good	it is okay	oasst2
+good	ok thx	oasst2
+good	you are correct thank you	oasst2
+good	that is correct well done	oasst2
+good	yes this is correct	oasst2
+good	very nice thanks	oasst2
+good	very good answer	oasst2
+good	thank you very much for your help	oasst2
+good	no thanks you	oasst2
+good	thank you this was really helpful	oasst2
+good	yes you are helpful	oasst2
+good	thank you you are so helpful	oasst2
+will-it-work	will this break the board	memory
+will-it-work	does it work with my board	memory
+will-it-work	is this safe	memory
+will-it-work	can i put this on my board	memory
+will-it-work	will this burn	memory
+will-it-work	what if I break it	memory
+will-it-work	Can I break anything	memory
+will-it-work	is this safe for my board	memory
+will-it-work	will this code break the board	memory
+will-it-work	Is this thing safe for my board	memory
+will-it-work	Can you tell me if this is safe	memory
+parts	how many do i need	memory
+parts	do i need to buy something	memory
+parts	what parts do i buy for this	memory
+parts	how much all components need?	memory
+parts	what parts do I buy first	memory
+parts	what parts should i buy first	memory
+parts	What else do I need to buy if I have just the board?	memory
+parts	tell me what part i need for this	memory
+parts	What other parts do I need for this build	memory
+parts	what part do i need to buy next	memory
+parts	how much parts need	memory
+parts	What parts do I need for the first lesson	memory
+parts	do i need to buy parts	memory
+wires	which wire goes to the board	memory
+wires	show me schematic	memory
+wires	Show me the schematic for these connections	memory
+wires	board wiring diagram	memory
+wires	Explain wiring please	memory
+wires	how do i plug this in	memory
+wires	Which way do I plug it in	memory
+wires	how do i plug in the wire	memory
+wires	can you show me the wiring	memory
+wires	Where wires	memory
+wires	Can you show me a drawing of the wires	memory
+wires	how do I plug in this thing	memory
+wires	where to plug this	memory
+wires	can you show me drawing	memory
+wires	what pin do i connect to	memory
+wires	is there a diagram for wiring	memory
+wires	Where must I connect the wires	memory
+wires	where do i plug in the wire	memory
+wires	how to connect the wire	memory
+wires	where i plug the wire	memory
+wires	Show me wiring now	memory
+wires	wire diagram for this	memory
+wires	How connect pins?	memory
+wires	can you show me where the wire goes	memory
+wires	where do the wires go on the diagram	memory
+wires	show me how to wire these	memory
+wires	show me how connect wire	memory
+wires	please explain the schematic in simple words	memory
+wires	where do i plug this	memory
+wires	what about the schematic	memory
+wires	show me how to wire	memory
+wires	which wire goes to which pin	memory
+wires	where do i plug the wires in?	memory
+wires	where do I plug the wire	memory
+wires	this wire goes where	memory
+wires	can you show me where to put the wires	memory
+wires	need wire diagram please	memory
+wires	Show me the wiring again	memory
+wires	How do I plug this thing in	memory
+wires	how to connect wire	memory
+wires	show me the wiring diagram please	memory
+wires	Help with wiring	memory
+wires	Can you show me the schematic for this circuit	memory
+wires	which wire where	memory
+wires	Where does the wire go	memory
+wires	Can you draw the wires for me	memory
+wires	where do i plug wires	memory
+wires	can you help me fix the circuit drawing	memory
+wires	Where to put the wires	memory
+wires	how to connect this to the pins	memory
+wires	how i connect the wire to the board	memory
+wires	help me wire this	memory
+wires	where to plug wire	memory
+wires	how connect wire here	memory
+wires	too many wires can you show me the right way	memory
+wires	show me where the pins go	memory
+wires	help me wiring	memory
+wires	can i see how the pins connect on this board	memory
+wires	need help with wiring	memory
+shorter	make it shorter	memory
+shorter	make my sketch shorter	memory
+shorter	Make the code shorter	memory
+shorter	make my code shorter	memory
+shorter	how to make code shorter	memory
+shorter	too much words	memory
+why	why it do that	memory
+why	why does it say this	memory
+why	why it only do one thing	memory
+why	what is it for	memory
+why	Why is this & thing here	memory
+not-working	it not work	memory
+not-working	Not work	memory
+not-working	It does not work.	memory
+not-working	this is not working at all	memory
+not-working	it not working what i do	memory
+not-working	what error to	memory
+not-working	it not working please help	memory
+not-working	why does it not work	memory
+not-working	no works	memory
+not-working	not working yet	memory
+not-working	i changed nothing	memory
+not-working	fix the error	memory
+not-working	It not working please fix.	memory
+not-working	fix it please	memory
+not-working	fix it please it not work	memory
+not-working	How do I fix this now	memory
+not-working	not working now	memory
+not-working	you said it works but error	memory
+not-working	Nothing happens now	memory
+not-working	Did it work yet	memory
+not-working	why is it not working i did what it said	memory
+not-working	it is not working please help	memory
+not-working	fix this please	memory
+not-working	why is it not working	memory
+not-working	help me fix this	memory
+not-working	can you fix this	memory
+not-working	fix this error	memory
+not-working	it stuck	memory
+not-working	Please help it not working.	memory
+not-working	can you fix this error	memory
+not-working	what is the error	memory
+not-working	i dont get the error	memory
+not-working	please help it is not working	memory
+not-working	fix this code	memory
+not-working	How to fix the error	memory
+not-working	it still not working tell me why	memory
+not-working	i just changed one thing	memory
+not-working	it say error	memory
+not-working	I write this but it not work.	memory
+not-working	please fix the error	memory
+not-working	how to fix error	memory
+not-working	how fix error	memory
+not-working	Why does it not change	memory
+not-working	what did i do wrong	memory
+not-working	can you fix this mistake	memory
+not-working	fix my error please	memory
+not-working	why does this work	memory
+not-working	make it work again	memory
+not-working	how to clear the error	memory
+not-working	It was working before.	memory
+not-working	how fix this error	memory
+not-working	the code have error	memory
+not-working	did it even try	memory
+not-working	make it go again	memory
+not-working	need fix now	memory
+not-working	did i not just fix this	memory
+not-working	no work why	memory
+not-working	i dont understand why this fails	memory
+not-working	What is this error?	memory
+not-working	why it stuck	memory
+not-working	fix this error please	memory
+not-working	Please point to the error	memory
+not-working	my code not work	memory
+not-working	help i have error	memory
+not-working	can i fix the error	memory
+not-working	fix this error for me	memory
+not-working	can you fix this it should work	memory
+not-working	Code no work why.	memory
+not-working	why does not work	memory
+not-working	not working help	memory
+not-working	is this broken	memory
+not-working	what did i do wrong here	memory
+not-working	please help i have many error	memory
+not-working	Fix this code now	memory
+not-working	Please make it work	memory
+faster	i need it to be faster	memory
+faster	need run faster	memory
+faster	how to make it faster	memory
+faster	i want it go faster	memory
+faster	can this run faster	memory
+faster	How make it go faster	memory
+faster	Faster code speed	memory
+faster	why is it so slow	memory
+faster	make this run faster	memory
+faster	why is it slow	memory
+faster	how to make this faster	memory
+faster	need more speed	memory
+faster	make it go faster	memory
+faster	too slow how to make faster	memory
+faster	make it go fast	memory
+faster	make it run faster	memory
+faster	help me make this faster	memory
+faster	how make fast	memory
+faster	make my program faster	memory
+faster	How do I make it go faster	memory
+faster	too slow how to make it fast	memory
+faster	make it go fast pls	memory
+faster	can i change the delay to make it go faster	memory
+explain-code	Explain what this code does	memory
+explain-code	Can you tell me in simple words what this line of code does	memory
+explain-code	what does this line do	memory
+explain-code	explain this code line	memory
+explain-code	what does this line do exactly	memory
+explain-code	please explain the code step by step	memory
+explain-code	can you explain what this line of code does	memory
+explain-code	explain this line code	memory
+explain-code	What does this code line do	memory
+explain-code	what is this code	memory
+explain-code	what does this line of code do	memory
+explain-code	what does this line in the code actually do	memory
+explain-code	please explain this code part	memory
+explain-code	explain this step	memory
+explain-code	explain this code please	memory
+explain-code	explain this step in other words	memory
+explain-code	can you explain this code	memory
+explain-code	can you explain this code line	memory
+explain-code	what does the code say	memory
+explain-code	Can you explain this line of code	memory
+explain-code	Please explain this line of code	memory
+explain-code	Explain this part of the code	memory
+explain-code	what does the code mean	memory
+explain-code	explain this line	memory
+explain-code	can you explain this code in simple words	memory
+explain-code	Tell me what that line means	memory
+explain-code	Can you explain why the code needs that line	memory
+explain-code	Explain step by step	memory
+explain-code	what is this code doing	memory
+explain-code	help me understand this code	memory
+explain-code	explain my code	memory
+explain-code	can you explain what this line does	memory
+explain-code	what is this line	memory
+explain-code	Can you explain the last line of code	memory
+explain-code	can explain code?	memory
+explain-code	explain this line to me	memory
+explain-code	explain line to	memory
+explain-code	What is this line doing	memory
+explain-code	can you explain this line of code simply	memory
+explain-code	what are those lines	memory
+explain-code	can you explain what this line does in simple words	memory
+explain-code	What does this line say	memory
+explain-code	Explain this line please	memory
+explain-code	please explain this line	memory
+explain-code	can you explain that line	memory
+explain-code	what is the point of this line	memory
+explain-code	can you explain this line	memory
+explain-code	what do these words in the code do	memory
+explain-code	i do not understand this line	memory
+explain-code	can you tell me what this line do	memory
+explain-code	Can you explain this part of the code simply	memory
+explain-code	Can you explain this line of code like I am a beginner	memory
+explain-code	What does this line mean	memory
+explain-code	what do these words do in the code	memory
+wrong	that is not what i meant	memory
+wrong	Wait that is not what I meant	memory
+wrong	no that is not what I meant	memory
+wrong	you got that wrong	memory
+wrong	You are wrong.	memory
+wrong	You are wrong here	memory
+wrong	your answer was wrong	memory
+wrong	Wait you said wrong thing	memory
+wrong	you do not understand my question	memory
+wrong	this makes no sense	memory
+wrong	your answer has nothing to do with my question	memory
+wrong	are you sure about that	memory
+example	need simple example	memory
+example	where can i get other examples	memory
+example	add more examples please	memory
+example	show me an example of the code	memory
+example	is there code example	memory
+example	more sample code please	memory
+slower	Make it go slower	memory
+slower	Too fast make it slower	memory
+slower	it goes too fast	memory
+slower	can i make it slower	memory
+slower	too fast slow it down please	memory
+slower	too fast can slow down	memory
+slower	too fast to see	memory
+slower	too fast for me	memory
+slower	too fast for me to see	memory
+other-pin	This pin already used	memory
+other-pin	can i use different pin	memory
+other-pin	Should I use a different pin.	memory
+other-pin	how to change the pin	memory
+other-pin	can i change this pin	memory
+other-pin	is it possible to use a different pin	memory
+other-pin	this pin is already taken	memory
+other-pin	can i use any pin for this	memory
+other-pin	can change pin	memory
+other-pin	what pins can use	memory
+other-pin	What do I do if my pin is taken	memory
+other-pin	can i change the pin in the code	memory
+other-pin	what happens if i use a pin that is already used for something else	memory
+other-pin	pin already in use	memory
+other-pin	this board has many pins which one to use	memory
+other-pin	what does it mean when the pin is taken	memory
+simpler	can you explain it like im five	memory
+simpler	it is too hard to understand	memory
+simpler	can you explain this like i am five	memory
+simpler	say again	memory
+simpler	It is so confusing	memory
+simpler	are there simple words	memory
+simpler	can you explain this part to me like i am five	memory
+simpler	can you explain this in easy words	memory
+simpler	can you say this in easy words	memory
+simpler	please explain simple	memory
+simpler	can you explain this in simple words please	memory
+simpler	can you explain what this means in simple words	memory
+simpler	how again	memory
+simpler	need simple word help	memory
+simpler	Everything is too confusing	memory
+simpler	say the last thing again	memory
+simpler	can you explain this part in simple words	memory
+simpler	that explanation was confusing	memory
+simpler	make this easier	memory
+simpler	can you explain this part simply	memory
+simpler	I dont understand what you just said	memory
+simpler	can you explain like i am beginner how it works	memory
+simpler	Can you explain this line like I am five	memory
+simpler	Explain this part for me	memory
+simpler	can you explain that step again	memory
+simpler	Can you explain this bit	memory
+simpler	can you explain this part	memory
+how-to-use	how do i do it	memory
+how-to-use	i dont know where to begin	memory
+how-to-use	tell me how to do this	memory
+how-to-use	i dont know what to start with	memory
+how-to-use	how use	memory
+how-to-use	what should i start with	memory
+how-to-use	How does this work	memory
+how-to-use	where do i begin	memory
+how-to-use	Step by step please.	memory
+how-to-use	how to start	memory
+how-to-use	please help me start	memory
+how-to-use	how do i run this code	memory
+how-to-use	how to run	memory
+how-to-use	how do I make it work	memory
+how-to-use	i dont know where to put this	memory
+how-to-use	first steps	memory
+how-to-use	How to make it work	memory
+how-to-use	where does this go	memory
+how-to-use	where do i start the program	memory
+how-to-use	i do not know how to run the code	memory
+how-to-use	i do not know how to run this	memory
+how-to-use	use this code	memory
+how-to-use	how use this part	memory
+how-to-use	How to run the code	memory
+how-to-use	where do i put the code	memory
+how-to-use	how do i run my code	memory
+how-to-use	where does this go on the board	memory
+how-to-use	please help me step one at a time	memory
+code	can you write the code for me	memory
+code	Write the code for me please.	memory
+code	please write my sketch	memory
+code	i need code	memory
+code	can you make the whole sketch for me	memory
+code	write code for me	memory
+code	write the whole thing	memory
+code	can you program for me	memory
+code	help me code	memory
+code	Can you just do it for me.	memory
+code	show me code	memory
+meaning	what does this word mean	memory
+meaning	What this word mean	memory
+meaning	what is this word	memory
+meaning	help me understand this word	memory
+meaning	what does this words do	memory
+not-working	it always says 0	written
+not-working	it shows nan	written
+not-working	it always reads zero	written
+not-working	it prints garbage	written
+not-working	the value never changes	written
+not-working	it is always the same number	written
+not-working	puro zero	written
+not-working	laging zero	written
+not-working	walang lumalabas	written
+not-working	it says nothing	written
+not-working	the numbers are wrong	written
+not-working	wrong numbers	written
+not-working	it only shows zeros	written
+not-working	it gives weird values	written
+none	add one more	written
+none	add another one	written
+none	can i use two	written
+none	can i use two of them	written
+none	what if i have three	written
+none	what value	written
+none	how many	written
+none	paano kung dalawa	written
+none	only the temperature	written
+none	in inches	written
+none	on the same line	written
+none	without delay	written
+none	with a button	written
+none	twice	written
+none	every 5 seconds	written
+none	from 10 down to 0	written
+none	in reverse	written
+none	bigger text	written
+none	and mut	written
+none	with two conditions	written
+none	which pins	written
+none	is it fast enough	written
+none	can it be bigger	written
+none	what about blue	written
+none	and for 3 volts	written
+none	at night only	written
+none	how far	written
+none	how accurate is it	written
+none	how do i turn it off	written
+none	how do i stop it	written
+none	where is it saved	written
+none	how do i open it again	written
+why	what is it good for	written
+why	what is the use of it	written
+why	para saan yun	written
+why	ano silbi nun	written
+why	what do people use it for	written

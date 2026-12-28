@@ -1,0 +1,83 @@
+# A lab class, list 5: 80 questions written and sealed before they were asked, 30 of them in Taglish and Bisaya.
+# program: liyab-check 87h, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	how do i make the robot go forward	right	A project: robot
+2	the robot goes in circles	right	A robot that turns in circles
+3	how do i make both motors go at the same speed	offered	asks back: Driving a motor | Reading the encoder of a motor | How fast a motor turns | lesson: Part of the time: Pwm
+4	how do i make the robot stop when there is a wall	right	A robot that turns before the wall
+5	how do i make the robot turn left	right	Driving and turning a robot
+6	which wire goes to in1	wrong	asks back: Where does this wire go? | A drawing of the wires
+7	what is ena	wrong	asks back: Enums: one of several | An enum or a struct? | A state machine | lesson: Enums: one of several things
+8	do i remove the jumper on the l298n	right	ENA and ENB of an L298N
+9	the motor makes a noise but does not move	right	guesses: A robot that does not move | When a motor upsets everything else
+10	how do i follow a black line	right	A robot that follows a line
+11	how do i control the robot with my phone	right	A robot that is driven by phone
+12	the robot stops after a few seconds	wrong	A blink that stops after a while
+13	how do i power the motors	right	guesses: Driving a motor | Power for the board | How a servo is told its angle
+14	why do i need to connect the grounds together	right	A common ground
+15	how do i show the temperature on a web page	right	A sensor on a page of the board
+16	how do i change the wifi name	offered	asks back: The lines that join Wi-Fi | Renaming a name everywhere | The name and the password | lesson: Joining Wi-Fi
+17	what is the password of the board	offered	asks back: The name and the password | Keeping the Wi-Fi password on the board | lesson: A setup page that opens by itself
+18	how do i open the web page of the esp32	right	Opening the page of a board
+19	the page does not load	right	Connection refused, or no answer
+20	how do i refresh the page automatically	right	A sensor on a page of the board
+21	how do i turn on the led from the web page	right	A button on a page of the board
+22	what is port 80	right	Port numbers
+23	how do i send a message to another esp32	offered	guesses: Two boards that talk by wire | ESP-NOW | Two boards at the same time
+24	how do i find the mac address	right	guesses: A board's own address | A fixed address for the board
+25	how do i make an alarm at 6 am	right	guesses: Something at a time of day | An alarm that beeps until you press
+26	how do i get the time from the internet	right	Setting the clock of a board
+27	how do i save a value so it stays after reset	right	Keeping a value without power
+28	what does none mean	right	Option: a value, or nothing
+29	what does the question mark do	right	The question mark
+30	why do i need mut	right	mut: a value that may change
+31	what is the exclamation mark after println	right	Macros: the words with a !
+32	why is there a loop inside main	right	guesses: loop: again and again for ever | #[entry]: where the chip starts | What every sketch begins with
+33	what does use mean at the top	offered	asks back: Modules and use | lesson: One line at the top
+34	can i delete the comments	offered	asks back: Comments | Keys for editing | lesson: The editor
+35	how do i make a variable for the pin	offered	asks back: A name for a value | Telling the program which pin | lesson: Names for values: let and mut
+36	how do i change the pin number	right	Telling the program which pin
+37	what does high and low mean	right	Setting a pin high or low
+38	how do i slow down the blinking	right	The timing of your sketch
+39	how do i make it blink only 5 times	right	Blinking a number of times
+40	how do i turn off the led on the board	right	Switching the light of the board
+41	how do i use the boot button	right	The BOOT button
+42	what is the reset button for	offered	asks back: The BOOT button | Switching a board on and off | The reset handler | lesson: Start-up code: your own reset handler
+43	how do i copy my code to another computer	offered	asks back: Giving a sketch to somebody | Where to get Liyab | Upload and Verify | lesson: Getting a program onto a board
+44	how do i submit my code	right	Giving a sketch to somebody
+45	how do i print my code	right	A sketch on paper
+46	how do i undo	right	Undo and redo
+47	how do i make the letters bigger	right	The size of the text
+48	where can i find examples	right	The examples
+49	how do i learn this fast	right	How to learn this
+50	what should i learn first	right	How to learn this
+51	paano gumamit ng servo	right	Servo: wires and code
+52	paano ikonekta ang lcd	right	LCD 1602: wires and code
+53	bakit ayaw umilaw ng led ko	right	An LED that stays dark
+54	paano gumawa ng traffic light	right	Three lights in turn
+55	ayaw mag upload ng code	right	When an upload fails
+56	saan ilalagay ang code	right	guesses: Where to write the code | What every sketch begins with
+57	ano ang breadboard	right	A breadboard
+58	paano basahin ang dht11	right	Dht · a Liyab library
+59	bakit mali ang reading ng sensor	wrong	When a sensor gives nothing
+60	paano patayin ang buzzer	right	A buzzer that does not stop
+61	ano ibig sabihin ng error na to	right	A wall of red text
+62	paano mag loop ng 10 beses	right	for: once for each
+63	ilang led ang pwede sa isang pin	right	Two LEDs on one pin
+64	pwede ba gamitin ang 9v battery	right	A 9 volt block for a board
+65	anong sensor ang pang detect ng usok	right	Gas sensor: wires and code
+66	paano mag connect sa wifi	right	Joining Wi-Fi
+67	paano makita ang ip address	right	Is the board on the Wi-Fi?
+68	bakit umiinit ang board	right	A board that gets warm
+69	ano pagkakaiba ng digital at analog	right	Digital and analog
+70	paano gumawa ng function	right	Functions
+71	unsaon pag gamit sa ultrasonic sensor	right	HC-SR04: wires and code
+72	ngano dili mo tuyok ang motor	right	A robot that does not move
+73	unsa ang relay	right	A relay
+74	asa ibutang ang resistor	right	An LED and its resistor
+75	pila ka volts ang esp32	right	3.3 volts and 5 volts
+76	unsaon pag blink sa led	right	Blinking the light
+77	dili ma detect ang board	right	Ports
+78	unsaon pag save sa akong code	right	Where sketches are kept
+79	ngano mo reset ang board	right	Why a board restarts
+80	pwede ba magdungan ang duha ka servo	right	More than one servo

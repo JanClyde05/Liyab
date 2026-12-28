@@ -84,7 +84,9 @@ reads a note with the question. Round 22 adds the 600 commonest questions, of wh
 560 are answered at once (`tools/lia_common.py`), and some 170 sums with drawn values, worked out by a
 second program that shares no line with hers (`tools/lia_formulas.py`). Round 24 adds her small programs
 without parts, 153 of them: each is compiled for this computer and run, and what it prints has to be what
-its file says (`tools/lia_pieces.py`).
+its file says (`tools/lia_pieces.py`). It also adds 300 questions about Liyab itself, and Round 25 adds 576
+second questions, each behind the first one it goes on from: of these 1,476 none may be lost, and 240 and 546
+of the two are answered at once. A best guess counts as a question back, unless the note it shows is right.
 The strict check requires **all 495 routing decisions and 382 response contracts**,
 all 20 Round 9 and 12 Round 10 topic specifications, **no field answer graded
 off-target or misleading** in any of the five field sets, and agreement of the key and

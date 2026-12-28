@@ -1,0 +1,83 @@
+# The second 80 sealed pairs of 28 December 2026 (sha256 of the pairs begins bac0144e), graded by the AI assistant that develops Liyab: before Round 25 (liyab-check 82a) and with it (84d), before anything was learned from them.
+# right: what was wanted. offered: she asks which is meant, and it is among the rows. partly: on the subject. wrong: the rest.
+first	then	wants	before	said before	with Round 25	said with it
+how do i use a keypad	how do i make a password with it	a code that is typed on the keypad	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use a keypad	it types the same key twice	a key that is counted twice	wrong	I have no note on that yet	wrong	Which of these do you mean?
+how do i use a neopixel	how many can i chain	how many colored lights on one wire	wrong	A lesson speaks of that	wrong	A lesson speaks of that
+how do i use a neopixel	make it rainbow	a rainbow	offered	Which of these do you mean?	right	Going through the colors
+how do i use a neopixel	only the first one is on	why only the first light works	wrong	Colored lights on one wire	wrong	Which of these do you mean?
+how to use rfid	open a door with it	a door lock with a card	wrong	RFID: cards and tags	wrong	Which of these do you mean?
+how to use rfid	how do i know the card number	reading the number of a card	offered	Which of these do you mean?	right	RFID: cards and tags
+stepper motor code	turn it 90 degrees	a stepper by 90 degrees	wrong	A lesson speaks of that	right	The stepper turns by 90 degrees
+stepper motor code	it only vibrates	a stepper that hums and does not turn	wrong	A stepper motor	wrong	I have no note on that yet
+stepper motor code	how is it different from a servo	stepper against servo	wrong	Which of these do you mean?	offered	Which of these do you mean?
+dc motor with l298n	change direction	turning the motor the other way	offered	I have no note on that yet	offered	Which of these do you mean?
+dc motor with l298n	half speed	a motor at 50 percent	partly	I have no note on that yet	offered	Which of these do you mean?
+dc motor with l298n	the board restarts when it spins	a motor that resets the board	right	Why a board restarts	right	Why a board restarts
+lcd 16x2 code	it only shows boxes	an LCD that shows blocks	partly	An LCD with blocks or no letters	wrong	Which of these do you mean?
+lcd 16x2 code	second line	writing on the second row	wrong	I have no note on that yet	wrong	LCD 1602: wires and code
+lcd 16x2 code	how do i clear it	clearing the display	wrong	An LCD with blocks or no letters	wrong	Holding, clearing, saving the monitor
+make a web server on the esp32	how do i open it	the address in a browser	wrong	A web server on the board	wrong	Which of these do you mean?
+make a web server on the esp32	add a button to turn on the led	a page with a button for the light	wrong	A button that lights an LED of your own	wrong	A button that lights an LED of your own
+make a web server on the esp32	does it work without internet	it needs the network at home and no internet	wrong	Does Liyab need the internet?	wrong	Does Liyab need the internet?
+send data with mqtt	what is a broker	the broker	right	MQTT	right	MQTT
+send data with mqtt	how do i receive	subscribing	wrong	Which of these do you mean?	offered	Which of these do you mean?
+send data with mqtt	every minute	sending once a minute	offered	Which of these do you mean?	partly	Once an hour, or every ten minutes
+what is esp-now	how far does it reach	the range of ESP-NOW	right	How far ESP-NOW reaches	right	How far ESP-NOW reaches
+what is esp-now	do i need a router	no router is needed	offered	Which of these do you mean?	right	ESP-NOW and the internet
+what is esp-now	can the pico use it	a Pico has no radio for it	right	Raspberry Pi Pico in Liyab	right	Raspberry Pi Pico
+what is a struct	with a function inside	methods: impl	wrong	Which of these do you mean?	offered	Which of these do you mean?
+what is a struct	how do i print it	printing a struct with Debug	offered	Structs: values that belong together	offered	Which of these do you mean?
+what is a struct	how is it different from an enum	struct against enum	partly	Enums: one of several	right	An enum or a struct?
+match in rust	what is the underscore	the underscore takes every other case	wrong	A red line under my code	wrong	A red line under my code
+match in rust	several values in one arm	values joined with a bar	offered	Which of these do you mean?	offered	Which of these do you mean?
+while loop	how do i stop it	break	wrong	Stopping the program on the board	partly	Doing a thing once, and then nothing
+while loop	is it the same as loop	loop against while	partly	loop: again and again for ever	right	loop, while or for?
+random number in rust	between 1 and 6	a random number from 1 to 6	wrong	Which of these do you mean?	right	A random number from 1 to 6
+random number in rust	it gives the same number every time	a random number that repeats	wrong	Which of these do you mean?	offered	Which of these do you mean?
+timer on esp32	do something every 10 minutes	an Every of ten minutes	right	Once an hour, or every ten minutes	right	Once an hour, or every ten minutes
+timer on esp32	what is the difference to delay	a timer against a wait	right	Blocking: waiting that holds everything up	right	Blocking: waiting that holds everything up
+read a potentiometer	turn the servo with it	a servo that follows the knob	right	Turning a servo with a knob	right	The knob sets where the servo stands
+read a potentiometer	the value jumps around	readings that jump: an average	right	Readings that jump about	right	Readings that jump about
+read a potentiometer	in percent	the reading in percent	right	The percent of a total	right	The knob in the Serial tab
+pir motion sensor	it triggers all the time	a motion sensor that is never quiet	wrong	I have no note on that yet	wrong	I have no note on that yet
+pir motion sensor	turn on the light for 30 seconds	a light for 30 seconds after motion	partly	The light goes on for 30 seconds	partly	The light goes on for 30 seconds
+pir motion sensor	what is its range	how far a motion sensor sees	wrong	A motion sensor (PIR)	wrong	Which of these do you mean?
+ldr sensor	why do i need a resistor there	the divider with an LDR	wrong	Why an LED needs a resistor	wrong	Why an LED needs a resistor
+ldr sensor	turn on a relay at night	a relay when it is dark	right	When it is dark, the relay goes on	right	When it is dark, the relay goes on
+error E0499	what does that mean	borrowed twice as mutable	wrong	I have no note on that yet	right	Borrowing: & and &mut
+error E0499	how do i solve it	how to mend it	wrong	Which of these do you mean?	partly	Two things want to change this at the same time
+error E0308	in simple words	mismatched types, simply	wrong	I have no note on that yet	partly	A value of one kind is used where another kind is wanted
+the board is not detected	i tried another cable	what else: BOOT, driver, port	right	Ports	right	Ports
+the board is not detected	where do i find the driver	the driver of the USB chip	wrong	Finding a driver for a part	wrong	Finding a driver for a part
+how do i add a library	which ones are there	the list of libraries	offered	Which of these do you mean?	right	Which library for which part?
+how do i add a library	how do i remove it	taking a library out	right	Taking a library out	right	Taking a library out
+power the esp32 with a battery	which one	which battery	wrong	Which of these do you mean?	wrong	Which chip for a battery?
+power the esp32 with a battery	how long will it last	working out how long	right	How long will the battery last?	right	How long will the battery last?
+power the esp32 with a battery	can i charge it	charging a lithium cell	offered	Which of these do you mean?	offered	Which of these do you mean?
+what is a breadboard	how are the holes connected	rows and rails of a breadboard	offered	Which of these do you mean?	right	A breadboard
+what is a breadboard	do i need to solder	soldering is not needed	right	Soldering	right	Soldering
+voltage divider	what values do i take	the resistors of a divider	wrong	Which of these do you mean?	right	Which resistors for a divider?
+voltage divider	for 5v to 3.3v	a divider from 5 V to 3.3 V	offered	Which of these do you mean?	right	A divider from 5 V to 3.3 V
+what is uart	how do i connect two boards	TX to RX, and the ground	right	Two boards that talk by wire	right	Two boards that talk by wire
+what is uart	what speed	the baud rate	offered	Which of these do you mean?	offered	Which of these do you mean?
+gps module	it shows no position	a GPS without satellites	wrong	I have no note on that yet	offered	Which of these do you mean?
+gps module	how do i get the time from it	the time from the satellites	wrong	Which of these do you mean?	offered	Which of these do you mean?
+save a value in flash	how many times can i write	how often flash can be written	offered	Which of these do you mean?	right	Making flash and EEPROM last
+save a value in flash	is it still there after upload	what an upload keeps	offered	Which of these do you mean?	wrong	Which of these do you mean?
+paano gumamit ng lcd	walang lumalabas	an LCD that shows nothing	offered	Which of these do you mean?	partly	A small screen that stays dark
+paano gumamit ng lcd	ilagay ang temperature	the temperature on the LCD	partly	The temperature in the Serial tab	right	The temperature on the LCD
+paano gamitin ang ultrasonic	bakit mali ang sukat	distances that are wrong	offered	Which of these do you mean?	offered	Which of these do you mean?
+paano gamitin ang ultrasonic	tumunog kapag malapit	a beep when something is near	right	When something is nearer than 20 cm, it beeps	right	When something is nearer than 20 cm, it beeps
+ano ang function	paano tawagin	calling a function	offered	A lesson speaks of that	offered	Which of these do you mean?
+ano ang loop	paano itigil	leaving a loop	wrong	Stopping the program on the board	partly	Doing a thing once, and then nothing
+what is a state machine	give me an example with leds	lines of a state machine	wrong	LED: wires and code	wrong	LED: wires and code
+what is async	why not just use delay	async against waiting	right	Doing two things without waiting	right	Blocking: waiting that holds everything up
+what is async	is it hard	what to know before async	wrong	Which of these do you mean?	wrong	async and await
+how do i debug my sketch	can i see the variables	names and values in Debug	right	Seeing what a value is	right	Seeing what a value is
+how do i debug my sketch	how do i set a breakpoint	marking a line to stop at	right	Stopping at a line: breakpoints	right	Stopping at a line: breakpoints
+temperature sensor for outside	is it waterproof	a DS18B20 in a steel tube	partly	Which of these do you mean?	partly	A board outdoors
+temperature sensor for outside	how long can the cable be	how long the wire of a DS18B20 may be	wrong	I have no note on that yet	wrong	Which of these do you mean?
+how do i connect 8 leds	with fewer pins	a shift register or colored lights	partly	How many pins can I use?	right	More pins over the bus: a port expander
+how do i connect 8 leds	how much current is that	the current of eight LEDs	right	How much current does it all draw?	right	How much current does it all draw?
+what is gpio	how many does my board have	the pins of the board	offered	Which of these do you mean?	offered	Which of these do you mean?

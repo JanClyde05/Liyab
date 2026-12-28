@@ -101,7 +101,7 @@ const TALK: &[Talk] = &[
         id: "bye",
         title: "See you!",
         manner: Manner::Hello,
-        heard: "bye|goodbye|good bye|bye bye|see you|see you later|see you soon|see you tomorrow|see ya|cya|paalam|babay|ingat|take care|i have to go|i have to go now|got to go|gotta go|i am leaving|aalis na ako|uwi na ako",
+        heard: "bye|goodbye|good bye|see you then|bye then|talk to you later|see you next time|until next time|bye bye|see you|see you later|see you soon|see you tomorrow|see ya|cya|paalam|babay|ingat|take care|i have to go|i have to go now|got to go|gotta go|i am leaving|aalis na ako|uwi na ako",
         says: &[
             "Bye! Come back soon. I will keep the lights on.",
             "See you! Take care, and save before you close.",
@@ -266,7 +266,7 @@ const TALK: &[Talk] = &[
         id: "wrong",
         title: "Then I read you wrong",
         manner: Manner::Care,
-        heard: "you are wrong|that is wrong|this is wrong|wrong|wrong answer|bad answer|that did not help|that does not help|that didnt help|that doesnt help|this did not help|not helpful|that is not helpful|useless answer|not what i asked|that is not what i asked|not what i meant|that is not what i meant|that is not it|thats not it|you did not answer my question|you didnt answer my question|you do not understand|you dont understand me|mali|mali ka|mali yan|hindi yan|hindi yan ang tanong ko",
+        heard: "you are wrong|that is wrong|thanks for nothing|well thanks for nothing|thanks for nothing then|well thanks for nothing then|this is wrong|wrong|wrong answer|bad answer|that did not help|that does not help|that didnt help|that doesnt help|this did not help|not helpful|that is not helpful|useless answer|not what i asked|that is not what i asked|not what i meant|that is not what i meant|that is not it|thats not it|you did not answer my question|you didnt answer my question|you do not understand|you dont understand me|mali|mali ka|mali yan|hindi yan|hindi yan ang tanong ko",
         says: &["Then I read you wrong, and I am sorry. Ask it in other words, or with the name of the part in it. And press Report when my answer was bad: that is how it gets mended."],
         next: &["ask-well"],
     },
@@ -282,7 +282,7 @@ const TALK: &[Talk] = &[
         id: "okay",
         title: "Good",
         manner: Manner::Glad,
-        heard: "ok|okay|okey|k|okay then|yes|yep|yeah|yup|sure|alright|all right|cool|nice|great|good|perfect|lovely|interesting|got it|i got it|i see|i understand|i understand now|understood|noted|makes sense|that makes sense|oo|opo|sige|gets|gets ko na",
+        heard: "ok|okay|okey|k|you too|same to you|likewise|yes i would|yes i do|i would|yes i will|yes i can|i do|i will|i am fine|i am good|i am doing well|i am doing well as well|i am fine thank you|i am fine thanks|fine thank you|fine thanks|i am fine and you|good and you|okay then|yes|yep|yeah|yup|sure|alright|all right|cool|nice|great|good|perfect|lovely|interesting|got it|i got it|i see|i understand|i understand now|understood|noted|makes sense|that makes sense|oo|opo|sige|gets|gets ko na",
         says: &[
             "Good! Ask me the next thing whenever you like.",
             "Lovely. I am right here if something comes up.",
@@ -293,7 +293,7 @@ const TALK: &[Talk] = &[
         id: "no",
         title: "All right",
         manner: Manner::Hello,
-        heard: "no|nope|nah|never mind|nevermind|forget it|no thanks|no thank you|hindi|wala|wala lang|hindi na",
+        heard: "no|nope|nah|not for now|not now|not yet|not today|maybe later|later|no need|no i am fine|no i am good|not really|never mind|nevermind|forget it|no thanks|no thank you|hindi|wala|wala lang|hindi na",
         says: &["All right. I am here when you need me."],
         next: &[],
     },
@@ -406,6 +406,14 @@ const TALK: &[Talk] = &[
         next: &["stuck", "ask-well", "long-error"],
     },
     Talk {
+        id: "another",
+        title: "Ask away",
+        manner: Manner::Hello,
+        heard: "i have another question|another question|new question|next question|something else|different question|i want to ask something else|can i ask another question|can you help me with something else|ibang tanong naman|may iba akong tanong|may isa pa akong tanong",
+        says: &["Ask away! One thing at a time, and with the name of the part in it, if there is one."],
+        next: &["project-ideas"],
+    },
+    Talk {
         id: "there",
         title: "I am here",
         manner: Manner::Hello,
@@ -484,13 +492,18 @@ fn meanings() -> &'static BTreeMap<Vec<String>, usize> {
     })
 }
 
-/// Thanks with a few words more: "thank you for helping me with my light".
+/// Thanks with a few words more: "thank you for helping me with my light", "good explanation, thanks". Not where something
+/// is asked or wished for besides.
 fn is_thanks(said: &str, words: &[String]) -> bool {
-    let thanks = ["thanks", "thank", "salamat", "thx"];
-    words.first().is_some_and(|word| thanks.contains(&word.as_str()))
-        && words.len() <= 12
+    const THANKS: &[&str] = &["thanks", "thank", "salamat", "thx", "ty", "tysm", "tnx"];
+    const ASKS: &str = "but how what why which where when who can could would paano bakit pero alin saan nothing make show give add \
+        explain tell write put change use let next turn try need want connect blink run";
+    // "That is all I need" wants nothing more.
+    let is_all = words.windows(2).any(|pair| pair[0] == "all" && pair[1] == "i");
+    words.len() <= 14
         && !said.contains('?')
-        && !words.iter().any(|word| ["but", "how", "what", "why", "which", "where", "when", "can", "paano", "bakit", "pero"].contains(&word.as_str()))
+        && words.iter().any(|word| THANKS.contains(&word.as_str()))
+        && !words.iter().any(|word| ASKS.split_ascii_whitespace().any(|known| known == word) && !(is_all && word == "need"))
 }
 
 /// Round 22: help that is asked for without a word about what: "can you help me with my rust code".
@@ -566,7 +579,10 @@ pub(super) fn without_manners(said: &str) -> String {
         "um", "uhm",
     ];
     // These go only before a mark: "okay lang ba" asks whether it is all right.
-    const BEFORE_A_MARK: &[&str] = &["ok", "okay", "so", "sorry", "thanks", "thank you"];
+    const BEFORE_A_MARK: &[&str] = &[
+        "ok", "okay", "so", "sorry", "thanks", "thank you", "oh", "ah", "i see", "yes", "yeah", "yep", "no", "wow", "great", "awesome",
+        "cool", "nice", "perfect", "alright", "all right", "hmm", "well", "got it", "good", "wait", "right",
+    ];
     const AFTER: &[&str] = &["please", "pls", "plz", "po", "thanks", "thank you", "salamat", "thx", "ty", "maam", "sir"];
     let is_mark = |letter: char| matches!(letter, ',' | '.' | '!' | ':' | '?');
     let ends = |letter: char| letter.is_whitespace() || is_mark(letter);

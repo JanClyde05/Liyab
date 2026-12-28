@@ -165,3 +165,10 @@ final	arduino	17766	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed753
 final	electronics	72566	823e212d62675d88896dc67310b17827016ac2bf6dd2c21eda24b6fc9bc86452	key	helpful	nyyyy	A web server on the board
 final	electronics	560763	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
 final	arduino	51519	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+# Round 25: answers that changed with the candidate of Round 25 (liyab-check 87m, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+dev	arduino	91	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	6696	6b3e43639200fdf42b38fee51c3b82fb621c43db736250757049e02bc7e9b0d3	outside	helpful	nyyyy	An analog part that does not react
+final	electronics	214436	7bb42c0ad0891be4fb84f5134fad78ddf4a2afd25985fc55545e24a7de16cfcd	outside	helpful	nyyyy	Why it needs a second resistor

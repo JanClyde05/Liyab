@@ -1,0 +1,3410 @@
+# What is asked next about a thing: the second and the third question about a part, a radio or a word of Rust.
+#
+# Round 25, 28 December 2026. Whoever has just read how a servo is joined asks "how many can I connect", "it shakes" and
+# "does it need its own power", and names nothing. Of 174 such questions she answered less than half: the notes are written
+# for questions that say what they are about. Here stand the usual ones under the thing they are about, so that a question
+# is only ever compared with those of its own thing (tutor/next.rs). The same entry answers it when the thing is named:
+# "how many servos can I connect".
+#
+#   [[thing]]  a subject that is no part of answers/wires.toml, with the names it goes by
+#     name     as it is shown
+#     also     the other ways to write it, in small letters, with a bar between them
+#     said     the notes that speak of it: what is asked after one of them is about this thing
+#
+#   [[next]]   one question about one or more things
+#     of       the things it is asked about, with a bar between them: the names of parts, or of things above
+#     ask      the ways it is asked, with "it" in the place of the name, with a bar between them
+#     note     the note that answers it, or else:
+#     id       the name of its recording (ask/next-ID)
+#     title    over the answer
+#     say      what she says: 60 to 340 letters
+#     lines    a whole program for inside main, for some
+#     see      the notes that go on
+#
+# The figures are those of the usual kits: from the datasheets of the parts, and from the code in crates/liyab-core/kit.
+
+# ---------------------------------------------------------------- servo
+
+[[next]]
+of = "servo"
+ask = "how many can i connect|can i use two|can i use more than one|how many can it control|how do i connect another one"
+note = "how-two-servos"
+
+[[next]]
+id = "servo-shakes"
+of = "servo"
+title = "A servo that shakes"
+ask = "it shakes|it is jittering|it trembles|it vibrates|it twitches|it does not stand still|why does it shake"
+say = "A servo shakes when its power dips, or when its ground is not joined to the ground of the board. Give it 5 volts of its own, join the grounds, and put a capacitor of 470 microfarads across its supply. If it shakes only at one end, it pushes against its own stop: stay between 10 and 170 degrees."
+see = ["common-ground", "motor-upsets"]
+
+[[next]]
+id = "servo-still"
+of = "servo"
+title = "A servo that does not turn"
+ask = "it does not turn|it does not move|nothing happens|it is not moving|it only moves once|it is not working|it does not work"
+say = "Look at three things. The brown or black wire goes to ground, the red one to 5 volts, and the orange or yellow one to the pin. The grounds of both are joined. And it needs time: hold an angle for half a second or more, or it has not got there before the next one comes."
+see = ["servo", "common-ground"]
+
+[[next]]
+of = "servo"
+ask = "how do i turn it slowly|make it slower|how do i make it move slowly|it turns too fast|how do i sweep it|make it move|make it turn|how do i make it turn|how do i make it move|turn it to 90 degrees|how do i turn it to an angle|turn it 180 degrees and stop"
+note = "how-servo-sweep"
+
+[[next]]
+id = "servo-all-round"
+of = "servo"
+title = "Can a servo turn all the way round?"
+ask = "can it turn all the way around|can it turn 360 degrees|how far does it turn|how many degrees can it turn|can it spin"
+say = "A common servo turns through half a circle, from 0 to 180 degrees, and stops at its ends. One that is sold as continuous, or as 360 degrees, goes round and round, but you tell it a speed and not an angle. For exact turns without an end take a stepper motor."
+see = ["servo-turns-on", "stepper"]
+
+[[next]]
+id = "servo-power"
+of = "servo"
+title = "Power for a servo"
+ask = "does it need its own power|does it need a separate power supply|how much current does it need|can i power it from the board|can i power it from usb|which power supply does it need|does it need an external battery|can i connect it directly to the board|can i connect it directly|why does it need 5v|why does it need 5 volts|can i connect it directly to the esp32"
+say = "One small servo with little to push runs from the 5 volts of the board. Held back, it takes more than half an amp, and a large one two amps and more. So give two of them, or a strong one, 5 volts of their own, and join that ground to the ground of the board."
+see = ["regulator", "common-ground", "current-total"]
+
+[[next]]
+id = "servo-volts"
+of = "servo"
+title = "A servo and 3.3 volts"
+ask = "does it work with 3.3v|is 3.3 volts enough|how many volts does it need|which voltage does it need|can i connect it to 3.3v"
+say = "Its power is 5 volts, and with 3.3 it is weak or does nothing. But its signal may come from a pin with 3.3 volts: nearly every servo understands that. So red goes to 5 volts, and the orange wire straight to the pin."
+see = ["levels"]
+
+[[next]]
+id = "servo-hums"
+of = "servo"
+title = "A servo that hums"
+ask = "it hums|it makes a noise|it gets hot|how do i stop it|how do i turn it off|how do i release it|it keeps humming"
+say = "It hums because it is still pushing: against a load, or against its own stop. Ease the load, and stay between 10 and 170 degrees. It holds its angle only while the program tells it so. Stop telling it, and it goes quiet and loose."
+see = ["servo", "how-servo-limits"]
+
+[[next]]
+id = "which-motor"
+of = "servo|stepper motor|DC motor|L298N|DRV8833|TB6612"
+title = "A servo, a stepper or a DC motor?"
+ask = "what is the difference to a stepper|how is it different from a servo|what is the difference to a dc motor|servo or stepper|which motor should i use|which motor is best|when do i use a stepper|is a servo better"
+say = "A servo goes to an angle and holds it. A stepper turns by exact steps, as far as you like, but does not know where it began. A DC motor just spins, fast and cheaply. So a flap wants a servo, a printer a stepper, and a wheel a DC motor."
+see = ["servo", "stepper", "motor"]
+
+[[next]]
+of = "servo"
+ask = "how strong is it|how much can it lift|which one is stronger|can it lift something heavy|which one should i buy"
+note = "arm-servos"
+
+[[next]]
+of = "servo"
+ask = "how do i control it with a knob|how do i turn it with a potentiometer|control it with a knob"
+note = "how-servo-knob"
+
+[[next]]
+of = "servo"
+ask = "how do i stop it from going too far|it hits something|how do i limit the angle"
+note = "how-servo-limits"
+
+# ---------------------------------------------------------------- strip of colored lights
+
+[[next]]
+id = "strip-how-many"
+of = "WS2812 strip"
+title = "How many lights on one strip"
+ask = "how many can i connect|how many can i chain|how many can one pin control|what is the maximum number|how long can the strip be|can i connect two strips"
+say = "As many as you can feed. The data go from light to light, so one pin drives hundreds. What grows is the current, up to 60 milliamps for each light at full white, and the time: 300 lights take 9 milliseconds for one picture. Above ten, give the strip 5 volts of its own."
+see = ["strip-wiring", "neopixel"]
+
+[[next]]
+id = "strip-first-only"
+of = "WS2812 strip"
+title = "Only the first light works"
+ask = "only the first one lights up|only the first one is on|the rest stay dark|only some of them work|half of them do not work|it stops in the middle"
+say = "The data leave each light at DOUT and go into the next one at DIN. So look at the joint behind the last light that works: a loose wire, a piece soldered on backwards, or a dead light. And see that the number of lights in your program is as large as the strip."
+see = ["neopixel", "soldering"]
+
+[[next]]
+id = "strip-colors-wrong"
+of = "WS2812 strip"
+title = "The wrong colors on a strip"
+ask = "the colors are wrong|red and green are swapped|it shows the wrong color|the colors are mixed up|it flickers|random colors"
+say = "If red and green are swapped, the strip wants its colors in another order: most take green first. Choose that order in your library. If the colors flicker or come by chance, the signal is poor: join the grounds, keep the data wire short, and put 330 ohms into it."
+see = ["neopixel", "common-ground", "levels"]
+
+[[next]]
+of = "WS2812 strip"
+ask = "how much current does it need|how many amps|which power supply do i need|does it need its own power|can i power it from the board"
+note = "strip-wiring"
+
+[[next]]
+id = "strip-cut"
+of = "WS2812 strip"
+title = "Cutting an LED strip"
+ask = "can i cut it|where do i cut it|how do i make it shorter|can i join two pieces|how do i connect two pieces"
+say = "Yes, between two lights, along the line across the copper spots. Each piece works by itself, if the data go in where its arrow begins. To join two pieces, solder plus to plus, ground to ground, and DOUT of the first to DIN of the second."
+see = ["soldering", "strip-wiring"]
+
+[[next]]
+id = "strip-off"
+of = "WS2812 strip"
+title = "Switching a strip off"
+ask = "how do i turn it off|how do i clear it|it stays on|it keeps the last color|how do i turn off all of them|it does not go off"
+say = "Send it black: all three numbers of every light at zero. Each light keeps its last color for as long as it has power, so a program that only stops leaves the strip shining."
+see = ["neopixel", "how-color"]
+
+[[next]]
+id = "strip-volts"
+of = "WS2812 strip"
+title = "A strip and 3.3 volts"
+ask = "does it work with 3.3v|do i need a level shifter|is 3.3 volts enough|how many volts does it need|which voltage"
+say = "Its power is 5 volts. Data of 3.3 volts are a little less than it promises to understand, and with a short wire it mostly works. If it flickers, put a level shifter between, such as the 74AHCT125."
+see = ["levels", "strip-wiring"]
+
+[[next]]
+id = "strip-dim"
+of = "WS2812 strip|RGB LED"
+title = "Making colored lights less bright"
+ask = "how do i dim it|it is too bright|how do i change the brightness|how do i make it darker|how do i make it brighter"
+say = "Send smaller numbers. Of the 255 that one color can have, 40 is plenty in a room, and the light then takes a sixth of the current. Keep the three numbers in the same proportion, and the color stays the same."
+see = ["how-color", "how-fade"]
+
+[[next]]
+of = "WS2812 strip|RGB LED"
+ask = "make it rainbow|how do i change the color|how do i make a rainbow|how do i mix colors|how do i cycle through the colors"
+note = "how-rainbow"
+
+# ---------------------------------------------------------------- distance by sound
+
+[[next]]
+id = "sound-range"
+of = "HC-SR04"
+title = "How far an ultrasonic sensor measures"
+ask = "how far can it measure|what is its range|what is the maximum distance|how far does it see|what is the minimum distance|how close can it measure"
+say = "On paper from 2 centimeters to 4 meters. In a room, count on 2 or 3 meters for a wall, and on less for cloth, a cushion or a slanted surface, which send no echo back. Nearer than 2 centimeters it reads nonsense."
+see = ["distance", "distance-wrong"]
+
+[[next]]
+id = "sound-nothing"
+of = "HC-SR04"
+title = "An ultrasonic sensor that gives nothing"
+ask = "it shows 0|it shows nothing|it always gives none|it is always zero|it gives no echo|it does not work|it always says the same"
+say = "Then no echo came back. Look at the power first, for the common HC-SR04 wants 5 volts. Then see that Trig and Echo are not swapped. Then hold a book in front of it, a hand away: a soft or slanted thing sends nothing back."
+see = ["hc-sr04-plus", "distance-wrong", "sensor-nothing"]
+
+[[next]]
+id = "sound-exact"
+of = "HC-SR04"
+title = "How exact an ultrasonic sensor is"
+ask = "how accurate is it|how exact is it|how precise is it|can it measure millimeters|does the temperature matter"
+say = "To about 3 millimeters at its best, and to half a centimeter in daily use. Sound is faster in warm air, by nearly 2 percent for every 10 degrees. Take the middle one of five readings, and the single wrong ones are gone."
+see = ["distance-wrong", "how-average"]
+
+[[next]]
+id = "sound-water"
+of = "HC-SR04"
+title = "Ultrasound and water"
+ask = "does it work with water|can it measure water level|is it waterproof|can i use it outside|does it work under water|can i put it in a tank"
+say = "It measures down to the surface of water well: hang it over the tank, 3 centimeters or more above the highest level. But it is not waterproof, and does not work under water. For a wet place take a JSN-SR04T, whose probe sits on a cable. That one is blind nearer than 25 centimeters."
+see = ["how-tank-level", "case-dust-water"]
+
+[[next]]
+id = "sound-two"
+of = "HC-SR04"
+title = "Two ultrasonic sensors"
+ask = "can i use two|can i use two of them|can i use more than one|how many can i connect|how do i add another one|how do i read two|how do i use two|can i read two at the same time"
+say = "Yes, each on two pins of its own. Let them ping one after the other, or each hears the echo of the other. The word distance_cm waits for its own echo, so one line below the other is already right."
+lines = """
+let mut left = Ultrasonic::new(PIN_A, PIN_B);
+let mut right = Ultrasonic::new(PIN_C, PIN_D);
+loop {
+    println!("left {:?} cm", left.distance_cm());
+    wait_ms(60);
+    println!("right {:?} cm", right.distance_cm());
+    wait_ms(500);
+}
+"""
+see = ["how-distance"]
+
+[[next]]
+of = "HC-SR04"
+ask = "how do i get inches|in inches|how do i get millimeters|in meters|which unit is it"
+note = "units"
+
+[[next]]
+of = "HC-SR04"
+ask = "does it work with 3.3v|do i need a voltage divider|which one should i buy|do i need a resistor|does it need 5v|what resistors do i need|which resistor does it need"
+note = "hc-sr04-plus"
+
+[[next]]
+of = "HC-SR04"
+ask = "the distance is wrong|the value jumps|the values are wrong|it jumps around|sometimes it is far off"
+note = "distance-wrong"
+
+[[next]]
+id = "sound-often"
+of = "HC-SR04"
+title = "How often it can measure"
+ask = "how often can i measure|how fast can it measure|how many readings per second|can i read it faster|why do i need a delay|why do i have to wait between two measurements"
+say = "Leave 60 milliseconds between two pings, so that the last echo has died away. That makes some fifteen readings a second, which is enough for a robot at walking speed."
+see = ["how-distance", "how-every"]
+
+[[next]]
+id = "sound-glass"
+of = "HC-SR04"
+title = "What sends sound back"
+ask = "does it work through glass|can it see through a wall|does it detect glass|does it detect people|does it see a person|what can it not see"
+say = "Sound bounces off glass, wood, metal and water, so it sees a window that a light sensor would look through. It cannot look through anything. People it sees less well, for clothes swallow sound, and a thin pole may slip through its beam."
+see = ["distance", "distance-wrong"]
+
+# ---------------------------------------------------------------- motion
+
+[[next]]
+id = "motion-always"
+of = "PIR sensor"
+title = "A motion sensor that is always on"
+ask = "it is always on|it triggers all the time|it never goes off|it gives false alarms|it always says motion|it triggers with nobody there|it is always high"
+say = "Give it a full minute after it gets power: until then it sees things that are not there. Then turn the knob for the time all the way down, for it can hold its output for five minutes. And keep it out of the sun, and a hand away from a heater, a fan and the antenna of a board with Wi-Fi."
+see = ["pir", "sensor-needs-time"]
+
+[[next]]
+id = "motion-range"
+of = "PIR sensor"
+title = "How far a motion sensor sees"
+ask = "how far does it see|what is its range|how far can it detect|what is the detection distance|how wide does it see|what angle does it see"
+say = "From 3 to 7 meters, set by one of its two knobs, and over a wide angle of about 110 degrees. It sees best when somebody walks across its view, and badly when he comes straight toward it."
+see = ["pir"]
+
+[[next]]
+id = "motion-longer"
+of = "PIR sensor"
+title = "How long a motion sensor stays on"
+ask = "how do i make it stay on longer|how long does it stay on|it goes off too fast|how do i set the time|how do i make it shorter"
+say = "One knob on it sets that, from 3 seconds to some 5 minutes. Better leave it short and let the program keep the light on: note the time of each movement, and switch off when the last one is long enough ago."
+see = ["how-motion-light", "light-goes-off", "how-run-for"]
+
+[[next]]
+id = "motion-glass"
+of = "PIR sensor"
+title = "Motion behind glass"
+ask = "does it work through glass|can it see through a window|does it work through a wall|does it work through plastic|can i hide it in a box"
+say = "No. It sees the warmth of a body, and glass and most plastic hold that back: leave its white dome free. To look through a box or a thin wall, take a radar sensor such as the RCWL-0516."
+see = ["pir"]
+
+[[next]]
+id = "motion-animals"
+of = "PIR sensor"
+title = "Cats and dogs before a motion sensor"
+ask = "does it see a cat|does it detect animals|my dog triggers it|how do i ignore pets|does it see a mouse"
+say = "A cat sets it off as well: it is warm and it moves. Mount the sensor at the height of a chest and cover the lower half of its dome with tape. Then it looks over the animal and still sees a person."
+see = ["pir"]
+
+[[next]]
+id = "motion-nothing"
+of = "PIR sensor"
+title = "A motion sensor that sees nothing"
+ask = "it does not detect anything|it sees nothing|it is always off|it does not work|it never triggers|it does not react"
+say = "Most of them want 5 volts at VCC, and a minute to warm up. Then walk across its view, not toward it. In a room as warm as a body it sees very little, for it lives on the difference."
+see = ["pir", "sensor-nothing", "levels"]
+
+[[next]]
+id = "motion-still"
+of = "PIR sensor"
+title = "Somebody who sits still"
+ask = "does it see somebody who sits still|can it detect a sleeping person|does it see a person who does not move|the light goes off while i am in the room|can it count people"
+say = "It sees only what moves. Somebody who sits still is gone for it after a few seconds. To know whether a person is in the room at all, take a radar sensor for presence, such as the LD2410, which notices even breathing."
+see = ["pir", "how-count-people"]
+
+# ---------------------------------------------------------------- temperature and humidity
+
+[[next]]
+of = "DHT22"
+ask = "it shows an error|it does not work|it gives nothing|it shows nan|it fails to read|it says no sensor answers|sometimes it gives nothing|i have a problem with it"
+note = "dht-reads"
+
+[[next]]
+id = "dht-often"
+of = "DHT22"
+title = "How often a DHT can be read"
+ask = "how often can i read it|can i read it faster|why do i have to wait|how fast is it|how long does a reading take"
+say = "A DHT22 every two seconds, and a DHT11 every second. Ask sooner, and you get the old value or none. The air in a room changes slowly, so once in ten seconds is plenty."
+see = ["how-every", "dht-reads"]
+
+[[next]]
+id = "dht-cable"
+of = "DHT22"
+title = "A long wire to a DHT"
+ask = "how long can the cable be|how long can the wire be|can i put it far away|can i use a long cable|how far can it be from the board"
+say = "The maker says up to 20 meters, with a resistor of 5 kilohms from data to plus. Up to 3 meters it just works. For a far corner, put a second board there and send the reading by radio."
+see = ["esp-now", "dht-reads"]
+
+[[next]]
+id = "dht-which"
+of = "DHT22|AHT20|SHT31"
+title = "DHT11, DHT22 or something newer?"
+ask = "is it better than the dht11|what is the difference to the dht11|which one is better|should i buy the dht11|dht11 or dht22|which one should i buy|is there a better one"
+say = "The white DHT22 measures to half a degree, and below freezing as well. The blue DHT11 is cheaper, shows whole degrees and may be off by two. If you buy one now, take an AHT20 or an SHT31: they are more exact, faster, and share the two wires of the bus."
+see = ["sensor-exact", "how-temperature"]
+
+[[next]]
+id = "dht-outside"
+of = "DHT22|AHT20|SHT31|BME280"
+title = "Measuring the air outdoors"
+ask = "can i use it outside|is it waterproof|can i leave it outdoors|can it get wet|does it survive rain"
+say = "In the shade and out of the rain, yes: in a small white box with holes at the sides. Sun on it adds ten degrees and more, and water in it is its end. Where it may get wet, take a DS18B20 in a steel sleeve, which measures temperature only."
+see = ["outdoors", "case-dust-water"]
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20|LM35|TMP36"
+ask = "how accurate is it|how exact is it|how precise is it|can i trust it"
+note = "sensor-exact"
+
+[[next]]
+id = "dht-resistor"
+of = "DHT22"
+title = "The resistor of a DHT"
+ask = "do i need a resistor|why is there a resistor|which resistor|it has four legs|it has only three pins|what is the resistor for"
+say = "On the small board with three pins the resistor is already there. The bare sensor with four legs wants one of 5 to 10 kilohms from its data leg to plus. Its third leg stays free."
+see = ["where-resistor", "pull-up"]
+
+[[next]]
+id = "too-warm"
+of = "DHT22|AHT20|SHT31|BME280|DS18B20|LM35|TMP36|thermistor"
+title = "A temperature that is too high"
+ask = "it shows too much|the temperature is too high|it is warmer than it should be|it reads two degrees more|the temperature is wrong"
+say = "Mostly it is right, and measures the warmth of your board. Hang it on wires a hand away, out of the sun, and give it a few minutes. If it is still off by the same amount against a thermometer you trust, take that amount off in the program."
+see = ["always-off", "sensor-wrong"]
+
+[[next]]
+id = "reading-same"
+of = "DHT22|AHT20|SHT31|BME280|LM35|TMP36|thermistor|LDR|potentiometer|soil moisture sensor|BH1750|INA219|ACS712"
+title = "A reading that never changes"
+ask = "it does not update|it is not updating|the value does not change|it always shows the same|the number stays the same|it never changes|it is stuck on one value|the value is stuck"
+say = "Mostly it is read once, above the loop, and that one number is printed again and again. The line that reads belongs inside the loop, just before the print. If it stands there already, warm the sensor or cover it: a number that still does not move comes from a loose wire or from the wrong pin."
+see = ["sensor-ok", "sensor-nothing"]
+
+[[next]]
+id = "dht-two"
+of = "DHT22"
+title = "Two DHT sensors"
+ask = "can i use two|can i connect more than one|how many can i connect|how do i add another one"
+say = "Yes, each on a pin of its own, for a DHT has no address. Read one after the other."
+lines = """
+let mut inside = Dht::dht22(PIN_A);
+let mut outside = Dht::dht22(PIN_B);
+loop {
+    if let Some(air) = inside.read() {
+        println!("inside {} C", air.temperature);
+    }
+    if let Some(air) = outside.read() {
+        println!("outside {} C", air.temperature);
+    }
+    wait_ms(2000);
+}
+"""
+see = ["how-temperature"]
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20"
+ask = "how do i get fahrenheit|in fahrenheit|how do i convert it to fahrenheit"
+note = "how-fahrenheit"
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20"
+ask = "turn on a fan if it is hot|how do i turn on a fan|start a fan above 30 degrees"
+note = "how-fan-when-hot"
+
+[[next]]
+id = "probe-cable"
+of = "DS18B20"
+title = "A long wire to a DS18B20"
+ask = "how long can the cable be|how long can the wire be|can i use a long cable|can i put it far away|how far can it be from the board"
+say = "Long: 10 meters without a thought, and up to 100 with care. Lead all three wires along, and join several sensors along one line and not in a star. When it gets long, take a resistor of 3.3 or 2.2 kilohms in the place of 4.7."
+see = ["one-wire"]
+
+[[next]]
+id = "probe-several"
+of = "DS18B20"
+title = "Several DS18B20 on one wire"
+ask = "can i connect more than one|can i use two|how many can i connect|can they share a pin|how do i add another one"
+say = "Many of them can share one pin and one resistor, for each has a number of its own. The Ds18b20 of Liyab speaks to one sensor on a wire, so give two of them two pins, each with its resistor. For ten on one wire there is a crate named ds18b20."
+see = ["one-wire", "find-library"]
+
+[[next]]
+id = "probe-85"
+of = "DS18B20"
+title = "85 degrees, or minus 127"
+ask = "it shows 85|it says 85 degrees|it shows 127|it shows minus 127|it always shows the same temperature"
+say = "85 is what it says before its first measurement: it was read too early, or its power dipped in between. The word read waits the three quarters of a second it needs, so look at the power and at the resistor. Minus 127, from an Arduino library, means that no sensor answered."
+see = ["one-wire", "sensor-nothing"]
+
+[[next]]
+of = "DS18B20"
+ask = "is it waterproof|can i put it in water|can it measure hot water|can i use it outside|can it get wet"
+note = "liquid-temperature"
+
+[[next]]
+id = "probe-resistor"
+of = "DS18B20"
+title = "Why a DS18B20 needs a resistor"
+ask = "why does it need a resistor|do i need a resistor|what is the resistor for|what if i leave out the resistor|which resistor"
+say = "On its one wire the sensor and the board only ever pull down, and nobody pushes up. A resistor of 4.7 kilohms from data to 3.3 volts lifts the wire between the pulses. Without it the board hears nothing at all."
+see = ["pull-up", "one-wire"]
+
+[[next]]
+id = "bme-height"
+of = "BME280"
+title = "Height from the pressure of the air"
+ask = "how do i get the altitude|can it measure height|how high am i|how do i calculate the altitude|how do i use the pressure"
+say = "Near the sea the pressure falls by 1 hectopascal for every 8.4 meters up. So the difference between two places, times 8.4, is the height between them in meters. The weather moves it as well, by 10 or 20 in a day, so measure both places soon after each other."
+see = ["how-temperature"]
+
+[[next]]
+id = "bme-missing"
+of = "BME280"
+title = "A BME280 that is not found"
+ask = "it does not find it|it is not found|it shows no humidity|the humidity is zero|it does not work|what is its address|it gives nothing"
+say = "It answers at 0x76, and on some boards at 0x77: Bme280::at takes the other one. If it is found and has no humidity, it is a BMP280, which is often sold under this name and measures only temperature and pressure."
+see = ["i2c-scan", "i2c-wiring"]
+
+# ---------------------------------------------------------------- light
+
+[[next]]
+id = "ldr-resistor"
+of = "LDR|thermistor"
+title = "Why it needs a second resistor"
+ask = "why does it need a resistor|why do i need a resistor there|what is the resistor for|do i need a resistor|which resistor|can i leave out the resistor"
+say = "It is only a resistance, and a pin measures volts. With a second resistor of 10 kilohms the two share the 3.3 volts, and the voltage between them moves as the sensor does. Without it the pin sees 3.3 volts or nothing, whatever the sensor feels."
+see = ["voltage-divider", "which-divider", "ldr"]
+
+[[next]]
+of = "LDR|soil moisture sensor|gas sensor|sound sensor|water level sensor"
+ask = "which value should i use as a limit|how do i find the limit|how do i choose the threshold|how do i know if it is dark|which value is dark|when is it night"
+note = "sensor-limit"
+
+[[next]]
+id = "ldr-upside-down"
+of = "LDR|thermistor"
+title = "A number that goes the wrong way"
+ask = "the values are upside down|it is low when it is bright|it works the wrong way round|the number goes down with more light|it is the other way round|the value falls when it gets brighter"
+say = "Then the sensor is the lower one of the two resistors. Swap it with the other, and more light gives more. Or turn the number round in the program: with kilo, that is 1000 less the reading."
+see = ["ldr", "voltage-divider"]
+
+[[next]]
+id = "ldr-lux"
+of = "LDR"
+title = "Lux from an LDR"
+ask = "can i measure lux with it|how do i get lux|how accurate is it|how exact is it|can it measure how bright it is"
+say = "Only roughly. No two LDRs are the same, and twice the light is not twice the number. It tells day from night, and a lamp from none. For real lux take a BH1750, which sends them over two wires."
+see = ["ldr", "always-off"]
+
+[[next]]
+of = "LDR"
+ask = "turn on a light when it is dark|turn on the led at night|make a night light"
+note = "how-threshold"
+
+# ---------------------------------------------------------------- soil and water
+
+[[next]]
+of = "soil moisture sensor"
+ask = "it rusts|it corrodes|can i leave it in the soil|how long does it last|it stopped working after a few weeks"
+note = "how-probe-lasts"
+
+[[next]]
+of = "soil moisture sensor"
+ask = "which value is dry|what do the numbers mean|what is a good value|which number means wet|when do i have to water"
+note = "soil-values"
+
+[[next]]
+of = "soil moisture sensor"
+ask = "how do i water the plant|how do i turn on a pump|water the plant automatically|how do i connect a pump"
+note = "how-water-when-dry"
+
+[[next]]
+of = "soil moisture sensor"
+ask = "in percent|how do i show it in percent|how do i calibrate it"
+note = "soil-calibrate"
+
+[[next]]
+id = "soil-which"
+of = "soil moisture sensor"
+title = "Which soil probe to buy"
+ask = "which one should i buy|capacitive or resistive|what is the difference|which one is better|why are there two kinds"
+say = "Take the capacitive one: a flat tongue with no bare metal. It feels the water through its lacquer and does not rust. The fork with two bright prongs is eaten away in a few weeks."
+see = ["how-probe-lasts", "soil-values"]
+
+[[next]]
+id = "soil-depth"
+of = "soil moisture sensor"
+title = "How deep a soil probe goes"
+ask = "how deep do i put it in|where do i put it|how do i put it into the soil|can the whole sensor get wet"
+say = "Up to the line printed on it, near the roots, and no deeper: the parts above the line must stay dry. Press the soil close to it, for a gap of air reads as dry."
+see = ["soil-values"]
+
+[[next]]
+id = "wet-contacts"
+of = "rain sensor|water level sensor"
+title = "Water sensors that wear out"
+ask = "it rusts|it corrodes|how long does it last|can i leave it in the water|can i leave it outside|it stopped working after a few weeks"
+say = "Its bare copper is eaten away as soon as current runs through it in water. Give it power from a pin, only for the moment of a reading, and once a minute is enough. For a tank take a float switch, or measure down to the water with ultrasound."
+see = ["how-tank-level", "distance"]
+
+# ---------------------------------------------------------------- LCD and OLED
+
+[[next]]
+of = "LCD 1602"
+ask = "it only shows boxes|it shows blocks|it shows black boxes|i see only squares|it shows no text|it shows nothing|the screen is empty|nothing is on the screen|it is blank|the letters are too weak|it is hard to read|why does it need a potentiometer|what is the blue screw for|what is the screw on the back for|do i need a potentiometer|it is not working|it does not work"
+note = "lcd-contrast"
+
+[[next]]
+id = "lcd-second-line"
+of = "LCD 1602"
+title = "The second line of an LCD"
+ask = "how do i write on the second line|second line|how do i use the lower line|how do i write in the next line|how do i move the cursor|how do i put text in the middle|how do i center it|how do i center the text"
+say = "The word go_to takes a column and a row, both counted from zero. So the second line begins at column 0, row 1. What you print next stands there."
+lines = """
+let bus = board.i2c(SDA, SCL);
+let mut lcd = Lcd::new(&bus).expect("no display answers");
+lcd.print("first line");
+lcd.go_to(0, 1);
+lcd.print("second line");
+"""
+see = ["how-screen"]
+
+[[next]]
+id = "screen-clear"
+of = "LCD 1602|OLED display"
+title = "Clearing a display"
+ask = "how do i clear it|how do i clear it before printing|how do i delete the text|how do i erase it|the text overlaps|the old text stays|the new text is written over the old|how do i empty the screen|how do i change the text|how do i write something else on it|how do i update the text|how do i show another text"
+say = "The word clear wipes all of it. But for a number that changes, do not clear each time, or it flickers. Go to its place and write it again with a few blanks behind it, which cover what is left of a longer one."
+see = ["screen-flickers", "how-screen"]
+
+[[next]]
+id = "lcd-backlight"
+of = "LCD 1602"
+title = "The light behind an LCD"
+ask = "how do i turn off the backlight|how do i turn off the light|how do i switch the light on|it is too bright|how do i dim it"
+say = "backlight with false switches the light behind the letters off, and with true on again. The letters stay, only hard to read. It is on or off, with nothing in between."
+lines = """
+let bus = board.i2c(SDA, SCL);
+let mut lcd = Lcd::new(&bus).expect("no display answers");
+lcd.print("good night");
+wait_ms(3000);
+lcd.backlight(false);
+"""
+see = ["how-screen"]
+
+[[next]]
+id = "lcd-pictures"
+of = "LCD 1602"
+title = "Pictures on an LCD"
+ask = "can it show pictures|can i draw on it|can it show icons|how do i make my own character|can it show graphs|can it show other letters"
+say = "No. It has 32 boxes, and a letter in each. Up to eight signs of your own, of 5 by 8 dots, can be made, such as a heart or a battery. For pictures and graphs take an OLED or a TFT."
+see = ["which-screen", "draw-target"]
+
+[[next]]
+id = "lcd-address"
+of = "LCD 1602"
+title = "The address of an LCD"
+ask = "what is its address|which address does it have|what is the i2c address|0x27 or 0x3f|it is not found|no display answers"
+say = "0x27 as a rule, and 0x3F on some: it depends on the chip on the adapter at its back. If Lcd::new finds nothing, try Lcd::at with the other one. The example that looks through the bus prints the one that answers."
+see = ["i2c-scan", "i2c-wiring"]
+
+[[next]]
+of = "LCD 1602|OLED display|LED matrix"
+ask = "how do i scroll text|how do i make the text move|the text is too long|how do i make running text|it does not fit"
+note = "how-scroll-text"
+
+[[next]]
+of = "LCD 1602|OLED display|TFT display"
+ask = "it flickers|the screen flickers|it blinks all the time"
+note = "screen-flickers"
+
+[[next]]
+of = "LCD 1602|OLED display"
+ask = "how do i show a number|how do i show a sensor value|how do i show the temperature|how do i print a variable on it"
+note = "sensor-on-screen"
+
+[[next]]
+of = "OLED display"
+ask = "how do i make the text bigger|how do i change the font size|the letters are too small|how do i write big letters"
+note = "how-big-text"
+
+[[next]]
+of = "OLED display|TFT display|e-paper display"
+ask = "can it show a picture|how do i draw a line|how do i draw a circle|how do i draw a box|how do i show an image|how do i show a graph|how do i change the font"
+note = "draw-target"
+
+[[next]]
+of = "OLED display"
+ask = "it stays black|it stays dark|it shows nothing|it does not work|nothing is on the screen"
+note = "oled-nothing"
+
+[[next]]
+id = "oled-two"
+of = "OLED display"
+title = "Two OLED displays"
+ask = "can i use two|can i connect two|can i use more than one|how do i add another one|what is its address|which address does it have"
+say = "One answers at 0x3C, and some at 0x3D, which a small resistor at the back decides. With both addresses, two share the same two wires. Two with the same address show the same picture."
+lines = """
+let bus = board.i2c(SDA, SCL);
+let mut left = Oled::new(&bus).expect("no display at 0x3C");
+let mut right = Oled::at(&bus, 0x3D).expect("no display at 0x3D");
+left.print("left");
+right.print("right");
+"""
+see = ["sensor-address", "i2c-scan"]
+
+[[next]]
+id = "oled-snow"
+of = "OLED display"
+title = "Snow at the edge of an OLED"
+ask = "the picture is shifted|there is noise at the edge|it shows snow|it shows dots|the text is cut off|there is a line of dots at the side"
+say = "Then it is most likely one of 1.3 inches, and those have another chip, the SH1106. Its picture stands two dots to the side, and what is left at the edge looks like snow. The Oled of Liyab is made for the SSD1306 of the small ones, of 0.96 inches."
+see = ["oled-nothing", "which-screen"]
+
+# ---------------------------------------------------------------- relay
+
+[[next]]
+id = "relay-mains"
+of = "relay module|solid state relay"
+title = "A relay and 220 volts"
+ask = "can it switch 220 volts|can i connect it to the mains|can i use it for a light bulb|can it turn on a lamp at home|is it safe|is it safe for 220 volts|can i use it for an electric fan"
+say = "Its contacts are made for that. But 220 volts kill, and a bare module on a table is no place for them. Practice with a lamp of 12 volts, and let an electrician join the mains, in a closed box, with the plug pulled."
+see = ["safe-to-touch", "relay-wiring"]
+
+[[next]]
+id = "relay-inverted"
+of = "relay module"
+title = "A relay that is on when it should be off"
+ask = "it is on when it should be off|it works the other way round|it is inverted|it turns on at the start|it switches when the board starts|low turns it on"
+say = "Most of these modules switch on when their input is low. So turn it round in your program, or move the jumper marked H and L, if yours has one. And set the pin high before anything else, so that nothing starts together with the board."
+see = ["active-low", "relay-wiring"]
+
+[[next]]
+id = "relay-click"
+of = "relay module"
+title = "The click of a relay"
+ask = "why does it click|is the clicking normal|it is loud|can it switch fast|can i dim a lamp with it|how long does it last"
+say = "A small magnet pulls a contact over: that is the click, and it may. It lives for some hundred thousand of them, so switch it now and then and not ten times a second. For dimming take a MOSFET, and for silence a solid state relay."
+see = ["switch-choice", "relay"]
+
+[[next]]
+of = "relay module"
+ask = "it does not click|it does not switch|nothing happens|it does not work|the light is on but it does not click|it clicks but nothing happens|it clicks but the lamp stays dark"
+note = "relay-silent"
+
+[[next]]
+of = "relay module"
+ask = "it goes on and off all the time|it clicks all the time|it chatters"
+note = "relay-chatter"
+
+[[next]]
+id = "relay-volts"
+of = "relay module"
+title = "A relay module and 3.3 volts"
+ask = "can it run from 3.3v|does it work with 3.3v|does it work with esp32|is 3.3 volts enough|which voltage does it need"
+say = "Its coil wants 5 volts at VCC. At IN most modules understand 3.3 volts. If it switches on and never lets go, 3.3 is too little for off: take a module made for 3.3 volts, or a transistor in between."
+see = ["relay-silent", "levels", "transistor"]
+
+[[next]]
+id = "relay-amps"
+of = "relay module"
+title = "How much a relay can switch"
+ask = "how much current can it switch|how many amps|can it switch a motor|how many watts can it switch|can it switch a pump"
+say = "10 amps is printed on the blue box, and that holds for a lamp or a heater. A motor or a pump draws many times its current as it starts, so stay below 2 or 3 amps with those."
+see = ["switch-choice", "relay"]
+
+[[next]]
+of = "relay module"
+ask = "what is no and nc|do i use no or nc|what is com|where do i connect the lamp|how do i wire the other side"
+note = "relay-wiring"
+
+[[next]]
+of = "relay module|MOSFET|transistor"
+ask = "can i use a transistor instead|do i need it|what can i use instead|is a mosfet better|what is the difference"
+note = "switch-choice"
+
+# ---------------------------------------------------------------- motors
+
+[[next]]
+id = "motor-direction"
+of = "DC motor|L298N|DRV8833|TB6612"
+title = "Turning a motor the other way"
+ask = "how do i change the direction|change direction|how do i make it go backwards|make it turn the other way|how do i reverse it|it turns the wrong way|it only turns in one direction|it spins only one way|how do i make it go both ways"
+say = "A number below zero turns it the other way. Stop first and give it half a second, for turning round at full speed tears at the gears and at your supply. If it always turns the wrong way, swap its two wires."
+lines = """
+let mut motor = Motor::new(PIN_A, PIN_B);
+loop {
+    motor.speed(60);
+    wait_ms(2000);
+    motor.stop();
+    wait_ms(500);
+    motor.speed(-60);
+    wait_ms(2000);
+    motor.stop();
+    wait_ms(500);
+}
+"""
+see = ["motor", "robot-turns"]
+
+[[next]]
+id = "motor-percent"
+of = "DC motor|L298N|DRV8833|TB6612"
+title = "The speed of a motor"
+ask = "how do i change the speed|half speed|make it slower|make it faster|how do i control the speed|how do i start it slowly"
+say = "speed takes percent, from minus 100 to 100. A small motor only begins to turn at 30 or so: below that it hums and gets warm. ramp_to goes to a speed little by little, which spares the gears and your supply."
+lines = """
+let mut motor = Motor::new(PIN_A, PIN_B);
+loop {
+    motor.ramp_to(100, 2000);
+    wait_ms(1000);
+    motor.ramp_to(50, 1000);
+    wait_ms(1000);
+    motor.stop();
+    wait_ms(1000);
+}
+"""
+see = ["motor-speed", "how-ramp"]
+
+[[next]]
+id = "motor-still"
+of = "DC motor|L298N|DRV8833|TB6612"
+title = "A motor that does not turn"
+ask = "it does not turn|the motor does not turn|the motor does not move|it only hums|nothing happens|it does not work|it is too weak|it is not working"
+say = "Three things. The driver needs the supply of the motor, besides the wires to the board. All the grounds must be joined. And an L298N keeps 2 volts for itself, so a motor for 6 volts wants about 8 at its input. A DRV8833 or a TB6612 takes almost nothing."
+see = ["motor", "common-ground", "pin-high-nothing"]
+
+[[next]]
+id = "motor-battery"
+of = "DC motor|L298N|DRV8833|TB6612|stepper motor|water pump"
+title = "Power for a motor"
+ask = "does it need its own battery|can i power it from the board|does it need its own power|how many volts does it need|which battery does it need|how much current does it need|can i power the board from the same battery"
+say = "Yes, its own. A motor takes hundreds of milliamps, and a multiple of that as it starts, which neither a pin nor the USB cable has. Give its driver a battery that fits the motor, and join that ground to the ground of the board."
+see = ["motor-upsets", "common-ground", "regulator"]
+
+[[next]]
+of = "DC motor|L298N|DRV8833|TB6612|servo|water pump|relay module"
+ask = "why does the board restart|it restarts when it spins|the board restarts when it moves|the board resets|the display goes crazy when it runs|the sensor goes wrong when it runs|the board disconnects when it switches"
+note = "motor-upsets"
+
+[[next]]
+id = "driver-hot"
+of = "L298N|DRV8833|TB6612|A4988"
+title = "A motor driver that gets hot"
+ask = "it gets hot|the driver gets hot|is it normal that it is hot|it smells|how do i cool it"
+say = "The L298N is an old chip that turns 2 volts of your battery into heat, so warm is normal. Too hot to touch means more than about an amp: then take a newer one, such as the TB6612, or two motors less on it. An A4988 has a small screw for its current: turn that down."
+see = ["warm-board", "motor"]
+
+[[next]]
+of = "DC motor|L298N|DRV8833|TB6612"
+ask = "how do i know how far it turned|how do i turn it exactly one turn|how do i measure its speed"
+note = "motor-encoder"
+
+[[next]]
+id = "stepper-hums"
+of = "stepper motor|A4988"
+title = "A stepper motor that only hums"
+ask = "it only hums|it only vibrates|it shakes and does not turn|it does not turn|it jerks|it does not move|it makes noise but does not move|it is not working|it does not work|nothing happens"
+say = "Two of its four wires are swapped, so its coils pull against each other. With the ULN2003 the order is IN1, IN2, IN3, IN4. With another motor, find the two pairs with a multimeter. Or it is asked to go too fast from a standing start: begin slowly."
+see = ["stepper", "multimeter"]
+
+[[next]]
+id = "stepper-steps"
+of = "stepper motor|A4988"
+title = "How many steps make one turn"
+ask = "how many steps is one turn|how many steps per revolution|turn it one full turn|how do i turn it 90 degrees|turn it 90 degrees|how do i turn it by an angle|make it move|make it turn|how do i make it turn|how do i make it move"
+say = "The small 28BYJ-48 takes 4096 half steps for one turn, for it has gears inside. A larger NEMA 17 takes 200 full ones. In Liyab the word turn takes degrees and counts the steps for you."
+lines = """
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+loop {
+    motor.turn(90);
+    motor.release();
+    wait_ms(1000);
+}
+"""
+see = ["stepper"]
+
+[[next]]
+id = "stepper-fast"
+of = "stepper motor"
+title = "How fast a small stepper turns"
+ask = "how do i make it faster|it is too slow|how fast can it turn|how do i make it slower|how do i change the speed|can it turn faster|can it turn at 1000 rpm|is it possible to drive it greater than 1000 rpm|what is its highest speed|how many rpm can it do|can it go faster than 1000 rpm"
+say = "The 28BYJ-48 is a slow one: about 15 turns a minute is all it has. step takes the time for one step in microseconds, and under 900 it only hums. A NEMA 17 with a driver such as the A4988 and 12 volts makes some hundreds of turns a minute, and more with a higher voltage, but the faster it turns, the weaker it gets."
+lines = """
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+loop {
+    motor.step(4096, 900);   // one turn, as fast as it can
+    wait_ms(500);
+    motor.step(-4096, 3000); // and back, slowly
+    wait_ms(500);
+}
+"""
+see = ["stepper"]
+
+[[next]]
+id = "stepper-hot"
+of = "stepper motor"
+title = "A stepper motor that gets hot"
+ask = "it gets hot|is it normal that it is hot|it is warm when it stands still|how do i turn it off|how do i release it"
+say = "It takes its full current even when it stands still. The word release switches the coils off: it stays cool, but holds nothing any more. If it has to hold a weight, warm is normal, up to where you can still keep a finger on it."
+see = ["stepper", "warm-board"]
+
+[[next]]
+id = "stepper-zero"
+of = "stepper motor|A4988"
+title = "Finding the zero of a stepper"
+ask = "how do i find its zero position|does it know where it is|how do i know its position|how do i bring it home|it forgets its position|where does it start|how do i use a limit switch with it|with a limit switch"
+say = "When the power comes, it does not know where it stands. So let it turn slowly toward a small switch at one end, and stop when that is pressed. That place is zero, and from there your program counts the steps."
+see = ["stepper", "how-own-button"]
+
+[[next]]
+of = "water pump"
+ask = "it does not run|it does not work|no water comes out|it only hums|nothing happens"
+note = "pump-silent"
+
+# ---------------------------------------------------------------- cards and codes
+
+[[next]]
+id = "card-not-found"
+of = "RC522|PN532"
+title = "A reader that finds no card"
+ask = "it finds no card|it does not read|it does not detect the card|nothing happens|it does not work|it shows nothing"
+say = "Look at its row of pins first: if it is only pushed in and not soldered, that is the reason. Then the wires: the pin marked SDA is the chip select. Then the power: 3.3 volts. And hold the card flat, 2 centimeters over the printed loop."
+see = ["rc522", "spi-wrong", "soldering"]
+
+[[next]]
+id = "card-door"
+of = "RC522|PN532|fingerprint sensor"
+title = "A card that opens a door"
+ask = "how do i open a door with it|open a door with it|can i make a door lock|how do i let only my card in|how do i unlock something with it|make a lock with it"
+say = "Read the number of the card and compare it with the ones you allow. If it is one of them, switch a relay for three seconds, and the relay gives the electric lock its 12 volts. Such a number can be copied, so this is for a locker and not for your house."
+see = ["solenoid-lock", "relay-wiring", "rfid"]
+
+[[next]]
+id = "card-new"
+of = "RC522|PN532"
+title = "Adding a card"
+ask = "how do i save a card|how do i add a new card|how do i register a card|how do i store the id|how do i remove a card"
+say = "The simplest way is a list in the sketch: print the number of the new card once, and write it into the list. To add cards without a computer, keep the list in the flash, and let one master card say that the next one is new."
+see = ["eeprom", "rfid"]
+
+[[next]]
+id = "card-range"
+of = "RC522|PN532"
+title = "How near a card has to be"
+ask = "how far does it read|what is its range|can it read from a distance|how close must the card be|can i make it read further"
+say = "Some 3 centimeters for a card, and less for a small tag. The printed loop is its antenna, and metal behind it takes most of that away. Plastic or wood in between does no harm."
+see = ["rfid"]
+
+[[next]]
+id = "card-kinds"
+of = "RC522|PN532"
+title = "Which cards it reads"
+ask = "can it read my bank card|can it read my phone|can i use my school id|which cards can it read|which cards work with it|can i use another card"
+say = "Those of 13.56 megahertz: the white card and the blue tag of the kit, and many school and bus cards. Of a bank card or a phone it sees at most a number that changes each time, and never the account."
+see = ["rfid", "rfid-key"]
+
+[[next]]
+id = "card-number"
+of = "RC522|PN532"
+title = "The number of a card"
+ask = "how do i know the card number|how do i get the uid|what is the uid|how do i find out the number of my card|how do i print the id"
+say = "Read the card once and print it. Its number is four or seven bytes, mostly written as hex, and on nearly all cards it never changes. Write it down: that is what your program compares."
+see = ["rfid", "rc522"]
+
+[[next]]
+of = "keypad"
+ask = "how do i check a password|how do i make a password with it|make a lock with it|how do i enter a code|make a password with it|how do i open a door with it"
+note = "door-code"
+
+[[next]]
+id = "keypad-twice"
+of = "keypad"
+title = "A key that is typed twice"
+ask = "it types a key twice|it types the same key twice|it reads the same key many times|one press gives many|it repeats the key"
+say = "Its contacts bounce, as those of any button do. wait_for_key waits until the key is let go and gives it once, so use that. With key, which only looks, remember what you saw last, and take a new key only after there was none."
+see = ["debounce", "keypad"]
+
+[[next]]
+of = "keypad"
+ask = "how do i know which wire is which|the letters are mixed up|the wrong key comes|the keys are swapped|which pin is row 1"
+note = "keypad-wiring"
+
+[[next]]
+id = "keypad-pins"
+of = "keypad"
+title = "A keypad on fewer pins"
+ask = "can i use fewer pins|it takes too many pins|i have no pins left|can i use it with two wires|how many pins does it need"
+say = "It takes eight. A port expander such as the PCF8574 takes those eight and leaves you two, the wires of the I2C bus. The Keypad of Liyab wants the pins of the board, so with an expander you read the rows yourself."
+see = ["how-port-expander", "keypad"]
+
+[[next]]
+id = "finger-new"
+of = "fingerprint sensor"
+title = "Teaching it a finger"
+ask = "how do i add a finger|how do i save a fingerprint|how do i register a new finger|how many fingers can it store|how do i delete a finger"
+say = "The sensor keeps the fingers itself. You tell it to look twice at the same finger, to make one pattern of both, and to store that under a number. Later it gives only this number. The usual ones hold a hundred and more."
+see = ["fingerprint"]
+
+# ---------------------------------------------------------------- sound
+
+[[next]]
+of = "buzzer"
+ask = "how do i make it louder|it is too quiet|it only clicks|it makes no sound|it does not work|it is very quiet"
+note = "buzzer-odd"
+
+[[next]]
+of = "buzzer"
+ask = "how do i play a song|how do i play a melody|how do i change the tone|how do i play a tune|how do i play a note|how do i change the frequency|how do i change the pitch|how do i make it higher|how do i make a lower tone|how do i choose the frequency"
+note = "how-beep"
+
+[[next]]
+of = "buzzer"
+ask = "what is the difference between active and passive|which one do i have|active or passive|which one should i buy"
+note = "buzzer-kinds"
+
+[[next]]
+of = "buzzer"
+ask = "it does not stop|it beeps all the time|how do i turn it off|how do i stop it|stop it after some seconds|it is always on"
+note = "buzzer-stop"
+
+[[next]]
+id = "sound-loud"
+of = "sound sensor|microphone"
+title = "How loud it is, in decibels"
+ask = "how do i measure decibels|can it measure how loud it is|how do i get db|can it record sound|can it record my voice"
+say = "The small module with the blue screw only says louder than this, or not. It records nothing. For decibels take many readings of a microphone over a tenth of a second, and work out how far they swing. For a voice take a digital one, such as the INMP441."
+see = ["microphone", "i2s-sound", "how-sound-light"]
+
+[[next]]
+id = "module-screw"
+of = "sound sensor|flame sensor|gas sensor|rain sensor|vibration sensor|IR obstacle sensor|line sensor"
+title = "Always on, or never"
+ask = "it is always on|it never triggers|it triggers all the time|it does not react|it always says yes|how do i set how sensitive it is|what does the screw do|it is not working|it does not work|nothing happens|it does not detect anything"
+say = "Its blue screw sets where yes begins. Turn it slowly until the small light just goes out in the usual state, and stop there. Then it comes on as soon as something happens. Most of these screws take many turns from one end to the other."
+see = ["threshold-modules"]
+
+[[next]]
+id = "mp3-names"
+of = "DFPlayer Mini"
+title = "Files for the DFPlayer"
+ask = "it plays the wrong song|how do i name the files|it does not play|how do i put songs on it|it makes a noise|it says no file|it is not working|it does not work|nothing happens|there is no sound"
+say = "Name the files 0001.mp3, 0002.mp3 and so on, in a folder named mp3, on a card formatted as FAT32. Copy them one after the other, for it counts them in the order they were copied. A resistor of 1 kilohm in the wire to its RX takes away the hum."
+see = ["how-serial-module"]
+
+# ---------------------------------------------------------------- knobs, buttons, lights
+
+[[next]]
+of = "potentiometer|joystick|LDR|soil moisture sensor|gas sensor|LM35|TMP36|ACS712"
+ask = "the value jumps|the value is not stable|it jumps around|it flickers between two numbers|the numbers jump|how do i make it steady|the value changes all the time"
+note = "noise"
+
+[[next]]
+id = "knob-percent"
+of = "potentiometer"
+title = "A knob in percent"
+ask = "how do i show it in percent|in percent|from 0 to 100|how do i get a number from 0 to 100|how do i turn it into percent"
+say = "The word kilo gives where the knob stands in thousandths, from 0 to 1000. Divided by ten, that is percent."
+lines = """
+let mut knob = board.analog(ANALOG);
+loop {
+    println!("{} percent", knob.kilo() / 10);
+    wait_ms(300);
+}
+"""
+see = ["how-read-knob", "how-scale"]
+
+[[next]]
+id = "knob-legs"
+of = "potentiometer"
+title = "The three legs of a knob"
+ask = "which legs do i use|which pin is which|it works the wrong way round|how do i wire it|what is the middle pin|which leg is ground"
+say = "The two outer legs go to 3.3 volts and to ground, and the middle one to the pin. If it counts the wrong way round, swap the outer two. Never lead 5 volts to it here: the pin takes 3.3."
+see = ["how-read-knob", "levels"]
+
+[[next]]
+of = "potentiometer"
+ask = "can i dim a light with it|use it to dim the led|how do i dim an led with it|control the brightness with it"
+note = "how-knob-dims"
+
+[[next]]
+of = "potentiometer"
+ask = "turn the servo with it|control a servo with it|how do i move a servo with it"
+note = "how-servo-knob"
+
+[[next]]
+id = "knob-which"
+of = "potentiometer"
+title = "Which knob to buy"
+ask = "which one should i buy|which value|can i use 100k|is 10k ok|how many ohms should it have"
+say = "10 kilohms, marked B10K. B means that its middle is really half, while an A is made for the loudness of sound. One of 1 kilohm wastes current all the time, and one of a million ohms gives a number that jumps."
+see = ["how-read-knob", "noise"]
+
+[[next]]
+id = "stick-middle"
+of = "joystick"
+title = "The middle of a joystick"
+ask = "the middle is not zero|it does not stand at the middle|it moves by itself|what is the value in the middle|how do i know when it is not touched|how do i calibrate it|does it need calibration|how do i center it"
+say = "Its springs never bring it back to exactly the same place. So read it once at the start and call that the middle. And take everything near it, some 5 percent to each side, as not touched."
+see = ["how-limit", "always-off"]
+
+[[next]]
+id = "encoder-twice"
+of = "rotary encoder"
+title = "A knob that counts wrong"
+ask = "it counts two for one click|it jumps|it misses clicks|it counts the wrong way|it skips"
+say = "Two for a click: divide by two, for some knobs change both wires within one click. It misses some: ask it more often, and do nothing slow in the same loop. It counts backwards: swap CLK and DT."
+see = ["loop-speed", "debounce"]
+
+[[next]]
+of = "button|limit switch|touch sensor"
+ask = "it counts twice|one press counts as many|it bounces|it presses by itself twice|one press is read many times"
+note = "debounce"
+
+[[next]]
+id = "button-resistor"
+of = "button|limit switch|reed switch"
+title = "Does a button need a resistor?"
+ask = "do i need a resistor|where is the resistor|why is there no resistor|which resistor does it need|why does it work without a resistor"
+say = "Not with Liyab. A Button switches on the resistor inside the chip, so it goes between the pin and ground, and nothing else is needed. Only the pins 34 to 39 of the first ESP32 have none: give those 10 kilohms to 3.3 volts."
+see = ["pull-up", "how-own-button"]
+
+[[next]]
+id = "button-legs"
+of = "button"
+title = "The four legs of a button"
+ask = "which legs do i use|it has four legs|which pins of the button|why does it have four pins|how do i put it on the breadboard|which way round"
+say = "Two and two of them are always joined, pressed or not. Take two that stand across from each other, corner to corner, and you cannot be wrong. On a breadboard it sits over the gap in the middle."
+see = ["breadboard", "button-nothing"]
+
+[[next]]
+of = "button|touch sensor"
+ask = "how do i detect a long press|hold it for two seconds|long press"
+note = "how-long-press"
+
+[[next]]
+of = "button"
+ask = "how do i detect a double click|press it twice|do something when it is pressed twice"
+note = "how-double-click"
+
+[[next]]
+of = "button"
+ask = "how do i use two buttons|how do i add another one|can i use more than one|how many can i connect"
+note = "many-buttons"
+
+[[next]]
+of = "button|limit switch|touch sensor|reed switch"
+ask = "it does nothing|it does not work|nothing happens when i press it|it does not react"
+note = "button-nothing"
+
+[[next]]
+of = "button|limit switch|reed switch"
+ask = "it is always pressed|it always says the same|it is pressed all the time|it triggers by itself"
+note = "input-stuck"
+
+[[next]]
+of = "button|touch sensor"
+ask = "how do i make it toggle|press once for on and again for off|how do i switch a light with it|turn on the led with it|on and off with one button"
+note = "how-toggle-on-press"
+
+[[next]]
+id = "led-legs"
+of = "LED"
+title = "Which leg of an LED is plus"
+ask = "which leg is plus|which side is positive|which way round|does it matter how i put it in|which leg goes to ground|what if i put it in the wrong way|it is reversed|i put it in backwards|which side goes to ground|long leg or short leg"
+say = "The longer leg is plus and goes toward the pin. If both were cut, look at the rim: its flat side is minus. The wrong way round it only stays dark, and takes no harm."
+see = ["led-dark", "led-why-resistor"]
+
+[[next]]
+of = "LED"
+ask = "why does it need a resistor|do i need a resistor|what if i leave out the resistor|what is the resistor for"
+note = "led-why-resistor"
+
+[[next]]
+of = "LED|RGB LED"
+ask = "which resistor|which resistor do i need|what value should the resistor have|can i use another resistor"
+note = "resistor-size"
+
+[[next]]
+of = "LED"
+ask = "it does not light up|it stays dark|it does not work|it does not turn on|nothing happens"
+note = "led-dark"
+
+[[next]]
+of = "LED"
+ask = "how many can i connect|how do i connect more of them|how do i connect 8 of them|can i connect many"
+note = "many-leds"
+
+[[next]]
+of = "LED"
+ask = "how do i blink two|how do i add another one|a second one"
+note = "how-two-lights"
+
+[[next]]
+of = "LED"
+ask = "how do i dim it|how do i make it fade|how do i change its brightness|how do i make it breathe"
+note = "how-fade"
+
+[[next]]
+id = "rgb-inverted"
+of = "RGB LED"
+title = "An RGB LED that shows the opposite"
+ask = "it shows the wrong color|the colors are wrong|it is on when it should be off|the colors are inverted|what is common anode|which leg is the long one"
+say = "There are two kinds. In one the long leg goes to ground, and a high pin lights its color. In the other it goes to 3.3 volts, and a low pin does. If all is turned round, you have the second kind: take 100 less each number."
+see = ["active-low", "how-color"]
+
+[[next]]
+id = "rgb-resistors"
+of = "RGB LED"
+title = "Three resistors for one RGB LED"
+ask = "do i need a resistor|how many resistors|which pins does it need|can i use one resistor|why three resistors"
+say = "Three, one for each color, of 220 ohms or more. A single one in the long leg will not do: red would take most of the current, and the colors would change with each other."
+see = ["led-why-resistor", "resistor-size"]
+
+# ---------------------------------------------------------------- places, movement, time
+
+[[next]]
+id = "gps-no-fix"
+of = "GPS module"
+title = "A GPS that finds no position"
+ask = "it finds no position|it shows no position|it does not get a fix|it stays at zero|does it work inside|does it work indoors|it shows nothing|how long does it take|it is not working|it does not work"
+say = "It needs the sky. At a window it can take minutes, and in the middle of a house it may never come. The first time takes the longest. Put it outdoors with the ceramic square facing up, and watch satellites: from four on it knows where it is."
+see = ["gps"]
+
+[[next]]
+id = "gps-time"
+of = "GPS module"
+title = "The time from a GPS"
+ask = "how do i get the time from it|can it tell the time|what time is it|does it know the date|how do i get the date"
+say = "It sends the time of day with every report, in world time: for the Philippines add 8 hours. The Gps of Liyab gives place, speed and satellites, and not the time. So read the line that begins with GPRMC or GNRMC yourself, or use the crate nmea."
+see = ["gps", "time-zone"]
+
+[[next]]
+id = "gps-exact"
+of = "GPS module"
+title = "How exact a GPS is"
+ask = "how accurate is it|how exact is it|the position jumps|it moves while i stand still|how precise is it"
+say = "To 3 or 5 meters under a free sky, and worse between tall houses. While you stand still it wanders about by as much. The mean of a minute is better, and for less than a meter there are other, dear modules."
+see = ["gps", "how-average"]
+
+[[next]]
+id = "gps-internet"
+of = "GPS module"
+title = "Does a GPS need the internet?"
+ask = "does it need internet|does it need a sim card|does it work without wifi|is it free|does it need a phone"
+say = "No. It listens to satellites, which send to everybody and cost nothing. Only a map needs the internet, or sending the place to somebody."
+see = ["gps", "lora", "how-sms"]
+
+[[next]]
+id = "gps-map"
+of = "GPS module"
+title = "A GPS position on a map"
+ask = "how do i see it on a map|how do i open it in google maps|how do i show it on a map|what do the numbers mean|what is latitude"
+say = "It gives two numbers: latitude, how far north, and longitude, how far east. Print them in degrees with a comma between, copy that line into the search box of a map in your browser, and the pin stands where you are."
+see = ["gps"]
+
+[[next]]
+id = "tilt-angle"
+of = "MPU6050|ADXL345"
+title = "The angle from a motion chip"
+ask = "how do i get the angle|how do i measure tilt|how do i know if it is tilted|how do i read the angle|which way is up"
+say = "At rest, gravity tells it: compare the pull along x with the pull along z, and atan2 of the two is the tilt. While it moves, that goes wrong. So take 98 parts of the old angle plus what the gyroscope says it turned, and 2 parts of what gravity says."
+see = ["balancing-robot"]
+
+[[next]]
+id = "gyro-drift"
+of = "MPU6050"
+title = "An angle that drifts away"
+ask = "the values drift|it drifts|it is not zero when it stands still|the angle changes by itself|how do i calibrate it"
+say = "A gyroscope is always off by a little, and adding that up makes it grow. Keep the chip still at the start, take the mean of 200 readings, and subtract it from every later one. And let gravity correct the angle a little each time."
+see = ["always-off", "noise"]
+
+[[next]]
+id = "fall-shake"
+of = "MPU6050|ADXL345"
+title = "Noticing a fall or a knock"
+ask = "how do i detect a fall|how do i detect shaking|how do i detect a crash|how do i detect an earthquake|how do i count steps"
+say = "Work out the whole pull: the root of x, y and z, each squared and added. At rest it is 1 g. In a fall it drops to nearly nothing for a moment, and then comes a knock of 2 or 3 g. Shaking makes it go up and down again and again."
+see = ["how-threshold", "health-gadget"]
+
+[[next]]
+id = "mpu-address"
+of = "MPU6050"
+title = "The address of an MPU6050"
+ask = "what is its address|can i use two|which address does it have|it is not found|how do i add another one|it does not work|it does not answer|it gives nothing"
+say = "0x68, and 0x69 when its pin AD0 is joined to 3.3 volts. So two of them can share one bus: Mpu6050::at takes the second address. A DS3231 clock has 0x68 as well, so beside one of those you need the other."
+see = ["sensor-address", "i2c-scan"]
+
+[[next]]
+of = "DS3231"
+ask = "how do i set the time|how do i set it|it shows the wrong time|the time is wrong"
+note = "set-the-clock"
+
+[[next]]
+id = "clock-battery"
+of = "DS3231"
+title = "The battery of a clock module"
+ask = "it forgets the time|it loses the time|which battery does it need|how long does the battery last|does it need a battery|it starts at 2000|it resets when the power is off|it loses the time when i unplug it"
+say = "The coin cell keeps it going without the board, for some years. If it forgets the time, the cell is empty or missing. The blue ZS-042 tries to charge its cell, which a plain CR2032 must not be: give that module 3.3 volts, and not 5."
+see = ["rtc", "set-the-clock"]
+
+[[next]]
+id = "clock-exact"
+of = "DS3231"
+title = "How exact a clock module is"
+ask = "how accurate is it|how exact is it|does it drift|is it better than the ds1307|how many seconds is it off"
+say = "A DS3231 is off by about a minute in a year, for it measures its own warmth and corrects itself. The older DS1307 may lose that much in a month."
+see = ["clock-drifts", "rtc"]
+
+[[next]]
+of = "DS3231"
+ask = "how do i set an alarm|do something at 7|turn on a light at 6 pm|how do i ring at a time"
+note = "how-at-a-time"
+
+# ---------------------------------------------------------------- weight, gas, current, remote
+
+[[next]]
+id = "scale-calibrate"
+of = "HX711"
+title = "From a raw number to grams"
+ask = "how do i calibrate it|how do i get grams|what do the numbers mean|how do i get kilograms|the weight is wrong"
+say = "Call tare with the scale empty. Then put on something whose weight you know, such as a full bottle of water, and print value. That number, divided by its grams, is what one gram counts. Hand it to grams, and the scale is right."
+see = ["load-cell", "scale-wrong"]
+
+[[next]]
+of = "HX711"
+ask = "it shows nonsense|the value drifts|the value jumps|it does not work|it shows a negative number|it shows 0"
+note = "scale-wrong"
+
+[[next]]
+id = "gas-warm"
+of = "gas sensor"
+title = "How long a gas sensor warms up"
+ask = "how long does it need to warm up|why is it hot|it is hot|how much current does it need|the value falls slowly|does it need 5v"
+say = "It has a small heater inside, so warm is right. Give it some minutes before you believe it, and a new one a whole day. The heater wants 5 volts and about 150 milliamps all the time, so a battery is soon empty."
+see = ["sensor-needs-time", "air-quality"]
+
+[[next]]
+id = "gas-ppm"
+of = "gas sensor"
+title = "Gas in real numbers"
+ask = "how do i get ppm|how accurate is it|which gas is it|can it tell which gas it is|can it save my life|what is the normal value"
+say = "It says more or less, and not how much of what: gas from the kitchen, alcohol and smoke all move the same number. Note what it reads in clean air and take a limit above that. For your safety buy a tested alarm, and never build on this one."
+see = ["air-quality", "sensor-limit"]
+
+[[next]]
+id = "gas-which"
+of = "gas sensor"
+title = "Which MQ sensor is for what"
+ask = "which one should i buy|what is the difference between them|which one is for smoke|which one is for alcohol|which one is for air quality"
+say = "MQ-2 for smoke and cooking gas, MQ-3 for alcohol, MQ-7 for carbon monoxide, and MQ-135 for bad air in general. Each notices the others a little as well. For carbon dioxide in a classroom take an SCD40, which really measures it."
+see = ["air-quality"]
+
+[[next]]
+id = "amps-ac"
+of = "ACS712|SCT-013|INA219"
+title = "Which current sensor for what"
+ask = "can it measure ac|can it measure 220 volts|how much current can it measure|which one should i buy|how accurate is it"
+say = "An INA219 for direct current up to about 3 amps, exact and on two wires. An ACS712 for more, but small currents drown in its noise. For a device at the mains take an SCT-013, which is clipped round one insulated wire and touches no metal."
+see = ["how-measure-current", "safe-to-touch"]
+
+[[next]]
+id = "remote-codes"
+of = "IR receiver"
+title = "The codes of a remote"
+ask = "how do i find the codes|how do i know which button was pressed|which code does my remote have|how do i learn the buttons|can i use my tv remote"
+say = "Print what comes, and press each button once: the word code gives an address and a command, and the command is the button. Most small remotes speak NEC, and those it understands. A remote of a TV by Sony or Philips speaks another way."
+see = ["ir-remote"]
+
+[[next]]
+id = "remote-range"
+of = "IR receiver"
+title = "How far a remote reaches"
+ask = "how far does it reach|what is its range|it does not react|it only works close|does it work in the sun|does it work through a wall"
+say = "Across a room, some 8 meters, and off a white wall as well. Not through a wall, and badly in the sun, which is full of the same light. If nothing comes, look at its legs, for some receivers have them in another order, and at the battery of the remote."
+see = ["ir-remote"]
+
+[[next]]
+id = "digits-letters"
+of = "TM1637|7 segment display"
+title = "Letters on seven segments"
+ask = "can it show letters|how do i show the time|how do i make it brighter|how do i show a word|how do i dim it"
+say = "A TM1637 shows a clock with show_time, and brightness takes 0 to 7. Letters only as far as seven strokes go: A, C, E, F, H, L, P and U look right, an M or a W does not. show_segments lights the strokes one by one."
+see = ["tm1637", "big-digits"]
+
+[[next]]
+id = "matrix-many"
+of = "LED matrix"
+title = "Several light squares in a row"
+ask = "can i use more than one|how do i connect four of them|how many can i connect|how do i make it brighter|the picture is turned|the text is mirrored"
+say = "Lead DOUT of the first into DIN of the next, and share the clock and the load wire. The Max7219 of Liyab drives one square, so a row of four wants a crate such as max7219. brightness goes from 0 to 15. If the picture lies on its side, that module is built turned by a quarter."
+see = ["max7219", "how-scroll-text"]
+
+# ---------------------------------------------------------------- memory, pins, radio modules
+
+[[next]]
+of = "SD card module"
+ask = "how do i write a file|how do i save data to it|how do i read a file|how do i log to it"
+note = "sd-card"
+
+[[next]]
+of = "SD card module"
+ask = "it does not find the card|it is not found|it does not work|it fails to start|nothing is written"
+note = "sd-fails"
+
+[[next]]
+id = "sd-which"
+of = "SD card module"
+title = "Which memory card fits"
+ask = "how big can it be|which card should i buy|can i use 64gb|which format must it have|how do i format it|how much fits on it"
+say = "Up to 32 gigabytes, formatted as FAT32. Larger ones come in another format. An 8 gigabyte card is plenty: a line of a log is some 30 bytes, so one line a second fills it in eight years."
+see = ["sd-card", "sd-fails"]
+
+[[next]]
+of = "SD card module"
+ask = "how do i open it in excel|how do i get the data on my computer|which file type should i use"
+note = "readings-to-excel"
+
+[[next]]
+id = "blue-pair"
+of = "HC-05"
+title = "Pairing with an HC-05"
+ask = "what is the password|what is the pin|how do i connect my phone|does it work with an iphone|my phone does not find it|the iphone does not see it"
+say = "Its code is 1234, or 0000. Pair it in the settings of the phone first, and then open the app. An iPhone does not speak with it: its apps hear only the newer Bluetooth, which an ESP32-C3 has built in."
+see = ["how-phone-switches", "ble"]
+
+[[next]]
+id = "gsm-restarts"
+of = "SIM800L"
+title = "A SIM800L that restarts"
+ask = "it restarts|it does not find a network|it blinks fast|it does not work|it does not answer|it does not respond to commands|how many volts does it need|it switches off when it sends|does it need a sim card"
+say = "It wants 3.7 to 4.2 volts and takes 2 amps for a moment when it sends, so give it a lithium cell or a strong converter, with a large capacitor beside it. A blink every second means that it is still looking. And it speaks only 2G, which some networks have switched off."
+see = ["how-sms", "brownout"]
+
+[[next]]
+id = "nrf-capacitor"
+of = "nRF24L01"
+title = "An nRF24L01 that does not answer"
+ask = "it does not work|nothing arrives|it loses messages|how far does it reach|it only works close|it does not send|what capacitor does it need"
+say = "Solder 10 microfarads right across its power pins: that mends most of them. It takes 3.3 volts, never 5. Both sides need the same channel, the same speed and the same address. The small one reaches some 20 meters indoors, and one with an antenna much more."
+see = ["nrf24", "decoupling"]
+
+[[next]]
+id = "expander-pins"
+of = "PCF8574|MCP23017|shift register"
+title = "More pins: which chip to take"
+ask = "can it read buttons|how many can i connect|which one should i use|what is the difference|how many pins does it give me|can i connect a sensor to it"
+say = "A 74HC595 only gives out, eight at a time, and as many in a row as you like. A PCF8574 gives eight pins that read or write, over the two wires of I2C, and eight such chips share one bus. An MCP23017 has sixteen. None of them can do PWM or measure a voltage."
+see = ["shift-register", "how-port-expander"]
+
+[[next]]
+id = "shifter-need"
+of = "level shifter"
+title = "When a level shifter is needed"
+ask = "when do i need it|do i need it|what if i leave it out|can i use a resistor instead|does it matter which side"
+say = "When a part with 5 volts sends to a pin that takes 3.3. For one slow wire toward the board two resistors do the same. Toward the part you mostly need none, for 3.3 volts count as high there. Its side LV goes to 3.3 volts, and HV to 5."
+see = ["levels", "voltage-divider"]
+
+[[next]]
+id = "gate-half-on"
+of = "MOSFET"
+title = "A MOSFET that gets hot"
+ask = "it gets hot|it does not switch|it is always on|it switches only a little|which one should i buy|does it work with 3.3v|it is not working|it does not work"
+say = "Then 3.3 volts only half open it. An IRF520 or an IRFZ44N wants 10 volts at its gate. Take one that is made for logic, such as the IRLZ44N or the AO3400. And give the gate 10 kilohms to ground, so that it is off while the board starts."
+see = ["gate-resistor", "transistor"]
+
+[[next]]
+id = "transistor-legs"
+of = "transistor"
+title = "The three legs of a transistor"
+ask = "which leg is which|it does not switch|which resistor does it need|how do i wire it|how much current can it switch|which one should i buy"
+say = "An S8050 or a 2N2222 switches some 500 milliamps. Its base goes to the pin through 1 kilohm, the emitter to ground, and the collector to the load, whose other end is at plus. The order of the legs differs from type to type, so look it up by the name printed on it."
+see = ["transistor", "switch-choice", "flyback"]
+
+[[next]]
+id = "camera-board"
+of = "camera module"
+title = "Which board for a camera"
+ask = "which board do i need|can i use it with the pico|does it work with my board|can it see faces|how do i see the picture"
+say = "A camera wants a chip with much memory and many pins: an ESP32-S3 with PSRAM, or the ESP32-CAM. A C3 or a Pico has neither. The picture goes over Wi-Fi to a page in your browser. In Rust this is still work for advanced people."
+see = ["camera"]
+
+# ---------------------------------------------------------------- power
+
+[[thing]]
+name = "battery"
+also = "batteries|battery power|running from a battery"
+said = ["battery", "battery-where", "chip-for-battery", "battery-life"]
+
+[[next]]
+id = "battery-which"
+of = "battery|18650 battery"
+title = "Which battery for a board"
+ask = "which one should i use|which one|which should i buy|which one should i buy|which battery should i use|which battery is best|what kind of battery do i need|can i use aa batteries"
+say = "For a gadget that is carried about, a lithium cell with a TP4056 and a small converter to 5 volts. For a first try, a power bank. Three AA cells give 4.5 volts and are the safest. Take no 9 volt block: it holds little and sags when Wi-Fi sends."
+see = ["battery-where", "battery-life"]
+
+[[next]]
+id = "battery-block"
+of = "battery"
+title = "A 9 volt block for a board"
+ask = "can i use a 9v battery|is 9 volts too much|can i use a 9 volt block"
+say = "It works for an hour, and not well. A 9 volt block holds about 500 milliamp hours, sags when Wi-Fi sends, and the regulator of the board turns more than half of it into heat. Three AA cells or a power bank do it better."
+see = ["battery-where", "battery-life"]
+
+[[next]]
+of = "battery|18650 battery|power bank"
+ask = "how long does it last|how long will it last|how long can it run|how many hours"
+note = "battery-life"
+
+[[next]]
+id = "battery-charge"
+of = "battery|18650 battery|TP4056|solar panel"
+title = "Charging a lithium cell"
+ask = "how do i charge it|can i charge it|can i charge it while it is running|what does the red light mean|is it charging|how long does it take to charge"
+say = "With a TP4056 board that has a protection on it: the cell at B plus and B minus, and your board at OUT. Red means charging, blue or green means full. It gives one amp, so a cell of 2000 milliamp hours takes some three hours. Never charge one that is swollen or bent."
+see = ["battery-where", "solar"]
+
+[[next]]
+of = "battery|18650 battery"
+ask = "how do i know if it is empty|how do i check if it is dead|is it dead|how full is it|how do i measure it|how do i show the battery level"
+note = "battery-level"
+
+[[next]]
+id = "bank-switches-off"
+of = "power bank|battery"
+title = "A power bank that switches off"
+ask = "it switches off|it turns itself off|it stops after some seconds|the power bank turns off|it goes off after a while"
+say = "It thinks that nothing is plugged in, for a small board draws less than the 50 to 100 milliamps it waits for. Take one with a mode for small devices, or a lithium cell with its own converter. In deep sleep a board nearly always looks like nothing to it."
+see = ["battery-where", "sleep"]
+
+[[next]]
+of = "battery|18650 battery|solar panel"
+ask = "how do i make it last longer|how do i save power|it is empty too soon|it does not last long|it drains fast|it is empty very fast"
+note = "sleep"
+
+[[next]]
+id = "converter-screw"
+of = "LM2596|MT3608"
+title = "Setting a voltage converter"
+ask = "how do i set the voltage|how do i set it to 5 volts|the voltage does not change|which way do i turn the screw|how much current can it give|it is not working|it does not work|it gives no voltage|it gives the wrong voltage"
+say = "Set it before your board hangs on it. Lead in the power, put a multimeter on the output, and turn the small screw until it says 5.0. It takes many turns, up to twenty, before anything moves. The LM2596 only goes down, and the MT3608 only up."
+see = ["multimeter", "power-12v"]
+
+# ---------------------------------------------------------------- radios and networks
+
+[[thing]]
+name = "Wi-Fi"
+also = "wifi|wi fi|wlan|wifi connection|router|connect to wifi"
+said = ["wifi", "wifi-lines", "ssid-password", "wifi-fails", "wifi-is-it-on"]
+
+[[next]]
+of = "Wi-Fi"
+ask = "it does not connect|it does not work|it fails to connect|it says no network|it stays offline"
+note = "wifi-fails"
+
+[[next]]
+id = "wifi-5ghz"
+of = "Wi-Fi"
+title = "Wi-Fi with 5 gigahertz"
+ask = "does it work with 5 ghz|it does not find my network|it does not see my wifi|which wifi does it need|2.4 or 5 ghz"
+say = "These boards hear only the 2.4 gigahertz band. Most routers send both under one name or under two, and the one without 5G in its name is the right one. If a phone makes the network, switch on its setting for the greatest compatibility, or for 2.4 gigahertz."
+see = ["wifi-fails", "wifi-scan"]
+
+[[next]]
+of = "Wi-Fi"
+ask = "where do i put the password|where do i write the name|how do i change the password|how do i hide the password"
+note = "ssid-password"
+
+[[next]]
+of = "Wi-Fi"
+ask = "how do i know the ip address|what is its address|how do i find its address|how do i know if it is connected|is it connected"
+note = "wifi-is-it-on"
+
+[[next]]
+of = "Wi-Fi|MQTT|web server"
+ask = "what if the router restarts|what if the connection is lost|it disconnects|how do i reconnect|it loses the connection"
+note = "connection-drops"
+
+[[next]]
+id = "wifi-reach"
+of = "Wi-Fi"
+title = "How far Wi-Fi reaches"
+ask = "how far does it reach|what is its range|how do i make it reach further|the signal is weak|does it work through walls"
+say = "The small antenna on a board reaches through two or three walls of a house, and some 50 meters outdoors. Keep the end with the antenna free of metal, wires and your hand. rssi tells how it stands: minus 50 is strong, and at minus 80 it begins to fail."
+see = ["rssi", "espnow-range", "lora"]
+
+[[next]]
+of = "Wi-Fi"
+ask = "does it need a router|can it work without a router|can the board make its own network|how do i make a hotspot"
+note = "access-point"
+
+[[next]]
+of = "Wi-Fi"
+ask = "how much power does it need|does it use much battery|the battery is empty too soon"
+note = "wifi-power"
+
+[[next]]
+of = "Wi-Fi"
+ask = "how do i find networks|which networks are there|how do i choose the network|how do i scan"
+note = "wifi-scan"
+
+[[thing]]
+name = "web server"
+also = "webserver|web page|webpage|website|http server|web site|page on the board|the page|my page|web app"
+said = ["web-server", "page-in-program", "see-on-phone"]
+
+[[next]]
+id = "page-open"
+of = "web server"
+title = "Opening the page of a board"
+ask = "how do i open it|how do i open the page|how do i see it|where do i see it|which address do i type|how do i get to the page"
+say = "The board prints its address in the Serial tab when it has joined, such as 192.168.1.42. Type that into the browser of a phone or a computer in the same network, with http and not https before it. A phone on mobile data does not find it."
+see = ["web-server", "ip-address", "mdns"]
+
+[[next]]
+id = "page-no-internet"
+of = "web server"
+title = "A page of the board without internet"
+ask = "does it need internet|does it work without internet|does it work offline|does it need a router|do i need wifi for it"
+say = "It needs no internet, for the page comes out of the board itself. Phone and board only have to be in the same network. Without any router the board can make a network of its own, which the phone joins."
+see = ["access-point", "web-server", "captive-portal"]
+
+[[next]]
+id = "page-button"
+of = "web server"
+title = "A button on a page of the board"
+ask = "how do i add a button|add a button to turn on the led|how do i put a button on it|how do i put two buttons on it|how do i turn on a light from it|how do i control something with it|how do i switch the led with it"
+say = "Give each button a link of its own, such as slash on and slash off. A click asks the board for that address, and your program looks which one was wanted, switches the light, and sends the page back. The lesson on a web server does just that."
+see = ["read-a-form", "web-server"]
+
+[[next]]
+id = "page-reading"
+of = "web server"
+title = "A sensor on a page of the board"
+ask = "how do i show a sensor on it|how do i show the temperature on it|put the temperature on it|how do i update it|does it refresh by itself|how do i show live values|how do i refresh it|how do i refresh it automatically|it does not refresh"
+say = "Write the reading into the text of the page each time somebody asks for it. To keep it fresh, let the page ask again every few seconds, or open a WebSocket, over which the board sends each new value by itself."
+see = ["websocket", "server-sent-events", "page-in-program"]
+
+[[next]]
+of = "web server"
+ask = "can i open it from outside|can i open it from another place|can i use it over the internet|can my friend see it"
+note = "outside"
+
+[[next]]
+of = "web server"
+ask = "how many people can open it|how many can connect|how many phones can use it at once"
+note = "how-many-clients"
+
+[[next]]
+id = "page-password"
+of = "web server"
+title = "A password for a page of the board"
+ask = "how do i protect it|can anyone open it|can other people open it|how do i add a password|how do i put a password on it|is it safe|how do i add a login"
+say = "Everybody in your network can open it. Let the page ask for a word, and let the board act only when that word comes along. It travels in the open, so it keeps out brothers and sisters, and no burglar. Never open the board to the internet for this: send through a broker."
+see = ["security", "outside", "mqtt-tls"]
+
+[[next]]
+of = "web server"
+ask = "where do i write the html|can i use a separate file|how do i add an image|how do i add css|how do i make it look nice"
+note = "page-in-program"
+
+[[next]]
+of = "web server"
+ask = "it says 404|it does not open|the page does not load|it cannot be reached|connection refused"
+note = "no-connection"
+
+[[thing]]
+name = "ESP-NOW"
+also = "espnow|esp now"
+said = ["esp-now", "now-ble-wifi", "espnow-internet"]
+
+[[next]]
+of = "ESP-NOW"
+ask = "how far does it reach|what is its range|does it work through walls"
+note = "espnow-range"
+
+[[next]]
+of = "ESP-NOW"
+ask = "how do i find the mac address|what is the mac address|which address do i use"
+note = "mac-address"
+
+[[next]]
+id = "now-with-wifi"
+of = "ESP-NOW"
+title = "ESP-NOW and Wi-Fi together"
+ask = "can i use it with wifi|can i use both|does it work together with wifi|wifi and it at the same time"
+say = "Yes, if both use the same channel. A board that has joined a router is on the channel of the router, and the others have to send on that one. So a common plan is one board with Wi-Fi in the middle, and all the sensors around it by ESP-NOW."
+see = ["espnow-internet", "esp-now"]
+
+[[next]]
+id = "now-size"
+of = "ESP-NOW"
+title = "How much fits into one ESP-NOW message"
+ask = "how much can i send at once|how big can a message be|how many bytes|can i send a picture|how fast is it"
+say = "250 bytes in one message, which is plenty for readings: a struct of ten numbers takes 40. A longer thing has to be cut into pieces with a number on each. For pictures take Wi-Fi."
+see = ["postcard", "esp-now"]
+
+[[next]]
+of = "ESP-NOW"
+ask = "how do i know it arrived|did it arrive|what if it is lost"
+note = "espnow-arrived"
+
+[[next]]
+id = "now-many"
+of = "ESP-NOW"
+title = "Many boards on ESP-NOW"
+ask = "how many boards can i use|can i send to many|how do i send to all of them|can two boards send to one|can they both send"
+say = "Any board may send and any may listen, so ten sensors can report to one. To reach all at once, send to the address with every byte at 255. A board can keep a list of 20 others that it sends to by name, and fewer if the messages are locked with a key."
+see = ["esp-now", "mac-address"]
+
+[[next]]
+id = "now-other-boards"
+of = "ESP-NOW"
+title = "ESP-NOW on other boards"
+ask = "does it work with the pico|can the pico use it|does it work with arduino|does it work with the esp8266|which boards can use it"
+say = "Only on chips of Espressif: every ESP32 and the ESP8266, and all of those understand one another. A Pico W and an Arduino with Wi-Fi do not have it. Between different makers take Wi-Fi, or an nRF24L01 on each side."
+see = ["esp-now", "nrf24"]
+
+[[thing]]
+name = "MQTT"
+also = "mqtt broker|broker|mqtt messages"
+said = ["mqtt", "mqtt-start", "mqtt-crate"]
+
+[[next]]
+id = "mqtt-receive"
+of = "MQTT"
+title = "Receiving with MQTT"
+ask = "how do i receive|how do i receive a message|how do i subscribe|how do i control the board with it|how do i turn on a light with it|how do i listen"
+say = "Subscribe to a topic once, right after you have joined, and again after each lost connection. Then ask in every round whether something has come. It brings its topic and some bytes: compare them with on and off, and switch your light."
+see = ["mqtt-start", "message-ends", "mqtt-more"]
+
+[[next]]
+id = "mqtt-broker-free"
+of = "MQTT"
+title = "Which broker to take"
+ask = "is it free|which broker should i use|do i need my own server|what does it cost|how do i get a broker|which one should i use"
+say = "To try it, take a public one such as test.mosquitto.org: free, without a name or a password, and open to everybody, so send nothing private. For daily use run Mosquitto on a computer or a Raspberry Pi at home, or take the free plan of a service."
+see = ["mqtt-tls", "mqtt-start"]
+
+[[next]]
+of = "MQTT|Bluetooth|ESP-NOW"
+ask = "how do i see it on my phone|how do i show it on my phone|which app do i need for my phone"
+note = "see-on-phone"
+
+[[next]]
+of = "MQTT"
+ask = "is it better than http|what is the difference to http|why not just http"
+note = "mqtt-or-http"
+
+[[next]]
+of = "MQTT"
+ask = "it does not work|nothing arrives|it does not connect|the connection is refused|no message comes"
+note = "mqtt-fails"
+
+[[next]]
+id = "mqtt-names"
+of = "MQTT"
+title = "Naming your topics"
+ask = "what is a topic|how do i name a topic|what topic should i use|how many topics can i have"
+say = "A topic is a name with slashes, from the large to the small: home, slash, kitchen, slash, temperature. Nobody has to set it up: it exists when somebody sends to it. On a public broker begin with a name that is only yours, or you read the messages of strangers."
+see = ["mqtt", "mqtt-more"]
+
+[[thing]]
+name = "Bluetooth"
+also = "ble|bluetooth low energy|bt"
+said = ["ble", "bluetooth-start", "ble-or-wifi", "gatt-server"]
+
+[[next]]
+of = "Bluetooth"
+ask = "how do i connect my phone|which app do i need|how do i test it"
+note = "ble-phone"
+
+[[next]]
+id = "ble-reach"
+of = "Bluetooth"
+title = "How far Bluetooth reaches"
+ask = "how far does it reach|what is its range|does it work through walls"
+say = "Some 10 meters in a house, through one wall or two, and 50 or more with nothing in between. For more, take Wi-Fi or ESP-NOW, and for kilometers LoRa."
+see = ["ble-or-wifi", "lora"]
+
+[[next]]
+of = "Bluetooth"
+ask = "can i use it with wifi|can i use both|does it work together with wifi"
+note = "coexist"
+
+[[next]]
+of = "Bluetooth"
+ask = "my phone does not find it|it does not show up|it does not work|it does not connect"
+note = "ble-nothing"
+
+[[next]]
+id = "ble-headset"
+of = "Bluetooth"
+title = "Music over Bluetooth"
+ask = "can i play music with it|can i connect headphones|can i connect a speaker|can it be a keyboard|does it work with my headset"
+say = "Not with these boards in Rust. Music and headphones use the classic Bluetooth, which only the first ESP32 has, and the Rust libraries speak the newer kind, for small messages. A keyboard or a mouse is possible with that."
+see = ["ble", "usb-keyboard"]
+
+[[next]]
+of = "LoRa module"
+ask = "how far does it reach|what is its range|how do i make it reach further"
+note = "lora-range"
+
+[[next]]
+of = "LoRa module"
+ask = "it does not work|nothing arrives|it does not start|it does not answer"
+note = "lora-silent"
+
+[[next]]
+id = "lora-allowed"
+of = "LoRa module"
+title = "Which LoRa module is allowed"
+ask = "which frequency do i need|which one should i buy|is it allowed|433 or 915|do i need a license"
+say = "It depends on the country. In the Philippines and in the Americas, modules for 915 megahertz are the usual ones, in Europe those for 868. The antenna has to fit the frequency, and never send without one: that can destroy the module."
+see = ["lora", "lorawan"]
+
+# ---------------------------------------------------------------- the chip
+
+[[thing]]
+name = "deep sleep"
+also = "deep_sleep|sleep mode|sleeping|deepsleep"
+said = ["sleep", "light-or-deep-sleep", "kept-in-sleep"]
+
+[[next]]
+id = "sleep-button"
+of = "deep sleep"
+title = "Waking a board with a button"
+ask = "how do i wake it with a button|how do i wake it up|can a sensor wake it|what wakes it up|how do i wake it when the door opens"
+say = "The word deep_sleep wakes by the clock, and the RESET button wakes a board always. An ESP32 can also wake when a pin changes: that is set with the chip's own library, before it goes to sleep. On a C3 only GPIO 0 to 5 can do it."
+see = ["sleep", "long-way", "light-or-deep-sleep"]
+
+[[next]]
+of = "deep sleep"
+ask = "does it keep my variables|does it lose the variables|what is lost|how do i keep a value|does it start from the beginning"
+note = "kept-in-sleep"
+
+[[next]]
+id = "sleep-current"
+of = "deep sleep"
+title = "What a sleeping board still draws"
+ask = "how much current does it need then|how much power does it use|how many microamps|why does it still use so much|how long does the battery last then"
+say = "The chip alone some 5 to 10 microamps. The board around it takes far more: its red light, its regulator and its USB chip make that half a milliamp, and up to ten. The red light is the first to go: unsolder it, or cut its trace."
+see = ["sleep", "battery-life", "chip-for-battery"]
+
+[[next]]
+of = "deep sleep"
+ask = "can it wake up every hour|wake up every 10 minutes|how long can it sleep|how do i set the time"
+note = "sleep"
+
+[[next]]
+id = "sleep-upload"
+of = "deep sleep"
+title = "No upload while it sleeps"
+ask = "i cannot upload any more|the port is gone|it disappears|the serial monitor stops|how do i upload again"
+say = "Asleep, a chip with its own USB, such as the C3, switches that off too, so the port goes away. Hold BOOT, press RESET, let BOOT go, and upload: then it waits for you. While you try things out, let the program stay awake for ten seconds before it sleeps."
+see = ["boot-mode", "upload-fails", "ports"]
+
+[[thing]]
+name = "PWM"
+also = "pwm|pwm signal|pwm pin"
+said = ["pwm", "how-fade", "pwm-for"]
+
+[[next]]
+of = "PWM"
+ask = "what is the best frequency|which frequency should i use|how do i change the frequency|how fast is it"
+note = "pwm-wrap"
+
+[[next]]
+of = "PWM"
+ask = "which pins can do it|which pin do i use|how many can i use at once"
+note = "pwm-pins"
+
+[[next]]
+id = "pwm-volts"
+of = "PWM"
+title = "PWM is no real voltage"
+ask = "can i get 1.5 volts with it|is it analog|is it a real voltage|how do i make it smooth|can i play sound with it"
+say = "The pin is only ever at 3.3 volts or at nothing, and switches quickly between them. A light and a motor feel the mean of that. For a real voltage put 1 kilohm behind the pin and 10 microfarads from there to ground, which evens it out."
+see = ["dac", "pwm"]
+
+[[next]]
+of = "PWM"
+ask = "it does not work|nothing happens|the led does not dim|it is always on"
+note = "pwm-silent"
+
+[[thing]]
+name = "I2C"
+also = "i2c|iic|i2c bus|sda and scl"
+said = ["i2c", "i2c-scan", "i2c-wiring"]
+
+[[next]]
+of = "I2C"
+ask = "how many can i connect|how many devices|can i connect two sensors|how do i connect more than one"
+note = "i2c-limits"
+
+[[next]]
+of = "I2C"
+ask = "do i need a resistor|do i need pull ups|which resistor|why does it need resistors"
+note = "i2c-pull-ups"
+
+[[next]]
+of = "I2C"
+ask = "two have the same address|what if they have the same address|how do i change the address"
+note = "sensor-address"
+
+[[thing]]
+name = "SPI"
+also = "spi bus|mosi and miso"
+said = ["spi", "use-spi", "spi-many"]
+
+[[next]]
+id = "i2c-cable"
+of = "I2C|SPI|OLED display|LCD 1602|BME280|AHT20|SHT31|BH1750|MPU6050|DS3231|INA219"
+title = "How long the wires of a bus may be"
+ask = "how long can the cable be|how long can the wire be|can i use a long cable|how far can the sensor be"
+say = "Short. I2C is made for one board: up to half a meter mostly works, and with more, go down to 100 kilohertz and take stronger pull-up resistors, of 2.2 kilohms. SPI wants even shorter wires, some 20 centimeters. For meters take RS485, 1-Wire, or a radio."
+see = ["i2c-pull-ups", "i2c-speed", "one-wire"]
+
+[[next]]
+of = "I2C"
+ask = "it does not work|nothing answers|it finds nothing|no sensor answers|it hangs"
+note = "i2c-scan"
+
+[[thing]]
+name = "UART"
+also = "uart|serial port|rx and tx|serial connection"
+said = ["uart", "baud-rates", "boards-by-wire"]
+
+[[next]]
+of = "UART"
+ask = "what speed|which speed should i use|which baud rate|how fast is it|what is the best baud rate"
+note = "baud-rates"
+
+[[next]]
+of = "UART"
+ask = "it shows strange characters|it shows garbage|the letters are wrong"
+note = "serial-settings"
+
+[[next]]
+id = "uart-cable"
+of = "UART"
+title = "How long a serial wire may be"
+ask = "how long can the cable be|how long can the wire be|how far can it go|does it work over 10 meters"
+say = "At 9,600 baud some 5 meters, and at 115,200 one or two. For more, put a small RS485 board at each end: over two twisted wires that goes a kilometer. The grounds of both sides have to be joined either way."
+see = ["uart", "boards-by-wire", "common-ground"]
+
+[[next]]
+of = "UART"
+ask = "how many can i connect|can i connect two|how do i add a second one|how many are there"
+note = "more-uarts"
+
+[[thing]]
+name = "kept value"
+also = "flash memory|save in flash|value in flash|eeprom|nvs|save a value|save a number|store a value"
+said = ["eeprom", "how-keep-number", "flash-wear"]
+
+[[next]]
+of = "kept value"
+ask = "how many times can i write|does it wear out|how often can i save|how long does it last"
+note = "flash-wear"
+
+[[next]]
+id = "kept-upload"
+of = "kept value"
+title = "A kept value after an upload"
+ask = "is it still there after upload|does it survive an upload|does it survive a reset|what if i upload again|is it lost when i change the program|does it survive power off"
+say = "It survives a reset and an empty battery: that is what it is for. An upload writes only the place of the program, so mostly it is still there. It is gone when the whole flash is erased, or when the new program looks for it in another place or in another shape."
+see = ["eeprom", "how-keep-number", "partitions"]
+
+[[next]]
+id = "kept-how-much"
+of = "kept value"
+title = "How much can be kept"
+ask = "how much can i save|how much fits|can i save text|can i save many readings|how big can it be"
+say = "On an ESP32 and a Pico one block of flash is 4,096 bytes, which is a thousand numbers, and there is room for hundreds of them. But each is erased as a whole before it is written again. For a long log take a memory card, or send it away."
+see = ["flash-files", "sd-card", "eeprom"]
+
+[[thing]]
+name = "random number"
+also = "random numbers|random|dice|random value"
+said = ["random", "how-random-blink", "how-dice"]
+
+[[next]]
+id = "random-same"
+of = "random number"
+title = "The same random numbers each time"
+ask = "it gives the same number every time|it is always the same|it repeats|is it really random|the numbers are the same after a restart"
+say = "The word random begins from the moment when it is first asked. Right at the start of a program that moment is nearly always the same, and then so are the numbers. Let something come first that nobody can repeat: wait for a press of a button, and ask after that."
+see = ["random", "how-dice"]
+
+# ---------------------------------------------------------------- words of Rust
+
+[[thing]]
+name = "match"
+also = "match statement|match expression|match in rust|switch case"
+said = ["match", "how-match-number"]
+
+[[next]]
+id = "match-underscore"
+of = "match"
+title = "The underscore in a match"
+ask = "what does the underscore do|what is the underscore|do i need the underscore|what is the last line for|what if no case fits"
+say = "The underscore stands for everything that no arm above it has named. A match has to answer every possible value, and a number has billions of them, so the last arm catches the rest. If nothing should happen there, give it a pair of empty round brackets."
+see = ["match", "how-match-number"]
+
+[[next]]
+id = "match-several"
+of = "match"
+title = "Several values in one arm"
+ask = "several values in one arm|can i match two values|how do i match more than one value|two cases with the same code|can i combine cases"
+say = "Put a bar between them: 1, a bar, 2, a bar, 3, and all three take that arm. A row of numbers without a gap is written with the first, two dots, an equals sign and the last."
+see = ["how-match-number", "match"]
+
+[[next]]
+id = "match-break"
+of = "match"
+title = "No break in a match"
+ask = "do i need a break|where do i put break|does it fall through|what if two arms fit"
+say = "None is needed. Exactly one arm runs, the first from the top that fits, and then the match is over. The word break in an arm leaves the loop around the match, as it does everywhere."
+see = ["match", "break"]
+
+[[next]]
+id = "match-value"
+of = "match"
+title = "A match that gives a value"
+ask = "can it return a value|can i store the result|how do i use the result|can i assign it to a variable"
+say = "Yes: write let, a name, an equals sign, and the whole match behind it, with a semicolon at the end. Then each arm gives its value, and all of them have to be of the same type."
+see = ["match", "how-choose"]
+
+[[thing]]
+name = "struct"
+also = "structs|structure|struct in rust"
+said = ["structs", "struct-change", "need-a-struct"]
+
+[[next]]
+id = "struct-print"
+of = "struct|enum"
+title = "Printing a struct or an enum"
+ask = "how do i print it|it cannot be printed|it says it does not implement debug|how do i show it in the serial tab|how do i print all of it"
+say = "Write derive with Debug in it on the line above the type, and print it with a colon and a question mark inside the curly brackets. That shows its name and all its fields. A single field you print like any other value, with a dot and its name."
+see = ["derive", "format", "structs"]
+
+[[next]]
+of = "struct"
+ask = "how do i add a function to it|with a function inside|can it have functions|how do i add a method"
+note = "methods"
+
+[[next]]
+of = "struct"
+ask = "how do i change a value in it|how do i change a field|it says it cannot be changed"
+note = "struct-change"
+
+[[next]]
+id = "struct-many"
+of = "struct"
+title = "Many of the same struct"
+ask = "how do i make an array of them|how do i make many of them|how do i make a list of them|can i have two of them"
+say = "Put them between square brackets with commas, as numbers are: each one is written with its name and its fields. Then a for goes through them, and the dot gives a field of each. Two of them never get in the way of each other."
+see = ["arrays", "how-list", "structs"]
+
+[[next]]
+of = "struct"
+ask = "is it like a class|is it the same as a class|can it inherit"
+note = "trait-or-class"
+
+[[next]]
+of = "struct"
+ask = "how is it different from an enum|what is the difference to an enum|struct or enum"
+note = "enum-or-struct"
+
+[[next]]
+of = "struct"
+ask = "when do i need it|do i need it|why not just variables|what is it good for"
+note = "need-a-struct"
+
+[[thing]]
+name = "enum"
+also = "enums|enumeration|enum in rust"
+said = ["enums", "enum-or-struct"]
+
+[[next]]
+id = "enum-compare"
+of = "enum"
+title = "Asking which one an enum is"
+ask = "how do i compare it|how do i check which one it is|can i use it in an if|how do i use it in an if|it says it cannot be compared"
+say = "A match is made for it, with one arm for each name. For a single question in an if, write derive with PartialEq in it above the enum, and then two equals signs work. The word matches with an exclamation mark asks without any derive."
+see = ["enums", "match", "derive"]
+
+[[next]]
+id = "enum-number"
+of = "enum"
+title = "An enum and its number"
+ask = "how do i turn it into a number|how do i make a number into it|can it have a number|which number does it have"
+say = "Written as i32 behind it, a plain enum gives its place, counted from zero, or the number you gave it with an equals sign. The other way round there is no short word, for not every number has a name: write a match that turns each number into its name."
+see = ["enums", "casting", "how-match-number"]
+
+[[next]]
+of = "enum"
+ask = "what is the difference to a struct|how is it different from a struct|enum or struct"
+note = "enum-or-struct"
+
+[[thing]]
+name = "array"
+also = "arrays|array in rust"
+said = ["arrays", "array-length", "how-list"]
+
+[[next]]
+id = "array-add"
+of = "array"
+title = "Adding to an array"
+ask = "how do i add to it|how do i add an element|can it grow|how do i append|how do i remove one from it|can i change its size"
+say = "Not at all: an array keeps the length it was born with. Either make it large enough and count in a variable how many places are used, or take a Vec from the crate heapless, which has a fixed room and the words push and pop."
+see = ["heapless", "array-length", "how-last-ten"]
+
+[[next]]
+id = "array-len"
+of = "array"
+title = "How long an array is"
+ask = "how do i get its length|how many are in it|how long is it|how do i count them|what is its size"
+say = "The word len behind a dot gives how many places it has. The last one stands at len less 1, for the first is number 0. Many loops need no length at all: for walks through an array by itself."
+see = ["arrays", "how-list", "for"]
+
+[[next]]
+of = "array"
+ask = "how do i sort it|how do i put it in order|how do i arrange them from small to large"
+note = "sorting"
+
+[[next]]
+of = "array"
+ask = "how do i go through it|how do i print it|how do i loop over it|how do i read all of them"
+note = "how-list"
+
+[[next]]
+of = "array"
+ask = "what if the index is too big|index out of bounds|what if i go too far|it panics|how do i get the last one|how do i get the first one"
+note = "safe-get"
+
+[[next]]
+of = "array"
+ask = "how do i get the average|how do i add them up|how do i find the biggest one"
+note = "how-list-sums"
+
+[[next]]
+id = "array-change"
+of = "array"
+title = "Changing one place of an array"
+ask = "how do i change one of them|how do i write into it|how do i set a value in it|it says it cannot be changed|how do i fill it with zeros"
+say = "Declare it with let mut. Then the name, the number of the place in square brackets, an equals sign and the new value write into it. An array full of zeros is a zero, a semicolon and the length, all in square brackets."
+see = ["arrays", "mutability"]
+
+[[thing]]
+name = "function"
+also = "functions|fn|function in rust|method|methods"
+said = ["functions", "how-function", "how-function-returns"]
+
+[[next]]
+id = "function-call"
+of = "function"
+title = "Calling a function"
+ask = "how do i call it|how do i use it|how do i run it|where do i call it|it does not run|and call it"
+say = "Write its name with a pair of round brackets behind it, inside main or inside another function, and a semicolon at the end. What it wants to be handed goes into the brackets, in the same order. A function that nobody calls never runs, and the compiler tells you so."
+see = ["how-function", "functions"]
+
+[[next]]
+of = "function"
+ask = "how do i return a value|how do i get a value back|how do i give a number back"
+note = "how-function-returns"
+
+[[next]]
+id = "function-two"
+of = "function"
+title = "Two values from one function"
+ask = "can it return two values|how do i return more than one value|can it give back two numbers|return several values"
+say = "Yes, as a pair. Behind the arrow stand two types in round brackets, with a comma between, and the last line gives two values the same way. Where you call it, let with two names in round brackets takes them apart again."
+see = ["tuples", "how-function-returns"]
+
+[[next]]
+of = "function"
+ask = "where do i put it|where do i write it|does the order matter|can i put it in another file"
+note = "keep-main-short"
+
+[[next]]
+id = "function-pin"
+of = "function"
+title = "Giving a function a part to use"
+ask = "how do i give it a pin|how do i pass a pin|how do i use the led in it|it cannot find my variable|how do i hand it a sensor|how do i use a variable from main in it"
+say = "A function sees only what it is handed. So give it the light itself, and not the pin: in its brackets a name, a colon, and mut behind an ampersand before Light. When you call it, write that same ampersand and mut before the name. Afterwards main still has the light."
+see = ["borrowing", "how-function", "pin-one-owner"]
+
+[[thing]]
+name = "loop"
+also = "loops|while loop|for loop|while|main loop|loop in rust"
+said = ["loop", "while", "for", "which-loop"]
+
+[[next]]
+id = "loop-stop"
+of = "loop"
+title = "Leaving a loop"
+ask = "how do i stop it|how do i get out of it|how do i leave it|how do i end it|when does it stop|how do i exit it"
+say = "The word break leaves the loop at once, and the program goes on behind it. Mostly it stands in an if: when the button is pressed, break. A while stops by itself as soon as its condition is false, and a for when it has been through everything."
+see = ["break", "which-loop", "how-once"]
+
+[[next]]
+id = "loop-skip"
+of = "loop"
+title = "Leaving out one round"
+ask = "how do i skip one|how do i skip a round|how do i go to the next one|how do i jump over one"
+say = "The word continue ends this round and begins the next. So put it in an if at the top of the loop: what should be left out goes straight on, and the lines below it are not run that time."
+see = ["break", "for"]
+
+[[next]]
+id = "loop-times"
+of = "loop"
+title = "How often a loop runs"
+ask = "how many times does it run|how do i repeat it 10 times|how do i run it only 5 times|how do i repeat something"
+say = "loop runs until a break, and mostly for as long as there is power. while runs as long as its condition holds, perhaps never. For ten times take a for: from 0 to 10 with two dots between counts 0 to 9, which are ten rounds."
+see = ["for", "how-blink-times", "which-loop"]
+
+[[next]]
+of = "loop"
+ask = "what is the difference to while|which one should i use|is it the same as loop|for or while|what is the difference"
+note = "which-loop"
+
+[[next]]
+of = "loop"
+ask = "how do i count in it|how do i count the rounds|how do i add 1 each time"
+note = "how-counter"
+
+[[next]]
+id = "loop-backwards"
+of = "loop"
+title = "Counting down, or by twos"
+ask = "from 10 down to 0|how do i count backwards|how do i count by two|with a step of 5|every second one"
+say = "Put the range in round brackets and add a word behind a dot. rev turns it round, so that 0 to 10 is counted from the top. step_by with 5 in its brackets takes every fifth number."
+see = ["for", "how-countdown"]
+
+[[thing]]
+name = "string"
+also = "strings|text in rust|str|string in rust"
+said = ["strings", "number-to-text", "string-length"]
+
+[[next]]
+of = "string"
+ask = "how do i turn it into a number|how do i get a number out of it|how do i make a number into text"
+note = "number-to-text"
+
+[[next]]
+id = "string-join"
+of = "string"
+title = "Joining two texts"
+ask = "how do i join two of them|how do i add a number to it|how do i put two together|how do i combine them|how do i build a text"
+say = "To print them you need no joining: each pair of curly brackets in println is a place for one of them. To keep the whole as one text, take a String from the crate heapless, which has a fixed room, and write into it with write and an exclamation mark."
+see = ["strings", "heapless", "how-print-value"]
+
+[[next]]
+id = "string-compare"
+of = "string"
+title = "Comparing texts"
+ask = "how do i compare it|how do i check if it is equal|how do i look for a word in it|how do i check what was typed|does it contain a word"
+say = "Two equals signs compare two texts, and an R is not an r. trim first takes away the end of the line that comes with everything typed. contains asks whether a word stands somewhere in it, and starts_with whether it begins that way."
+see = ["how-read-typed", "strings", "comparison"]
+
+[[next]]
+of = "string"
+ask = "how long is it|how do i get its length|how many letters does it have"
+note = "string-length"
+
+[[thing]]
+name = "variable"
+also = "variables|let|variable in rust"
+said = ["variables", "mutability"]
+
+[[next]]
+of = "variable"
+ask = "how do i change it|it says it cannot be changed|can it change|how do i give it a new value"
+note = "mutability"
+
+[[next]]
+id = "variable-type"
+of = "variable"
+title = "Which type a variable has"
+ask = "which type does it have|do i have to write the type|how do i know the type|how do i set the type"
+say = "Mostly the compiler finds it out from what you put in: 5 is an i32, 2.5 an f64, and true a bool. To say it yourself, write a colon and the type behind the name. Rest the pointer on the name, and Liyab shows what is known of it."
+see = ["types", "which-integer", "type-inference"]
+
+[[next]]
+of = "variable"
+ask = "where can i use it|why is it not found|it cannot find it|can i use it in another function"
+note = "scope"
+
+[[next]]
+of = "variable"
+ask = "how do i print it|how do i show it|how do i see it"
+note = "how-print-value"
+
+[[next]]
+id = "variable-everywhere"
+of = "variable"
+title = "A variable that all functions see"
+ask = "how do i make it global|can i use it everywhere|how do i share it with another function"
+say = "Hand it to the function that needs it: that is the way of Rust, and the compiler then checks who may change it. For a value that never changes, write const above main. A changeable one for everybody needs a guard around it."
+see = ["globals", "constants", "how-function"]
+
+[[thing]]
+name = "Option"
+also = "some and none|option in rust|none"
+said = ["option", "unwrap", "if-let"]
+
+[[next]]
+id = "option-value"
+of = "Option|Result"
+title = "Getting the value out"
+ask = "how do i get the value out|how do i use the value|how do i open it|how do i get the number out of it|what do i do with none"
+say = "With if let: if there is a value, it gets a name, and the lines in the curly brackets use it. unwrap_or gives a value of your own when there is none. unwrap takes it by force and stops the program when nothing is there, so keep that one for the start."
+see = ["if-let", "unwrap", "safe-get"]
+
+[[thing]]
+name = "Result"
+also = "result in rust|ok and err"
+said = ["result", "question-mark"]
+
+[[next]]
+of = "Option|Result"
+ask = "what is the difference to a result|what is the difference to an option|option or result|when do i use which"
+note = "result"
+
+[[thing]]
+name = "borrowing"
+also = "borrow|reference|references|ampersand|borrow checker"
+said = ["borrowing", "ownership", "borrow-error"]
+
+[[next]]
+id = "borrow-when"
+of = "borrowing"
+title = "When to write an ampersand"
+ask = "when do i need it|when do i use it|do i have to|why not just give it away|how do i know when"
+say = "Whenever something should still be yours afterwards. Hand a sensor to a function with an ampersand, and it only lends it. If the function has to change it, or drive it, write mut behind the ampersand. Plain numbers are copied, so they need none."
+see = ["borrowing", "copy-clone", "ownership"]
+
+[[thing]]
+name = "state machine"
+also = "state machines|states"
+said = ["state-machine"]
+
+[[next]]
+of = "state machine"
+ask = "give me an example with leds|give me an example|show me an example|how do i write one|how do i make one"
+note = "how-traffic-light"
+
+[[thing]]
+name = "async"
+also = "async rust|async await|await|embassy|async and await"
+said = ["async", "need-async", "future"]
+
+[[thing]]
+name = "if statement"
+also = "if else|if condition|conditional statement"
+said = ["if", "how-choose", "how-two-conditions", "how-between"]
+
+[[thing]]
+name = "println"
+also = "serial println|println in rust"
+said = ["format", "how-print-value", "how-hello", "serial"]
+
+[[thing]]
+name = "wait_ms"
+also = "delay in rust|delay function|arduino delay"
+said = ["how-wait", "how-every", "millis-pattern"]
+
+[[thing]]
+name = "robot"
+also = "robot car|rc car|rover|my car|the car|robots"
+said = ["robot-turns", "robot-still", "how-avoid-wall", "line-follower", "motor-encoder"]
+
+[[thing]]
+name = "breadboard"
+also = "bread board|protoboard|breadboards"
+said = ["breadboard"]
+
+[[next]]
+id = "async-hard"
+of = "async"
+title = "Is async hard?"
+ask = "is it hard|is it difficult|is it for beginners|should i learn it first|do i have to learn it"
+say = "It is a step up, and nobody needs it on the first day. Learn functions, borrowing and a loop that does not wait. When a sketch has to do three slow things at once, async makes it shorter, and by then it is not hard any more."
+see = ["need-async", "millis-pattern", "async"]
+
+[[next]]
+of = "async"
+ask = "why not just use delay|when do i need it|do i need it|what is it good for"
+note = "need-async"
+
+# ---------------------------------------------------------------- what else people ask, from the titles of a forum
+
+[[next]]
+id = "servo-start"
+of = "servo"
+title = "A servo that jumps at the start"
+ask = "it jumps at the start|it moves by itself|it moves when i turn on the board|does it know its angle|how do i read its angle|how do i know where it is"
+say = "At the start it goes to the first angle it is told, as fast as it can, from wherever it stands. It cannot say where that is, for the wire only leads toward it. So let your program begin with the angle at which it rests, and let it end there too."
+see = ["servo", "how-ramp"]
+
+[[next]]
+id = "stepper-back"
+of = "stepper motor"
+title = "A stepper that goes back"
+ask = "how do i turn it back|how do i change the direction|turn it the other way|make it go back and forth|how do i reverse it|it turns the wrong way"
+say = "A number below zero turns it the other way. If it always turns the wrong way round, write its four pins in the opposite order, the last one first."
+lines = """
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+loop {
+    motor.turn(180);
+    wait_ms(500);
+    motor.turn(-180);
+    motor.release();
+    wait_ms(1000);
+}
+"""
+see = ["stepper"]
+
+[[next]]
+id = "stepper-on-and-on"
+of = "stepper motor"
+title = "A stepper that turns on and on"
+ask = "how do i let it turn all the time|make it spin forever|how do i turn it without stopping|can it turn continuously|keep it turning"
+say = "Take a few steps in each round of the loop, and wait nowhere else. Then it turns evenly, and between two rounds your program can look at a button."
+lines = """
+let mut motor = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+loop {
+    motor.step(8, 1200);
+}
+"""
+see = ["stepper", "millis-pattern"]
+
+[[next]]
+id = "stepper-two"
+of = "stepper motor|A4988"
+title = "Two steppers at once"
+ask = "can i use two|how do i run two at the same time|how do i run two of them at once|how many can i connect|how do i add another one"
+say = "Let them take turns: one step of the first, one step of the second, and so on, and they seem to turn together. The word step waits until all its steps are done, so ask it for one at a time. Two of them with a ULN2003 take eight pins."
+see = ["stepper", "millis-pattern"]
+
+[[next]]
+id = "card-write"
+of = "RC522|PN532"
+title = "Writing to a card"
+ask = "how do i write to a card|can i save a name on it|can i save something on the card|how do i copy a card|how much fits on a card"
+say = "The white card has room for some 700 letters, in blocks of 16. A block is unlocked with a key first, and in a new card every byte of the key is 255. Leave the last block of each sector alone: it holds the keys, and a slip there locks that sector for ever."
+see = ["rfid-key", "rfid"]
+
+[[next]]
+of = "RC522|PN532"
+ask = "can i use two|how many readers can i connect|how do i add another reader|how do i connect several readers"
+note = "spi-many"
+
+[[next]]
+id = "lcd-nonsense"
+of = "LCD 1602"
+title = "An LCD that shows nonsense"
+ask = "it shows strange characters|it shows random letters|only the first letter is shown|it shows garbage after a while|it shows strange signs"
+say = "It has lost its place: a loose wire, or a dip of the power when a motor or a relay starts. Keep its wires short and away from those, give it a steady 5 volts, and start it again with Lcd::new when that has happened."
+see = ["motor-upsets", "loose-wire", "lcd-contrast"]
+
+[[next]]
+id = "lcd-two"
+of = "LCD 1602"
+title = "Two LCDs"
+ask = "can i use two|can i connect two|how do i add another one|how do i change its address"
+say = "With two addresses they share the same two wires. The adapter at the back has three pairs of solder spots, A0, A1 and A2. Join one of them, and 0x27 becomes a lower number, which the look through the bus tells you. Open that one with Lcd::at."
+see = ["i2c-scan", "sensor-address"]
+
+[[next]]
+of = "LCD 1602|OLED display"
+ask = "how do i show text on it|how do i write on it|how do i print on it|how do i show my name"
+note = "how-screen"
+
+[[next]]
+id = "knob-two"
+of = "potentiometer"
+title = "Two knobs"
+ask = "can i use two|can i use more than one|how do i add another one|how many can i connect"
+say = "Yes, each on an analog pin of its own. How many there are depends on the board: six on an ESP32-C3, three on a Pico. Both share the 3.3 volts and the ground."
+lines = """
+let mut left = board.analog(ANALOG);
+let mut right = board.analog(ANALOG_B);
+loop {
+    println!("{} and {}", left.kilo(), right.kilo());
+    wait_ms(300);
+}
+"""
+see = ["how-read-knob", "adc-off"]
+
+[[next]]
+id = "button-inverted"
+of = "button|limit switch|touch sensor"
+title = "A button that reads the wrong way round"
+ask = "it works the other way round|it says pressed when it is not|it is inverted|it is low when i press it|why is it low when pressed|it works backwards|it is reversed"
+say = "Pressed, its pin is low: the button joins it to ground, and a resistor in the chip pulls it up again when you let go. The Button of Liyab turns that round for you. If you read the pin yourself, ask whether it is low."
+see = ["active-low", "pull-up"]
+
+[[next]]
+id = "relay-many"
+of = "relay module"
+title = "Several relays"
+ask = "how do i connect two|can i use more than one|how many can i connect|how do i add another one|how do i use four|how do i control four|can i use four|can i use eight|how do i control many|how do i use two"
+say = "Each takes a pin of its own, and its coil some 70 milliamps from the 5 volts. So give more than two of them a supply of their own, and join the grounds. With few pins left, a PCF8574 switches eight of them over two wires."
+see = ["relay-wiring", "how-port-expander", "current-total"]
+
+[[next]]
+id = "motor-two"
+of = "DC motor|L298N|DRV8833|TB6612"
+title = "Two motors on one driver"
+ask = "how do i run two|can i connect two motors|can i use two|how many can i connect|how do i add another one|how do i control two|how do i use two of them"
+say = "One of these drivers has room for two. The second motor goes to its other outputs and takes two more pins of the board. If a robot turns on the spot instead of going ahead, swap the two wires of one motor."
+lines = """
+let mut left = Motor::new(PIN_A, PIN_B);
+let mut right = Motor::new(PIN_C, PIN_D);
+loop {
+    left.speed(60);
+    right.speed(60);
+    wait_ms(2000);
+    left.stop();
+    right.stop();
+    wait_ms(1000);
+}
+"""
+see = ["robot-turns", "motor"]
+
+[[next]]
+id = "motor-brake"
+of = "DC motor|L298N|DRV8833|TB6612"
+title = "Stopping a motor at once"
+ask = "how do i stop it|how do i stop it at once|it does not stop right away|how do i brake it|it keeps turning after i stop it"
+say = "The word stop lets it run out. brake holds it: it joins the two wires of the motor inside the driver, and the motor then works against itself. A heavy wheel still turns a little further."
+lines = """
+let mut motor = Motor::new(PIN_A, PIN_B);
+loop {
+    motor.speed(80);
+    wait_ms(2000);
+    motor.brake();
+    wait_ms(1000);
+}
+"""
+see = ["motor-stopped", "motor"]
+
+[[next]]
+id = "motion-two"
+of = "PIR sensor"
+title = "Two motion sensors"
+ask = "can i use two|can i use more than one|how do i add another one|how many can i connect|how do i join several of them"
+say = "Yes, each on a pin of its own. Two upright bars between them in the if mean or: then one of them is enough. Put them in opposite corners, and nobody slips past."
+lines = """
+let door = board.input(PIN_A);
+let window = board.input(PIN_B);
+loop {
+    if door.is_high() || window.is_high() {
+        println!("something moves");
+    }
+    wait_ms(200);
+}
+"""
+see = ["pir", "how-two-conditions"]
+
+[[next]]
+id = "motion-battery"
+of = "PIR sensor"
+title = "A motion sensor on a battery"
+ask = "can it run from a battery|how much current does it need|how long does a battery last|does it use much power|how many volts does it need"
+say = "The sensor takes 5 volts and only some 50 microamps, so it hardly counts. The board beside it is what empties the battery. An ESP32 can sleep and let the pin of the sensor wake it, which is set with the chip's own library."
+see = ["sleep", "battery-life", "pir"]
+
+[[next]]
+id = "strip-one"
+of = "WS2812 strip"
+title = "Only one light of a strip"
+ask = "how do i light only one|how do i turn on only the third one|blink only one|how do i choose which one|how do i control each one"
+say = "Your program keeps a row of colors, one for each light, and always sends the whole row. So for the third alone make all of them black, give the third its color, and send. The first one is number 0, so the third is number 2."
+see = ["neopixel", "arrays", "how-running-light"]
+
+[[next]]
+id = "strip-far-end"
+of = "WS2812 strip"
+title = "The far end of a strip"
+ask = "the last ones are red|the end of the strip is darker|the end is yellow|the lights at the end are dim|the colors change towards the end"
+say = "The thin copper of a strip loses volts on the way, and white turns to yellow and then to red. Lead 5 volts and ground to its far end as well, and into a long one again every hundred lights."
+see = ["voltage-drop", "strip-wiring"]
+
+[[next]]
+id = "probe-slow"
+of = "DS18B20"
+title = "How fast a DS18B20 is"
+ask = "can i read it faster|how often can i read it|it slows down my program|how do i change the resolution|how long does a reading take"
+say = "It needs three quarters of a second for a sixteenth of a degree, and the word read waits for that. Water and air change slowly, so once in ten seconds is enough. In a loop that has to be quick, read it seldom and keep the last value."
+see = ["how-every", "loop-speed"]
+
+[[next]]
+id = "keypad-number"
+of = "keypad"
+title = "A number of several figures"
+ask = "how do i type a number|how do i read a whole number|how do i enter a number with more digits|how do i get 25 from two keys|how do i type more than one digit"
+say = "Each key brings one figure. Take what you have so far, times ten, plus the new one, until a key such as the hash says that the number is finished."
+lines = """
+let mut keys = Keypad::new([PIN_A, PIN_B, PIN_C, PIN_D], [SCK, MOSI, MISO, CS]);
+let mut number = 0;
+loop {
+    let key = keys.wait_for_key();
+    if let Some(figure) = key.to_digit(10) {
+        number = (number * 10 + figure) % 10_000;
+        println!("so far {}", number);
+    } else if key == '#' {
+        println!("typed {}", number);
+        number = 0;
+    }
+}
+"""
+see = ["door-code", "keypad"]
+
+[[next]]
+id = "gps-speed"
+of = "GPS module"
+title = "Speed from a GPS"
+ask = "how do i get the speed|can it measure speed|how fast am i going|how do i build a speedometer with it"
+say = "The word speed gives kilometers an hour, once a second, and is quite exact from a walk upward. While you stand still it may show one or two."
+lines = """
+let mut gps = Gps::new(board.serial(RX, TX, 9600));
+loop {
+    if gps.place().is_some() {
+        if let Some(speed) = gps.speed() {
+            println!("{} km/h", speed);
+        }
+    }
+}
+"""
+see = ["gps"]
+
+[[next]]
+id = "bme-rain"
+of = "BME280"
+title = "Will it rain?"
+ask = "can it tell if it will rain|can it forecast the weather|how do i predict the weather|what does the pressure mean|what is a normal pressure"
+say = "At the sea 1013 hectopascals are normal. If it falls by 3 or more within three hours, wind and rain are likely, and before a typhoon it falls by ten and more in a day. A rising one brings calm. So keep a value every hour and look at the change."
+see = ["how-every-hour", "how-last-ten"]
+
+[[next]]
+of = "MQTT"
+ask = "what is a broker|what does the broker do|why do i need a broker|what is it exactly"
+note = "mqtt"
+
+[[next]]
+of = "UART"
+ask = "how do i connect two boards|how do i send something to another board|how do two boards talk with it"
+note = "boards-by-wire"
+
+[[next]]
+of = "I2C"
+ask = "how do i find the address|which address does my sensor have|what is the address of my sensor|how do i scan it"
+note = "i2c-scan"
+
+[[next]]
+of = "ESP-NOW"
+ask = "do i need a router|does it need wifi|does it need internet|does it work without a router"
+note = "espnow-internet"
+
+[[next]]
+of = "LED"
+ask = "with fewer pins|i have no pins left|how do i use fewer pins|how do i control many with few pins"
+note = "shift-register"
+
+[[next]]
+of = "LED"
+ask = "how much current is that|how much current does it need|how much current do they take"
+note = "current-total"
+
+[[next]]
+of = "battery|18650 battery"
+ask = "where do i connect it|which pin do i connect it to|can i connect it to 3.3v|how do i wire it|how do i connect it to the board"
+note = "battery-where"
+
+[[next]]
+of = "PWM"
+ask = "how do i use it to control a motor|can i control a motor with it"
+note = "motor-speed"
+
+[[next]]
+id = "motion-volts"
+of = "PIR sensor"
+title = "What a motion sensor puts out"
+ask = "what is the output voltage|how many volts does it give|do i need a voltage divider|does it work with 3.3v|can i connect it straight to the pin|do i need a resistor"
+say = "3.3 volts when it sees something, and nothing when not, though it lives on 5 volts itself. So its wire goes straight to the pin, with no resistor and no divider. The very small ones, such as the AM312, run from 3.3 volts as well."
+see = ["pir", "levels"]
+
+[[next]]
+id = "encoder-direction"
+of = "rotary encoder"
+title = "Which way a knob was turned"
+ask = "how do i detect the direction|which way was it turned|how do i know if it was turned left or right|how do i use it|how do i read it"
+say = "The word poll gives 1 for a click one way, minus 1 for a click the other way, and 0 when nothing moved. Of its two wires one always changes first, and which one that is tells the way."
+lines = """
+let mut knob = RotaryEncoder::new(PIN_A, PIN_B);
+loop {
+    match knob.poll() {
+        1 => println!("to the right"),
+        -1 => println!("to the left"),
+        _ => {}
+    }
+    wait_ms(1);
+}
+"""
+see = ["loop-speed", "match"]
+
+[[next]]
+id = "sd-music"
+of = "SD card module"
+title = "Playing music from a card"
+ask = "how do i play music from it|can i play audio from it|how do i play a sound file|can it play mp3"
+say = "The easy way is a DFPlayer Mini, a small board that reads the card and plays it by itself: your program only says which song. To read the file yourself and send it to a loudspeaker goes over I2S, and is much more work."
+see = ["i2s-sound", "how-serial-module"]
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20"
+ask = "how do i control the temperature with it|temperature control with it|how do i build a thermostat|how do i keep it at 25 degrees|turn on a heater when it is cold"
+note = "hold-temperature"
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20|HC-SR04|LDR|soil moisture sensor|GPS module"
+ask = "how do i save the values|how do i log it|how do i keep the readings|how do i record it"
+note = "data-logger"
+
+# ---------------------------------------------------------------- the same for many parts
+
+[[next]]
+id = "no-resistor"
+of = "servo|relay module|OLED display|LCD 1602|GPS module|L298N|DRV8833|TB6612|RC522|stepper motor|MPU6050|BME280|AHT20|SHT31|BH1750|DS3231|SD card module|HC-05|rotary encoder|potentiometer|keypad"
+title = "No resistor for this one"
+ask = "do i need a resistor|which resistor does it need|what resistor do i need|what resistors do i need|which resistor should i use"
+say = "None. What it needs sits on it already, so its wires go straight to the board. A resistor of your own is for a bare LED, for a bare sensor with two legs, and for the base of a transistor."
+see = ["where-resistor", "led-why-resistor"]
+
+[[next]]
+id = "part-3v3"
+of = "OLED display|BME280|AHT20|SHT31|BH1750|MPU6050|INA219|DS3231|DS18B20|DHT22|RC522|LDR|potentiometer|joystick|rotary encoder|nRF24L01|TM1637"
+title = "3.3 volts are right for it"
+ask = "does it work with 3.3v|which voltage does it need|is it 5v or 3.3v|how many volts does it need|can i connect it to 5v|does it need 5v"
+say = "It runs from 3.3 volts, and then its signals are right for the pins as well. With 5 volts some of these parts die, and others send 5 volts back into a pin that takes only 3.3. So lead its plus to 3V3."
+see = ["levels", "part-fits"]
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20|HC-SR04|PIR sensor|LDR|soil moisture sensor|gas sensor|MPU6050|BH1750|GPS module|HX711|flame sensor|sound sensor|IR receiver"
+ask = "is it broken|how do i know if it works|how do i test it|did i break it|is my sensor dead"
+note = "sensor-ok"
+
+[[next]]
+of = "DHT22|AHT20|SHT31|BME280|DS18B20|HC-SR04|PIR sensor|OLED display|LCD 1602|RC522|MPU6050|BH1750|GPS module|SD card module|buzzer|soil moisture sensor"
+ask = "it gets hot|it is hot|it smells|it smells burnt|it burns my finger"
+note = "smoke"
+
+[[next]]
+of = "BME280|SHT31|BH1750|INA219|ADS1115"
+ask = "can i use two|how do i connect two|can i use more than one|how do i add another one|how many can i connect"
+note = "how-two-sensors"
+
+[[next]]
+id = "reading-kind"
+of = "DHT22|AHT20|SHT31|BME280|DS18B20"
+title = "What kind of number a reading is"
+ask = "is it an integer or a float|which type is the value|how do i compare it with a number|how do i check if it is above 30|how do i use the value in an if|how do i turn it into a number"
+say = "It is a number with one figure after the point. whole gives the part before the point, and that is what you compare: if it is above 30, for example. dec gives all of it as a decimal number, for sums."
+lines = """
+let mut sensor = Dht::dht22(PIN_A);
+loop {
+    if let Some(air) = sensor.read() {
+        if air.temperature.whole() >= 30 {
+            println!("hot: {} C", air.temperature);
+        }
+    }
+    wait_ms(2000);
+}
+"""
+see = ["comparison", "how-threshold", "floats"]
+
+[[next]]
+id = "servo-pin"
+of = "servo|buzzer|relay module|button|HC-SR04|PIR sensor|DHT22|DS18B20|IR receiver"
+title = "Which pin for it"
+ask = "which pins can i use|does it need a special pin|does it need a pwm pin|can i use any pin|which pin is best"
+say = "Any free one. With the libraries of Liyab it asks for nothing special of its pin, not even for PWM. Keep away from the pins for the start, the flash and USB, which the pin map in the Board tab marks."
+see = ["pin-check", "start-pins-c3", "pin-map"]
+
+[[next]]
+of = "variable|borrowing|string"
+ask = "how do i make it live longer|it does not live long enough|how long does it live|when is it gone"
+note = "lifetimes"
+
+[[next]]
+id = "async-wait"
+of = "async"
+title = "Waiting in async"
+ask = "how do i wait in it|how do i use delay in it|how do i use a delay|can i use wait_ms in it|how do i do something every second"
+say = "With a Timer: after, a time in its brackets, and await behind it. Then the other tasks run while this one waits. wait_ms would hold all of them up, for it keeps the chip to itself. For an even beat take a Ticker."
+see = ["ticker", "blocking", "forgotten-await"]
+
+[[next]]
+id = "result-errors"
+of = "Result"
+title = "What a Result is for"
+ask = "is it just for errors|what is it for|when do i use it|do i need it|why not just print the error"
+say = "For a job that may fail, and where whoever called it should know why: a sensor that gives no answer, a text that is no number. When there is simply nothing to give, and no reason to tell, an Option is enough."
+see = ["result", "option", "result-or-panic"]
+
+[[next]]
+id = "digits-number"
+of = "TM1637"
+title = "A number on four digits"
+ask = "how do i show a number|how do i show another number|it always shows the same number|i cannot get it to show different values|how do i count up on it|how do i show a sensor value"
+say = "show_number takes a whole number from minus 999 to 9999. To change what stands there, call it again inside the loop, and wait a fifth of a second or more after it, or you see only a blur."
+lines = """
+let mut display = Tm1637::new(board.pin(PIN_A), board.pin(PIN_B));
+let mut count = 0;
+loop {
+    display.show_number(count);
+    count += 1;
+    wait_ms(500);
+}
+"""
+see = ["tm1637"]
+
+[[next]]
+id = "digits-many"
+of = "7 segment display"
+title = "Many digits on few pins"
+ask = "how do i use more than one|how do i connect four digits|how do i use several digits|multiple digits|it takes too many pins|how many pins does it need"
+say = "One bare digit needs eight pins, so four of them would need thirty-two. Take a module with a TM1637 chip: four digits on two pins, and the library does the rest. To drive bare digits yourself, join their segments and light one digit at a time, a few milliseconds each. The eye sees them all."
+see = ["tm1637", "multiplexing"]
+
+[[next]]
+id = "common-leg"
+of = "7 segment display"
+title = "Common anode or common cathode"
+ask = "is it common anode or common cathode|how do i know if it is common anode|with common anode|it is a common anode|the wrong segments light up|what is the common leg for"
+say = "All its bars share one leg. With a common cathode that leg goes to ground, and a bar lights when its pin is high. With a common anode it goes to 3.3 volts, and a bar lights when its pin is low, so turn every value round in the program. Try one bar with a resistor, and you know which kind you have."
+see = ["led", "where-resistor"]
+
+[[next]]
+id = "blue-lost"
+of = "HC-05"
+title = "Is the phone still connected?"
+ask = "how do i know if it is connected|how do i notice that the connection is lost|is it still connected|what does the blinking mean|what is the state pin for|the connection is lost"
+say = "Its light blinks fast while it waits for a phone, and gives two short blinks every two seconds or so when one is connected. The pin called STATE tells the same to your program: high while connected, low when the phone is gone. Read it as you read a button, and stop your motors when it goes low."
+see = ["how-phone-switches"]
+
+[[next]]
+of = "DC motor|L298N|DRV8833|TB6612"
+ask = "pid control|how do i keep the speed the same|how do i control the speed with pid|it gets slower uphill"
+note = "pid"
+
+# After "if statement", "how do I print something" and "how do I wait": the first things that are typed at all.
+
+[[next]]
+id = "else-if"
+of = "if statement"
+title = "More than two ways: else if"
+ask = "is there an elif|how do i write else if|can i use more than one else|what if it is neither|what about else|do i need an else"
+say = "Behind the closing brace write else if with its own question, as often as you like. They are tried from the top, and only the first that is true is done. A last else, with no question, takes whatever is left, and you may leave it out."
+lines = """
+let mut knob = board.analog(ANALOG);
+loop {
+    let share = knob.kilo();
+    if share > 800 {
+        println!("bright");
+    } else if share > 400 {
+        println!("in between");
+    } else {
+        println!("dark");
+    }
+    wait_ms(500);
+}
+"""
+see = ["if", "match"]
+
+[[next]]
+id = "equal-signs"
+of = "if statement"
+title = "One equals sign, or two"
+ask = "why two equal signs|how do i check if it is equal|how do i compare two numbers|how do i say not equal|it says expected bool|when do i use ==|what is the difference between = and =="
+say = "One equals sign gives a value to a name, and two of them ask whether both sides are the same. An exclamation mark before one equals sign asks whether they differ. Behind if, Rust wants a yes or a no, so a number alone does not do there: ask whether it is above zero."
+see = ["if", "bool"]
+
+[[next]]
+id = "if-value"
+of = "if statement"
+title = "An if in one line"
+ask = "can i write it in one line|is there a question mark operator|is there a shorter way|can it give a value"
+say = "An if is a value in Rust, so one line can choose between two: let, a name, an equals sign, and then the if. Both halves have to be of the same kind, and an else must be there. The question mark and colon of C do not exist."
+lines = """
+let mut knob = board.analog(ANALOG);
+loop {
+    let word = if knob.kilo() > 500 { "bright" } else { "dark" };
+    println!("{word}");
+    wait_ms(500);
+}
+"""
+see = ["if", "match"]
+
+[[next]]
+id = "if-always"
+of = "if statement"
+title = "An if that always does the same"
+ask = "it is always true|it always does the first one|it never does the else|it never becomes true|it does not work|it ignores my condition"
+say = "Print the value on the line above the if, and look what it really is. Mostly the limit is one that this value never crosses, or a button with a pull-up says low while it is pressed. With else if the first true question wins, so ask for the largest number first."
+see = ["if", "how-choose"]
+
+[[next]]
+of = "if statement"
+ask = "is there a switch|is there a switch case|what about many cases|how do i compare it with many values"
+note = "match"
+
+[[next]]
+of = "if statement"
+ask = "how do i check two things|how do i use and|how do i use or|can i put two conditions in it|two conditions at once|how do i write and"
+note = "how-two-conditions"
+
+[[next]]
+of = "if statement"
+ask = "how do i check if it is between two numbers|between 10 and 20|how do i check a range"
+note = "how-between"
+
+[[next]]
+of = "println"
+ask = "nothing shows|nothing appears|it shows nothing|the monitor is empty|i do not see anything|it does not work"
+note = "monitor-empty"
+
+[[next]]
+id = "print-same-line"
+of = "println"
+title = "Printing on the same line"
+ask = "on the same line|without a new line|how do i stay on the same line|how do i print it all in one line|how do i stop it from going to a new line"
+say = "println goes to a new line behind each text, and print, without the ln, does not. Put a blank behind the value, or the numbers run into one another. End the row with a println that has nothing in its brackets."
+lines = """
+let mut count = 0;
+loop {
+    print!("{count} ");
+    count += 1;
+    if count % 10 == 0 {
+        println!();
+    }
+    wait_ms(200);
+}
+"""
+see = ["format", "how-bar"]
+
+[[next]]
+of = "println"
+ask = "how do i print a number|a number|how do i print a variable|how do i print two values|how do i put text and a number together"
+note = "how-print-value"
+
+[[next]]
+of = "println"
+ask = "how do i print two decimals|it prints too many digits|only two digits after the point|how do i round it"
+note = "how-round"
+
+[[next]]
+of = "println"
+ask = "it prints too fast|how do i slow it down|it runs too fast to read|how do i print every second"
+note = "slower-print"
+
+[[next]]
+of = "println"
+ask = "how do i clear it|how do i stop it from scrolling|how do i hold it|how do i save it to a file"
+note = "serial-tools"
+
+[[next]]
+of = "println"
+ask = "how do i make a graph|how do i see it as a curve|can i draw it as a line"
+note = "plotter"
+
+[[next]]
+of = "println"
+ask = "how do i print it on a display|how do i show it on a screen|can i print on the oled"
+note = "how-screen"
+
+[[next]]
+of = "println"
+ask = "how do i print it in hex|in binary|how do i show it in hexadecimal"
+note = "how-four-bases"
+
+[[next]]
+of = "wait_ms"
+ask = "how do i wait without stopping|does it stop everything|can it do something else while it waits|without blocking|it blocks everything|how do i do two things at once|the button does not react while it waits"
+note = "millis-pattern"
+
+[[next]]
+id = "wait-short"
+of = "wait_ms"
+title = "Shorter than a millisecond"
+ask = "how do i wait for microseconds|in microseconds|shorter than a millisecond|how do i wait less than a millisecond|what is the shortest"
+say = "wait_us counts in microseconds, and a thousand of them are one millisecond. The radio and interrupts can make such a wait a little longer, and never shorter."
+lines = """
+let mut pin = board.output(PIN_A);
+loop {
+    pin.high();
+    wait_us(20);
+    pin.low();
+    wait_ms(100);
+}
+"""
+see = ["how-wait"]
+
+[[next]]
+id = "wait-long"
+of = "wait_ms"
+title = "Waiting for minutes and hours"
+ask = "how do i wait for minutes|how do i wait an hour|how long can it wait|what is the longest wait|how do i wait a day"
+say = "wait_ms takes up to some four billion milliseconds, which are 49 days. A minute is 60 thousand of them, and an hour 3.6 million. But all that time the board does nothing else and draws its full current. For more than a few minutes let it sleep instead."
+see = ["how-every-hour", "sleep"]
+
+[[next]]
+id = "wait-exact"
+of = "wait_ms"
+title = "How exact a wait is"
+ask = "how exact is it|is it accurate|does it drift|why is it a bit slower|my clock is slow"
+say = "The wait itself is exact enough for any blink. But each round also takes the time of its other lines, so a loop that waits for 1000 takes a little more than a second, and that adds up over a day. An Every counts by the clock of the board and keeps its rhythm."
+see = ["how-every", "how-measure-time"]
+
+[[next]]
+of = "wait_ms"
+ask = "how do i wait one second|in seconds|how many is one second|how do i wait half a second"
+note = "how-wait"
+
+[[next]]
+of = "wait_ms"
+ask = "how do i stop it early|how do i wait until a button is pressed|can a button end it"
+note = "how-wait-for-press"
+
+[[next]]
+id = "buzzer-loud"
+of = "buzzer"
+title = "A buzzer that is too loud"
+ask = "it is too loud|how do i make it quieter|how do i turn the volume down|how do i change the volume"
+say = "It has no volume to set. A resistor of 100 to 1000 ohms in its wire makes it quieter, and so does a piece of tape over its hole. A passive one is loudest at the tone it is made for, mostly between 2 and 4 kilohertz, and quieter the further you go from there."
+see = ["buzzer-kinds"]
+
+[[next]]
+id = "borrow-why"
+of = "borrowing"
+title = "Why Rust is so strict about it"
+ask = "why does rust do that|why is that so|what is it good for|why is it so strict|why can i not just use it twice"
+say = "So that two parts of a program never change the same thing at once, and nobody uses a value that is gone. In C such a slip builds, and shows weeks later as a crash now and then. Rust says it before the upload, and the finished program pays nothing for it."
+see = ["ownership", "why-rust"]
+
+[[next]]
+of = "DC motor|L298N|DRV8833|TB6612"
+ask = "make it move|make it turn|how do i make it turn|how do i move it|how do i start it|make it run"
+note = "motor"
+
+[[next]]
+of = "servo"
+ask = "it only goes to one side|it only turns one way|it does not go back|it does not reach the end"
+note = "servo"
+
+[[next]]
+id = "led-one-pin"
+of = "LED"
+title = "Two LEDs on one pin"
+ask = "can i put two on one pin|two on the same pin|can they share a pin|can they share a resistor|how many can one pin light"
+say = "Yes, when each has a resistor of its own, and then they do the same thing. A pin gives some 10 to 20 milliamps, which is enough for two or three small ones with 330 ohms or more. One resistor for two side by side does not do, for one of them takes nearly all the current. For a blink of its own each needs its own pin."
+see = ["output-current", "how-several-lights"]
+
+# Round 25, the lab class: what students ask while they build, found by asking her lists of such questions.
+
+[[next]]
+of = "robot"
+ask = "it is too fast|it is too slow|how do i slow it down|how do i make it slower|how do i change its speed"
+note = "motor-speed"
+
+[[next]]
+id = "robot-spins"
+of = "robot"
+title = "A robot that turns in circles"
+ask = "it spins in place|it turns around and around|it goes in circles|it only turns in circles|it spins when it should go straight"
+say = "One of its two motors runs the wrong way, or does not run at all. Lift the robot, let both run ahead, and look. If one turns back, change the two wires of that motor over. If one stands still, look at its wires and at the small jumper of its half of the driver."
+see = ["robot-still", "robot-turns"]
+
+
+[[next]]
+of = "robot"
+ask = "how do i make it turn|how do i make it go left|how do i turn it 90 degrees|how do i steer it"
+note = "robot-turns"
+
+[[next]]
+of = "robot"
+ask = "it does not move|it does not work|it stands still|nothing happens"
+note = "robot-still"
+
+[[next]]
+of = "robot"
+ask = "how do i make it stop at a wall|how do i make it avoid things|it crashes into things|how does it see a wall"
+note = "how-avoid-wall"
+
+[[next]]
+of = "robot"
+ask = "how do i make it follow a line|it loses the line|it does not follow the line"
+note = "line-follower"
+
+[[next]]
+id = "robot-phone"
+of = "robot"
+title = "A robot that is driven by phone"
+ask = "how do i control it with my phone|how do i drive it with bluetooth|can i make a remote control for it|how do i control it without a wire|how do i use a joystick to drive it"
+say = "Give the board a page with four buttons, or pair an HC-05 with the phone and send one letter for each direction. The program reads the letter and sets the speeds of the two motors. Let the robot stop by itself when no letter came for half a second, or it drives on when the phone is gone."
+see = ["how-phone-switches", "web-server"]
+
+[[next]]
+id = "robot-battery"
+of = "robot"
+title = "A battery for a robot"
+ask = "which battery for it|which battery does it need|how do i power it|how long does it drive|the battery is empty very fast"
+say = "Two 18650 cells in a row give 7.4 volts: enough for the small yellow motors on an L298N, whose 5 volt pin then feeds the board. Four AA cells are the least, and a 9 volt block is too weak. Join the grounds of the battery, the driver and the board."
+see = ["two-batteries", "common-ground"]
+
+[[next]]
+id = "robot-wheels"
+of = "robot"
+title = "Two motors or four"
+ask = "how many motors does it need|do i need four motors|two wheels or four|how many wheels"
+say = "Two motors and a small wheel that rolls freely at the back are enough: it steers by running them at different speeds. With four, join the two of each side together, and the driver sees them as two. More motors want a larger battery, and turn no better."
+see = ["robot-turns", "motor"]
+
+[[next]]
+id = "board-rails"
+of = "breadboard"
+title = "The long rows of a breadboard"
+ask = "what are the red and blue lines|why are there two rows at the side|what are the rails for|which side is plus|what are the plus and minus rows"
+say = "The long rows at the sides share power out: put 3.3 volts on the red one and ground on the blue one, and every part takes them from there. On many breadboards these rows are cut in the middle, and a short wire joins the halves. The colors do nothing by themselves: they only remind you."
+see = ["breadboard", "common-ground"]
+
+[[next]]
+of = "breadboard"
+ask = "which holes are connected|how are the holes connected|how does it work|which side is connected|which row is connected"
+note = "breadboard"
+
+[[next]]
+of = "breadboard"
+ask = "it is loose|the wires fall out|the contacts are bad|it works only when i push it"
+note = "loose-wire"
+
+[[next]]
+id = "board-too-wide"
+of = "breadboard"
+title = "A board that covers all the holes"
+ask = "my board does not fit|the board covers all the holes|there is no free hole beside the board|the esp32 is too wide for it"
+say = "Wide boards cover the holes of one side. Put two small breadboards beside each other and let the board stand across the gap, or let one row of its pins hang over the edge and take wires with a socket for those. A Super Mini leaves free holes on both sides."
+see = ["breadboard"]
+
+[[next]]
+id = "lcd-volts"
+of = "LCD 1602"
+title = "3.3 or 5 volts for an LCD"
+ask = "can i use 3.3v for it|does it work with 3.3v|does it need 5v|which voltage does it need|can i connect it to 3.3v"
+say = "The glass wants 5 volts, and with 3.3 the letters are hardly seen. Take its supply from the 5V pin of the board. The small board on its back then pulls the two signal wires up to 5 volts as well, and these chips want 3.3 there: put a level shifter between, or take a display that is made for 3.3 volts."
+see = ["levels", "lcd-contrast"]
+
+[[next]]
+id = "servo-ends"
+of = "servo"
+title = "A servo that stops before 180"
+ask = "it does not go to 180|it does not reach 180 degrees|it stops before the end|it only turns halfway|it turns less than it should"
+say = "Servos differ in the pulses they want for their two ends. The word pulses sets both, in microseconds: try 500 and 2500, and go back a little when it hums. A cheap one may end at 160 whatever you do. Never let it push against its own stop, for it gets hot there and breaks."
+lines = """
+let mut servo = Servo::new(PIN_A);
+servo.pulses(500, 2500);
+loop {
+    servo.turn_to(0, 1000);
+    servo.turn_to(180, 1000);
+}
+"""
+see = ["servo", "how-servo-limits"]
+
+[[next]]
+id = "servo-gate"
+of = "servo"
+title = "Opening and closing with a servo"
+ask = "how do i open and close something with it|how do i open and close with it|how do i make a gate with it|open a lid with it|how do i open a door with it"
+say = "Two angles are enough, one for open and one for closed. Turn to the one, hold it as long as the way has to be free, and turn back. A heavy lid wants a stronger servo, or a weight on its other side."
+lines = """
+let mut servo = Servo::new(PIN_A);
+let mut button = Button::at(PIN_B);
+servo.turn_to(0, 500);
+loop {
+    if button.is_pressed() {
+        servo.turn_to(90, 3000);
+        servo.turn_to(0, 500);
+    }
+    wait_ms(20);
+}
+"""
+see = ["how-servo-sweep", "arm-servos"]
+
+[[next]]
+id = "driver-ena"
+of = "L298N"
+title = "ENA and ENB of an L298N"
+ask = "what is ena|what is ena and enb|what are ena and enb for|what is the jumper on ena|do i need the ena pin|do i take the jumper off|what is the jumper for"
+say = "They switch the two halves of the driver on, one for each motor. With the small jumpers on them both halves are always on, and that is right here: a Motor of the Liyab libraries sets its speed on the two IN pins. Take a jumper off only for a program that sets the speed there."
+see = ["motor", "motor-speed"]
+
+[[next]]
+id = "driver-ins"
+of = "L298N"
+title = "IN1 to IN4 of an L298N"
+ask = "what are in1 and in2|what do in1 to in4 do|which pins are for which motor|what is out1 and out2|where do i connect the motors|which wire goes to in1"
+say = "IN1 and IN2 steer the motor that hangs on OUT1 and OUT2, and IN3 and IN4 the second one. One of a pair high and the other low turns it one way, the other way round turns it back, and with both low it rolls out."
+see = ["motor", "how-switch-on"]
+
+[[next]]
+id = "driver-power"
+of = "L298N"
+title = "The power of an L298N"
+ask = "what is the 5v pin for|what is the 12v pin|where does the power go|where do i connect the battery|can it power my board"
+say = "The battery goes to the pins marked 12V and GND: 7 to 12 volts are right. While the jumper beside them is on, the 5V pin gives 5 volts out and may feed your board. Join the GND of the board to this one as well, or the motors do what they like."
+see = ["common-ground", "power-12v"]
+
+[[next]]
+id = "pump-runs-on"
+of = "water pump"
+title = "A pump that does not stop"
+ask = "it does not stop|it runs all the time|it keeps running|it is always on|it starts by itself"
+say = "Look at what switches it. Many relay modules are switched by a low pin: such a pump runs while the board starts, and whenever the program says off. Turn the words on and off round in the program. With a transistor, a resistor of 10 kilohms from its gate to ground keeps the pump off until the program speaks."
+see = ["relay-wiring", "gate-resistor"]
+
+[[next]]
+id = "dht-legs"
+of = "DHT22"
+title = "The legs of a DHT"
+ask = "where is the data pin|which pin is data|which leg is which|what is the order of the pins|which pin is plus"
+say = "Look at it from the front, with the grid toward you. The bare sensor has four legs, from the left: plus, data, one that stays free, and ground. On a small board with three pins the letters stand beside them, and S, OUT or DATA is the signal. The order differs from maker to maker, so read the print."
+see = ["dht-reads", "wire-a-sensor"]
+
+[[next]]
+id = "led-ghost"
+of = "LED"
+title = "An LED that goes on by itself"
+ask = "it turns on by itself|it goes on without pressing|it is on even if i did not press|it glows a little when it is off|it flickers when nothing happens"
+say = "Mostly the button is what floats. An input that hangs in the air reads high and low as it likes, and a pull-up holds it: a Button of the Liyab libraries switches one on for you. A faint glow while the pin is off comes from an LED between the pin and 5 volts. Take 3.3 volts there."
+see = ["floating", "pull-up"]
+
+[[next]]
+id = "button-fast"
+of = "button"
+title = "A press that is missed"
+ask = "it misses fast presses|it does nothing when i press fast|it does not see a short press|i have to press long|it reacts late"
+say = "The loop sees the button only when it comes by, and a wait in it holds it up: in half a second a short press has come and gone. Keep the waits short, or give each thing a rhythm of its own with an Every. An interrupt catches even the shortest press."
+see = ["millis-pattern", "interrupt-write"]
+
+[[next]]
+of = "button"
+ask = "how do i know which one was pressed|how do i know which was pressed|what if two are pressed|if two are pressed|when both are pressed"
+note = "many-buttons"
+
+[[next]]
+id = "battery-swollen"
+of = "battery|18650 battery"
+title = "A battery that swells"
+ask = "it is swollen|it is fat|it got thick|it is leaking|is it dangerous|it has a hole"
+say = "Stop using it at once. A lithium cell that swells has gas inside, and it can burn. Do not charge it, press it or pierce it. Take it out, lay it outside on stone or in sand, and bring it to a place that takes old batteries. It never goes in the trash."
+see = ["smoke", "battery"]
+
+[[next]]
+of = "soil moisture sensor"
+ask = "it always shows 100|it shows 100 percent always|it always says wet|it always says dry|the numbers make no sense"
+note = "soil-calibrate"
+
+[[next]]
+of = "HC-SR04"
+ask = "it reads 999|it shows a very large number|the number jumps|it is wrong sometimes"
+note = "distance-wrong"
+
+# ---------------------------------------------------------------- "my stepper is not working", "can I connect it directly"
+#
+# 28 December, from the lists of a lab class. Each part has its own first suspect.
+
+[[next]]
+id = "analog-still"
+of = "LDR|potentiometer|joystick|soil moisture sensor|LM35|TMP36|thermistor|water level sensor|ACS712|turbidity sensor|pH sensor|TDS sensor|microphone|pulse sensor|AD8232|dust sensor"
+title = "An analog part that does not react"
+ask = "it is not working|it does not work|it gives no value|it always shows 0|it is always 0|it always shows 4095|it is always 4095|it stopped working|it does not react"
+say = "Print its reading in the Serial tab and move the part while you watch. 0 means that the signal lies on ground, and the top of the scale, 1000 with kilo or 4095 in Arduino, that it gets all 3.3 volts. A number that wanders by itself means a loose wire. And see in the Board tab that this pin can measure."
+see = ["sensor-nothing", "adc-off"]
+
+[[next]]
+of = "VL53L0X|SHT31|AHT20|MLX90614|BH1750|SCD40|ADXL345|compass|TCS34725|APDS9960|INA219|MAX30102|DS3231|ADS1115|PCF8574|MCP23017|PCA9685"
+ask = "it is not working|it does not work|it is not found|it does not answer|the board does not find it|it gives nothing|it shows nothing"
+note = "i2c-scan"
+
+[[next]]
+id = "keypad-silent"
+of = "keypad"
+title = "A keypad that types nothing"
+ask = "it is not working|it does not work|no key comes|it does not react|nothing happens when i press a key|it types nothing|some keys do not work"
+say = "On the usual 4 by 4 keypad, count the wires with the keys toward you: the first four are the rows, and the last four the columns. Most often the plug sits one pin too far to the side. If one row or one column stays silent, that wire is loose. And the program has to ask for a key again and again, inside the loop."
+see = ["keypad-wiring", "keypad"]
+
+[[next]]
+id = "remote-silent"
+of = "IR receiver"
+title = "A receiver that hears no remote"
+ask = "it is not working|it does not work|it receives nothing|nothing comes|it does not read the remote|no code comes|it gives no code"
+say = "Look at its legs first: signal, ground and plus stand in another order on some makes, and swapped ones get it hot. Then the remote: the camera of a phone, often the front one, shows its light flash while you hold a key. If it does not, its battery is empty. Hold it less than a meter away for the first try."
+see = ["ir-remote", "sensor-nothing"]
+
+[[next]]
+id = "blue-silent"
+of = "HC-05"
+title = "An HC-05 that says nothing"
+ask = "it is not working|it does not work|nothing comes|i receive nothing|it does not send anything|it is connected but nothing happens|it does not receive anything"
+say = "Its two lines must cross: its TXD goes to the RX of the board, and its RXD to TX. It speaks with 9600 baud, so the program has to do the same. And look at its light: while it blinks fast, no phone is joined yet, and an app has to open the connection, for pairing alone is not enough."
+see = ["how-phone-switches"]
+
+[[next]]
+id = "strip-dark"
+of = "WS2812 strip"
+title = "A strip that stays dark"
+ask = "it is not working|it does not work|it stays dark|it does not light up|nothing lights up|none of them light up"
+say = "The data must go in at the end marked DIN, for the arrows on the strip point away from the board. Join the ground of its supply to the ground of the board. If all that is right and even the first light stays dark, that one may be dead: cut it off and begin with the next."
+see = ["strip-wiring", "neopixel"]
+
+[[next]]
+id = "digits-dark"
+of = "TM1637"
+title = "Digits that stay dark"
+ask = "it is not working|it does not work|it stays dark|it does not light up|it shows nothing|nothing is on it"
+say = "Besides plus and ground it has two lines, CLK and DIO, and if they are swapped it stays dark. See that the program names them in the same order as your wires, and that it writes something to the digits at all. 3.3 volts at its plus are enough for it."
+see = ["how-screen"]
+
+[[next]]
+id = "probe-nothing"
+of = "DS18B20"
+title = "A probe that does not answer"
+ask = "it is not working|it does not work|it is not found|no sensor found|it gives nothing|it does not answer|it shows nothing"
+say = "Without its resistor it says nothing: 4,700 ohms go between the signal and 3.3 volts. Then look at its wires. On most probes red is plus, black is ground and yellow is the signal. If plus and ground are swapped it gets hot at once, and it seldom lives through that."
+see = ["sensor-nothing"]
+
+[[next]]
+id = "encoder-silent"
+of = "rotary encoder"
+title = "An encoder that counts nothing"
+ask = "it is not working|it does not work|it does not count|nothing happens|it does not react|it always shows 0"
+say = "Ask it often: poll belongs in the loop, and a long wait beside it lets the clicks pass unseen. On a small board CLK and DT go to two pins, plus goes to 3V3 and ground to ground. A bare one has its ground in the middle of the three legs, and the two others are its signals."
+see = ["motor-encoder"]
+
+[[next]]
+id = "camera-fails"
+of = "camera module"
+title = "A camera that does not start"
+ask = "it is not working|it does not work|camera init failed|it says init failed|it does not start|the picture is black|it shows no picture"
+say = "Open the small lever of its socket, push the flat cable in straight, and close it again. Then the pins in the program must be those of your board, for each camera board has its own. And give it a short, good USB cable: as it starts it takes more than a weak one brings."
+see = ["camera"]
+
+[[next]]
+id = "finger-silent"
+of = "fingerprint sensor"
+title = "A fingerprint sensor that is not found"
+ask = "it is not working|it does not work|it is not found|it does not answer|it does not find the sensor|nothing happens"
+say = "Its two lines must cross: its TX goes to the RX of the board, and its RX to TX. Most of them speak with 57600 baud. Some want 3.3 volts and others 5, so look at its sheet. As it gets its power, its light should flash once. If it stays dark, look at the plus and the ground first."
+see = ["fingerprint"]
+
+[[next]]
+id = "servo-battery"
+of = "servo"
+title = "A battery for a servo"
+ask = "can i use a 9v battery|can i power it with a 9v battery|which battery can i use|can i use batteries|can i use aa batteries|can it run from a battery|can i use a 12v supply|which battery does it need"
+say = "A small servo wants 4.8 to 6 volts: four rechargeable AA cells give 4.8, and four fresh ordinary ones about 6. A 9 volt block is too much for it, and it gives too little current as well. From 7.4 or 12 volts, set a converter to 5 volts and put it in between. Join its ground to the ground of the board."
+see = ["common-ground"]
+
+[[next]]
+id = "motor-direct"
+of = "DC motor|water pump|solenoid lock|12 volt LED strip"
+title = "Not straight to a pin"
+ask = "can i connect it directly to the board|can i connect it directly|can i connect it directly to a pin|can i connect it to a pin|do i need a driver|can the board drive it|can it run from a pin|why do i need a driver|can i connect it directly to the esp32"
+say = "No. A pin gives some 20 milliamps, and this wants ten to a hundred times as much. It would dim, and the pin would die. Something stands in between that a pin can switch: a driver such as the L298N, a MOSFET, or a relay. The current comes from a supply of its own, and the grounds are joined."
+see = ["output-current", "switch-choice", "common-ground"]
+
+[[next]]
+id = "relay-direct"
+of = "relay module"
+title = "A relay straight to a pin"
+ask = "can i connect it directly to the board|can i connect it directly|can i connect it directly to a pin|can i connect it to a pin|do i need a transistor|do i need a diode|can i connect it directly to the esp32"
+say = "A relay on a module, yes: its transistor is on the small board already, and its IN goes straight to a pin. A bare relay, no: its coil takes some 70 milliamps, and that is too much for a pin. It needs a transistor in between, and a diode across the coil that catches the kick as it lets go."
+see = ["relay-wiring"]
+
+[[next]]
+id = "relay-12v"
+of = "relay module"
+title = "A relay for 12 volts"
+ask = "can i use a 12v one|can i use a 12v relay|does it work with 12v|is 12v ok|it says 12v on it|can i use a 5v one|is a 5v relay right"
+say = "The number on it is the voltage of its coil: one for 12 volts wants 12 volts at VCC, from a supply of its own, with the grounds joined. Take one that switches on with high, or put a transistor in between, so that 12 volts can never reach a pin. While the board hangs on USB, one for 5 volts is simpler."
+see = ["relay-wiring"]
+
+[[next]]
+of = "LDR|sound sensor|water level sensor|flame sensor|rain sensor"
+ask = "how do i calibrate it|does it need calibration|how do i set it up right"
+note = "sensor-limit"
+
+[[next]]
+id = "sound-eyes"
+of = "HC-SR04"
+title = "The two eyes of the HC-SR04"
+ask = "why does it have two eyes|what are the two eyes|what are the two round things|why are there two round things|which one is the sender|what do t and r mean"
+say = "One is a small speaker, marked T, and the other a microphone, marked R. The first sends a short tone of 40,000 waves a second, far too high for your ears, and the second waits for its echo. From the time in between comes the distance. So leave both of them free, and point them straight at the thing."
+see = ["distance-wrong"]
+
+[[next]]
+id = "part-ok"
+of = "servo|stepper motor|DC motor|relay module|buzzer|LED|WS2812 strip|OLED display|LCD 1602|TM1637|water pump|L298N"
+title = "Is it broken?"
+ask = "how do i know if it is broken|is it broken|did i break it|did i burn it|is it dead|how do i know if it is dead"
+say = "Try it alone: only this part on the board, and the small program from its card, which does nothing but use it. If nothing happens, measure with a multimeter whether its plus and its ground bring the volts it wants. Then put another one of the same kind in the same wires. If that one works, the first is dead."
+see = ["multimeter", "board-broken"]
+
+[[next]]
+id = "keypad-stars"
+of = "keypad"
+title = "Stars in the place of a code"
+ask = "how do i hide the password|how do i show stars|how do i show stars instead of the numbers|how do i show the password as stars|how do i hide the code on the screen|how do i show what is typed|how do i show the keys on the lcd"
+say = "Print a star for each key, and keep the key itself in your program. So nobody who looks over your shoulder can read it. When the code is right or wrong, begin a new line. Here the stars go to the Serial tab. On a display it is the same, with print of the display in its place."
+lines = """
+let mut keys = Keypad::new([PIN_A, PIN_B, PIN_C, PIN_D], [SCK, MOSI, MISO, CS]);
+print!("Code: ");
+loop {
+    let key = keys.wait_for_key();
+    if key == '#' {
+        println!();
+        print!("Code: ");  // begin again
+    } else {
+        print!("*");  // the key itself stays in the program
+    }
+}
+"""
+see = ["door-code"]
+
+[[next]]
+of = "println"
+ask = "where can i see it|where do i see it|where does it show|where is it printed|where does the text go|where does it print"
+note = "serial"
+
+[[next]]
+id = "robot-straight"
+of = "robot|DC motor|L298N"
+title = "A robot that drifts to one side"
+ask = "it does not drive straight|it does not go straight|it drives in a curve|it pulls to one side|it drifts to one side|it pulls to the left|how do i make both motors go at the same speed|how do i make both motors turn at the same speed|one motor is faster than the other|one wheel is slower than the other|how do i make it go straight"
+say = "No two of these motors are alike, so the same number gives two speeds. Take the faster one down by a few percent until it drives straight: 60 on one side and 55 on the other, for example. It changes a little as the battery runs down. For more than that each wheel needs an encoder that counts its turns."
+see = ["motor-encoder", "robot-turns"]
+
+[[next]]
+id = "robot-stops"
+of = "robot"
+title = "A robot that stops after a moment"
+ask = "it stops after a few seconds|it stops after a while|it drives for a moment and stops|it stops by itself|it suddenly stops|it restarts while it drives"
+say = "Mostly it is the battery: as the motors pull, its voltage dips, and the board starts again from the top. The Serial tab shows that, with the lines of a new start. Four fresh cells or two 18650 cells help, and a capacitor of 470 microfarads across the supply of the board. If it does not start again, print a word before each wait."
+see = ["brownout", "led-stops"]

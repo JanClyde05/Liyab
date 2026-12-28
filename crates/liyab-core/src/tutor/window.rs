@@ -245,7 +245,8 @@ mod tests {
             assert_eq!(voice(&question, false), None, "{question}");
             given_up.push(format!("{question}: {} and not {owner}", thing.name));
         }
-        assert!(given_up.len() <= 50, "{} given up:\n{}", given_up.len(), given_up.join("\n"));
+        // Round 25 declared 3,800 questions more, and three more things give way.
+        assert!(given_up.len() <= 55, "{} given up:\n{}", given_up.len(), given_up.join("\n"));
     }
 
     #[test]

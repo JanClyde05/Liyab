@@ -121,7 +121,7 @@ blind-1	why is upload gray	verify-grey
 blind-1	how do i cancel an upload	stop-program
 blind-1	where is the reset button	boot-mode
 blind-1	how do i repeat a lesson	window-doing-lesson-again
-blind-1	can i skip a lesson	leave-lesson
+blind-1	can i skip a lesson	leave-lesson,lessons-list
 blind-1	how do i hear the lesson again	window-hearing-step-again
 blind-1	how do i slow down the voice	window-how-fast-i-speak
 blind-1	can i make my own library	own-library

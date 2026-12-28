@@ -1,0 +1,123 @@
+# 120 questions in the words of students (written by language models for Study 32, none of them taught to her), each naming one thing, with "it" in the place of the name, put behind "how do I use a ...". 28 December 2026.
+# Chosen by a rule and read by nobody before the program was frozen (liyab-check 85g). Graded by the AI assistant that develops Liyab. right: what was wanted. offered: it is among the rows. partly: on the subject. wrong: the rest.
+first	then	asked	before	said before	with Round 25	said with it
+how do i use a result	how to use it for sensor error	How to use result for sensor error	partly	Result: it worked, or why not	partly	Result: it worked, or why not
+how do i use i2c	why is my sensor not showing on it	why is my sensor not showing on i2c	right	When a sensor gives nothing	right	When a sensor gives nothing
+how do i use borrowing	error message say something about it	error message say something about borrow checker	partly	A wall of red text	right	When the borrow checker complains
+how do i use an led	my simulated it stays on forever	my simulated led stays on forever	offered	I have no note on that yet	right	A light that stays on
+how do i use a kept value	where is it	Where is flash memory	offered	Which of these do you mean?	partly	Keeping a value without power
+how do i use an mosfet	which works with 3 3v signal	which mosfet works with 3.3v signal	wrong	Which of these do you mean?	right	A MOSFET that gets hot
+how do i use a button	why is it not capturing anything when i press it	why is it not capturing anything when I press the button	offered	I have no note on that yet	right	A button that does nothing
+how do i use a variable	it tells me it does not live long enough	it tells me the variable does not live long enough	offered	Which of these do you mean?	right	Lifetimes
+how do i use borrowing	too many mutable it error	too many mutable reference error	partly	Borrowing: & and &mut	right	Borrowing: & and &mut
+how do i use a dht22	it start signal duration timing	dht11 start signal duration timing	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use pwm	does the plotter show it	does the plotter show the pwm	right	The serial plotter: numbers as lines	right	The serial plotter: numbers as lines
+how do i use a button	why is the blinker ignoring it press	Why is the blinker ignoring my button press	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a button	how does code read it state	how does code read button state	offered	Which of these do you mean?	right	Reading a button
+how do i use a variable	how to make it live longer	how to make the variable live longer	offered	Which of these do you mean?	wrong	Keeping a value without power
+how do i use an ldr	what is the simplest way to wire it	what is the simplest way to wire a light sensor	wrong	Which of these do you mean?	partly	A light sensor (LDR)
+how do i use a dc motor	where is the pin for it	Where is the pin for motor	wrong	Which pin is this?	wrong	Which pin is this?
+how do i use a variable	is it okay to use global it here	is it okay to use global variables here	right	Why not just a global variable?	right	A variable that all functions see
+how do i use a dht22	how to turn it pulses to numbers	how to turn dht11 pulses to numbers	wrong	One detail first	wrong	One detail first
+how do i use i2c	which pins for it on the little board	which pins for i2c on the little board	wrong	Which of these do you mean?	right	Which pins for I2C and SPI?
+how do i use a button	it not closing circuit	My button not closing circuit	offered	Which of these do you mean?	right	A button that does nothing
+how do i use a bme280	pen it code	pen pressure sensor code	right	I have no note on that yet	right	I have no note on that yet
+how do i use a variable	it is different from before	This variable is different from before	offered	A name for a value	offered	Which of these do you mean?
+how do i use a struct	need help with library it	Need help with library structure	partly	Structs: values that belong together	partly	Which of these do you mean?
+how do i use uart	it sends bytes but they come out as weird symbols	serial port sends bytes but they come out as weird symbols	right	Strange characters in the Serial tab	right	Strange characters in the Serial tab
+how do i use wi-fi	how to start it	how to start wifi	wrong	From the box to the first light	right	Joining Wi-Fi
+how do i use spi	how to make sure only one thing talk to it	how to make sure only one thing talk to spi	partly	The steps to use SPI	partly	Which of these do you mean?
+how do i use async	can i run it without executor	can I run embassy without executor	right	async and await	right	async and await
+how do i use a water level sensor	how to measure it	how to measure water level	partly	ADC: measuring a voltage	right	How full a tank is
+how do i use borrowing	rust it error in my test	Rust borrow error in my test	partly	Which of these do you mean?	right	When the borrow checker complains
+how do i use an oled display	how to initialize it	how to initialize oled	wrong	I have no note on that yet	right	OLED display: wires and code
+how do i use pwm	it input generic type	pwm input generic type	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use an led	what ohm for it	what ohm for led	right	An LED and its resistor	right	An LED and its resistor
+how do i use a loop	does the blinker task need to it	does the blinker task need to loop	partly	Which of these do you mean?	partly	async and await
+how do i use a dc motor	it no turn on	motor no turn on	wrong	An LED that stays dark	right	A motor that does not turn
+how do i use an led	which pin should it go to	Which pin should the led go to	offered	Which of these do you mean?	right	An LED of your own on a pin
+how do i use a dht22	how to read it	how to read dht22	wrong	Typing to the board: heard	right	Reading temperature and humidity
+how do i use a relay module	is it broken or wired bad	is my relay broken or wired bad	right	Is my wiring right?	wrong	Wiring a relay module
+how do i use an led	it is not blinking but the board light is on	My led is not blinking but the board light is on.	right	When a blink does not blink	right	When a blink does not blink
+how do i use an oled display	rust code for it	rust code for oled	wrong	I have no note on that yet	right	OLED display: wires and code
+how do i use spi	it device addressing logic	spi device addressing logic	wrong	Which of these do you mean?	offered	Which of these do you mean?
+how do i use an hc-sr04	is it 5v or 3 3v	is ultrasonic sensor 5v or 3.3v	partly	When the voltage is wrong	right	Which HC-SR04 to take
+how do i use async	how to use delay in it	how to use delay in async	partly	Waiting	wrong	Do I need async?
+how do i use i2c	is this wiring correct for it	is this wiring correct for i2c	right	Is my wiring right?	right	Wiring a part on I2C
+how do i use i2c	need to wire it sensor where does it go	need to wire i2c sensor where does it go	right	Where does this wire go?	right	Where does this wire go?
+how do i use borrowing	cannot it buffer as mutable because it is already borrowed	Cannot borrow buffer as mutable because it is already borrowed	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a transistor	can i use it for this load	can i use a transistor for this load	offered	Which of these do you mean?	right	A transistor, a MOSFET or a relay
+how do i use a dht22	rust code for it	rust code for dht11	wrong	I have no note on that yet	right	DHT22: wires and code
+how do i use a buzzer	it code stop when blink run	my buzzer code stop when blink run	partly	A blink that stops after a while	partly	A blink that stops after a while
+how do i use pwm	rust code it blink	rust code pwm blink	partly	Blinking the light	offered	A lesson speaks of that
+how do i use a servo	how set duty cycle for it	how set duty cycle for servo	right	Working out the duty cycle	right	Working out the duty cycle
+how do i use a loop	what happens if the power cuts it the firmware is writing	what happens if the power cuts while the firmware is writing	right	When the power goes while writing	right	When the power goes while writing
+how do i use an oled display	display rice time on it	Display rice time on oled	right	I have no note on that yet	right	I have no note on that yet
+how do i use pwm	pin for it candle	pin for pwm candle	wrong	Which of these do you mean?	right	Which pins can do PWM
+how do i use a function	rust interrupt it attribute	rust interrupt function attribute	right	Writing an interrupt handler	right	Writing an interrupt handler
+how do i use an array	can i put static it in interrupt	can i put static array in interrupt	offered	Which of these do you mean?	right	Sharing a value with an interrupt
+how do i use a loop	why the timing is all shaky when i use it	why the timing is all shaky when i use loop	offered	Which of these do you mean?	right	When the timing is off
+how do i use a battery	how save it morning	how save battery morning	wrong	Which of these do you mean?	right	Running from a battery
+how do i use a function	make my embroidery it work in the sketch	make my embroidery functions work in the sketch	right	I have no note on that yet	right	I have no note on that yet
+how do i use a loop	why is the serial print slowing down the timing it	Why is the serial print slowing down the timing loop	right	When the board prints too fast	right	When the board prints too fast
+how do i use a dc motor	how write test it	how write test fan	right	Testing on the computer, without the chip	right	DC motor: wires and code
+how do i use a function	how to call pub it from another module	how to call pub function from another module	right	pub: what others may use	right	pub: what others may use
+how do i use a function	how to access it from other module	How to access functions from other module	offered	Which of these do you mean?	right	Code in a second file
+how do i use a bme280	is it value an integer or float	is my pressure sensor value an integer or float	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use async	it rust no digitalwrite	embassy rust no digitalWrite	wrong	Which of these do you mean?	right	Setting a pin high or low
+how do i use a struct	rust file it for projects	rust file structure for projects	wrong	Structs: values that belong together	right	Why a project has so many files
+how do i use a servo	it is jumping	my servo is jumping	wrong	Readings that jump about	partly	A servo that jumps at the start
+how do i use a struct	how to it a big project in rust	how to structure a big project in rust	wrong	Structs: values that belong together	offered	Which of these do you mean?
+how do i use a servo	is it safe to share it pin	is it safe to share servo pin	partly	Sharing a pin or a driver between tasks	partly	Sharing a pin or a driver between tasks
+how do i use async	my blinky code is stuck on it what do i do	My blinky code is stuck on await what do I do.	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a string	rust it to number	rust string to number	wrong	Text: &str and String	right	A number as text, and back
+how do i use a kept value	is it forever	Is flash memory forever	offered	Which of these do you mean?	right	Keeping a value without power
+how do i use an hc-sr04	what resistors for it	what resistors for ultrasonic sensor	wrong	An LED and its resistor	wrong	An LED and its resistor
+how do i use a servo	which resistor for it	Which resistor for this servo	wrong	An LED and its resistor	wrong	An LED and its resistor
+how do i use a state machine	is it generated at compile time	is state machine generated at compile time	wrong	I have no note on that yet	wrong	A state machine
+how do i use spi	it master slave help	spi bus master slave help	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a l298n	the wiring for it wrong	the wiring for the motor driver wrong	right	Is my wiring right?	right	Is my wiring right?
+how do i use a dc motor	show me code for it	show me code for motor	right	Driving a motor	right	DC motor: wires and code
+how do i use an option	why does the value say it	Why does the value say None	partly	Option: a value, or nothing	partly	Option: a value, or nothing
+how do i use a ws2812 strip	are these it too long for the board power	are these led strips too long for the board power	offered	Which of these do you mean?	right	Power and wiring for an LED strip
+how do i use spi	no data on it	no data on spi	offered	The steps to use SPI	right	When SPI gives wrong bytes
+how do i use a water level sensor	need pullup for it pin	Need pullup for water level pin.	partly	Pull-up and pull-down	partly	Pull-up and pull-down
+how do i use an ldr	can you show me the pins for it	can you show me the pins for the light sensor	wrong	Which of these do you mean?	right	LDR: wires and code
+how do i use a battery	too much energy for it	Too much energy for the battery.	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a match	what do i put in it field for auto detect	What do I put in the match field for auto detect	right	I have no note on that yet	wrong	match: one arm for each case
+how do i use uart	it is printing nothing but weird characters	My UART is printing nothing but weird characters	right	Strange characters in the Serial tab	right	Strange characters in the Serial tab
+how do i use a string	how to format i32 as it	How to format i32 as a string?	partly	Text: &str and String	right	A number as text, and back
+how do i use uart	rust it buffer size	rust uart buffer size	right	A buffer	right	A buffer
+how do i use a buzzer	rice it no port	rice buzzer no port	right	Ports	right	Ports
+how do i use a match	need to change pin mapping to it pcb	need to change pin mapping to match pcb	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a relay module	suggest a better component for it	Suggest a better component for this relay.	partly	Wiring a relay module	offered	Which of these do you mean?
+how do i use a level shifter	sensor echo pin it	Sensor echo pin level converter	partly	Which of these do you mean?	partly	Measuring a distance
+how do i use wi-fi	is this pin used by it	Is this pin used by wifi	wrong	The lines that join Wi-Fi	wrong	Which of these do you mean?
+how do i use an array	can i use it of pointers here	can i use array of pointers here	partly	Arrays: a fixed row of values	partly	A reference or a pointer?
+how do i use a result	is it just for errors	is Result just for errors	partly	Result: it worked, or why not	wrong	Which of these do you mean?
+how do i use wi-fi	how to keep it credentials hidden	how to keep wifi credentials hidden	offered	Which of these do you mean?	right	Keeping the Wi-Fi password on the board
+how do i use a buzzer	why it sound bad on gp17	Why buzzer sound bad on gp17	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a water level sensor	it not working	water level sensor not working	partly	Tell me what you see	right	When a sensor gives nothing
+how do i use a transistor	is it wired backwards	is my transistor wired backwards	partly	A transistor as a switch	right	Is my wiring right?
+how do i use a match	what is it field for	what is the match field for	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a battery	can a weak it cause restarts	Can a weak battery cause restarts	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a camera module	it needs usb adapter	esp32-cam needs usb adapter	partly	Which of these do you mean?	partly	Which of these do you mean?
+how do i use a result	how to make it type stop the board from crashing	how to make result type stop the board from crashing	offered	Which of these do you mean?	right	Result: it worked, or why not
+how do i use an ldr	timing issue with it	Timing issue with the light sensor	right	When the timing is off	right	When the timing is off
+how do i use wi-fi	it keeps dropping	my wifi keeps dropping	offered	Which of these do you mean?	right	A connection that drops
+how do i use an oled display	can rust write to it	can rust write to ssd1306	wrong	Which of these do you mean?	right	OLED display: wires and code
+how do i use a soil moisture sensor	how to make it signal	how to make the moisture sensor signal	wrong	A lesson speaks of that	right	Soil moisture in percent
+how do i use a soil moisture sensor	it pin	my moisture sensor pin	wrong	Which of these do you mean?	right	The soil moisture in the Serial tab
+how do i use a struct	folder it for rust project	folder structure for rust project	wrong	Structs: values that belong together	right	Why a project has so many files
+how do i use a string	how to encode it for serial monitor	how to encode string for serial monitor	partly	Strange characters in the Serial tab	partly	Strange characters in the Serial tab
+how do i use a water level sensor	i need to fix it	i need to fix the water level	right	Tell me what you see	right	When a sensor gives nothing
+how do i use a kept value	the 512kb it how to use	the 512kb flash memory how to use	wrong	Keeping a value without power	wrong	I have no note on that yet
+how do i use a ws2812 strip	it not bright enough is supply weak	Led strip not bright enough is supply weak	offered	Which of these do you mean?	right	Making colored lights less bright
+how do i use an nrf24l01	it power from 3v or 5v	nrf24 power from 3v or 5v	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a battery	how to fix brownout on it	how to fix brownout on battery	right	Brownout: the power dips	right	Brownout: the power dips
+how do i use a string	is the serial input it	is the serial input a string	wrong	Text: &str and String	right	Typing to the board: heard
+how do i use an mosfet	need common ground for it	need common ground for mosfet	right	A common ground	right	A common ground
+how do i use a soil moisture sensor	is it connected to the right pin	Is the moisture sensor connected to the right pin	right	Is my wiring right?	right	Soil moisture sensor: wires and code
+how do i use an hc-sr04	how to connect it	How to connect HC-SR04	wrong	From the box to the first light	right	The distance in the Serial tab
+how do i use uart	how do i check it settings in my code	How do I check the UART settings in my code?	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use a result	is it error bad	is this result error bad	partly	A wall of red text	right	Result: it worked, or why not

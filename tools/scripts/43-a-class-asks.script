@@ -1,0 +1,58 @@
+# Round 25: what a class asks with its parts on the table. What a part is and how it works, what measures a thing, two parts in
+# one breath, a part that does not work, and an answer that is a guess and says so. Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+ask how does a servo work
+wait 1.4
+expect ask How a servo works
+expect ask Kind:
+expect ask Current:
+shot scratch\shots\43-how-it-works.png
+ask which sensor detects smoke
+wait 1.2
+expect ask Gas sensor: wires and code
+shot scratch\shots\43-what-measures-it.png
+ask what can i use instead of a relay
+wait 1.2
+expect ask A transistor, a MOSFET or a relay
+shot scratch\shots\43-relay-alternatives.png
+ask what can i use instead of a dht11
+wait 1.2
+expect ask In the place of a DHT11
+shot scratch\shots\43-instead.png
+ask rfid and servo code
+wait 1.2
+expect ask A card that opens a door
+expect ask For the servo, take its card below in that place.
+shot scratch\shots\43-two-parts.png
+ask servo and button code
+wait 1.4
+expect ask When the button is pressed
+expect ask (these lines can be put in)
+shot scratch\shots\43-servo-and-button.png
+ask servo and buzzer
+wait 1.2
+expect ask Servo and buzzer
+shot scratch\shots\43-both-cards.png
+ask my stepper motor is not working
+wait 1.2
+expect ask A stepper motor that only hums
+shot scratch\shots\43-not-working.png
+ask which pins for the rfid
+wait 1.2
+expect ask wire:
+shot scratch\shots\43-its-pins.png
+# A note that is nearly sure is shown at once, and called what it is.
+ask how do i find the mac address
+wait 1.2
+expect ask (my best guess
+shot scratch\shots\43-best-guess.png
+ask what is ena
+wait 1.0
+expect ask ENA stands for Enable A
+shot scratch\shots\43-ena.png
+quit

@@ -1,0 +1,580 @@
+# Pairs of questions (docs/research/37-a-question-goes-on.md): the first one, the one that goes on from it, and what is accepted
+# for the second: a note, a card that answers by a rule (rule: and the name of its recording), or stop where nobody could answer.
+# From the open and the once sealed sets of Round 25, those that are answered right. Chosen, and the replies read, by the AI
+# assistant that develops Liyab, 28 December 2026. The sets are open now: they guard, and measure nothing any more.
+how do i make a function	and call it	rule:next-function-call
+read temperature and humidity	only the temperature	rule:wish-reading
+if statement	with two conditions	how-two-conditions
+how to use an oled	it stays black	oled-nothing
+for loop in rust	from 10 down to 0	rule:next-loop-backwards
+which board should i buy	how do i comment a line	comment-lines
+read temperature and humidity	it shows nan	dht-reads
+connect esp32 to wifi	how do i know the ip	wifi-is-it-on
+what is Option	how do i get the value out	rule:next-option-value
+how to use the soil sensor	water the plant automatically	how-water-when-dry
+what is Option	why not just null	option
+what is borrowing	and with mut	borrowing
+what is a variable	how do i change it	mutability
+when it is dark turn on the light	and off after 10 seconds	rule:wish-state
+read temperature and humidity	turn on a fan if it is hot	how-fan-when-hot
+what is pwm	what is the best frequency	pwm-wrap
+how long will a 2000 mah battery last at 80 ma	and at 20	rule:a-formula
+my upload failed	it says no port	ports
+connect esp32 to wifi	can the pico do that	pico-w
+string in rust	how do i turn it to a number	number-to-text
+how to measure distance	beep when it is close	rule:wish-state
+what is deep sleep	does it lose the variables	kept-in-sleep
+make a traffic light	add a button for people	how-crossing
+how do i save my sketch	how do i open it again	rule:in-there
+string in rust	how do i add two	rule:wish-piece
+how to use an oled	can i draw a circle	draw-target
+how to measure distance	show it on an lcd	rule:wish-reading
+when it is dark turn on the light	use a relay instead	rule:wish-level
+paano mag connect sa wifi	ayaw kumonekta	wifi-fails
+blink an led	how do i fade it	how-fade
+how to read a button	how do i upload my code	upload
+how to use an oled	bigger text	how-big-text
+ano ang variable	magbigay ka ng halimbawa	rule:its-lines
+how to use the soil sensor	what number is dry	soil-values
+how do i use a servo	what is a variable	variables
+blink an led	on pin 4	how-blink-own
+how to measure distance	in inches	units
+E0382	what does moved mean	ownership
+what resistor for a red led at 5v	and for 3.3v	rule:a-formula
+how do i make a function	that returns a number	how-function-returns
+ano ang pwm	para saan yun	pwm-for
+what is ownership	how do i use the oled	rule:wire-oled-display
+how to measure distance	it always says 0	rule:next-sound-nothing
+what is an interrupt	how do i write one	interrupt-write
+ano ang i2c	ilan pwede ikabit	i2c-limits
+how to use a relay	is it safe with 220v	rule:next-relay-mains
+connect esp32 to wifi	where do i put the password	ssid-password
+how do i print something	where can i see it	serial
+map function	from 0-4095 to 0-180	how-scale
+how do i save my sketch	where does it go	rule:in-there
+connect esp32 to wifi	what is a struct	structs
+how do i use a servo	what about a stepper	rule:kit-stepper
+how to use the soil sensor	it is rusting	how-probe-lasts
+what is deep sleep	how do i wake it with a button	rule:next-sleep-button
+blink an led	make it slower	rule:slower-now
+read temperature and humidity	how accurate is it	sensor-exact
+if statement	how about else if	rule:next-else-if
+string in rust	how do i compare it	rule:next-string-compare
+how do i make a function	where do i put it	keep-main-short
+what is i2c	how many devices can i connect	i2c-limits
+what is a variable	show me one	rule:its-lines
+what is a variable	and a constant	rule:term-variable-constant
+paano gumamit ng servo	bakit nanginginig	rule:next-servo-shakes
+make a traffic light	how many resistors	rule:in-there
+how to measure distance	how far can it see	rule:next-sound-range
+when someone passes, beep	twice	rule:wish-state
+how do i use a keypad	how do i make a password with it	door-code
+how do i use a keypad	it types the same key twice	rule:next-keypad-twice
+how do i use a neopixel	how many can i chain	rule:next-strip-how-many
+how do i use a neopixel	make it rainbow	how-rainbow
+how do i use a neopixel	only the first one is on	rule:next-strip-first-only
+how to use rfid	open a door with it	rule:next-card-door
+how to use rfid	how do i know the card number	rule:next-card-number
+stepper motor code	turn it 90 degrees	rule:next-stepper-steps
+stepper motor code	it only vibrates	rule:next-stepper-hums
+stepper motor code	how is it different from a servo	rule:next-which-motor
+dc motor with l298n	change direction	rule:next-motor-direction
+dc motor with l298n	half speed	rule:next-motor-percent
+dc motor with l298n	the board restarts when it spins	motor-upsets
+lcd 16x2 code	it only shows boxes	lcd-contrast
+lcd 16x2 code	second line	rule:next-lcd-second-line
+lcd 16x2 code	how do i clear it	rule:next-screen-clear
+make a web server on the esp32	how do i open it	rule:next-page-open
+make a web server on the esp32	add a button to turn on the led	rule:next-page-button
+make a web server on the esp32	does it work without internet	rule:next-page-no-internet
+send data with mqtt	what is a broker	rule:in-there
+send data with mqtt	how do i receive	rule:next-mqtt-receive
+what is esp-now	how far does it reach	espnow-range
+what is esp-now	do i need a router	espnow-internet
+what is esp-now	can the pico use it	rule:no-radio-there
+what is a struct	with a function inside	methods
+what is a struct	how do i print it	rule:next-struct-print
+what is a struct	how is it different from an enum	enum-or-struct
+match in rust	what is the underscore	rule:next-match-underscore
+match in rust	several values in one arm	rule:next-match-several
+while loop	how do i stop it	rule:next-loop-stop
+while loop	is it the same as loop	which-loop
+random number in rust	between 1 and 6	rule:wish-piece
+random number in rust	it gives the same number every time	rule:next-random-same
+timer on esp32	do something every 10 minutes	how-every-hour
+timer on esp32	what is the difference to delay	blocking
+read a potentiometer	turn the servo with it	how-servo-knob
+read a potentiometer	the value jumps around	noise
+read a potentiometer	in percent	rule:next-knob-percent
+pir motion sensor	it triggers all the time	rule:next-motion-always
+pir motion sensor	turn on the light for 30 seconds	rule:wish-state
+pir motion sensor	what is its range	rule:next-motion-range
+ldr sensor	why do i need a resistor there	rule:next-ldr-resistor
+ldr sensor	turn on a relay at night	rule:wish-level
+error E0499	what does that mean	borrowing
+the board is not detected	i tried another cable	ports
+how do i add a library	which ones are there	find-library
+how do i add a library	how do i remove it	window-taking-library-out
+power the esp32 with a battery	which one	rule:next-battery-which
+power the esp32 with a battery	how long will it last	battery-life
+power the esp32 with a battery	can i charge it	rule:next-battery-charge
+what is a breadboard	how are the holes connected	rule:in-there
+what is a breadboard	do i need to solder	soldering
+voltage divider	what values do i take	which-divider
+voltage divider	for 5v to 3.3v	rule:a-formula
+what is uart	how do i connect two boards	boards-by-wire
+what is uart	what speed	baud-rates
+gps module	it shows no position	rule:next-gps-no-fix
+gps module	how do i get the time from it	rule:next-gps-time
+save a value in flash	how many times can i write	flash-wear
+save a value in flash	is it still there after upload	rule:next-kept-upload
+paano gumamit ng lcd	walang lumalabas	lcd-contrast
+paano gumamit ng lcd	ilagay ang temperature	rule:wish-reading
+paano gamitin ang ultrasonic	tumunog kapag malapit	rule:wish-state
+ano ang function	paano tawagin	rule:next-function-call
+ano ang loop	paano itigil	rule:next-loop-stop
+what is a state machine	give me an example with leds	how-traffic-light
+what is async	why not just use delay	need-async
+what is async	is it hard	rule:next-async-hard
+how do i debug my sketch	can i see the variables	see-a-value
+how do i debug my sketch	how do i set a breakpoint	breakpoints
+how do i connect 8 leds	with fewer pins	shift-register
+how do i connect 8 leds	how much current is that	current-total
+please explain await	can you give me 5 more?	future
+why does it say error	Keep going.	errors
+what mean by pullup	What else?	floating
+how to see ram usage	This is a nice program. Thanks!	rule:talk-thanks
+how to blink led	Can you explain what each line does?	rule:line-by-line
+sensor not found	it helps	rule:talk-okay
+how do i save the code to the board	Good explanation, thank you.	rule:talk-thanks
+how to wire sensor	Thank you, that is all I need for now!	rule:talk-thanks
+what is pub used for in my code	Ok, show me	rule:its-lines
+why is the interrupt not firing	How would I Put that in my code?	window-putting-lines-into-your-sketch
+need boot button	Can you put it in a simpler way?	rule:go-further
+why is the value zero	I is not a clear answer. Can you give more detail?	division
+heap vs stack	could you give me a shorter answer?	rule:in-short
+no port appear	That works! Thanks!	rule:talk-thanks
+how to test without hardware	tell me more about this	simulator
+difference pac and hal	That looks right, thank you.	rule:talk-thanks
+what is a memory.x file and why does the linker need it	Please can you answer my question	no-answer
+how fix red line error	yes, you too	rule:talk-okay
+interrupt vs async	No I just wanted to thank you.	rule:talk-thanks
+Why does the compiler stop me from using the pin twice	Still too long for me, summarize it in one sentence, please!	rule:in-short
+How to set PWM frequency?	Can you please give me some more suggestions?	pwm
+what does mut mean here	you are wrong	rule:talk-wrong
+How do i test logic without the board	Thanks, I did not know that.	rule:talk-thanks
+ano ba yung embedded-hal	Yes, thanks. Please explain what this is and what it does.	traits-or-hal
+why does it say lifetime	It would be better if you can give a good example	rule:its-lines
+it works in the simulation but not on the board	not for now	rule:talk-no
+my wire broken	I see, thanks for the help!	rule:talk-thanks
+is sda scl swapped	can you simplify this for me?	rule:plainer-with-lesson
+change bit in register	Well, thanks for nothing then.	rule:talk-wrong
+how use dma	Thanks! But can you tell me it shorter?	rule:in-short
+my wires are crossed	Can you explain that a bit shorter and simpler?	rule:in-short
+is rust hard	can you make it a bit shorter	rule:in-short
+where is the memory address	Thank you very much then!	rule:talk-thanks
+paano mag-debounce ng button	Thanks, that helps a lot.	rule:talk-thanks
+help me choose between pico and esp32	How would I fix this?	what-do-you-see
+Help the code says expected semicolon	Very useful, thank you.	rule:talk-thanks
+Blocking vs async	That didn't work, what else can I try?	rule:other-ways
+the upload button is grey what now	Are there any other?	rule:other-ways
+how to use cargo test on my pc	yeah, i will try that	rule:talk-okay
+the led not blink why	Could you please provide me with a sample of it?	rule:its-lines
+Is Rust better C	good.I like that	rule:talk-okay
+why linker error	Awesome, now which one is the best?	rule:which-two
+i need to make code smaller	can you make it shorter?	rule:in-short
+sensor power	Explain like i'm five	rule:plainer-with-lesson
+what is a struct and why i need it	Can you explain this to me like i am 5?	rule:go-further
+why do i need a critical section	Now write it in more detail	static-mut
+where does main.rs go	Any others??	rule:other-ways
+clear pending interrupt flag how	Too long. Rewrite it in one sentence.	rule:in-short
+what does result mean in my code	Summarize it, please.	rule:in-short
+How set pull-up register	Can you provide a real-world example please?	rule:its-lines
+This wire is hot	tell me more	multimeter
+how to measure current	Which one is better?	rule:next-amps-ac
+how to read voltage	okay can you give a better answer than that	rule:talk-wrong
+do i need resistor	Give me a real life example of this.	rule:its-lines
+where is the stack trace	Please explain the pros and cons of each in detail.	rule:which-two
+Code blink not working	Could you please rewrite it using different words?	rule:go-further
+analog input pins	Yes this should help a lot. Thank you.	rule:talk-thanks
+how i check pin	Can you summarize it more?	rule:in-short
+My computer not seeing the board	Ok, can you elaborate on all three of those please?	usb
+how to test pin	How much would that cost?	project-cost
+need wait time	I meant the question you need to answer, please.	rule:talk-wrong
+check my i2c wiring	Ah, right. I see then.	rule:talk-okay
+What does the Debug button actually do	Make it shorter, please.	rule:in-short
+why does it say index out of bounds	What can you help me with?	who-is-lia
+What is this buttons for	Oh, I see then. Thanks for the answer.	rule:talk-thanks
+what is 12 bit	Now can you explain it like im 5?	rule:go-further
+is the pin output or input	Who made you?	rule:talk-maker
+Why is the red light on	please give me more details with that.	power-on
+serial monitor shows garbage	Could you explain it in a simpler way?	rule:plainer-with-lesson
+is my wire loose	Thank you, you did great!	rule:talk-thanks
+how to see where it crash	Thank you for the code	rule:talk-thanks
+why does my program hang	thank you that fixed my problem	rule:talk-thanks
+why no println	see you then	rule:talk-bye
+how check voltage on pin	I am doing well as well	rule:talk-okay
+why does my code stop	try again please	led-stops
+the sensor is giving wrong numbers	Are you sure about that	when-i-am-wrong
+Is Pico W better than normal Pico for my first project?	where can I get it	where-to-buy
+The board is plugged in but nothing happens	Can you simplify this?	rule:go-further,rule:plainer
+why hang on interrupt	Give an example, how would you use that?	rule:its-lines
+help me find manifest	Explain it to me as if I am 5	rule:plainer-with-lesson
+why my board resets	Thank you for the summary.	rule:talk-thanks
+why my code wont upload to the board	Yes i would.	rule:talk-okay
+why does it say value moved	Why was this?	borrow-error
+serial settings help	Can you make some example?	rule:its-lines
+how do i make the led fade in and out slower	i see. thx	rule:talk-thanks
+how do i use a dc motor	changing direction of it	rule:next-motor-direction
+how do i use a tm1637	cant get it display to show different values	rule:next-digits-number
+how do i use an array	send it of infrared codes	ir-remote
+how do i use mqtt	esp32 ota update over it using update h	ota
+how do i use an led	turning off it	how-light-on
+how do i use a dht22	whats wrong with it	dht-reads
+how do i use a dht22	it does not update	rule:next-reading-same,dht-reads
+how do i use a led matrix	how to use it	rule:its-lines
+how do i use an hc-sr04	why do we add delay when using it	rule:next-sound-often
+how do i use a stepper motor	it with limit switches	rule:next-stepper-zero
+how do i use a servo	how to run it 180 degrees and stop	how-servo-sweep
+how do i use an hc-05	how to identify connection lost on it	rule:next-blue-lost
+how do i use an nrf24l01	using signal strength feature of it	rssi
+how do i use a ds3231	it resets when power is off	rule:next-clock-battery
+how do i use a bme280	it returns 0	rule:next-bme-missing,sensor-nothing
+how do i use a button	debouncing it with interrupt	debounce
+how do i use a 7 segment display	it with common anode	rule:next-common-leg
+how do i use a button	it state changing randomly	floating
+how do i use a dht22	temperature control using it	hold-temperature
+how do i use an ir receiver	error in it project	long-error
+how do i use pwm	why do some pins have a different it frequency	pwm-wrap
+how do i use a dht22	help with it sensor and using get request	dht-reads
+how do i use a stepper motor	make it move	rule:next-stepper-steps
+how do i use a ds3231	how to set alarm on it sensor	how-at-a-time
+how do i use a pir sensor	output voltage of it	rule:next-motion-volts
+how do i use a transistor	it switching problem	rule:next-transistor-legs
+how do i use a buzzer	cant stop the 3 pin it	buzzer-stop
+how do i use an hc-sr04	it distance measuring without delay	how-distance
+how do i use an mpu6050	it doesnt work	rule:next-mpu-address
+how do i use a buzzer	it not making sound	buzzer-odd
+how do i use a pir sensor	joining several	rule:next-motion-two
+how do i use an sd card module	how can i play audio from it	rule:next-sd-music
+how do i use an oled display	slow refresh rate on it screen	slow-screen
+how do i use a rotary encoder	how to detect the direction of it	rule:next-encoder-direction,rule:wire-rotary-encoder
+how do i use a dht22	it humidity and temperature sensor	how-temperature
+how do i use an hc-05	corrupted output from it module	serial-settings
+how do i use a ds18b20	it temperature a bit off	rule:next-too-warm
+how do i use an hc-05	how to connect esp32 to it	rule:in-there
+how do i use a dc motor	pid controlled it speed	pid
+how do i use i2c	why is my sensor not showing on it	sensor-nothing
+how do i use borrowing	error message say something about it	borrow-error
+how do i use an led	my simulated it stays on forever	stays-on
+how do i use an mosfet	which works with 3 3v signal	rule:next-gate-half-on
+how do i use a button	why is it not capturing anything when i press it	button-nothing
+how do i use a variable	it tells me it does not live long enough	lifetimes
+how do i use borrowing	too many mutable it error	rule:in-there
+how do i use a dht22	it start signal duration timing	dht-reads
+how do i use pwm	does the plotter show it	plotter
+how do i use a button	how does code read it state	button
+how do i use a dc motor	where is the pin for it	rule:its-wires
+how do i use a variable	is it okay to use global it here	rule:next-variable-everywhere
+how do i use i2c	which pins for it on the little board	bus-pins
+how do i use a button	it not closing circuit	button-nothing
+how do i use uart	it sends bytes but they come out as weird symbols	serial-settings
+how do i use wi-fi	how to start it	wifi
+how do i use async	can i run it without executor	rule:in-there
+how do i use a water level sensor	how to measure it	how-tank-level
+how do i use borrowing	rust it error in my test	borrow-error
+how do i use an oled display	how to initialize it	rule:its-lines,rule:wire-oled-display
+how do i use an led	what ohm for it	led
+how do i use a dc motor	it no turn on	rule:next-motor-still
+how do i use an led	which pin should it go to	rule:another-pin
+how do i use a dht22	how to read it	how-temperature
+how do i use an led	it is not blinking but the board light is on	blink-fails
+how do i use an oled display	rust code for it	rule:whole-sketch,rule:wire-oled-display
+how do i use an hc-sr04	is it 5v or 3 3v	hc-sr04-plus
+how do i use async	how to use delay in it	rule:next-async-wait
+how do i use i2c	is this wiring correct for it	i2c-wiring,is-wiring-right
+how do i use i2c	need to wire it sensor where does it go	where-wires-go
+how do i use a transistor	can i use it for this load	switch-choice
+how do i use a dht22	rust code for it	rule:whole-sketch,rule:wire-dht22
+how do i use a servo	how set duty cycle for it	duty-cycle
+how do i use a loop	what happens if the power cuts it the firmware is writing	power-lost
+how do i use pwm	pin for it candle	pwm-pins
+how do i use a function	rust interrupt it attribute	interrupt-write
+how do i use an array	can i put static it in interrupt	static-mut
+how do i use a loop	why the timing is all shaky when i use it	timing-off
+how do i use a battery	how save it morning	battery
+how do i use a loop	why is the serial print slowing down the timing it	slower-print
+how do i use a dc motor	how write test it	rule:its-lines
+how do i use a function	how to call pub it from another module	visibility
+how do i use a function	how to access it from other module	second-rust-file
+how do i use a bme280	is it value an integer or float	rule:next-reading-kind
+how do i use async	it rust no digitalwrite	how-pin-high
+how do i use a struct	rust file it for projects	project-files
+how do i use a servo	it is jumping	rule:next-servo-start
+how do i use a string	rust it to number	number-to-text
+how do i use a kept value	is it forever	rule:in-there
+how do i use an hc-sr04	what resistors for it	hc-sr04-plus
+how do i use a servo	which resistor for it	rule:next-no-resistor
+how do i use a l298n	the wiring for it wrong	is-wiring-right
+how do i use a dc motor	show me code for it	rule:whole-sketch
+how do i use a ws2812 strip	are these it too long for the board power	rule:in-there
+how do i use spi	no data on it	spi-wrong
+how do i use an ldr	can you show me the pins for it	rule:its-wires,rule:wire-ldr
+how do i use uart	it is printing nothing but weird characters	serial-settings
+how do i use a string	how to format i32 as it	number-to-text
+how do i use uart	rust it buffer size	buffer
+how do i use a buzzer	rice it no port	ports
+how do i use a result	is it just for errors	rule:next-result-errors
+how do i use wi-fi	how to keep it credentials hidden	wifi-credentials
+how do i use a water level sensor	it not working	sensor-nothing,rule:next-analog-still
+how do i use a transistor	is it wired backwards	is-wiring-right
+how do i use a result	how to make it type stop the board from crashing	rule:in-there
+how do i use an ldr	timing issue with it	timing-off
+how do i use wi-fi	it keeps dropping	connection-drops
+how do i use a soil moisture sensor	how to make it signal	soil-calibrate
+how do i use a soil moisture sensor	it pin	rule:another-pin
+how do i use a struct	folder it for rust project	project-files
+how do i use a water level sensor	i need to fix it	sensor-nothing,rule:next-analog-still
+how do i use a ws2812 strip	it not bright enough is supply weak	rule:next-strip-dim
+how do i use an nrf24l01	it power from 3v or 5v	rule:next-part-3v3
+how do i use a battery	how to fix brownout on it	brownout
+how do i use a string	is the serial input it	typed-lines
+how do i use an mosfet	need common ground for it	common-ground
+how do i use a soil moisture sensor	is it connected to the right pin	rule:its-wires,rule:wire-soil-moisture-sensor
+how do i use an hc-sr04	how to connect it	rule:its-wires
+how do i use a result	is it error bad	rule:next-result-errors
+how do i use a servo	how many can i connect	how-two-servos
+how do i use a servo	it shakes	rule:next-servo-shakes
+how do i use a servo	it does not turn	rule:next-servo-still
+how do i use a servo	how do i turn it slowly	how-servo-sweep
+how do i use a servo	can it turn all the way around	rule:next-servo-all-round
+how do i use a servo	does it need its own power	rule:next-servo-power
+how do i use a servo	what is the difference to a stepper	rule:next-which-motor
+how do i use a servo	how do i stop it	rule:next-servo-hums
+how do i use a neopixel strip	how many can i connect	rule:next-strip-how-many
+how do i use a neopixel strip	only the first one lights up	rule:next-strip-first-only
+how do i use a neopixel strip	the colors are wrong	rule:next-strip-colors-wrong
+how do i use a neopixel strip	how much current does it need	strip-wiring,rule:in-there
+how do i use a neopixel strip	can i cut it	rule:next-strip-cut
+how do i use a neopixel strip	how do i turn it off	rule:next-strip-off
+how do i use a neopixel strip	does it work with 3.3v	rule:next-strip-volts
+how to use an ultrasonic sensor	how far can it measure	rule:next-sound-range
+how to use an ultrasonic sensor	it shows 0	rule:next-sound-nothing
+how to use an ultrasonic sensor	how accurate is it	rule:next-sound-exact
+how to use an ultrasonic sensor	does it work with water	rule:next-sound-water
+how to use an ultrasonic sensor	can i use two of them	rule:next-sound-two
+how to use an ultrasonic sensor	how do i get inches	units
+how to use an ultrasonic sensor	does it work with 3.3v	hc-sr04-plus
+how do i use a pir motion sensor	it is always on	rule:next-motion-always
+how do i use a pir motion sensor	how far does it see	rule:next-motion-range
+how do i use a pir motion sensor	how do i make it stay on longer	rule:next-motion-longer
+how do i use a pir motion sensor	does it work through glass	rule:next-motion-glass
+how do i use a pir motion sensor	does it see a cat	rule:next-motion-animals
+read temperature with a dht22	it shows an error	dht-reads
+read temperature with a dht22	how often can i read it	rule:next-dht-often
+read temperature with a dht22	how long can the cable be	rule:next-dht-cable
+read temperature with a dht22	is it better than the dht11	rule:next-dht-which
+read temperature with a dht22	can i use it outside	rule:next-dht-outside
+read temperature with a dht22	how accurate is it	sensor-exact
+read temperature with a dht22	do i need a resistor	rule:next-dht-resistor
+how do i use a ds18b20	how long can the cable be	rule:next-probe-cable
+how do i use a ds18b20	can i connect more than one	rule:next-probe-several
+how do i use a ds18b20	it shows 85	rule:next-probe-85
+how do i use a ds18b20	is it waterproof	liquid-temperature
+how do i use a ds18b20	why does it need a resistor	rule:next-probe-resistor
+how do i use an ldr	why does it need a resistor	rule:next-ldr-resistor
+how do i use an ldr	how do i know if it is dark	sensor-limit
+how do i use an ldr	the values are upside down	rule:next-ldr-upside-down
+how do i use an ldr	can i measure lux with it	rule:next-ldr-lux
+how to use a soil moisture sensor	it rusts	how-probe-lasts
+how to use a soil moisture sensor	which value is dry	soil-values
+how to use a soil moisture sensor	how do i water the plant	how-water-when-dry
+how to use a soil moisture sensor	can i leave it in the soil	how-probe-lasts
+how do i use an lcd 16x2	it only shows boxes	lcd-contrast
+how do i use an lcd 16x2	how do i write on the second line	rule:next-lcd-second-line
+how do i use an lcd 16x2	how do i clear it	rule:next-screen-clear
+how do i use an lcd 16x2	how do i turn off the backlight	rule:next-lcd-backlight
+how do i use an lcd 16x2	can it show pictures	rule:next-lcd-pictures
+how do i use an lcd 16x2	what is its address	rule:next-lcd-address
+how do i use an oled display	how do i clear it	rule:next-screen-clear
+how do i use an oled display	how do i make the text bigger	how-big-text
+how do i use an oled display	can it show a picture	draw-target
+how do i use an oled display	it stays black	oled-nothing
+how do i use an oled display	can i use two	rule:next-oled-two
+how do i use an oled display	how do i draw a line	draw-target
+how do i use a relay	can it switch 220 volts	rule:next-relay-mains
+how do i use a relay	it is on when it should be off	rule:next-relay-inverted
+how do i use a relay	why does it click	rule:next-relay-click
+how do i use a relay	can it run from 3.3v	rule:next-relay-volts
+how do i use a relay	how much current can it switch	rule:next-relay-amps
+how to control a dc motor with an l298n	how do i change the direction	rule:next-motor-direction
+how to control a dc motor with an l298n	how do i change the speed	rule:next-motor-percent
+how to control a dc motor with an l298n	the motor does not turn	rule:next-motor-still
+how to control a dc motor with an l298n	does it need its own battery	rule:next-motor-battery
+how to control a dc motor with an l298n	why does the board restart	motor-upsets
+how do i use a stepper motor	it only hums	rule:next-stepper-hums
+how do i use a stepper motor	how many steps is one turn	rule:next-stepper-steps
+how do i use a stepper motor	how do i make it faster	rule:next-stepper-fast
+how do i use a stepper motor	it gets hot	rule:next-stepper-hot
+how do i use a stepper motor	how do i find its zero position	rule:next-stepper-zero
+how to use an rfid reader	it finds no card	rule:next-card-not-found
+how to use an rfid reader	how do i open a door with it	rule:next-card-door
+how to use an rfid reader	how do i save a card	rule:next-card-new
+how to use an rfid reader	how far does it read	rule:next-card-range
+how to use an rfid reader	can it read my bank card	rule:next-card-kinds
+how do i use a keypad	how do i check a password	door-code
+how do i use a keypad	it types a key twice	rule:next-keypad-twice
+how do i use a keypad	how do i know which wire is which	keypad-wiring
+how do i use a keypad	can i use fewer pins	rule:next-keypad-pins
+how do i use a buzzer	how do i make it louder	buzzer-odd
+how do i use a buzzer	how do i play a song	how-beep
+how do i use a buzzer	it only clicks	buzzer-odd
+how do i use a buzzer	what is the difference between active and passive	buzzer-kinds
+how do i use a potentiometer	the value jumps	noise
+how do i use a potentiometer	how do i show it in percent	rule:next-knob-percent
+how do i use a potentiometer	which legs do i use	rule:next-knob-legs
+how do i use a potentiometer	can i dim a light with it	how-knob-dims
+how do i use a gps module	it finds no position	rule:next-gps-no-fix
+how do i use a gps module	how do i get the time from it	rule:next-gps-time
+how do i use a gps module	does it work inside	rule:next-gps-no-fix
+how do i use a gps module	how accurate is it	rule:next-gps-exact
+how do i use a gps module	does it need internet	rule:next-gps-internet
+how do i use an mpu6050	how do i get the angle	rule:next-tilt-angle
+how do i use an mpu6050	the values drift	rule:next-gyro-drift
+how do i use an mpu6050	how do i detect a fall	rule:next-fall-shake
+how do i use an mpu6050	what is its address	rule:next-mpu-address
+how do i use an sd card	how do i write a file	rule:in-there
+how do i use an sd card	it does not find the card	sd-fails
+how do i use an sd card	which format must it have	rule:next-sd-which
+how do i use an sd card	how big can it be	rule:next-sd-which
+how do i make a web server on the esp32	how do i open the page	rule:next-page-open
+how do i make a web server on the esp32	does it need internet	rule:next-page-no-internet
+how do i make a web server on the esp32	how do i add a button	rule:next-page-button
+how do i make a web server on the esp32	can i open it from outside	outside
+how do i make a web server on the esp32	how many people can open it	how-many-clients
+how do i make a web server on the esp32	how do i show a sensor on it	rule:next-page-reading
+how do i connect the esp32 to wifi	it does not connect	wifi-fails
+how do i connect the esp32 to wifi	where do i put the password	ssid-password
+how do i connect the esp32 to wifi	does it work with 5 ghz	rule:next-wifi-5ghz
+how do i connect the esp32 to wifi	how do i know the ip address	wifi-is-it-on
+how do i connect the esp32 to wifi	what if the router restarts	connection-drops
+how do i connect the esp32 to wifi	how far does it reach	rule:next-wifi-reach
+how do i send data with esp-now	how far does it reach	espnow-range
+how do i send data with esp-now	how do i find the mac address	mac-address
+how do i send data with esp-now	can i use it with wifi	rule:next-now-with-wifi
+how do i send data with esp-now	how much can i send at once	rule:next-now-size
+how do i send data with esp-now	how do i know it arrived	espnow-arrived
+how do i use mqtt	what is a broker	mqtt,rule:next-mqtt-broker-free
+how do i use mqtt	how do i receive a message	rule:next-mqtt-receive
+how do i use mqtt	is it free	rule:next-mqtt-broker-free
+how do i use mqtt	what is a topic	rule:next-mqtt-names
+how do i use mqtt	how do i see it on my phone	see-on-phone
+how do i use bluetooth	how do i connect my phone	ble-phone
+how do i use bluetooth	how far does it reach	rule:next-ble-reach
+how do i use bluetooth	which app do i need	ble-phone
+how do i use bluetooth	can i use it with wifi	coexist
+how do i power the esp32 with a battery	which battery should i use	rule:next-battery-which
+how do i power the esp32 with a battery	how long does it last	battery-life
+how do i power the esp32 with a battery	how do i charge it	rule:next-battery-charge
+how do i power the esp32 with a battery	can i use a 9v battery	rule:next-battery-block
+how do i power the esp32 with a battery	how do i know if it is empty	battery-level
+how do i use deep sleep	how do i wake it with a button	rule:next-sleep-button
+how do i use deep sleep	does it keep my variables	kept-in-sleep
+how do i use deep sleep	how much current does it need then	rule:next-sleep-current
+how do i use deep sleep	can it wake up every hour	sleep
+how do i use a button	it counts twice	debounce
+how do i use a button	do i need a resistor	rule:next-button-resistor
+how do i use a button	how do i detect a long press	how-long-press
+how do i use a button	which legs do i use	rule:next-button-legs
+how do i use a button	how do i use two buttons	many-buttons
+how do i blink an led	how do i blink two	how-two-lights
+how do i blink an led	without delay	millis-pattern
+how do i blink an led	how do i make it faster	rule:faster-now
+how do i blink an led	it does not light up	led-dark
+how do i blink an led	which leg is plus	rule:next-led-legs
+what is a match in rust	what does the underscore do	rule:next-match-underscore
+what is a match in rust	can i match two values	rule:next-match-several
+what is a match in rust	is it like a switch	rule:in-there
+what is a match in rust	do i need a break	rule:next-match-break
+what is a match in rust	can i match a range	rule:rust-match-with-ranges,rule:next-match-several
+what is a struct	how do i add a function to it	methods
+what is a struct	how do i change a value in it	struct-change
+what is a struct	how do i make an array of them	rule:next-struct-many
+what is a struct	is it like a class	trait-or-class
+what is an array	how do i add to it	rule:next-array-add
+what is an array	how do i get its length	rule:next-array-len
+what is an array	how do i sort it	sorting
+what is an array	what if the index is too big	safe-get
+what is an array	how do i go through it	how-list
+what is a function	how do i call it	rule:next-function-call
+what is a function	how do i return a value	how-function-returns
+what is a function	can it return two values	rule:next-function-two
+what is a function	where do i put it	keep-main-short
+what is a function	how do i give it a pin	rule:next-function-pin
+what is a loop	how do i stop it	rule:next-loop-stop
+what is a loop	how do i count in it	how-counter
+what is a loop	how do i skip one	rule:next-loop-skip
+what is a loop	how many times does it run	rule:next-loop-times
+what is a loop	what is the difference to while	which-loop
+line follower robot	what parts do i need	rule:project-line-follower-robot
+how do i print something	nothing shows	monitor-empty
+my upload failed	how do i hold boot	boot-mode
+how do i save my sketch	what is a capacitor	rule:term-capacitor
+arduino millis in rust	and micros	rule:rust-micros
+connect esp32 to wifi	then send data to a website	fetch-data
+what is a variable	what types are there	rule:next-variable-type
+what is ownership	how do i lend it	rule:in-there
+how to use an oled	show the temperature	sensor-on-screen
+how to read a button	do i need a resistor for that	rule:next-button-resistor
+if statement	is there a switch	match
+what is a pull up resistor	is there one inside the chip	rule:in-there
+how do i use a servo	make it go back and forth	how-servo-sweep
+when it is dark turn on the light	what if it flickers	light-flickers
+blink an led	with a button	how-button-light
+blink an led	every 2 seconds	how-blink
+what is i2c	how do i find the address	i2c-scan
+what is i2c	my sketch is gone	window-sketch-that-is-gone
+analogRead in rust	convert it to volts	raw-to-volts
+how to use a buzzer	only when the button is pressed	rule:wish-moment
+what is borrowing	how many can i have	rule:in-there
+what is pwm	is it analog	rule:next-pwm-volts
+count button presses	show it on the oled	rule:wish-count
+how to use a buzzer	it is too loud	rule:next-buzzer-loud
+paano mag blink ng led	bakit may resistor	led-why-resistor
+what resistor for a red led at 5v	what about blue	rule:a-formula
+blink an led	three times then stop	how-blink-times
+blink an led	what is the loop for	loop
+how to use a relay	it clicks but the lamp is off	relay-silent
+how do i print something	a number	how-print-value
+what is ownership	can you explain it easier	rule:go-further
+for loop in rust	in steps of 5	rule:next-loop-backwards
+what is deep sleep	how much current	rule:next-sleep-current
+what is pwm	which pins can do it	pwm-pins
+what is i2c	is it faster than spi	spi-or-i2c
+connect esp32 to wifi	it keeps failing	wifi-fails
+blink an led	without delay	millis-pattern
+how long will a 2000 mah battery last at 80 ma	how do i make it last longer	sleep
+what is ownership	why does rust do that	rule:next-borrow-why
+for loop in rust	and while	which-loop
+how do i make an array	how do i get the last one	safe-get
+paano mag blink ng led	pabilisin mo	rule:faster-now
+what is pwm	how do i use it to control a motor	motor-speed
+how do i use a servo	why does it shake	rule:next-servo-shakes
+how to read a button	it counts two times when i press once	debounce
+what is i2c	which pins	rule:pin-for-this
+which board should i buy	what about the pico	rule:in-there
+how do i make an array	what is the biggest number in it	rule:rust-maximum-of-array
+how do i use a servo	can i run two of them	how-two-servos
+count button presses	save it when power is off	eeprom
+how to use a relay	turn it on for 5 seconds	rule:wish-time
+E0382	how do i fix it	rule:in-there
+blink an led	why do i need a resistor	led-why-resistor
+for loop in rust	how do i get out of it	rule:next-loop-stop
+how to read a button	what if i hold it	how-long-press
+arduino millis in rust	how do i use it to blink	how-blink
+how do i use an hc-sr04	sending midi messages using ping it	stop
+how do i use pwm	does millis conflict with it associated with timer 0	stop
+how do i use a ws2812 strip	midi controlled analog it code problem	stop
+how do i use a bme280	pen it code	stop
+how do i use an oled display	display rice time on it	stop
+how do i use a function	make my embroidery it work in the sketch	stop

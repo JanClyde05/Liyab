@@ -2598,7 +2598,7 @@ see = ["rfid", "i2c-scan"]
 
 [[part]]
 name = "fingerprint sensor"
-also = "as608|r307|r305|fingerprint reader|fingerprint module|fpm10a"
+also = "as608|r307|r305|fingerprint reader|fingerprint scanner|fingerprint module|fingerprint|fpm10a"
 legs = [
     "VCC: 3V3, or 5V for an R307",
     "GND: GND",

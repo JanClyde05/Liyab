@@ -1,0 +1,1076 @@
+# What a part is, how it works, and what it needs: "how does a servo work", "is a DHT11 digital or analog", "what can I use
+# instead of a relay".
+#
+# Round 25, 28 December 2026. Every class asks these, and of the first forty she answered twelve: the notes say how a part is
+# used, and "how does a servo work" got the words of its library. Written by the AI assistant that develops Liyab. The figures
+# are the usual ones of the sheets, rounded: makers differ, and she says so.
+#
+#   of        the part, by its name in answers/wires.toml
+#   title     as it stands over the answer
+#   works     how it does it, in her words, recorded as ask/works- and the name
+#   kind      input or output, and digital or analog
+#   supply    current    used      for the small table
+#   instead   other parts of answers/wires.toml that can stand in its place, with a bar between them
+
+[[about]]
+of = "HC-SR04"
+title = "How an HC-SR04 works"
+works = "It sends a short cry of sound, far too high for our ears, and listens for the echo. Its echo pin stays high as long as the sound is under way. Sound goes 34 centimeters in a millisecond, there and back, so half of that time tells the distance."
+kind = "Input, digital: the length of a pulse"
+supply = "5 V, with a P in its name also 3.3 V"
+current = "15 mA"
+used = "distances from 2 cm to 4 m"
+instead = "VL53L0X"
+
+[[about]]
+of = "PIR sensor"
+title = "How a PIR sensor works"
+works = "Every warm body shines in infrared, which we cannot see. The white lens throws that shine on the two halves of a sensor. When somebody walks past, one half sees him before the other, and the difference makes the pin go high. Who stands still makes no difference."
+kind = "Input, digital: high when something moves"
+supply = "4.5 to 12 V, its signal has 3.3 V"
+current = "0.05 mA"
+used = "noticing people and animals that move"
+instead = "HC-SR04"
+
+[[about]]
+of = "IR obstacle sensor"
+title = "How an IR obstacle sensor works"
+works = "One LED sends out infrared light, and a second one beside it looks whether any of it comes back. A light surface throws much back, and a black one nearly nothing. A small chip compares it with the limit on the blue screw and says yes or no."
+kind = "Input, digital"
+supply = "3.3 to 5 V"
+current = "20 mA"
+used = "things some centimeters away"
+instead = "HC-SR04"
+
+[[about]]
+of = "line sensor"
+title = "How a line sensor works"
+works = "It shines infrared light on the floor and looks how much of it comes back. White paper throws it back, and a black line swallows it. So the pin changes as soon as the line is under it. It wants to hang about half a centimeter over the floor."
+kind = "Input, digital, often analog as well"
+supply = "3.3 to 5 V"
+current = "20 mA"
+used = "a black line on a light floor"
+
+[[about]]
+of = "VL53L0X"
+title = "How a VL53L0X works"
+works = "It sends a flash of laser light that the eye cannot see, and measures how long the light is under way, there and back. Light goes 30 centimeters in a billionth of a second, so a special chip does the counting. It looks at one narrow spot, up to 2 meters away."
+kind = "Input, on I2C"
+supply = "3 to 5 V on its small board"
+current = "20 mA"
+used = "distances up to 2 m, exact to some millimeters"
+instead = "HC-SR04"
+
+[[about]]
+of = "vibration sensor"
+title = "How a vibration sensor works"
+works = "In a small tube a contact is closed as long as nothing moves. A knock throws it open for a moment, and the pin changes. The blue screw sets how hard the knock has to be. It says that something shook, and not how much."
+kind = "Input, digital"
+supply = "3.3 to 5 V"
+current = "15 mA"
+used = "knocks and shaking"
+instead = "MPU6050"
+
+[[about]]
+of = "reed switch"
+title = "How a reed switch works"
+works = "Two thin tongues of iron lie in a small tube of glass, close together and not touching. A magnet beside it pulls them together, and the contact is closed. Take the magnet away, and they spring apart. It needs no power of its own."
+kind = "Input, digital: a contact"
+supply = "none of its own"
+current = "none"
+used = "doors, windows and wheels with a magnet"
+instead = "hall sensor"
+
+[[about]]
+of = "hall sensor"
+title = "How a hall sensor works"
+works = "A small current runs through a chip of silicon, and a magnet pushes it to one side. That makes a tiny voltage across the chip, which is turned into high and low. So it feels a magnet without touching it, thousands of times in a second."
+kind = "Input, digital"
+supply = "4.5 to 24 V for the A3144, with a pull-up to 3.3 V"
+current = "5 mA"
+used = "a magnet that goes past, such as on a wheel"
+instead = "reed switch"
+
+[[about]]
+of = "touch sensor"
+title = "How a touch sensor works"
+works = "A plate of copper under the plastic holds a tiny charge. Your finger is full of water and takes some of it up, although it touches only the plastic. The chip measures the charge all the time, and says yes when it changes."
+kind = "Input, digital"
+supply = "2 to 5.5 V"
+current = "less than 0.1 mA"
+used = "a button without moving parts, also behind plastic or glass"
+instead = "button"
+
+[[about]]
+of = "limit switch"
+title = "How a limit switch works"
+works = "A lever presses on a small spring of metal that snaps over at one exact point. It has three legs: one that is shared, one that is joined to it while the lever is free, and one that is joined to it while it is pressed."
+kind = "Input, digital: a contact"
+supply = "none of its own"
+current = "none"
+used = "the end of a way: a door, a sled, a printer"
+instead = "reed switch"
+
+[[about]]
+of = "DHT22"
+title = "How a DHT22 works"
+works = "Between two plates lies a thin film that takes up water from the air, and that changes the charge they hold: this gives the humidity. A tiny resistor that changes with warmth gives the temperature. A chip inside turns both into numbers and sends them as forty bits over one wire."
+kind = "Input, digital: 40 bits on one wire"
+supply = "3.3 to 5.5 V"
+current = "1.5 mA"
+used = "the temperature and humidity of a room"
+instead = "AHT20|SHT31|BME280"
+
+[[about]]
+of = "DS18B20"
+title = "How a DS18B20 works"
+works = "The chip in its tip makes two voltages that change with warmth in different ways, compares them, and works out the temperature by itself. It sends a number and no voltage, so a long cable does not change it. Each one has a number of its own, and so many of them can hang on one wire."
+kind = "Input, digital: 1-Wire"
+supply = "3 to 5.5 V"
+current = "1.5 mA"
+used = "the temperature of water, soil and the outdoors"
+instead = "thermistor|DHT22"
+
+[[about]]
+of = "LM35"
+title = "How an LM35 works"
+works = "It gives a voltage that grows with the warmth: 10 thousandths of a volt for each degree Celsius. At 25 degrees that is a quarter of a volt. The program measures it on an analog pin and divides by ten."
+kind = "Input, analog: 10 mV for each degree"
+supply = "4 to 30 V"
+current = "less than 0.1 mA"
+used = "the temperature above zero"
+instead = "TMP36|DS18B20"
+
+[[about]]
+of = "TMP36"
+title = "How a TMP36 works"
+works = "It gives a voltage that grows with the warmth: half a volt at zero degrees, and 10 thousandths of a volt more for each degree above that. So it can tell frost as well, and it runs from 3.3 volts."
+kind = "Input, analog: 10 mV for each degree"
+supply = "2.7 to 5.5 V"
+current = "0.05 mA"
+used = "the temperature, also below zero"
+instead = "LM35|DS18B20"
+
+[[about]]
+of = "thermistor"
+title = "How a thermistor works"
+works = "It is a resistor of a material that lets more current through the warmer it gets. With a second, fixed resistor it makes a divider, and the voltage between the two tells how warm it is. The curve is bent, so the program works the degrees out with a formula or a table."
+kind = "Input, analog: a resistor that changes"
+supply = "3.3 V through a fixed resistor"
+current = "less than 1 mA"
+used = "the temperature, cheaply"
+instead = "DS18B20|TMP36"
+
+[[about]]
+of = "thermocouple"
+title = "How a thermocouple works"
+works = "Two wires of different metals are joined at the tip. When the tip is hotter than the other end, a tiny voltage arises between them, some 40 millionths of a volt for each degree. A chip such as the MAX6675 makes it larger and turns it into a number."
+kind = "Input, on SPI through a MAX6675"
+supply = "3 to 5.5 V"
+current = "2 mA"
+used = "very high temperatures: ovens and flames"
+
+[[about]]
+of = "BME280"
+title = "How a BME280 works"
+works = "Three small sensors share one chip. A thin skin of silicon bends under the pressure of the air, a film takes up water from it, and a diode changes with the warmth. The chip corrects each of them with numbers that the factory wrote into it."
+kind = "Input, on I2C or SPI"
+supply = "3.3 V"
+current = "less than 1 mA"
+used = "the weather: temperature, humidity and pressure"
+instead = "DHT22|AHT20"
+
+[[about]]
+of = "SHT31"
+title = "How an SHT31 works"
+works = "A thin film between two plates takes up water from the air, which changes the charge they hold: this gives the humidity. A diode beside it changes with the warmth. The factory has measured each piece, and wrote its small errors into it, so it is exact without your help."
+kind = "Input, on I2C"
+supply = "2.4 to 5.5 V"
+current = "1 mA"
+used = "exact temperature and humidity"
+instead = "AHT20|DHT22"
+
+[[about]]
+of = "AHT20"
+title = "How an AHT20 works"
+works = "A thin film between two plates takes up water from the air, and that changes the charge they hold: this gives the humidity. A small part beside it changes with the warmth. The chip turns both into numbers and hands them over on the two wires of I2C."
+kind = "Input, on I2C"
+supply = "2 to 5.5 V"
+current = "less than 1 mA"
+used = "the temperature and humidity of a room"
+instead = "SHT31|DHT22"
+
+[[about]]
+of = "MLX90614"
+title = "How an MLX90614 works"
+works = "Everything shines in infrared, the more the warmer it is. A lens gathers that shine on a tiny plate, which warms up by it, and the chip works out the temperature of whatever stands before it. It touches nothing. The further away it is, the larger the spot it looks at."
+kind = "Input, on I2C"
+supply = "3.3 or 5 V, there are two kinds"
+current = "2 mA"
+used = "the temperature of a thing without touching it"
+instead = "DS18B20"
+
+[[about]]
+of = "BH1750"
+title = "How a BH1750 works"
+works = "Light falls on a photodiode, which lets a small current flow, the more the brighter it is. The chip turns it into a number, and a filter makes it see the colors as our eyes do. So the number is lux, and it is the same for everybody."
+kind = "Input, on I2C"
+supply = "3.3 V"
+current = "0.2 mA"
+used = "the brightness as a number in lux"
+instead = "LDR"
+
+[[about]]
+of = "LDR"
+title = "How an LDR works"
+works = "It is a resistor of a material that lets go of electrons when light falls on it. In the dark it has a million ohms and more, and in the sun a few hundred. With a fixed resistor it makes a divider, and the voltage between the two follows the light, some tenths of a second late."
+kind = "Input, analog: a resistor that changes"
+supply = "3.3 V through a fixed resistor"
+current = "less than 1 mA"
+used = "telling light from dark"
+instead = "BH1750"
+
+[[about]]
+of = "gas sensor"
+title = "How a gas sensor works"
+works = "A small oven inside heats a bead of tin oxide to some 300 degrees. In clean air the oxygen holds its electrons fast. Gas takes that oxygen away, and then more current flows. So the reading rises with the gas, and it cannot say which one it is."
+kind = "Input, analog and digital"
+supply = "5 V, for its heater"
+current = "150 mA"
+used = "smoke, cooking gas, alcohol: a hint, and no safety device"
+
+[[about]]
+of = "SCD40"
+title = "How an SCD40 works"
+works = "Carbon dioxide swallows infrared light of one color. The sensor flashes with just that light into a small chamber with air in it. The gas warms up by it and makes a tiny sound, and a microphone hears it: the louder, the more of the gas is there."
+kind = "Input, on I2C"
+supply = "2.4 to 5.5 V"
+current = "15 mA, for moments 200"
+used = "carbon dioxide in a room"
+instead = "MH-Z19"
+
+[[about]]
+of = "MH-Z19"
+title = "How an MH-Z19 works"
+works = "Carbon dioxide swallows infrared light of one color. A small lamp shines through a tube with air in it, and a sensor at its end looks how much of that color arrives. The less of it arrives, the more of the gas is in the air."
+kind = "Input, on a serial line, or by the length of a pulse"
+supply = "5 V"
+current = "60 mA, for moments 150"
+used = "carbon dioxide in a room"
+instead = "SCD40"
+
+[[about]]
+of = "dust sensor"
+title = "How a dust sensor works"
+works = "A small fan draws air through a chamber with a laser in it. Each grain of dust throws a flash of light to the side, and a light sensor counts them. How strong the flash is tells how large the grain is, and so it knows fine dust from coarse."
+kind = "Input, on a serial line"
+supply = "5 V"
+current = "100 mA"
+used = "fine dust and smoke in the air"
+
+[[about]]
+of = "soil moisture sensor"
+title = "How a soil moisture sensor works"
+works = "Two flat pieces of copper lie side by side under the paint, and the soil is what lies between them. Water lets them hold far more charge than dry earth does, and the small board makes a voltage of it. The cheap one with two bare forks sends a current through the soil instead, and rusts."
+kind = "Input, analog"
+supply = "3.3 to 5.5 V"
+current = "5 mA"
+used = "whether a plant needs water"
+
+[[about]]
+of = "rain sensor"
+title = "How a rain sensor works"
+works = "Bare lines of copper run side by side over a plate and do not touch. A drop of rain joins them, and a little current flows. The more drops, the more current. A small board beside it compares that with the limit on the blue screw."
+kind = "Input, analog and digital"
+supply = "3.3 to 5 V"
+current = "15 mA"
+used = "that it rains"
+instead = "water level sensor"
+
+[[about]]
+of = "water level sensor"
+title = "How a water level sensor works"
+works = "Bare lines of copper run from the top to the bottom, side by side. Where water stands between them, current flows. The higher the water, the more current, and the higher the voltage it gives. The lines rust quickly when there is always voltage on them."
+kind = "Input, analog"
+supply = "3.3 to 5 V"
+current = "20 mA"
+used = "how high water stands, up to 4 cm"
+instead = "HC-SR04"
+
+[[about]]
+of = "water flow sensor"
+title = "How a water flow sensor works"
+works = "The water turns a small wheel with a magnet in it, and a hall sensor outside feels the magnet go by. Each time it gives a pulse, some 450 of them for a liter. The program counts them, and knows how much ran through and how fast."
+kind = "Input, digital: pulses to count"
+supply = "5 to 18 V"
+current = "15 mA"
+used = "how much water runs through a hose"
+
+[[about]]
+of = "turbidity sensor"
+title = "How a turbidity sensor works"
+works = "A light shines through the water to a light sensor on the other side. Small dirt throws the light aside, so less of it arrives. The clearer the water, the higher the voltage it gives."
+kind = "Input, analog"
+supply = "5 V"
+current = "40 mA"
+used = "whether water is clear or dirty"
+
+[[about]]
+of = "pH sensor"
+title = "How a pH sensor works"
+works = "A thin bulb of glass lets only the acid part of the water act on it, and a small voltage arises between its inside and its outside. It is weak, so the board beside it makes it stronger. Two liquids whose acid is known teach your program which voltage means what."
+kind = "Input, analog"
+supply = "5 V"
+current = "10 mA"
+used = "how acid a liquid is"
+
+[[about]]
+of = "TDS sensor"
+title = "How a TDS sensor works"
+works = "Pure water hardly conducts at all, and water with salts in it does. Two pins send a small current through the water, and the board measures how much gets through. More current means that more is dissolved. What it is, the sensor cannot say."
+kind = "Input, analog"
+supply = "3.3 to 5.5 V"
+current = "6 mA"
+used = "how much is dissolved in water"
+
+[[about]]
+of = "flame sensor"
+title = "How a flame sensor works"
+works = "A fire shines strongly in infrared. The black part is a light sensor that sees infrared and lets no other light in. When enough of it arrives, the pin changes. The sun and hot lamps shine like that as well, and can fool it."
+kind = "Input, digital and analog"
+supply = "3.3 to 5 V"
+current = "15 mA"
+used = "a flame within about a meter"
+instead = "gas sensor"
+
+[[about]]
+of = "sound sensor"
+title = "How a sound sensor works"
+works = "A small microphone makes a voltage that swings with the sound, and a chip compares it with a limit that you set on the blue screw. When it is louder than that, the pin changes for a moment. So it says that it was loud, and not what was heard."
+kind = "Input, digital, often analog as well"
+supply = "3.3 to 5 V"
+current = "5 mA"
+used = "a clap or a loud noise"
+instead = "microphone"
+
+[[about]]
+of = "MPU6050"
+title = "How an MPU6050 works"
+works = "Inside hang tiny weights of silicon on springs that are thinner than a hair. A push moves them, and so does the pull of the earth, and the chip measures how far. Others swing all the time, and turning the chip pushes them aside. The first give the tilt, the others how fast it turns."
+kind = "Input, on I2C"
+supply = "3 to 5 V on its small board"
+current = "4 mA"
+used = "tilt, turning and falling"
+instead = "ADXL345"
+
+[[about]]
+of = "ADXL345"
+title = "How an ADXL345 works"
+works = "Inside hangs a tiny weight of silicon on springs that are thinner than a hair. A push moves it, and so does the pull of the earth. The chip measures how far it moved in three directions. Lying still, one of them shows the pull of the earth, and that tells which way is down."
+kind = "Input, on I2C or SPI"
+supply = "2 to 3.6 V, on its small board also 5"
+current = "less than 1 mA"
+used = "tilt, knocks and falling"
+instead = "MPU6050"
+
+[[about]]
+of = "compass"
+title = "How a compass works"
+works = "Three strips of a special metal lie in the chip, one for each direction. Their resistance changes a little with the magnetic field of the earth, and so the chip knows where north is. Iron, motors and magnets nearby pull it aside, so keep it away from them."
+kind = "Input, on I2C"
+supply = "3.3 V, on its small board also 5"
+current = "less than 1 mA"
+used = "the direction to the north"
+
+[[about]]
+of = "TCS34725"
+title = "How a TCS34725 works"
+works = "Four kinds of tiny light sensors sit side by side: under a red, a green and a blue filter, and under none. A white lamp lights the thing before it, and each of them counts what comes back. The three numbers say the color. Daylight that falls in changes it."
+kind = "Input, on I2C"
+supply = "3 to 5 V on its small board"
+current = "20 mA with its lamp"
+used = "the color of a thing right before it"
+instead = "TCS3200"
+
+[[about]]
+of = "TCS3200"
+title = "How a TCS3200 works"
+works = "Four kinds of tiny light sensors sit side by side under filters of different colors, and two pins choose which of them listens. The more light of that color comes back, the faster its output pin goes up and down. The program counts that for each color in turn."
+kind = "Input, digital: a frequency"
+supply = "3 to 5 V"
+current = "20 mA with its lamps"
+used = "the color of a thing right before it"
+instead = "TCS34725"
+
+[[about]]
+of = "APDS9960"
+title = "How an APDS9960 works"
+works = "It shines infrared light at your hand and looks with four sensors how much comes back: above, below, left and right. When the hand moves to the left, the left one sees it first. From the order the chip knows the direction."
+kind = "Input, on I2C"
+supply = "3.3 V"
+current = "less than 1 mA, more with its lamp"
+used = "a wave of the hand, light and color"
+instead = "IR obstacle sensor"
+
+[[about]]
+of = "INA219"
+title = "How an INA219 works"
+works = "The current flows through a small resistor on the board and leaves a tiny voltage across it: a tenth of an ohm makes a tenth of a volt at one ampere. The chip measures that, and the voltage of the supply as well. The two together give the power."
+kind = "Input, on I2C"
+supply = "3 to 5.5 V"
+current = "1 mA"
+used = "current up to 3.2 A, voltage and power"
+instead = "ACS712"
+
+[[about]]
+of = "ACS712"
+title = "How an ACS712 works"
+works = "The current flows through a thick strip of copper inside, and every current has a magnetic field round it. A hall sensor beside the strip feels that field and gives a voltage. So the pins of your board never touch the wire that is measured."
+kind = "Input, analog"
+supply = "5 V"
+current = "10 mA"
+used = "larger currents, also of the mains"
+instead = "INA219|SCT-013"
+
+[[about]]
+of = "SCT-013"
+title = "How an SCT-013 works"
+works = "It is a ring of iron that opens, with a coil wound round it. The current in a wire of the mains makes a magnetic field that changes its direction all the time, and that drives a current in the coil, two thousand times smaller. Nothing has to be cut or touched."
+kind = "Input, analog"
+supply = "none of its own"
+current = "none"
+used = "the current of a house wire, without cutting it"
+instead = "ACS712"
+
+[[about]]
+of = "HX711"
+title = "How an HX711 works"
+works = "The load cell is a bar of metal that bends a tiny bit under a weight, and thin strips glued on it are stretched with it. Stretched, they have a little more resistance. The difference is a few thousandths of a volt, so the HX711 makes it larger and turns it into a number."
+kind = "Input, digital: two wires of its own"
+supply = "2.6 to 5.5 V"
+current = "2 mA"
+used = "weighing, with a load cell"
+
+[[about]]
+of = "MAX30102"
+title = "How a MAX30102 works"
+works = "It shines red and infrared light into your finger and looks how much comes back. With every beat of the heart a little more blood is in the finger and swallows more light. The program finds the beats in that. Blood with much oxygen looks another red, and so it can guess the oxygen too."
+kind = "Input, on I2C"
+supply = "3.3 V, on its small board also 5"
+current = "1 mA, more with its lamps"
+used = "the beat of the heart in a finger"
+instead = "pulse sensor"
+
+[[about]]
+of = "pulse sensor"
+title = "How a pulse sensor works"
+works = "A green lamp shines into your finger, and a light sensor beside it looks how much comes back. With every beat a little more blood is there and swallows more of the light. The voltage goes up and down with it, and the program counts the tops."
+kind = "Input, analog"
+supply = "3 to 5.5 V"
+current = "4 mA"
+used = "the beat of the heart in a finger"
+instead = "MAX30102"
+
+[[about]]
+of = "AD8232"
+title = "How an AD8232 works"
+works = "Every beat of the heart is started by a small electric pulse that runs through the whole body. Three pads on the skin pick it up: about a thousandth of a volt. The chip makes it a hundred times larger and leaves out the hum of the mains."
+kind = "Input, analog"
+supply = "2 to 3.5 V"
+current = "less than 1 mA"
+used = "the curve of a heartbeat, for learning"
+instead = "MAX30102"
+
+[[about]]
+of = "button"
+title = "How a button works"
+works = "Under the cap lies a small round spring of metal. Press it, and it bends down and joins two contacts. Let go, and it springs back. While it is open something has to hold the pin at one level: a pull-up, and these chips have one inside. The contact bounces for some milliseconds."
+kind = "Input, digital"
+supply = "none of its own"
+current = "none"
+used = "telling the program something by hand"
+instead = "touch sensor"
+
+[[about]]
+of = "potentiometer"
+title = "How a potentiometer works"
+works = "A strip of carbon runs from the first leg to the third, and a small finger slides over it when you turn the knob. With ground at one end and 3.3 volts at the other, the finger gives the voltage of the place where it stands. So the middle leg goes to an analog pin."
+kind = "Input, analog"
+supply = "3.3 V across its outer legs"
+current = "less than 1 mA"
+used = "setting a value by hand"
+instead = "rotary encoder"
+
+[[about]]
+of = "joystick"
+title = "How a joystick works"
+works = "Two potentiometers sit under the stick, one for left and right and one for up and down. A spring brings both back to the middle, where each gives about half of the voltage. Pressing the stick down closes a small button."
+kind = "Input: two analog ones and a button"
+supply = "3.3 V"
+current = "1 mA"
+used = "steering in two directions"
+instead = "potentiometer"
+
+[[about]]
+of = "rotary encoder"
+title = "How a rotary encoder works"
+works = "Two contacts inside open and close while it turns, one a little before the other. Which of them comes first tells the direction, and the number of changes tells how far. It has no end, and it knows no position: it only tells the steps."
+kind = "Input, digital: two contacts and a button"
+supply = "3.3 V"
+current = "less than 1 mA"
+used = "a knob without an end, for menus and values"
+instead = "potentiometer"
+
+[[about]]
+of = "keypad"
+title = "How a keypad works"
+works = "Its keys sit where four rows and four columns of wire cross. A press joins one row with one column. The program pulls one row low after the other, and looks which column follows. So sixteen keys need only eight wires."
+kind = "Input, digital: rows and columns"
+supply = "none of its own"
+current = "none"
+used = "typing numbers and codes"
+
+[[about]]
+of = "IR receiver"
+title = "How an IR receiver works"
+works = "The remote flashes with infrared light, 38 thousand times a second, in groups that are long or short. The black part sees only light that flashes at that speed, so the sun and lamps do not disturb it. It gives the groups as high and low, and the program reads a number from them."
+kind = "Input, digital"
+supply = "2.7 to 5.5 V"
+current = "1 mA"
+used = "the keys of a remote control"
+
+[[about]]
+of = "LED"
+title = "How an LED works"
+works = "A small crystal sits in the plastic. When current goes through it in the right direction, electrons in it fall to a lower place and give off light, and the material decides the color. Below its voltage nothing flows, and above it far too much does. That is why it needs a resistor."
+kind = "Output, digital, or PWM for its brightness"
+supply = "2 V for red, about 3 V for blue and white"
+current = "5 to 20 mA, set by its resistor"
+used = "showing something, and light"
+
+[[about]]
+of = "RGB LED"
+title = "How an RGB LED works"
+works = "Three small LEDs sit in one body: a red, a green and a blue one. Your eye cannot tell them apart and sees their mix. PWM sets how bright each of them is, so red with some green looks yellow, and all three together look white."
+kind = "Output: three pins with PWM"
+supply = "2 to 3.3 V for each color"
+current = "up to 20 mA for each color"
+used = "any color from one light"
+instead = "WS2812 strip"
+
+[[about]]
+of = "WS2812 strip"
+title = "How a WS2812 strip works"
+works = "Each light has a small chip in it. The first takes three numbers from the wire as its red, green and blue, and hands the rest on to the next. So hundreds of them hang on one pin. The pulses are shorter than a millionth of a second, and a library makes them."
+kind = "Output: numbers on one pin"
+supply = "5 V"
+current = "up to 60 mA for each light"
+used = "many lights, each in its own color"
+instead = "RGB LED"
+
+[[about]]
+of = "buzzer"
+title = "How a buzzer works"
+works = "A thin plate bends when voltage is on it, and bends back without it. Switched on and off a thousand times a second it moves the air, and you hear a tone. A passive one wants that from your program. An active one has a small circuit inside that does it, and knows only one tone."
+kind = "Output, digital, or PWM for tones"
+supply = "3 to 5 V"
+current = "10 to 30 mA"
+used = "beeps and simple tunes"
+instead = "speaker"
+
+[[about]]
+of = "speaker"
+title = "How a speaker works"
+works = "A coil of wire is glued to a cone of paper and hangs in the field of a magnet. Current in the coil pushes the cone out or pulls it in, in the beat of the sound, and that moves the air. A pin is much too weak for it, so an amplifier stands between."
+kind = "Output, through an amplifier"
+supply = "from its amplifier"
+current = "far more than a pin gives"
+used = "voices and music"
+instead = "buzzer"
+
+[[about]]
+of = "INMP441"
+title = "How an INMP441 works"
+works = "A skin of silicon, thinner than a hair, swings with the sound and changes the charge between itself and a plate behind it. A chip beside it turns that into numbers, some ten thousand of them in a second, and sends them over three wires. No noise of your board gets into them."
+kind = "Input, on I2S"
+supply = "1.8 to 3.3 V"
+current = "2 mA"
+used = "recording sound cleanly"
+instead = "microphone"
+
+[[about]]
+of = "microphone"
+title = "How a microphone works"
+works = "A thin skin swings with the sound and changes a tiny voltage. An amplifier on the board makes it larger and lets it swing round the middle, about half of the supply. The program measures it many times in a second: far from the middle means loud."
+kind = "Input, analog"
+supply = "2.7 to 5.5 V"
+current = "3 mA"
+used = "how loud it is, and simple recording"
+instead = "INMP441|sound sensor"
+
+[[about]]
+of = "OLED display"
+title = "How an OLED display works"
+works = "Each of its points is a tiny light of its own, made of a thin layer. A point that is off is really dark, and so it needs no lamp behind it. A chip in the glass keeps the picture, and your board sends only what changes. Points that are always on grow dim in time."
+kind = "Output, on I2C"
+supply = "3.3 to 5 V"
+current = "20 mA"
+used = "text, numbers and small pictures"
+instead = "LCD 1602"
+
+[[about]]
+of = "LCD 1602"
+title = "How an LCD 1602 works"
+works = "Between two plates of glass lies a liquid whose long molecules turn the light. With voltage on it they stand up, and the light cannot pass: the point is dark. A lamp behind it makes that visible. A chip on its back knows the shapes of the letters, so the board sends one byte for each."
+kind = "Output, on I2C, or on six pins"
+supply = "5 V"
+current = "2 mA, and 20 to 80 with its light"
+used = "two lines of 16 letters"
+instead = "OLED display"
+
+[[about]]
+of = "TFT display"
+title = "How a TFT display works"
+works = "A lamp shines from behind through three tiny windows for each point: a red, a green and a blue one. A liquid in each window lets more or less of the light through, and a transistor behind it holds it like that. The board sends the picture point by point, two bytes for each."
+kind = "Output, on SPI"
+supply = "3.3 V"
+current = "50 to 150 mA with its light"
+used = "colored pictures and text"
+instead = "OLED display"
+
+[[about]]
+of = "e-paper display"
+title = "How an e-paper display works"
+works = "Tiny balls float in it, white ones and black ones with opposite charge. A voltage pulls the one or the other kind to the front. They stay there without any power, so the picture remains when the cable is out. Moving them takes a second or more, and it flickers meanwhile."
+kind = "Output, on SPI"
+supply = "3.3 V"
+current = "20 mA while it changes, and none after that"
+used = "text that stays, also without power"
+instead = "OLED display"
+
+[[about]]
+of = "TM1637"
+title = "How a TM1637 works"
+works = "It has four digits with seven bars each, and lighting them all from the board would take many pins. Its chip does that: it lights one digit after the other, so fast that you see all of them. Your board only sends which bars are on."
+kind = "Output: two wires of its own"
+supply = "3.3 to 5 V"
+current = "up to 80 mA"
+used = "a clock, a score, a temperature"
+instead = "OLED display"
+
+[[about]]
+of = "7 segment display"
+title = "How a 7 segment display works"
+works = "Seven bars and a point, and each of them is an LED. All of them share one leg, either their plus or their minus. A digit is a choice of bars: the 1 needs two, and the 8 needs all seven."
+kind = "Output: eight pins"
+supply = "2 V for each bar, each with a resistor"
+current = "5 to 20 mA for each bar"
+used = "one large digit"
+instead = "TM1637"
+
+[[about]]
+of = "LED matrix"
+title = "How an LED matrix works"
+works = "Its 64 lights sit where eight rows and eight columns cross. The chip lights one row after the other, some hundred times a second, and your eye joins them into one picture. So the board sends eight bytes, and the chip does the rest."
+kind = "Output, on SPI through a MAX7219"
+supply = "5 V"
+current = "up to 330 mA"
+used = "running text and small pictures"
+instead = "OLED display"
+
+[[about]]
+of = "servo"
+title = "How a servo works"
+works = "Inside are a small motor, gears, a knob that feels the angle, and a chip. The length of the pulse says which angle is wanted. The chip compares it with the knob and turns the motor until the two agree. That is why it pushes back when you turn it by hand."
+kind = "Output: a pulse on one pin, 50 times a second"
+supply = "4.8 to 6 V"
+current = "10 mA at rest, 100 to 700 while it turns"
+used = "turning something to an angle and holding it"
+instead = "stepper motor"
+
+[[about]]
+of = "stepper motor"
+title = "How a stepper motor works"
+works = "Coils stand round an axle with magnets on it. One coil after the other is switched on, and the axle jumps to it, always by the same small angle. So counting the steps tells how far it turned. When it is too weak or too fast it loses some, and nobody notices."
+kind = "Output: four pins through a driver"
+supply = "5 or 12 V"
+current = "200 mA and more, also while it stands still"
+used = "turning by an exact number of steps"
+instead = "servo|DC motor"
+
+[[about]]
+of = "A4988"
+title = "How an A4988 works"
+works = "Your board gives one pulse for each step, and a second pin says the direction. The chip switches the two coils of the motor in the right order, and cuts the current off many thousand times a second, so that it never rises above what the small screw is set to."
+kind = "A driver: two pins, for a step and the direction"
+supply = "3.3 to 5 V, and 8 to 35 V for the motor"
+current = "up to 1 A without cooling"
+used = "stepper motors with four wires"
+
+[[about]]
+of = "L298N"
+title = "How an L298N works"
+works = "Each half has four switches in the shape of an H, with the motor as the bar in its middle. Two of them let the current through in one direction, and the other two in the other. Your pins only open and close them. It loses some 2 volts on the way, and that is why it gets hot."
+kind = "A driver: two pins for each motor"
+supply = "7 to 12 V for the motors"
+current = "up to 2 A for each motor"
+used = "two DC motors, both ways"
+instead = "DRV8833|TB6612"
+
+[[about]]
+of = "DRV8833"
+title = "How a DRV8833 works"
+works = "Each half has four switches in the shape of an H, with the motor as the bar in its middle. Two of them let the current through in one direction, and the other two in the other. The switches lose very little, so it stays cool, and small motors on a small battery are what it is good at."
+kind = "A driver: two pins for each motor"
+supply = "2.7 to 10.8 V for the motors"
+current = "up to 1.2 A for each motor"
+used = "two small DC motors, both ways"
+instead = "TB6612|L298N"
+
+[[about]]
+of = "TB6612"
+title = "How a TB6612 works"
+works = "Each half has four switches in the shape of an H, with the motor as the bar in its middle. Two of them let the current through in one direction, and the other two in the other. A third pin takes the PWM for the speed. The switches lose very little, so it stays cool."
+kind = "A driver: three pins for each motor"
+supply = "4.5 to 13.5 V for the motors"
+current = "up to 1.2 A for each motor"
+used = "two small DC motors, both ways"
+instead = "DRV8833|L298N"
+
+[[about]]
+of = "DC motor"
+title = "How a DC motor works"
+works = "A coil sits on the axle between two magnets. Current makes a magnet of it as well, and it turns toward the others. Just before it gets there, two small brushes change the direction of the current, so it has to turn on. More voltage makes it faster, and a load makes it take more current."
+kind = "Output, through a driver or a transistor"
+supply = "3 to 12 V, as its label says"
+current = "100 mA to 1 A, and more when it starts"
+used = "wheels, fans and pumps"
+instead = "servo|stepper motor"
+
+[[about]]
+of = "water pump"
+title = "How a water pump works"
+works = "A small motor turns a wheel with blades in a round room. The wheel throws the water outward and out through the hose, and new water comes in at the middle. It cannot draw air, so it has to stand in the water, and running dry breaks it."
+kind = "Output, through a relay or a MOSFET"
+supply = "3 to 12 V, as its label says"
+current = "100 mA to 1 A"
+used = "watering plants, moving water"
+
+[[about]]
+of = "brushless motor"
+title = "How a brushless motor works"
+works = "The magnets are on the part that turns, and three coils stand still around them. The ESC switches the coils one after the other and feels from the free one where the magnets are. There are no brushes to wear off. Take the propeller off for every test."
+kind = "Output, through an ESC"
+supply = "7 to 15 V, as its label says"
+current = "5 to 30 A"
+used = "drones and fast fans"
+instead = "DC motor"
+
+[[about]]
+of = "relay module"
+title = "How a relay module works"
+works = "A coil becomes a magnet when current goes through it, and pulls a small arm of iron: you hear that as a click. The arm moves a contact, and that switches the lamp. The coil and the contact do not touch each other, so the 220 volts stay away from your board."
+kind = "Output, digital, often on when the pin is low"
+supply = "5 V"
+current = "70 mA"
+used = "switching lamps and machines, also of the mains"
+instead = "MOSFET|solid state relay"
+
+[[about]]
+of = "solid state relay"
+title = "How a solid state relay works"
+works = "Your pin lights a small lamp inside, and a light sensor on the other side opens the way for the current. Nothing moves, so it makes no noise and does not wear out. It loses about a volt, so a large load makes it hot, and it wants a plate of metal to cool it."
+kind = "Output, digital"
+supply = "3 to 32 V at its input"
+current = "10 mA"
+used = "switching the mains without a click"
+instead = "relay module"
+
+[[about]]
+of = "MOSFET"
+title = "How a MOSFET works"
+works = "It is a switch without moving parts. Voltage on its gate gathers electrons under it, and they make a way for the current from drain to source. The gate takes no current: it is filled and emptied like a small cup. So a resistor to ground should empty it when the pin lets go."
+kind = "Output, digital or PWM"
+supply = "3.3 V at its gate, for one that is made for that"
+current = "none into its gate"
+used = "motors, pumps and LED strips of direct current"
+instead = "relay module|transistor"
+
+[[about]]
+of = "transistor"
+title = "How a transistor works"
+works = "A small current into its base opens the way for one that is about a hundred times as large, from the collector to the emitter. So a pin that gives a few milliamps can switch a small motor or a coil. The base needs a resistor, or the pin gives far too much."
+kind = "Output, digital or PWM"
+supply = "0.7 V at its base"
+current = "1 to 5 mA into its base"
+used = "switching up to some hundred milliamps"
+instead = "MOSFET"
+
+[[about]]
+of = "optocoupler"
+title = "How an optocoupler works"
+works = "A small lamp and a light sensor look at each other inside a black body. Your pin lights the lamp, and the sensor lets current through on the other side. Only light goes across, so a fault there cannot reach your board."
+kind = "Between a pin and another circuit"
+supply = "1.2 V at its input, through a resistor"
+current = "5 to 10 mA"
+used = "keeping two circuits apart"
+instead = "relay module"
+
+[[about]]
+of = "solenoid lock"
+title = "How a solenoid lock works"
+works = "A coil becomes a magnet when current goes through it, and pulls the bolt in against a spring. Without current the spring pushes the bolt out, and the door is locked. It gets hot when it is held open for long, so open it for a few seconds only."
+kind = "Output, through a relay or a MOSFET"
+supply = "12 V"
+current = "about 1 A while it is open"
+used = "a door or a drawer that opens by itself"
+instead = "servo"
+
+[[about]]
+of = "SD card module"
+title = "How an SD card module works"
+works = "The card has a chip of its own and gives and takes blocks of 512 bytes. Your board speaks to it on the four wires of SPI. A library puts files on top of those blocks, in the way a computer reads them. Close the file before you pull the power, or the end is lost."
+kind = "Input and output, on SPI"
+supply = "3.3 V, some boards want 5"
+current = "up to 100 mA while it writes"
+used = "keeping many readings as files"
+instead = "EEPROM module"
+
+[[about]]
+of = "DS3231"
+title = "How a DS3231 works"
+works = "A crystal in the chip swings 32,768 times a second, and the chip counts. It measures its own warmth and corrects the crystal by it, so it is off by about a minute in a year. A coin cell keeps it going for years while the power is out."
+kind = "Input, on I2C"
+supply = "3.3 to 5.5 V, and a coin cell"
+current = "less than 1 mA"
+used = "the time of day, also without power"
+
+[[about]]
+of = "ADS1115"
+title = "How an ADS1115 works"
+works = "It compares the voltage on its pin with one of its own, very often and very finely, and averages that into a number of 16 bits. It is slow, at most 860 readings a second, and far more exact than the chip of your board. Four of them can share one bus."
+kind = "Input, on I2C: four analog ones"
+supply = "2 to 5.5 V"
+current = "less than 1 mA"
+used = "more analog pins, and exact ones"
+instead = "MCP3008"
+
+[[about]]
+of = "MCP3008"
+title = "How an MCP3008 works"
+works = "It holds the voltage of a pin for a moment and halves the range ten times: is it above the middle, above the middle of that half, and so on. After ten questions it has a number from 0 to 1023. That takes a few millionths of a second."
+kind = "Input, on SPI: eight analog ones"
+supply = "2.7 to 5.5 V"
+current = "less than 1 mA"
+used = "more analog pins, and fast ones"
+instead = "ADS1115"
+
+[[about]]
+of = "shift register"
+title = "How a shift register works"
+works = "Bits go in one after the other on one wire, and each tick of the clock pushes them one place further. After eight ticks eight bits stand side by side, and one more signal puts them out at once on eight legs. A second one behind it makes eight more."
+kind = "Output: eight pins from three"
+supply = "2 to 6 V"
+current = "up to 70 mA for all pins together"
+used = "many LEDs on few pins"
+instead = "MCP23017|PCF8574"
+
+[[about]]
+of = "PCF8574"
+title = "How a PCF8574 works"
+works = "Your board sends one byte over the two wires of I2C, and each of its bits is one leg of the chip. To read, it asks for a byte and sees which legs are low. A leg can pull down well and push up only weakly, so an LED goes between it and plus."
+kind = "Input and output, on I2C: eight pins"
+supply = "2.5 to 6 V"
+current = "less than 1 mA, a pin takes 25 and gives nearly none"
+used = "more pins on two wires"
+instead = "MCP23017"
+
+[[about]]
+of = "MCP23017"
+title = "How an MCP23017 works"
+works = "Your board writes over the two wires of I2C into small places inside the chip. Some say which leg is an output, others which of them are high, and reading another tells which are high now. It has pull-ups for buttons, and one leg that calls your board when something changes."
+kind = "Input and output, on I2C: sixteen pins"
+supply = "1.8 to 5.5 V"
+current = "less than 1 mA, a pin up to 25"
+used = "more pins on two wires"
+instead = "PCF8574|shift register"
+
+[[about]]
+of = "multiplexer"
+title = "How a multiplexer works"
+works = "It is a switch with many ways and no moving parts. Three or four pins of your board say a number, and the chip joins the leg with that number to the common one. So one analog pin reads eight sensors, one after the other."
+kind = "Input or output: one pin for eight or sixteen"
+supply = "2 to 6 V"
+current = "less than 1 mA"
+used = "many analog sensors on one pin"
+instead = "ADS1115"
+
+[[about]]
+of = "PCA9685"
+title = "How a PCA9685 works"
+works = "The chip counts from 0 to 4095 again and again, and for each of its sixteen legs it keeps a number at which the leg goes off. Your board writes that number once over I2C, and the pulses go on by themselves. So your program has its hands free."
+kind = "Output, on I2C: sixteen with PWM"
+supply = "3.3 V, and 5 to 6 V for servos"
+current = "10 mA, without the servos"
+used = "many servos or LEDs from two wires"
+
+[[about]]
+of = "level shifter"
+title = "How a level shifter works"
+works = "Resistors hold the wire of each side high, at its own voltage, and a small transistor lies between the two. When one side pulls its wire low, the transistor opens and pulls the other low as well. So it works in both directions, and neither side ever sees the voltage of the other."
+kind = "Between two voltages, both ways"
+supply = "3.3 V on one side and 5 V on the other"
+current = "less than 1 mA"
+used = "parts of 5 volts on a board of 3.3"
+
+[[about]]
+of = "RC522"
+title = "How an RC522 works"
+works = "The lines round its board send out a magnetic field. The card has a coil and a chip in it and no battery: the field gives it power. It answers by taking more or less of the field, in the beat of its number, and the reader feels that. So it reaches only a few centimeters."
+kind = "Input and output, on SPI"
+supply = "3.3 V, never 5"
+current = "15 to 30 mA"
+used = "cards and tags some centimeters away"
+instead = "PN532"
+
+[[about]]
+of = "PN532"
+title = "How a PN532 works"
+works = "The lines round its board send out a magnetic field, and the coil in a card lives on it. The card answers by taking more or less of that field in the beat of its number. It knows more kinds of cards than an RC522, and can speak with a phone."
+kind = "Input and output, on I2C or SPI"
+supply = "3.3 to 5 V"
+current = "up to 150 mA"
+used = "cards, tags and phones with NFC"
+instead = "RC522"
+
+[[about]]
+of = "fingerprint sensor"
+title = "How a fingerprint sensor works"
+works = "A light shines on the finger, and a small camera takes its picture. The chip looks for the places where a line ends or splits, and keeps those and not the picture. The next time it compares them with what it has, and says the number under which the finger is kept."
+kind = "Input, on a serial line"
+supply = "3.3 to 6 V"
+current = "60 to 120 mA"
+used = "letting only some people in"
+instead = "RC522|keypad"
+
+[[about]]
+of = "GPS module"
+title = "How a GPS module works"
+works = "Some thirty satellites say all the time what time it is and where they are. Their signal needs about 70 milliseconds to reach you. From how late four of them arrive, the module works out where it is. It only listens, so nobody knows where you are. Under a roof it hears too little."
+kind = "Input, on a serial line"
+supply = "3 to 5 V"
+current = "45 mA"
+used = "where it is on the earth, and the exact time"
+
+[[about]]
+of = "SIM800L"
+title = "How a SIM800L works"
+works = "It is a phone without a screen and without keys: a radio, a place for a SIM card, and a chip that takes commands as lines of text. It speaks to the nearest mast of the old 2G network, and where that is switched off it finds nothing. When it sends it takes 2 amperes for a moment."
+kind = "Input and output, on a serial line"
+supply = "3.4 to 4.4 V"
+current = "10 mA, for moments 2 A"
+used = "text messages without Wi-Fi"
+
+[[about]]
+of = "HC-05"
+title = "How an HC-05 works"
+works = "It is a cable without a wire. What your board sends on its serial line comes out in the phone, and the other way round, over a radio on 2.4 gigahertz. The two are paired once with a number, and from then on they know each other."
+kind = "Input and output, on a serial line"
+supply = "3.6 to 6 V, its signal has 3.3"
+current = "40 mA"
+used = "a phone that talks to the board"
+
+[[about]]
+of = "nRF24L01"
+title = "How an nRF24L01 works"
+works = "It sends up to 32 bytes at a time over a radio on 2.4 gigahertz, and adds a sum over them. The other one works out the sum again, and answers when it is right. Without an answer the chip sends it once more by itself. It takes current in short bursts, so it wants a capacitor beside it."
+kind = "Input and output, on SPI"
+supply = "3.3 V, never 5"
+current = "15 mA"
+used = "short messages between boards"
+
+[[about]]
+of = "LoRa module"
+title = "How a LoRa module works"
+works = "It sends its bits as tones that glide from low to high over a while. A receiver that knows the glide finds it even when it is weaker than the noise around it. So it reaches kilometers with little power. The price is time: a short text takes up to a second."
+kind = "Input and output, on SPI"
+supply = "3.3 V"
+current = "10 mA listening, 120 mA sending"
+used = "a few bytes over kilometers"
+
+[[about]]
+of = "camera module"
+title = "How a camera module works"
+works = "A lens throws the picture on a chip with two million tiny light sensors, under red, green and blue filters. The chip reads them line by line and squeezes the picture into a JPEG. That is far more than a small board can hold, so it wants one with extra memory."
+kind = "Input: many pins at once"
+supply = "3.3 V"
+current = "100 mA and more"
+used = "pictures and slow video"
+
+[[about]]
+of = "TP4056"
+title = "How a TP4056 works"
+works = "It charges in two steps. First with a steady current until the cell has 4.2 volts, and then at that voltage, until hardly any current flows. Then it stops, and its light changes the color. The kind with six pads also cuts the cell off when it is nearly empty."
+kind = "Charges one lithium cell"
+supply = "5 V"
+current = "up to 1 A"
+used = "charging an 18650 or a flat cell"
+
+[[about]]
+of = "18650 battery"
+title = "How an 18650 battery works"
+works = "Lithium moves between two layers: to the one while it is charged, and back while it gives power. The electrons cannot follow inside, and have to go round through your circuit. Full it has 4.2 volts, and empty about 3. Below that it takes harm, and a short circuit can set it on fire."
+kind = "A lithium cell"
+supply = "3.0 to 4.2 V"
+current = "up to some amperes, as its label says"
+used = "projects without a cable"
+instead = "power bank"
+
+[[about]]
+of = "power bank"
+title = "How a power bank works"
+works = "Its cells have 3.7 volts, and a converter makes 5 of them for the socket. The number on it is counted at 3.7 volts, so some two thirds of it arrive. Many switch off by themselves when a board takes too little, because they think that nothing is plugged in."
+kind = "Lithium cells with two converters"
+supply = "5 V at its socket"
+current = "1 to 3 A, as its label says"
+used = "projects without a cable"
+instead = "18650 battery"
+
+[[about]]
+of = "LM2596"
+title = "How an LM2596 works"
+works = "It switches the input on and off, 150 thousand times a second, and a coil and a capacitor make a smooth voltage of it. The longer it is on each time, the higher the output, and the small screw sets that. Very little is lost as heat."
+kind = "A converter downward"
+supply = "4.5 to 40 V in, 1.2 to 37 V out"
+current = "up to 2 A without cooling"
+used = "5 V from 12 V"
+instead = "AMS1117"
+
+[[about]]
+of = "MT3608"
+title = "How an MT3608 works"
+works = "It lets current into a coil and cuts it off, more than a million times a second. A coil does not want its current to stop, and pushes it on with a higher voltage. That fills a capacitor, and the small screw sets how far. What comes out at more volts goes in at more amperes."
+kind = "A converter upward"
+supply = "2 to 24 V in, up to 28 V out"
+current = "up to 1 A"
+used = "5 V from one lithium cell"
+
+[[about]]
+of = "AMS1117"
+title = "How an AMS1117 works"
+works = "It is a resistor that sets itself. It compares its output with a voltage of its own and lets through just as much as is needed. What is too much becomes heat: from 12 volts to 3.3 far more is lost than used. So give it only a little more than it has to make."
+kind = "A regulator downward"
+supply = "at least 1.1 V more than it gives"
+current = "up to 800 mA, and it gets hot"
+used = "3.3 V from 5 V"
+instead = "LM2596"
+
+[[about]]
+of = "solar panel"
+title = "How a solar panel works"
+works = "Light knocks electrons loose in a thin plate of silicon, and a border inside it lets them go only one way. So a current flows as long as light falls on it. Clouds take it down to a tenth. So the panel charges a battery, and the battery feeds the board."
+kind = "Gives power in the light"
+supply = "as its label says, more without a load"
+current = "as its label says, in full sun"
+used = "projects outdoors"
+instead = "18650 battery"

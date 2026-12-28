@@ -74,7 +74,7 @@ def perfect_round12():
 
 def perfect_common():
     return dict(total=common.COMMON_TOTAL, counts=dict(right=common.OFTEN), about=dict(right=common.ABOUT),
-                stands_for=dict(right=21881), lost=[])
+                talks=dict(right=common.TALKS), stands_for=dict(right=21581 + common.ABOUT + common.TALKS), lost=[])
 
 
 def perfect_formulas():
@@ -657,7 +657,9 @@ class Guardrails(unittest.TestCase):
     def test_the_common_questions_are_pinned_and_lead_to_notes_that_exist(self):
         rows = common.common_rows(v.CORE)
         self.assertEqual(len(rows), common.COMMON_TOTAL)
-        self.assertEqual(sum(count for count, _, _ in rows), 21581 + common.ABOUT)
+        self.assertEqual(sum(count for count, _, _ in rows), 21581 + common.ABOUT + common.TALKS)
+        # The last ones are pairs, and only they have a tab.
+        self.assertTrue(all(('\t' in question) == (at >= common.OFTEN + common.ABOUT) for at, (_, question, _) in enumerate(rows)))
         by_title = common.titles(v.CORE)
         notes = set(by_title.values())
         for _, question, accepted in rows:
@@ -852,6 +854,7 @@ class Guardrails(unittest.TestCase):
                              ('common', {}), ('common', perfect_common() | dict(lost=['how to delay'])),
                              ('common', perfect_common() | dict(counts=dict(right=common.RIGHT_FLOOR - 1, offered=41))),
                              ('common', perfect_common() | dict(about=dict(right=common.ABOUT_FLOOR - 1, offered=61))),
+                             ('common', perfect_common() | dict(talks=dict(right=common.TALKS_FLOOR - 1, offered=99))),
                              ('common', perfect_common() | dict(total=599)),
                              ('formulas', {}), ('formulas', perfect_formulas() | dict(wrong=['-40 c in f: 104'])),
                              ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
@@ -1188,6 +1191,21 @@ class ThirdReply(unittest.TestCase):
             self.assertEqual(module.check_guard(spec, self.asks('Interrupts', 'Debouncing')), 'offered')
             self.assertEqual(module.check_guard(spec, self.asks('Interrupts', 'Timers')), 'missing')
             self.assertEqual(module.check_guard(spec, self.asks()), 'missing')
+
+    def test_a_best_guess_is_the_first_of_her_offers(self):
+        guess = dict(self.asks('Interrupts'), title='Debouncing', text='A button bounces.', code='wait_ms(20);',
+                     voice='ask/debounce', guess=True)
+        told = round9.as_an_offer(guess)
+        self.assertEqual([row[0] for row in told['related']], ['Debouncing', 'Interrupts'])
+        self.assertEqual((told['title'], told['voice'], told['code']), ('Which of these do you mean?', 'ask/which-one', ''))
+        self.assertEqual(round9.check_guard(dict(id='x', want=dict(voice='ask/debounce')), told), 'offered')
+        sure = dict(guess, guess=False)
+        self.assertIs(round9.as_an_offer(sure), sure)
+        # And beside the common questions it counts for what it is.
+        by_title = {'Debouncing': 'debounce', 'Interrupts': 'interrupts'}
+        self.assertEqual(common.grade(['debounce'], guess, by_title), 'right')
+        self.assertEqual(common.grade(['interrupts'], guess, by_title), 'offered')
+        self.assertEqual(common.grade(['timers'], guess, by_title), 'lost')
 
     def test_what_must_not_be_said_is_no_offer(self):
         spec = dict(id='x', want=dict(not_voice='ask/debounce'))

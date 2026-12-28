@@ -2395,6 +2395,7 @@ points = [
     "How do I make a line follower?",
     "How do I set the threshold of a line sensor?",
     "How do I make my line follower faster?",
+    "Why does my robot lose the line in curves?",
 ]
 say = "Two or more sensors look down, and each says how much light comes back: much from white, little from black. Read one over white and over black, and take the middle as its limit. If the left sensor sees the line, slow the left wheel, and if the right one does, the right wheel. That works but wobbles. For more speed, take the distance from the line as a number and turn by a share of it, a little at a time. Begin slowly, and give the motors their own power."
 lesson = "modules-with-a-threshold"

@@ -46,12 +46,45 @@ pub(super) struct Part {
     #[serde(default)]
     no_code: bool,
     #[serde(default)]
-    lesson: Option<String>,
+    pub(super) lesson: Option<String>,
     #[serde(default)]
     pub(super) see: Vec<String>,
     /// For a project: the parts it is made of, by their names.
     #[serde(default)]
     parts: Vec<String>,
+}
+
+impl Part {
+    /// The question that brings its card.
+    pub(super) fn asked_for(&self) -> String {
+        format!("how do I {} {} {}", if self.lines.is_empty() { "connect" } else { "use" }, self.article(), self.name)
+    }
+
+    /// "An LED", since it is spelled, and "a MOSFET", which is said as a word.
+    pub(super) fn article(&self) -> &'static str {
+        let name = self.name.as_str();
+        let mut letters = name.chars();
+        let (first, second) = (letters.next().unwrap_or('x'), letters.next().unwrap_or('x'));
+        let is_a_word = ["MAX", "SIM", "MOSFET"].iter().any(|word| name.starts_with(word));
+        let is_spelled = first.is_ascii_uppercase() && (second.is_ascii_uppercase() || second.is_ascii_digit()) && !is_a_word;
+        let is_soft = if is_spelled { "AEFHILMNORSX".contains(first) } else { "aeioAEIO".contains(first) || name.starts_with("18") || name.starts_with("nRF") };
+        if is_soft { "an" } else { "a" }
+    }
+
+    /// Every way to write its name.
+    pub(super) fn names(&self) -> impl Iterator<Item = &str> {
+        std::iter::once(self.name.as_str()).chain(self.also.split('|')).filter(|way| !way.is_empty())
+    }
+
+    /// Whether a project has one of these parts in it, and of how many it is made.
+    pub(super) fn is_made_with(&self, names: &[&str]) -> Option<usize> {
+        self.parts.iter().any(|part| names.contains(&part.as_str())).then_some(self.parts.len())
+    }
+
+    /// Whether its lines are those of this Liyab library.
+    pub(super) fn is_of_the_library(&self, word: &str) -> bool {
+        !self.kit.is_empty() && self.kit == word
+    }
 }
 
 /// What a wire carries: the window colors it so, as people do on the table.
@@ -286,13 +319,27 @@ fn wanted(question: &str) -> Option<&'static Part> {
     let asks_for_code = says(CODE) && !starts_one && !says("where") && !words.first().is_some_and(|word| is_in(word, "is are was does did will"));
     // The color of a light is no color of a wire. And "which pin is connected to the LED" asks about the light of the board.
     let is_a_light = part.name.contains("LED") || part.name.contains("WS2812");
+    // "How do I use the LED that is on the board" is asked of the one the board has. And "which button runs the code" of one in
+    // the window.
+    let line = format!(" {} ", words.join(" "));
+    let has_the_board = [" on the board ", " on my board ", " on board ", " of the board ", " onboard ", " builtin ", " built in "].iter().any(|said| line.contains(said));
+    let is_on_the_board = part.name == "LED" && has_the_board;
+    let is_in_the_window = part.name == "button" && line.starts_with(" which button ") && says("runs run sends send uploads upload checks verifies builds saves opens starts press click");
+    if is_on_the_board || is_in_the_window {
+        return None;
+    }
     // "Is it safe to plug in the fan now" wants a yes or a no.
     let asks_whether = words.first().is_some_and(|word| is_in(word, "is are")) && says("safe safely");
     if (is_a_light && says("color colors")) || (is_a_simple_one && of_the_board && says("connected")) || asks_whether || is_in_the_chip(part, &words) {
         return None;
     }
     // "Where does the red wire go" asks by a word of its own, and "the pins of my motor are bent" does not ask for wires.
-    let asks = says(CONNECTS) || asks_for_legs || asks_for_code;
+    // Round 25: "how do I use a servo" is asked by who has one in his hand, and wants to know where its wires go and what to
+    // write. The words of its library are for who asks for the library.
+    let asks_for_the_library = says("library libraries") && !says(CONNECTS);
+    // "How do I use the value of a knob" is past that.
+    let asks_how_to_use = says("use using") && says("how") && !part.lines.is_empty() && !says("value values reading readings number output");
+    let asks = (says(CONNECTS) || asks_for_legs || asks_for_code || asks_how_to_use) && !asks_for_the_library;
     (asks && rest.iter().all(|word| may_stand_beside(word, part))).then_some(part)
 }
 
@@ -304,7 +351,7 @@ fn is_in_the_chip(part: &Part, words: &[String]) -> bool {
 }
 
 /// Whether a word asks for nothing more than the part it stands beside: a word of asking, its bus, or what it gives.
-fn may_stand_beside(word: &str, part: &Part) -> bool {
+pub(super) fn may_stand_beside(word: &str, part: &Part) -> bool {
     let has_leg = |name: &str| part.legs.iter().any(|leg| leg.split(": ").nth(1).is_some_and(|target| target.starts_with(name)));
     let is_the_bus = (word == "i2c" && has_leg("SDA")) || (word == "spi" && has_leg("SCK")) || (word == "uart" && has_leg("RX"));
     is_the_bus || is_in(word, &part.gives) || [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list))
@@ -323,8 +370,38 @@ pub(super) fn of_the_part(question: &str, chosen: &Board) -> Option<Answer> {
     if question.len() > 140 || question.contains(['`', '{', '(', '=', ';']) || words.iter().any(|word| is_in(word, ASKS_FOR_MORE)) {
         return None;
     }
-    let (part, rest, _) = parts().named_in(&words).filter(|(part, ..)| !is_in_the_chip(part, &words))?;
+    // "The servo library" is asked for by its words, and has a card of its own.
+    let asks_for_the_library = |part: &Part| !part.kit.is_empty() && words.iter().any(|word| is_in(word, "library libraries"));
+    let (part, rest, _) = parts().named_in(&words).filter(|(part, ..)| !is_in_the_chip(part, &words) && !asks_for_the_library(part))?;
     rest.iter().all(|word| may_stand_beside(word, part)).then(|| shown(part, question, chosen))
+}
+
+/// "Which pins for the RFID": the pins of the usual parts are known by the board, and what has more wires than two has its card.
+pub(super) fn legs_of(question: &str, chosen: &Board) -> Option<Answer> {
+    let words = plain(question);
+    let asks = words.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
+    if !asks || question.len() > 140 {
+        return None;
+    }
+    let (part, rest, _) = parts().named_in(&words)?;
+    let signals = part.legs.iter().filter(|leg| wire(leg, Some(chosen)).carries == Carries::Signal).count();
+    (signals > 1 && rest.iter().all(|word| may_stand_beside(word, part))).then(|| shown(part, question, chosen))
+}
+
+/// "Which library do I need for the RC522", "is there a crate for a stepper": the Liyab library that has it. A part without one
+/// has its own card, which names what there is on crates.io.
+pub(super) fn library_for(question: &str, chosen: &Board) -> Option<Answer> {
+    const LIBRARY: &str = "library libraries crate crates";
+    const AROUND: &str = "which what whats do does i we you need needs have to use for a an the my is are there any best good right should can could will with install add import include want get \
+        one some liyab rust special it work make run sensor module part please";
+    let words = plain(question);
+    if question.len() > 140 || !words.iter().any(|word| is_in(word, LIBRARY)) || words.iter().any(|word| is_in(word, "without")) {
+        return None;
+    }
+    let (part, rest, _) = parts().named_in(&words)?;
+    let asks = rest.iter().any(|word| is_in(word, "for need needs which what there best use")) && rest.iter().all(|word| is_in(word, LIBRARY) || is_in(word, AROUND));
+    let kit = KIT_LIBRARIES.iter().position(|library| !part.kit.is_empty() && library.word == part.kit);
+    asks.then(|| kit.map_or_else(|| shown(part, question, chosen), part_answer))
 }
 
 /// The board whose pins are meant: the one a question names, or the one that is chosen. Nothing for one without a map.
@@ -337,14 +414,19 @@ fn board_of<'a>(question: &str, chosen: &'a Board) -> Option<&'a Board> {
     .filter(|board| board.wires().is_some())
 }
 
-/// The name over a card: "Servo", and "nRF24L01" as it is written.
-pub(super) fn title_of(part: &Part) -> String {
+/// The name of a part at the beginning of a line: "Servo", and "nRF24L01" as it is written.
+pub(super) fn name_of(part: &Part) -> String {
     let is_a_plain_word = part.name.split([' ', '-']).next().is_some_and(|word| word.bytes().all(|byte| byte.is_ascii_lowercase()));
     let mut letters = part.name.chars();
-    let name = match letters.next().filter(|_| is_a_plain_word) {
+    match letters.next().filter(|_| is_a_plain_word) {
         Some(first) => first.to_uppercase().chain(letters).collect(),
         None => part.name.clone(),
-    };
+    }
+}
+
+/// The name over a card: "Servo: wires and code".
+pub(super) fn title_of(part: &Part) -> String {
+    let name = name_of(part);
     if !part.parts.is_empty() {
         format!("A project: {}", part.name)
     } else if part.lines.is_empty() {
@@ -398,6 +480,10 @@ pub(super) fn shown(part: &'static Part, question: &str, chosen: &Board) -> Answ
     let its_parts = part.parts.iter().filter_map(|name| parts().find(name)).map(|part| (title_of(part), format!("how do I connect a {}", part.name)));
     let notes = part.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone()));
     answer.related = its_parts.chain(notes).collect();
+    // Round 25: what is asked next about it, where there is room.
+    const ROWS: usize = 4;
+    let room = ROWS.saturating_sub(answer.related.len());
+    answer.related.extend(next::rows_of(&part.name, room.min(2)));
     answer
 }
 
@@ -485,6 +571,14 @@ mod tests {
     }
 
     #[test]
+    fn who_asks_how_to_use_a_part_gets_its_wires_and_not_its_library() {
+        for (question, part) in [("how do i use a servo", "servo"), ("how to use dht22", "DHT22"), ("how to use an oled display with my esp32", "OLED display")] {
+            assert_eq!(wanted(question).map(|found| found.name.as_str()), Some(part), "{question}");
+        }
+        assert!(wanted("how do i use the servo library").is_none(), "the words of Arduino know that one");
+    }
+
+    #[test]
     fn the_words_people_use_find_the_part() {
         for (question, name) in [
             ("how do i wire a servo", "servo"),
@@ -507,7 +601,6 @@ mod tests {
             assert_eq!(told.voice, named(name), "{question}");
         }
         for question in [
-            "how do i use a servo",
             "why is my servo wiring hot",
             "how do i connect two servos",
             "connect a relay to a pump",

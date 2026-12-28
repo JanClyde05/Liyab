@@ -1,0 +1,121 @@
+first	then	from
+plotter speed too slow	I don't know how this works, can you help me?	oasst2
+please explain await	can you give me 5 more?	oasst2
+why does it say error	Keep going.	oasst2
+button bounce issues	Why would you tell the world that?	oasst2
+too much memory usage	Why is that?	oasst2
+what mean by pullup	What else?	oasst2
+how to see ram usage	This is a nice program. Thanks!	oasst2
+how to blink led	Can you explain what each line does?	oasst2
+sensor not found	it helps	oasst2
+how do i save the code to the board	Good explanation, thank you.	oasst2
+how to wire sensor	Thank you, that is all I need for now!	oasst2
+what is pub used for in my code	Ok, show me	oasst2
+Which pin is analog	could you give me five more	oasst2
+why is the interrupt not firing	How would I Put that in my code?	oasst2
+need boot button	Can you put it in a simpler way?	oasst2
+why is the value zero	I is not a clear answer. Can you give more detail?	oasst2
+missing ground	Is there anything that I could help you with?	oasst2
+heap vs stack	could you give me a shorter answer?	oasst2
+Is 3.3V safe for this pin	can you provide the the code so that it works?	oasst2
+How do I log serial data to a file	What's the meaning of life?	oasst2
+no port appear	That works! Thanks!	oasst2
+how to test without hardware	tell me more about this	wildchat
+difference pac and hal	That looks right, thank you.	oasst2
+what is a memory.x file and why does the linker need it	Please can you answer my question	oasst2
+how fix red line error	yes, you too	oasst2
+interrupt vs async	No I just wanted to thank you.	oasst2
+Why does the compiler stop me from using the pin twice	Still too long for me, summarize it in one sentence, please!	oasst2
+How to set PWM frequency?	Can you please give me some more suggestions?	oasst2
+why the numbers jumping	which one is the correct one	wildchat
+my motor not turning	Could you show me another use for this code please?	oasst2
+what does mut mean here	you are wrong	oasst2
+How do i test logic without the board	Thanks, I did not know that.	oasst2
+ano ba yung embedded-hal	Yes, thanks. Please explain what this is and what it does.	oasst2
+why does it say lifetime	It would be better if you can give a good example	oasst2
+it works in the simulation but not on the board	not for now	oasst2
+my wire broken	I see, thanks for the help!	oasst2
+is sda scl swapped	can you simplify this for me?	oasst2
+need resistor on gate	Oh. Ok, how do I do that?	oasst2
+change bit in register	Well, thanks for nothing then.	oasst2
+brownout detected	How do I do any of that?	oasst2
+how use dma	Thanks! But can you tell me it shorter?	oasst2
+i2c on pico	Wow! Did it?	oasst2
+my wires are crossed	Can you explain that a bit shorter and simpler?	oasst2
+is rust hard	can you make it a bit shorter	oasst2
+where is the memory address	Thank you very much then!	oasst2
+how save power	Will you try to take over the world?	oasst2
+paano mag-debounce ng button	Thanks, that helps a lot.	oasst2
+pano po i-connect esp32 sa wifi	Can you simplify your example a bit?	oasst2
+help me choose between pico and esp32	How would I fix this?	oasst2
+Help the code says expected semicolon	Very useful, thank you.	oasst2
+Blocking vs async	That didn't work, what else can I try?	oasst2
+Make the light blink	How can you give a general answer?	oasst2
+resistor getting hot	Please give an example or two	oasst2
+the upload button is grey what now	Are there any other?	oasst2
+how to use cargo test on my pc	yeah, i will try that	oasst2
+why the board stop	Can you tell me more about 5?	oasst2
+the led not blink why	Could you please provide me with a sample of it?	oasst2
+Is Rust better C	good.I like that	oasst2
+why linker error	Awesome, now which one is the best?	oasst2
+i need to make code smaller	can you make it shorter?	oasst2
+sensor power	Explain like i'm five	oasst2
+my light stays off	And where do I check that then?	oasst2
+what is a struct and why i need it	Can you explain this to me like i am 5?	oasst2
+how connect this sensor to pico	Will this be hard for a beginner like me?	oasst2
+why do i need a critical section	Now write it in more detail	oasst2
+where does main.rs go	Any others??	oasst2
+clear pending interrupt flag how	Too long. Rewrite it in one sentence.	oasst2
+my screen is blank	And what about using it after "but"?	wildchat
+why the chip gets so hot	Please add more details to your answer.	oasst2
+what does result mean in my code	Summarize it, please.	oasst2
+How set pull-up register	Can you provide a real-world example please?	oasst2
+Board light is on but nothing	it's not working	oasst2
+how can I share data between main and an interrupt	what is 6 + 6 if 3 + 3 is 7	oasst2
+This wire is hot	tell me more	wildchat
+how to measure current	Which one is better?	oasst2
+too much memory	That was only one word, please provide me a few more.	oasst2
+how to read voltage	okay can you give a better answer than that	oasst2
+do i need resistor	Give me a real life example of this.	oasst2
+where is the stack trace	Please explain the pros and cons of each in detail.	oasst2
+Code blink not working	Could you please rewrite it using different words?	oasst2
+analog input pins	Yes this should help a lot. Thank you.	oasst2
+how i check pin	Can you summarize it more?	oasst2
+My computer not seeing the board	Ok, can you elaborate on all three of those please?	oasst2
+how to test pin	How much would that cost?	oasst2
+need wait time	I meant the question you need to answer, please.	oasst2
+how many tasks can i run at once	...Well.. That was short.	oasst2
+check my i2c wiring	Ah, right. I see then.	oasst2
+What does the Debug button actually do	Make it shorter, please.	oasst2
+why my code panic	Can you please explain it to me and its error?	oasst2
+why does it say index out of bounds	What can you help me with?	oasst2
+how to debug	could you elaborate on why you think that?	oasst2
+Plotter shows nothing	Does this work?	oasst2
+how simulate button press	The code is wrong.	oasst2
+What is this buttons for	Oh, I see then. Thanks for the answer.	oasst2
+is my wire short	What about something a bit easier?	oasst2
+why does my code just stop and hang when I await?	give me the full code	wildchat
+where do i write the dependencies	Could you elaborate why?	oasst2
+what is 12 bit	Now can you explain it like im 5?	oasst2
+is the pin output or input	Who made you?	oasst2
+Why is the red light on	please give me more details with that.	oasst2
+serial monitor shows garbage	Could you explain it in a simpler way?	oasst2
+is my wire loose	Thank you, you did great!	oasst2
+how to see where it crash	Thank you for the code	oasst2
+why does my program hang	thank you that fixed my problem	oasst2
+why no println	see you then	oasst2
+how check voltage on pin	I am doing well as well	oasst2
+why does my code stop	try again please	oasst2
+the sensor is giving wrong numbers	Are you sure about that	oasst2
+Is Pico W better than normal Pico for my first project?	where can I get it	oasst2
+The board is plugged in but nothing happens	Can you simplify this?	oasst2
+why hang on interrupt	Give an example, how would you use that?	oasst2
+help me find manifest	Explain it to me as if I am 5	oasst2
+my code error red line	Provide 2 more	oasst2
+why my board resets	Thank you for the summary.	oasst2
+why my code wont upload to the board	Yes i would.	oasst2
+make it beep	What does the $ mean?	oasst2
+why does it say value moved	Why was this?	oasst2
+too many wires	Can you expand on #2?	oasst2
+serial settings help	Can you make some example?	oasst2
+how do i make the led fade in and out slower	i see. thx	oasst2

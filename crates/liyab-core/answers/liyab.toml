@@ -123,6 +123,7 @@ points = [
     "Where are my sketches saved?",
     "How do I save my sketch under another name?",
     "How do I open a sketch from another folder?",
+    "How do I open a saved sketch again?",
 ]
 say = "A sketch is one file of Rust. File, at the top, starts a new one, opens one from anywhere on this computer, saves it, and saves it under another name or in another folder. A sketch you did not put elsewhere is kept in the Liyab folder inside your documents, and listed under Sketches at the left. An example or a lesson's program becomes a sketch of yours the first time you save it, so the original stays as it was."
 lesson = "your-sketches"

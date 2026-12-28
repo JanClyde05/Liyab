@@ -1,0 +1,64 @@
+# Round 25: a talk. The second question names nothing, and is about what was spoken of. Over the answer stands what it goes
+# on from. Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+ask how do i use a servo
+wait 1.4
+expect ask Servo: wires and code
+expect ask.box goes on from: nothing
+shot scratch\shots\42-servo.png
+# What is asked next about a part stands in a table of its own.
+ask how many can i connect
+wait 1.2
+expect ask More than one servo
+expect ask.box goes on from: how do i use a servo
+shot scratch\shots\42-how-many.png
+ask it shakes
+wait 1.2
+expect ask A servo that shakes
+shot scratch\shots\42-it-shakes.png
+ask what can i build with it
+wait 1.0
+expect ask What people build with it
+shot scratch\shots\42-projects.png
+# A wish is kept while it changes.
+ask when it is dark turn on the light
+wait 1.4
+expect ask (these lines can be put in)
+shot scratch\shots\42-wish.png
+ask use a relay instead
+wait 1.4
+expect ask relay
+expect ask (these lines can be put in)
+shot scratch\shots\42-relay.png
+ask explain the code line by line
+wait 1.2
+expect ask what each line does
+shot scratch\shots\42-line-by-line.png
+ask give me the full code
+wait 1.2
+expect ask all of it in one sketch
+shot scratch\shots\42-whole.png
+ask can i do that on the pico
+wait 1.2
+expect ask Raspberry Pi Pico
+shot scratch\shots\42-another-board.png
+# A question that stands by itself is not dragged along.
+ask what is a variable
+wait 1.0
+expect ask A name for a value
+expect ask.box goes on from: nothing
+shot scratch\shots\42-by-itself.png
+ask can you give me an example
+wait 1.0
+expect ask let
+shot scratch\shots\42-example.png
+ask thank you, that helps
+wait 0.8
+expect ask You are welcome
+shot scratch\shots\42-thanks.png
+quit

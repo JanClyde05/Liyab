@@ -108,6 +108,9 @@ other: iba ibang magkaiba kaiba magkaibang
 same: pareho parehong magkapareho parehas katumbas tugma
 example: halimbawa
 name: pangalan pangalanan
+slower: pabagalin bagalan bagalin pabagal
+faster: pabilisin bilisan bilisin pabilis
+shakes: nanginginig nangangatal nangangatog
 slow: mabagal bagal
 fast: mabilis bilis kabilis mabilisan
 noise: maingay ingay
@@ -606,6 +609,12 @@ const TOGETHER_SAY: &[(&str, &str)] = &[
     ("mas mababa sa", "below"),
     ("higit sa", "above"),
     ("lagpas sa", "above"),
+    ("paano kung", "what if"),
+    ("pano kung", "what if"),
+    ("para saan", "what is the use of"),
+    ("ilan ang pwede", "how many can"),
+    ("ilan pwede", "how many can"),
+    ("ilang", "how many"),
 ];
 
 /// The things that are opened, and not switched on.
@@ -618,7 +627,11 @@ pub(super) fn in_english(question: &str) -> Cow<'_, str> {
     };
     let mut said = question.to_string();
     for (typed, read) in TOGETHER_SAY {
-        if let Some(at) = said.to_ascii_lowercase().find(typed) {
+        // Whole words only: "kailangan" is a need, and has "ilang" in it.
+        let small = said.to_ascii_lowercase();
+        let ends = |letter: Option<char>| letter.is_none_or(|letter| !letter.is_alphanumeric());
+        let is_whole = |at: usize| ends(small[..at].chars().next_back()) && ends(small[at + typed.len()..].chars().next());
+        if let Some((at, _)) = small.match_indices(typed).find(|(at, _)| is_whole(*at)) {
             said.replace_range(at..at + typed.len(), read);
         }
     }
@@ -803,6 +816,7 @@ mod tests {
             ("bakit nagbiblink yung GPIO8", "why blink GPIO8"),
             ("sir pano po ba gumamit ng ws2812", "how use ws2812"),
             ("kailangan ba ng pull-up sa 3.3v na button?", "need pull-up 3.3v button?"),
+            ("kailangan ba ng resistor", "need resistor"),
             ("paano gamitin ang wait_ms(500) at input-only na pin", "how use wait_ms(500) and input-only pin"),
             ("sir, bakit &self yung unang parameter?", "why &self first parameter?"),
             ("ano ibig sabihin ng expected `;`", "what meaning say expected `;`"),

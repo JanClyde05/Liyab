@@ -1,0 +1,63 @@
+# A lab class, list 4: 60 questions written before they were asked, after the tables were made. Question 24 is graded wrong on reading again: "my variable is not changing" is mostly a reading above the loop, and she answered with mut.
+# program: liyab-check 87c, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	how do i make a traffic light	right	Three lights in turn
+2	how do i make the yellow light stay for 2 seconds	right	The LED goes on for 2 seconds
+3	how do i add a second traffic light	wrong	Three lights in turn
+4	how do i know which leg of the led is positive	offered	asks back: An LED that stays dark | An LED and its resistor | An LED of your own on a pin | lesson: An LED of your own: the resistor, worked out
+5	my led is very dim	right	How bright an LED is
+6	the led is on all the time even if the button is not pressed	offered	asks back: A button that does nothing | Lit while the button is held | A light that stays on | lesson: The button
+7	why does my button print many times when i press it once	right	Debouncing
+8	how do i count how many people enter the room	right	How often somebody moves, in the Serial tab
+9	how do i make the count go back to zero	right	guesses: A counter with plus, minus and zero | A result that is always zero | Keeping a value within bounds
+10	how do i show the count on the lcd	right	A count on the LCD
+11	how do i make the servo go back after 3 seconds	right	After 3 seconds, the servo turns
+12	my servo moves by itself when i turn it on	right	A servo that jumps at the start
+13	how do i open the trash can when my hand is near	wrong	asks back: nothing near
+14	the ultrasonic sensor says 0 all the time	right	An ultrasonic sensor that gives nothing
+15	what does echo mean	right	Measuring distance by sound
+16	how do i convert cm to inches	right	Which unit it is, and how to change it
+17	how do i print only when the value changes	right	Only when the value changes
+18	how do i print two values in one line	right	Printing a value with words round it
+19	how do i put a new line	wrong	asks back: Putting my lines into your sketch | Copy and paste | lesson: The menus at the top
+20	how do i make the temperature show only one decimal	right	guesses: Rounding a number | Fractions without floats | Numbers with a fraction
+21	what does this error mean cannot find value in this scope	right	Scope: where a name lives
+22	it says expected semicolon	right	What the semicolon does
+23	it says mismatched types what do i do	right	Mismatched types
+24	why is my variable not changing	wrong	mut: a value that may change
+25	how do i use the same variable in the loop	offered	asks back: Scope: where a name lives | mut: a value that may change | A value that does not change | lesson: Uno: EEPROM
+26	what is the difference between let and let mut	right	mut: a value that may change
+27	how do i make a function for the blink	right	A function of your own, handed a value
+28	where do i put my function	right	Keeping main short: where functions go
+29	how do i run two things at the same time	wrong	Waiting for two things: join and select
+30	the board does not show up on the computer	right	Ports
+31	which cable should i use	right	USB on these boards
+32	the upload stops at connecting	right	When an upload fails
+33	where is the serial monitor	right	The menus at the top
+34	the serial monitor shows weird characters	right	Strange characters in the Serial tab
+35	how do i stop the program	right	Stopping the program on the board
+36	does the code stay when i unplug the board	right	Switching a board on and off
+37	how do i power it without the computer	offered	asks back: Switching a board on and off | Running from a battery | lesson: An accelerometer and gyroscope (MPU-6050)
+38	can i use a powerbank	right	Running from a battery
+39	how long will the battery last	right	How long will the battery last?
+40	how do i read an analog value	right	Reading a knob
+41	what is the highest value of analog read	offered	asks back: When an analog reading is wrong | Reading a knob | ADC: measuring a voltage | lesson: The ADC of an ESP32: attenuation, and why readings bend
+42	how do i convert the value to percent	right	The percent of a total
+43	how do i make the fan turn on when it is hot	right	A fan that starts when it is hot
+44	how do i change the temperature limit with a button	offered	asks back: A knob that sets a speed or a limit | Which limit for my sensor? | lesson: A thermistor: from resistance to temperature
+45	how do i turn on the buzzer only once	right	It beeps once
+46	how do i stop the buzzer with a button	offered	asks back: A buzzer that does not stop | A door bell | Stopping the program on the board | lesson: The sound of a buzzer: notes, tunes and silence
+47	how do i make a password with the keypad	right	A lock that opens with a code
+48	how do i hide the password on the lcd	wrong	asks back: Keeping the Wi-Fi password on the board | The name and the password
+49	how do i add a new rfid card	right	Adding a card
+50	how do i know the uid of my card	offered	asks back: RFID: cards and tags | Which chip is on my board? | Wiring an RC522 card reader | lesson: An RFID reader (RC522): reading a card
+51	how do i send the data to google sheets	offered	asks back: Readings into Excel | Readings into a database
+52	how do i see the data on my phone	right	Seeing it on the phone
+53	how do i connect to the school wifi	offered	asks back: The lines that join Wi-Fi | Joining Wi-Fi | When it will not join | lesson: Joining Wi-Fi
+54	why does it not connect to the wifi	right	When it will not join
+55	what is an ip address	right	IP addresses and DHCP
+56	how do i make the motor go slower	right	The motor at 35 percent
+57	my motor only turns in one direction	right	Turning a motor the other way
+58	the board restarts when the motor starts	right	Brownout: the power dips
+59	how do i draw the circuit	right	A drawing of the wires
+60	how do i present this project	offered	asks back: Writing about your project | Giving a sketch to somebody

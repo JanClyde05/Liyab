@@ -1,0 +1,60 @@
+first	then	kind	wants
+line follower robot	what parts do i need	same thing	the parts of a line follower
+how do i print something	nothing shows	same thing	nothing comes to the serial monitor
+my upload failed	how do i hold boot	same thing	the BOOT button
+how do i save my sketch	what is a capacitor	new	a capacitor
+arduino millis in rust	and micros	same thing	microsec
+connect esp32 to wifi	then send data to a website	same thing	sending a request
+count button presses	reset it after 10	change	back to zero after ten
+what is a variable	what types are there	same thing	the types of numbers
+what is ownership	how do i lend it	same thing	borrowing
+how to use an oled	show the temperature	change	the temperature on the OLED
+how do i print something	on the same line	same thing	print without a new line
+how to read a button	do i need a resistor for that	same thing	the pull-up inside the chip
+if statement	is there a switch	same thing	match
+what is a pull up resistor	is there one inside the chip	same thing	the pull-up inside
+paano basahin ang button	dalawang beses nagbibilang	same thing	bounce
+how do i use a servo	make it go back and forth	change	a servo that sweeps
+when it is dark turn on the light	what if it flickers	same thing	two limits
+blink an led	with a button	change	a light that a button switches
+blink an led	every 2 seconds	change	the blink with 2000 ms, or how to set it
+what is i2c	how do i find the address	same thing	scanning the bus
+what is i2c	my sketch is gone	new	getting a sketch back
+analogRead in rust	convert it to volts	same thing	a reading into volts
+how to use a buzzer	only when the button is pressed	change	a beep while or when pressed
+what is borrowing	how many can i have	same thing	many readers or one writer
+what is pwm	is it analog	same thing	PWM against a real analog output
+count button presses	show it on the oled	change	the count on the OLED
+how to use a buzzer	it is too loud	same thing	a quieter buzzer
+paano mag blink ng led	bakit may resistor	same thing	why an LED needs a resistor
+what resistor for a red led at 5v	what about blue	change	the same sum with a blue LED
+blink an led	three times then stop	change	a blink that is counted
+blink an led	what is the loop for	same thing	what loop does
+how to use a relay	it clicks but the lamp is off	same thing	the lamp side: COM and NO
+how do i print something	a number	same thing	printing a value
+what is ownership	can you explain it easier	more	the lesson or simpler words
+for loop in rust	in steps of 5	same thing	step_by
+what is deep sleep	how much current	same thing	the current in deep sleep
+what is pwm	which pins can do it	same thing	which pins can do PWM
+what is i2c	is it faster than spi	same thing	I2C against SPI
+connect esp32 to wifi	it keeps failing	same thing	when it will not join
+blink an led	without delay	change	blinking without waiting: Every
+how long will a 2000 mah battery last at 80 ma	how do i make it last longer	same thing	deep sleep
+what is ownership	why does rust do that	same thing	why there are owners: no two users of a pin
+for loop in rust	and while	same thing	while
+how do i make an array	how do i get the last one	same thing	last, or len minus one
+paano mag blink ng led	pabilisin mo	change	a faster blink
+what is pwm	how do i use it to control a motor	same thing	a motor with PWM through a driver
+how do i use a servo	why does it shake	same thing	why a servo jitters: supply, ground, timing
+how to read a button	it counts two times when i press once	same thing	bounce, or was_pressed
+what is i2c	which pins	same thing	SDA and SCL on this board
+which board should i buy	what about the pico	other thing	the Pico
+how do i make an array	what is the biggest number in it	same thing	the largest of a row
+how do i use a servo	can i run two of them	same thing	two servos, a pin each and a strong supply
+count button presses	save it when power is off	change	keeping a number in flash
+how to use a relay	turn it on for 5 seconds	change	the relay for a time
+E0382	how do i fix it	same thing	moved values: lend or clone
+blink an led	why do i need a resistor	same thing	why an LED needs a resistor
+for loop in rust	how do i get out of it	same thing	break
+how to read a button	what if i hold it	same thing	a long press, or held against pressed
+arduino millis in rust	how do i use it to blink	same thing	a blink without waiting

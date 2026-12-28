@@ -71,7 +71,8 @@ def guard_plan():
         ('subject-strip-no', C3, 'Blink an LED with just a capacitor?', dict(not_voice='ask/strip-wiring')),
         ('subject-negative-no', C3, 'AC current sensor', dict(not_voice='ask/negative-voltage')),
         ('subject-motor-no', C3, 'Using a MOSFET module to control DC LED PWM', dict(not_voice='ask/motor')),
-        ('subject-motor-yes', C3, 'how do I reverse a dc motor', dict(voice='ask/motor')),
+        # Round 25: or the usual question about a motor that says just this, from answers/next.toml.
+        ('subject-motor-yes', C3, 'how do I reverse a dc motor', dict(voices=['ask/motor', 'ask/next-motor-direction'])),
         ('subject-spi-no', C3, 'How to access multiple SPI interfaces on Arduino', dict(not_voice='ask/spi-many')),
         # A comparison is answered by a note that compares; the flash note does not.
         ('compare-flash-no', C3, 'What is the difference between Flash memory and EEPROM?',
@@ -256,4 +257,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '7d7cda2d8c92d87153e51cbdc14434ebb4cc9badc8185b7c5bd41d31ed4d2f81'
-REGRADES_SHA = '1d075aeecfdf2247dc94b9b68f0b1e928bede1045ac7b692df3a536a7cd8f03b'
+REGRADES_SHA = 'a9151f0ca58361a6dc174b1759840767ea092de5cc57fbd6dc879e81dde2f447'

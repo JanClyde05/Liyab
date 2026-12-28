@@ -867,7 +867,24 @@ impl App {
             } else {
                 widgets::words(ui, &question, theme::body(12.0), theme::TEXT_DIM);
             }
+            // Round 25: "can I use two" was read as going on from the servo. Whoever meant something else sees it.
+            if let Some(before) = &reply.goes_on_from {
+                let (rect, seen) = ui.allocate_exact_size(vec2(ui.available_width(), 16.0), Sense::hover());
+                icons::paint(ui.painter(), Rect::from_center_size(rect.left_center() + vec2(6.0, 0.0), vec2(10.0, 10.0)), Icon::Link, theme::TEXT_FAINT);
+                widgets::paint_line(ui, rect.left_center() + vec2(16.0, 0.0), before, theme::body(11.5), theme::TEXT_FAINT, rect.width() - 16.0);
+                self.places.insert("answer.goes-on", rect);
+                seen.on_hover_text("I took your question to go on from this one. Name the part in it when you mean something else.");
+            }
             ui.add_space(3.0);
+        }
+        // Round 25: a note that is more probable than not is shown at once, and says what it is.
+        if reply.guess {
+            let (rect, seen) = ui.allocate_exact_size(vec2(ui.available_width(), 18.0), Sense::hover());
+            icons::paint(ui.painter(), Rect::from_center_size(rect.left_center() + vec2(7.0, 0.0), vec2(13.0, 13.0)), Icon::Info, theme::AMBER);
+            widgets::paint_line(ui, rect.left_center() + vec2(19.0, 0.0), "My best guess", theme::medium(12.0), theme::AMBER, rect.width() - 19.0);
+            self.places.insert("answer.guess", rect);
+            seen.on_hover_text("I am not sure that this is what you mean. What else came near stands below it.");
+            ui.add_space(2.0);
         }
         // What she says, with the button that says it again. The caption follows her
         // voice, as it does in a lesson.
@@ -886,7 +903,7 @@ impl App {
             // Make the missing slot and its choices visible before the generic
             // recorded caption, even when the panel is short. Use normal Ask,
             // never the editor, and never send a stale answer on another board.
-            widgets::words(ui, &reply.also, theme::medium(12.5), theme::TEXT);
+            widgets::paragraphs(ui, &reply.also, theme::medium(12.5), theme::TEXT);
             ui.add_space(3.0);
             let mut chosen = None;
             ui.horizontal_wrapped(|ui| {
@@ -960,7 +977,7 @@ impl App {
         }
         if !reply.also.is_empty() {
             ui.add_space(6.0);
-            widgets::words(ui, &reply.also, theme::body(12.5), theme::TEXT);
+            widgets::paragraphs(ui, &reply.also, theme::body(12.5), theme::TEXT);
         }
         if !reply.rows.is_empty() {
             // Round 22: what a chip has, or a calculation: the number first, then the way to it.
@@ -985,7 +1002,17 @@ impl App {
             self.answer_lines(ui, &reply);
         }
         ui.add_space(6.0);
+        let mut asked_of_it = None;
         ui.horizontal_wrapped(|ui| {
+            // Round 25: what each line does, and all of it in one sketch, for one press.
+            for &(label, asks) in &reply.may_be_asked {
+                let is_each_line = label == "Line by line";
+                let button = widgets::button(ui, Some(if is_each_line { Icon::Code } else { Icon::Plus }), label, Look::Quiet, true);
+                self.places.insert(if is_each_line { "answer.each-line" } else { "answer.whole" }, button.rect);
+                if button.clicked() {
+                    asked_of_it = Some(asks);
+                }
+            }
             if let Some(line) = reply.line {
                 let label = format!("Line {line}");
                 if widgets::button(ui, Some(Icon::Link), &label, Look::Quiet, true).clicked() {
@@ -1064,6 +1091,17 @@ impl App {
                 self.report_answer(&reply);
             }
         });
+        if let Some(asks) = asked_of_it {
+            self.ask_lia(asks);
+            return;
+        }
+        // Not that? What else came near, or none of it.
+        if reply.guess {
+            ui.add_space(8.0);
+            ui.label(egui::RichText::new(if reply.related.is_empty() { "Not that?" } else { "Or did you mean" }).font(theme::medium(11.0)).color(theme::TEXT_FAINT));
+            self.notes_to_pick(ui, &reply);
+            return;
+        }
         // What stands beside this answer: each is a question, asked by a press.
         if !reply.related.is_empty() && !matches!(reply.manner, Manner::Choose | Manner::Unknown) {
             ui.add_space(8.0);
@@ -1086,7 +1124,7 @@ impl App {
     /// picture what kind of thing it is about, and how it begins. The whole of it is read by resting the
     /// pointer on the row. Says whether one of them was pressed.
     fn notes_to_pick(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) -> bool {
-        let is_a_choice = reply.manner == Manner::Choose;
+        let is_a_choice = reply.manner == Manner::Choose || reply.guess;
         // In a low window the names alone stand there, so that all of them are seen at once.
         let is_low = ui.clip_rect().height() < ROOM_TO_BEGIN;
         let mut next = None;
@@ -1116,7 +1154,7 @@ impl App {
             self.places.insert("lia.none", none.rect);
             is_none = none.clicked();
             // A short window shows all there is to choose from as soon as she asks.
-            if self.studio.has_just_answered(self.now()) {
+            if !reply.guess && self.studio.has_just_answered(self.now()) {
                 // A little further than its edge: the panel fades out at its foot.
                 ui.scroll_to_rect(none.rect.translate(vec2(0.0, 24.0)), Some(egui::Align::BOTTOM));
             }
@@ -1281,13 +1319,16 @@ impl App {
                 }
             }
         } else {
-            let lines = reply.more.trim_matches('\n');
+            // "Give me the full code": the sketch stands there from its first line, as New sketch makes it.
+            let is_whole = reply.voice.as_deref() == Some("ask/whole-sketch");
+            let whole = reply.practice.as_ref().filter(|_| is_whole).map(|practice| practice.code.trim_matches('\n'));
+            let lines = whole.unwrap_or_else(|| reply.more.trim_matches('\n'));
             let shown = widgets::code_box(ui, lines);
             self.places.insert("answer.code", shown.rect);
             ui.add_space(5.0);
             ui.horizontal_wrapped(|ui| {
                 ui.spacing_mut().item_spacing = vec2(5.0, 5.0);
-                if reply.put {
+                if reply.put && whole.is_none() {
                     // Lines that are whole: they stand in a sketch as they are.
                     let button = widgets::button(ui, Some(Icon::IndentMore), "Put it in the sketch", Look::Primary, has_kit)
                         .on_hover_text("Puts these lines into your sketch, under the line the cursor is on. Click in the sketch first, inside main.");

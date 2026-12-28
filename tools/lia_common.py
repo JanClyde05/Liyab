@@ -1,4 +1,4 @@
-"""The 600 questions that stand for the most others, and 300 about Liyab itself. Python 3.11+, standard library only.
+"""The 600 questions that stand for the most others, 300 about Liyab itself, and second questions. Python 3.11+, standard library only.
 
 Study 32 asked language models for the questions of students: 116,354 different ones, though many are one wish
 in other words. A greedy cover of their meanings (cosine above 0.84) leaves 600 that stand for 21,581 of them.
@@ -8,10 +8,13 @@ read all of her replies to them and wrote down which note answers each (docs/res
 Nobody outside asks about Liyab, so those hold no question about the program. 300 of them were written, and stand in a
 file of their own (docs/research/36-what-nobody-outside-asks.md).
 
+And nobody asks one question alone. A third file has pairs: a question, and one that goes on from it and mostly names
+nothing ("how do i use a servo", "it shakes"). Only the second answer is graded (docs/research/37-a-question-goes-on.md).
+
 This is a guard, not a measure: the questions were open while notes were written for them. It says that no later
 change lost one of them. A reply is
 - right: she says a note, or answers by a rule, that is accepted for the question;
-- offered: she asks back, and one of the notes she offers is accepted;
+- offered: she asks back or guesses, and one of the notes she offers is accepted;
 - stopped: she says that it is not hers or that she has no note, where the file accepts that;
 - lost: anything else. One of these fails the verification.
 Never execute arbitrary text.
@@ -27,33 +30,43 @@ from lia_study import require
 
 C3 = study.C3
 COMMON_FILE = 'common-600.tsv'
-COMMON_SHA = 'c970c1e5303b2ac47b56238be4f6ccf89a7b62da3d48824c9286868209599c6b'
+COMMON_SHA = '4d9894b26459a7916e1909176c61fecf9a9a115c0ea01e1c4d432821c5e063b6'
 OFTEN = 600
 ABOUT_FILE = 'about-liyab.tsv'
-ABOUT_SHA = 'a95bb380154badc3a5fb7a6d4c95a5209c2f08b49f5a9a9fb74c25f02ddc05f4'
+ABOUT_SHA = '0346c36db98cb0313d578950ae4d59737062e981bf270332f2c22e85585507fc'
 ABOUT = 300
-COMMON_TOTAL = OFTEN + ABOUT
-# Both files as they are, for the evidence.
-SETS = COMMON_SHA + '+' + ABOUT_SHA
+TALKS_FILE = 'talks.tsv'
+TALKS_SHA = '636864d764d8bf74b4f90b7ce38773e3a1483505a1a0a58b7485cd11c8b6ebfd'
+TALKS = 576
+COMMON_TOTAL = OFTEN + ABOUT + TALKS
+# The files as they are, for the evidence.
+SETS = COMMON_SHA + '+' + ABOUT_SHA + '+' + TALKS_SHA
 KEPT = ('right', 'offered', 'stopped')
 # What she says when she is not sure: these stand over what she offers.
 UNSURE = ('which-one', 'in-a-lesson', 'the-lessons', 'unknown', 'nothing-near', 'not-said')
 # At least so many are answered at once: a change that turns answers into questions back shows here.
 RIGHT_FLOOR = 560
 ABOUT_FLOOR = 240
+TALKS_FLOOR = 546
 
 
 def common_rows(core):
-    """How many questions it stands for, the question, and what is accepted: notes, `rule:` and `stop`."""
+    """How many questions it stands for, the question, and what is accepted: notes, `rule:` and `stop`.
+
+    A pair is one row, with a tab between the two questions."""
     rows = round9._pinned(core, COMMON_FILE, COMMON_SHA)
     require(len(rows) == OFTEN and all(len(row) == 3 and row[0].isdigit() for row in rows),
             'incomplete set of common questions')
     about = round9._pinned(core, ABOUT_FILE, ABOUT_SHA)
     require(len(about) == ABOUT and all(len(row) == 3 for row in about), 'incomplete set of questions about Liyab')
+    talks = round9._pinned(core, TALKS_FILE, TALKS_SHA)
+    require(len(talks) == TALKS and all(len(row) == 3 and all(row) for row in talks), 'incomplete set of second questions')
     for some in (rows, about):
         require(len({row[1].lower() for row in some}) == len(some), 'repeated common question')
+    require(len({(first.lower(), then.lower()) for first, then, _ in talks}) == len(talks), 'repeated pair of questions')
     return ([(int(count), question, accepted.split(',')) for count, question, accepted in rows]
-            + [(1, question, accepted.split(',')) for _, question, accepted in about])
+            + [(1, question, accepted.split(',')) for _, question, accepted in about]
+            + [(1, first + '\t' + then, accepted.split(',')) for first, then, accepted in talks])
 
 
 def titles(core):
@@ -70,7 +83,7 @@ def grade(accepted, answer, by_title):
     if voice and any(voice == one or (one.startswith('rule:') and voice.startswith(one[5:])) for one in accepted):
         return 'right'
     offered = {by_title.get(pair[0]) for pair in answer.get('related') or []}
-    if voice in UNSURE and offered & set(accepted):
+    if (voice in UNSURE or answer.get('guess')) and offered & set(accepted):
         return 'offered'
     if voice in ('unknown', 'nothing-near') and 'stop' in accepted:
         return 'stopped'
@@ -78,7 +91,7 @@ def grade(accepted, answer, by_title):
 
 
 def evaluate(ask, core):
-    return [dict(question=question, answer=ask(C3, [question])) for _, question, _ in common_rows(core)]
+    return [dict(question=question, answer=ask(C3, question.split('\t'))) for _, question, _ in common_rows(core)]
 
 
 def score(core, records):
@@ -90,7 +103,9 @@ def score(core, records):
     weight = Counter()
     for (count, _, _), given in zip(rows, grades):
         weight[given] += count
-    return dict(total=len(rows), counts=dict(Counter(grades[:OFTEN])), about=dict(Counter(grades[OFTEN:])), stands_for=dict(weight),
+    second = OFTEN + ABOUT
+    return dict(total=len(rows), counts=dict(Counter(grades[:OFTEN])), about=dict(Counter(grades[OFTEN:second])),
+                talks=dict(Counter(grades[second:])), stands_for=dict(weight),
                 lost=[question for (_, question, _), given in zip(rows, grades) if given == 'lost'])
 
 
@@ -104,6 +119,8 @@ def engineering(summary):
         failed.append(f"only {summary.get('counts', {}).get('right', 0)} answered at once, {RIGHT_FLOOR} wanted")
     if summary.get('about', {}).get('right', 0) < ABOUT_FLOOR:
         failed.append(f"only {summary.get('about', {}).get('right', 0)} about Liyab answered at once, {ABOUT_FLOOR} wanted")
+    if summary.get('talks', {}).get('right', 0) < TALKS_FLOOR:
+        failed.append(f"only {summary.get('talks', {}).get('right', 0)} second questions answered at once, {TALKS_FLOOR} wanted")
     return failed
 
 
@@ -115,7 +132,8 @@ def line(summary):
     if not summary:
         return ''
     parts = []
-    for name, total, counts in (('Common questions', OFTEN, summary['counts']), ('About Liyab', ABOUT, summary['about'])):
+    for name, total, counts in (('Common questions', OFTEN, summary['counts']), ('About Liyab', ABOUT, summary['about']),
+                                ('Second questions', TALKS, summary['talks'])):
         parts.append(f"{name}: {counts.get('right', 0)} of {total} answered at once, {counts.get('offered', 0)} offered, "
                      f"{counts.get('stopped', 0)} stopped. ")
     return ''.join(parts) + f"{len(summary['lost'])} lost. "

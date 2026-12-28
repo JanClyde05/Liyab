@@ -1,0 +1,103 @@
+# 100 titles of questions on Arduino Stack Exchange (CC BY-SA 4.0; the number is that of the question), each naming one part, with "it" in the place of the name, put behind "how do I use a ...". 28 December 2026.
+# Chosen by a rule and read by nobody before the program was frozen (liyab-check 85f). Graded by the AI assistant that develops Liyab. The titles are no sentences, so this is harder than what is asked in a talk.
+first	then	from	before	said before	with Round 25	said with it
+how do i use a dc motor	changing direction of it	3390	offered	Which of these do you mean?	right	Turning a motor the other way
+how do i use a tm1637	cant get it display to show different values	38834	wrong	Which of these do you mean?	wrong	A clock display with a TM1637
+how do i use an rc522	it reads the previous tag serial with different tag	60751	wrong	I have no note on that yet	wrong	RFID: cards and tags
+how do i use an array	send it of infrared codes	8616	right	Sending and reading a remote	right	Sending and reading a remote
+how do i use a ds18b20	how to read temperature from multiple faster	18919	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a rotary encoder	it gives wrong patterns	68455	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use mqtt	esp32 ota update over it using update h	85631	right	Updating over the air	right	Updating over the air
+how do i use an ldr	it and another switch	41638	wrong	I have no note on that yet	partly	A light sensor (LDR)
+how do i use an led	turning off it	84218	offered	Which of these do you mean?	right	Switching the light of the board
+how do i use an hc-05	it module stops working when blinking	85117	wrong	Which of these do you mean?	partly	A blink that stops after a while
+how do i use a dc motor	smooth it control with millis	80199	wrong	Which of these do you mean?	partly	Which of these do you mean?
+how do i use a dc motor	analogread it negative value	29001	wrong	Which of these do you mean?	partly	Negative numbers from a sensor
+how do i use an rc522	connect multiple cards	8895	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use a dht22	whats wrong with it	13915	partly	Tell me what you see	right	A DHT22 that will not read
+how do i use a dht22	it does not update	12254	wrong	Updating Liyab	right	A DHT22 that will not read
+how do i use an nrf24l01	it pipe question	2946	wrong	The nRF24L01 radio	wrong	I have no note on that yet
+how do i use a dht22	use 2 and pass the data to sd	61430	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use a led matrix	how to use it	9811	wrong	A light matrix with a MAX7219	right	LED matrix: wires and code
+how do i use an hc-sr04	why do we add delay when using it	88052	offered	Which of these do you mean?	partly	Blocking: waiting that holds everything up
+how do i use a keypad	better way to remap 16 key touch it	33270	wrong	I have no note on that yet	wrong	Which of these do you mean?
+how do i use a stepper motor	it with limit switches	39192	wrong	A stepper motor	wrong	I have no note on that yet
+how do i use a servo	how to run it 180 degrees and stop	26768	wrong	I have no note on that yet	wrong	A servo that does not stop
+how do i use a web server	camera not connecting to it esp32	101020	wrong	A web server on the board	wrong	I have no note on that yet
+how do i use an lcd 1602	it issues with pull up resistor	60171	partly	Pull-up and pull-down	partly	Pull-up and pull-down
+how do i use an hc-sr04	sending midi messages using ping it	3219	right	I have no note on that yet	right	I have no note on that yet
+how do i use a loop	how to avoid blocking it reading serial	9666	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a ds3231	it ds1307 module not working	95361	partly	Which of these do you mean?	partly	Using a clock module: DS3231
+how do i use a led matrix	it appears dead	16825	wrong	Is my board broken?	wrong	Is my board broken?
+how do i use bluetooth	it hid module	3462	wrong	I have no note on that yet	wrong	Which of these do you mean?
+how do i use pwm	does millis conflict with it associated with timer 0	1773	right	I have no note on that yet	right	I have no note on that yet
+how do i use an hc-05	how to identify connection lost on it	33541	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use an oled display	cant get my code to it	11632	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use an nrf24l01	using signal strength feature of it	47828	right	Signal strength	right	Signal strength
+how do i use a string	it to persistent memory eeprom	40115	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a ds3231	it resets when power is off	14546	wrong	Power for the board	wrong	Power for the board
+how do i use an rgb led	looking for some help with it animation	65550	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a bme280	it returns 0	23482	offered	Which of these do you mean?	right	When a sensor gives nothing
+how do i use a joystick	simulate 9 pin it output	41709	wrong	I have no note on that yet	wrong	A lesson speaks of that
+how do i use a button	debouncing it with interrupt	66761	offered	Which of these do you mean?	right	Debouncing
+how do i use a soil moisture sensor	it not working in pcb	67674	wrong	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a sim800l	it serial get event or read the whole input	34804	wrong	Which of these do you mean?	wrong	Typing to the board: heard
+how do i use a 7 segment display	it with common anode	70571	wrong	More outputs from three pins	wrong	Which of these do you mean?
+how do i use a button	it state changing randomly	186	offered	Which of these do you mean?	right	A floating pin
+how do i use a dht22	temperature control using it	48950	offered	Which of these do you mean?	partly	Reading temperature and humidity
+how do i use a ds3231	how to set esp32 it clock source	92826	offered	Which of these do you mean?	partly	Using a clock module: DS3231
+how do i use an ir receiver	error in it project	38464	right	A wall of red text	right	A wall of red text
+how do i use a rotary encoder	it using interrupt	66684	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a transistor	will it always reduce the voltage	31249	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use pwm	why do some pins have a different it frequency	210	wrong	I have no note on that yet	right	Frequency and steps of a PWM
+how do i use a dht22	help with it sensor and using get request	38883	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a potentiometer	what is wrong with my code rgb it	65264	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use an ldr	how to use do pin on it module	75626	wrong	I have no note on that yet	partly	A light sensor (LDR)
+how do i use a gps module	building it system	4088	wrong	I have no note on that yet	partly	Reading a GPS module
+how do i use an hx711	it soft wdt reset	63758	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a stepper motor	make it move	29594	wrong	A pin used twice	wrong	A stepper motor that only hums
+how do i use a lora module	sending data through it with esp32 e	96706	wrong	Which of these do you mean?	partly	Which of these do you mean?
+how do i use a ws2812 strip	midi controlled analog it code problem	24734	right	I have no note on that yet	right	I have no note on that yet
+how do i use a gas sensor	what is exactly it sensor	3598	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use a soil moisture sensor	does it need warm up time	20492	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a transistor	how come it doesnt work	30556	partly	Tell me what you see	partly	Tell me what you see
+how do i use a pir sensor	it output changes but digitalread high all the time	65841	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use a keypad	specific values not showing when using it	55953	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use pwm	help to understand multiple working together	7941	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use a buzzer	serial monitor doesnt work with it	57317	partly	When the serial monitor stays empty	partly	When the serial monitor stays empty
+how do i use a ds18b20	getting it detected and temperature read	31598	wrong	Which of these do you mean?	partly	1-Wire
+how do i use a ds3231	how to set alarm on it sensor	37870	right	An alarm that beeps until you press	right	Something at a time of day
+how do i use a sim800l	it http request is not reliable	68038	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use a pir sensor	output voltage of it	53720	wrong	A motion sensor (PIR)	wrong	Which of these do you mean?
+how do i use a keypad	it pin as an interrupt wiring or programming	85914	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a pir sensor	detect movement on moving robot it	9965	wrong	I have no note on that yet	partly	A motion sensor (PIR)
+how do i use a transistor	it switching problem	39212	wrong	A transistor as a switch	right	The three legs of a transistor
+how do i use a ds3231	it high power consumption	71446	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a buzzer	cant stop the 3 pin it	85965	wrong	I have no note on that yet	right	A buzzer that does not stop
+how do i use an hc-sr04	it distance measuring without delay	36875	offered	Which of these do you mean?	right	Measuring a distance
+how do i use bluetooth	it stream to usb	16034	wrong	I have no note on that yet	wrong	I have no note on that yet
+how do i use an mpu6050	it doesnt work	37629	partly	Tell me what you see	partly	Tell me what you see
+how do i use a buzzer	it not making sound	21484	offered	Which of these do you mean?	right	A buzzer that clicks or stays quiet
+how do i use a 7 segment display	multiple blinking	8032	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use an lcd 1602	it connection problems	93735	wrong	I have no note on that yet	partly	Which of these do you mean?
+how do i use an hc-sr04	it range sensor wont print distance in serial monitor	23055	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a pir sensor	joining several	76748	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use a led matrix	it question light up h or 4	44927	wrong	A light matrix with a MAX7219	wrong	I have no note on that yet
+how do i use an rgb led	digital it animation	736	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use an sd card module	how can i play audio from it	12115	wrong	A beep and a tune	wrong	A beep and a tune
+how do i use a battery	using a phone it as a power source possible	18805	partly	Which of these do you mean?	partly	Which of these do you mean?
+how do i use a soil moisture sensor	it weird readings	73449	offered	Which of these do you mean?	partly	Soil moisture in percent
+how do i use an oled display	slow refresh rate on it screen	61354	offered	Which of these do you mean?	right	A screen that updates slowly
+how do i use a l298n	using it without jumper voltage regulator	86215	wrong	I have no note on that yet	offered	Which of these do you mean?
+how do i use a soil moisture sensor	understanding it values	33873	wrong	Which of these do you mean?	partly	Sensors that give a voltage
+how do i use a rotary encoder	how to detect the direction of it	32572	wrong	I have no note on that yet	right	Rotary encoder: wires and code
+how do i use a sim800l	it not responding to at commands	89751	wrong	A text message with a SIM800L	wrong	I have no note on that yet
+how do i use a dht22	it humidity and temperature sensor	85008	offered	Which of these do you mean?	right	Reading temperature and humidity
+how do i use an hc-05	corrupted output from it module	790	offered	Which of these do you mean?	right	Strange characters in the Serial tab
+how do i use a ds18b20	it temperature a bit off	35318	offered	Which of these do you mean?	right	A temperature that is too high
+how do i use an hx711	read two amps	77869	wrong	I have no note on that yet	partly	A lesson speaks of that
+how do i use a tm1637	how to wire up it display	14448	wrong	Where does this wire go?	wrong	Where does this wire go?
+how do i use an rc522	power it using gpio	54549	wrong	Wiring an RC522 card reader	wrong	Which of these do you mean?
+how do i use an hc-05	how to connect esp32 to it	71540	wrong	A light from the phone, by HC-05	right	HC-05: wires and code
+how do i use a dc motor	pid controlled it speed	64944	offered	Which of these do you mean?	wrong	Which of these do you mean?
+how do i use an led	using millis to toggle it every 500 milliseconds	48308	offered	Which of these do you mean?	partly	Blinking the light

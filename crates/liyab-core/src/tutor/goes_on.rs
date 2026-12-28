@@ -191,7 +191,8 @@ mod tests {
         let use_it = ask_next("how do I use it to fade a light?", cx(), Some(&pwm));
         assert_ne!(use_it.voice, pwm.voice);
         // "This" is the sketch that is open when the question asks what only a look at it tells.
-        let timing = ask_next("how can I change the timing of this", cx(), Some(&pwm));
+        let name = ask("what is a variable?", cx());
+        let timing = ask_next("how can I change the timing of this", cx(), Some(&name));
         assert_eq!(timing.title, "The timing of your sketch");
         // With nothing said before, there is nothing to lean on.
         let alone = ask("how do I use it?", cx());

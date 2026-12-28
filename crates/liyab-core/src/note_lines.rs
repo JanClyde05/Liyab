@@ -62,6 +62,13 @@ fn in_main() -> String {
     "fn lines(mut board: Board) {\n@@\n}\n".to_string()
 }
 
+impl Around {
+    /// Whether the lines need nothing but the board that is started: they build inside `main` as they stand.
+    pub fn stand_alone(&self) -> bool {
+        self.with == With::Kit && self.around == in_main() && self.cut.is_empty() && self.wrong.is_none()
+    }
+}
+
 #[derive(Deserialize)]
 struct File {
     lines: Vec<Around>,

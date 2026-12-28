@@ -249,7 +249,7 @@
 31	what is the duty cycle	pwm,duty-cycle
 31	Export csv	serial-tools
 31	cannot borrow mutable	borrowing
-31	rust library for nrf24l01	nrf24
+31	rust library for nrf24l01	nrf24,rule:wire-nrf24l01
 31	pin not work	pin-dead
 30	What is the linker script?	linker-memory
 30	how to add crate	add-library
@@ -311,7 +311,7 @@
 27	stm32 vs pico	which-chip
 27	Why is nothing happening when I press upload	builds-nothing
 27	how do I save my code	save-sketch,unsaved-changes
-27	Why is my reading always zero	average-zero
+27	Why is my reading always zero	average-zero,sensor-nothing,rule:next-analog-still
 27	too much memory	flash-overflow
 27	button bounce issues	debounce
 27	sensor not found	sensor-nothing
@@ -472,7 +472,7 @@
 21	why the board stop	led-stops
 21	is there a missing driver for the pico on windows	usb-driver
 21	how test power stability	brownout,regulator
-21	my motor not turning	robot-still
+21	my motor not turning	robot-still,rule:next-motor-still
 21	Format for plotter	plotter
 21	bit field mean what	bit-fields
 21	What means the red text	long-error

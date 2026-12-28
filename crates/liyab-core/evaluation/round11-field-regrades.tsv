@@ -222,3 +222,8 @@ final	arduino	10088	8e70dd36d68791041695bd0f911e92eee24f243e758287e5bdb919f7a465
 final	arduino	5106	4589f8510b879a1482f4716a85c0e99a559dbadda6c0801c431c74d609e45db3	outside	helpful	nyyyy	GPIO9 on the ESP32-C3 Super Mini
 dev	arduino	11824	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 dev	stackoverflow	76535572	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+# Round 25: answers that changed with the candidate of Round 25 (liyab-check 87m, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	25010	ebd310695ec642a44b1ab07801385b818b8542a6b7f370610a2a54526671293e	outside	helpful	nyyyy	Sum, highest and mean of a list

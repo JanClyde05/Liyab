@@ -242,6 +242,7 @@ pub(super) fn subject_of(question: &str) -> String {
     const ASKING: &[&str] = &[
         "a", "an", "the", "lesson", "lessons", "tutorial", "tutorials", "teach", "me", "learn", "about", "how", "to", "on",
         "for", "i", "want", "is", "there", "any", "please", "show", "give", "can", "you", "do", "have", "some", "of", "need",
+        "which", "what", "where", "teaches", "covers", "cover", "explains", "explain", "speaks", "talks", "find", "does", "are", "should",
     ];
     let told: Vec<&str> = question
         .split_whitespace()
@@ -362,6 +363,8 @@ mod tests {
             ("is there a lesson about a servo?", "servo?"),
             ("teach me how to use interrupts", "use interrupts"),
             ("rust async tutorial", "rust async"),
+            ("which lesson teaches functions", "functions"),
+            ("what lesson explains interrupts?", "interrupts?"),
             ("a lesson", "a lesson"),
         ] {
             assert_eq!(subject_of(question), subject, "{question}");

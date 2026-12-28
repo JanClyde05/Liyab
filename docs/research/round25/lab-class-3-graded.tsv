@@ -1,0 +1,157 @@
+# A lab class, list 3: 154 questions written before they were asked.
+# program: liyab-check 86b, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	how do i light three leds one by one	offered	asks back: Several lights on together | A light that runs along a row | Three lights in turn | lesson: Colors: an RGB LED
+2	how do i make the leds move left and right	offered	asks back: A light that runs along a row | Driving and turning a robot | lesson: More outputs with a shift register (74HC595)
+3	how do i make a disco light	wrong	Planning a project
+4	how do i make the led brighter when it is dark	wrong	How bright an LED is
+5	how do i make a night light	right	A project: night light
+6	how do i turn on the light at 6pm and off at 10pm	right	Something at a time of day
+7	how do i blink without stopping the motor	offered	asks back: Doing two things without waiting | Stopping the program on the board | A press that starts and stops the blink | lesson: Part of the time: Pwm
+8	how do i count the seconds	right	The seconds in the Serial tab
+9	how do i show minutes and seconds	offered	asks back: A timer for some minutes | How long the board has been running | Measuring how long something takes | lesson: A four-digit display (TM1637)
+10	how do i make a stopwatch with two buttons	right	A stopwatch with one button
+11	how do i set an alarm with buttons	wrong	When the button is pressed, it beeps
+12	how do i beep every hour	right	Every hour, it beeps
+13	how do i play a doorbell sound	right	guesses: A door bell | A beep and a tune
+14	how do i play jingle bells	right	guesses: A beep and a tune | What the parts of the window are for
+15	why is my buzzer making a clicking sound	right	A buzzer that clicks or stays quiet
+16	my speaker has no sound	offered	asks back: A buzzer that clicks or stays quiet | Turning my voice off
+17	how do i change the pitch	right	A beep and a tune
+18	how do i know if my button is broken	right	A button that does nothing
+19	what happens if two buttons are pressed together	right	Several buttons
+20	how do i make a combination lock	right	A project: door lock
+21	how do i limit wrong tries to 3	wrong	asks back: Changing one number type to another | lesson: Converting between types: From, Into, TryFrom, as
+22	how do i ask the user to type a number	right	Typing to the board: heard
+23	how do i read a number from the serial monitor	right	Typing to the board: heard
+24	how do i send a command from the computer	offered	asks back: Typing to the board: heard | Saying hello to the computer | lesson: A part that talks: Serial
+25	how do i turn on the led by typing on	right	When a line comes from the computer, the light goes on or off
+26	how do i show a menu in the serial monitor	wrong	The serial monitor
+27	how do i show the values in one line	offered	guesses: The serial plotter: numbers as lines | Seeing what a value is | Printing values: {} and {:?}
+28	how do i make columns	offered	asks back: Values in columns, like a table | Wiring a keypad with Liyab | Arrays: a fixed row of values | lesson: A keypad: rows and columns
+29	how do i save the serial data	right	Holding, clearing, saving the monitor
+30	how do i plot two values	right	The serial plotter: numbers as lines
+31	why is my graph going up and down	offered	asks back: The serial plotter: numbers as lines | Readings that jump about
+32	how do i measure the voltage of a battery	right	The battery in the Serial tab
+33	how do i measure the current of a motor	right	guesses: Measure small currents with an INA219 | Measuring resistance and current | How much current does it all draw?
+34	how do i measure how much power it uses	right	How much current does it all draw?
+35	how do i measure water flow	wrong	asks back: How full a tank is | Measure small currents with an INA219 | Measuring resistance and current
+36	how do i measure air pressure	right	The weather in the Serial tab
+37	how do i measure altitude	wrong	asks back: Measuring a distance | How full a tank is | lesson: An ultrasonic distance sensor (HC-SR04)
+38	how do i measure heartbeat	wrong	asks back: Capture and compare in a timer | Measuring how long something takes
+39	how do i measure vibration	wrong	asks back: nothing near
+40	how do i measure angle	wrong	asks back: Measuring a distance | Reading a knob | lesson: A compass (QMC5883L)
+41	how do i measure speed	right	guesses: Speed of a wheel or a bike | A knob that sets a speed or a limit | Reading the encoder of a motor
+42	how do i measure rain	right	How much rain fell
+43	how do i measure wind	wrong	asks back: Measuring the air
+44	how do i measure dust	offered	asks back: Dust in the air: PMS5003 | Measuring the air | lesson: Dust in the air (PMS5003)
+45	how do i measure ph	right	Measuring pH
+46	how do i measure weight	right	The weight in the Serial tab
+47	how do i measure height	wrong	asks back: How full a tank is | Weighing with an HX711
+48	how do i measure body temperature	wrong	The temperature in the Serial tab
+49	how do i measure sound level	right	How loud it is in the Serial tab
+50	how do i sense touch	right	Touch pins
+51	how do i sense a magnet	offered	asks back: Reed, tilt and hall switches | The code for a sensor | lesson: A compass (QMC5883L)
+52	how do i sense a color	wrong	guesses: Giving the light a color | Going through the colors | What the colors of wires mean
+53	how do i sense an obstacle	offered	asks back: Modules with a blue screw | A robot that turns before the wall
+54	how do i sense if someone sits on a chair	wrong	asks back: nothing near
+55	how do i sense a hand	wrong	guesses: Touch pins | A fingerprint sensor
+56	how do i detect a fall	wrong	asks back: It changes when I touch a wire | A motion sensor (PIR)
+57	how do i detect if the window is open	right	When the window is open, it tells the computer
+58	how do i detect a car	wrong	asks back: nothing near
+59	how do i detect smoke in the room	wrong	Measuring the air
+60	how do i detect if the plant is thirsty	right	When the soil is dry, it tells the computer
+61	how do i know if the lights are on	wrong	asks back: An LED that stays dark | The lights on a board | lesson: Your first light
+62	how do i turn off the lights when nobody is there	offered	asks back: A light that goes on when somebody moves | A light that goes off by itself
+63	how do i open the curtain automatically	wrong	asks back: What the parts of the window are for
+64	how do i lock the door with my phone	wrong	asks back: nothing near
+65	how do i open the gate with a card	offered	asks back: lesson: An RFID reader (RC522): reading a card
+66	how do i turn on the aircon	wrong	asks back: nothing near
+67	how do i control a tv	offered	asks back: Sending and reading a remote | Switching a motor, a pump or a fan
+68	how do i learn the code of my remote	offered	asks back: Sending and reading a remote | How to learn this | Where the lessons are | lesson: An infrared remote: receiving a code
+69	how do i control 8 relays	offered	asks back: Switching a motor, a pump or a fan | Wiring a relay module | A relay | lesson: A relay, and the diode across its coil
+70	how do i control 16 leds	offered	asks back: Several lights on together | Many LEDs at once | lesson: An LED matrix (MAX7219)
+71	how do i control many servos	right	More than one servo
+72	how do i add more analog pins	wrong	asks back: More pins over the bus: a port expander | Analog pins and Wi-Fi | How many pins can I use? | lesson: Analog input: how much, not only whether
+73	how do i connect two i2c devices	right	Wiring a part on I2C
+74	how do i use two spi devices	right	Several parts on one SPI bus
+75	how do i connect a 5v sensor to a 3.3v board	right	guesses: 3.3 volts and 5 volts | When the voltage is wrong | Does this part work with my board?
+76	how do i convert 5v to 3.3v	right	guesses: 3.3 volts and 5 volts | When the voltage is wrong | Does this part work with my board?
+77	how do i get 5v from a battery	offered	asks back: Where the battery goes | 3.3 volts and 5 volts | How full is the battery?
+78	how do i use a voltage divider	right	A voltage divider
+79	which capacitor do i need	offered	asks back: The small capacitor by a chip | Brownout: the power dips
+80	which diode do i need	offered	asks back: The diode across a coil | A transistor, a MOSFET or a relay
+81	which transistor do i use	offered	asks back: A transistor, a MOSFET or a relay | A transistor as a switch
+82	how do i drive a big motor	right	guesses: Driving a motor | Switching a motor, a pump or a fan | How much a pin can drive
+83	how do i stop the motor quickly	right	Stopping a motor at once
+84	how do i make the motor turn back	right	The motor at 70 percent backwards
+85	how do i make a conveyor belt	wrong	asks back: nothing near
+86	how do i make a drone	right	A project: drone
+87	how do i make a robotic arm	right	A project: robot arm
+88	how do i make a self balancing robot	right	A robot that balances on two wheels
+89	how do i make a smart trash can	right	A project: smart trash can
+90	how do i make an automatic fish feeder	right	A project: pet feeder
+91	how do i make a smart mirror	right	A project: smart mirror
+92	how do i make a weather station	right	A project: weather station
+93	how do i make a greenhouse	right	A project: greenhouse
+94	how do i make a security alarm	right	A project: burglar alarm
+95	how do i make a parking system	right	A project: smart parking system
+96	how do i make a water level monitor	right	A project: water level monitor
+97	how do i make an egg incubator	right	A project: thermostat
+98	how do i make a heart rate monitor	right	A project: heart rate monitor
+99	how do i make a digital scale	right	A project: kitchen scale
+100	how do i make a tachometer	right	A project: speedometer
+101	how do i make a remote controlled car	right	A project: remote controlled car
+102	how do i make a wireless doorbell	right	A project: wireless doorbell
+103	how do i make a chat between two boards	right	guesses: Two boards that talk by wire | Two boards at the same time | ESP-NOW
+104	how do i show data from another board	offered	asks back: Two boards that talk by wire | Two boards at the same time | ESP-NOW
+105	how do i update the code without a cable	right	Updating over the air
+106	how do i make my board a hotspot	wrong	Planning a project
+107	how do i let the user type the wifi password	offered	guesses: Keeping the Wi-Fi password on the board | A page that asks for the Wi-Fi password | The name and the password
+108	how do i show a graph on the web page	wrong	The serial plotter: numbers as lines
+109	how do i make a slider on the web page	offered	asks back: A web page inside the program | Files beside the sketch | lesson: A web server: switching an LED from a phone
+110	how do i make the web page look good	right	A web page inside the program
+111	how do i make an app for my project	wrong	asks back: What the parts of the window are for | What Liyab is | From the box to the first light
+112	how do i control it from anywhere	right	Reaching it from outside your home
+113	how do i get the time from the internet	right	Setting the clock of a board
+114	how do i get the weather	wrong	The weather in the Serial tab
+115	how do i send an sms	offered	guesses: A message to your phone | A text message with a SIM800L
+116	how do i make a call	wrong	asks back: A function of your own, handed a value | lesson: Functions: giving a job a name
+117	how do i store the data when there is no internet	offered	asks back: Keeping a value without power | Does Liyab need the internet? | Getting data from a website | lesson: Joining Wi-Fi
+118	how do i use a memory card to save data	right	Writing to a memory card
+119	how do i make the battery last a month	right	How long will the battery last?
+120	how do i wake the board with a button	offered	asks back: Sleep and saving power | lesson: Deep sleep, and what wakes the chip
+121	how do i know how much battery is left	right	How full is the battery?
+122	how do i use solar power	right	Running from the sun
+123	how do i protect the board from water	right	A board outdoors
+124	how do i know why it restarted	right	Why a board restarts
+125	how do i find a loose wire	right	It changes when I touch a wire
+126	how do i find which part is broken	offered	asks back: Is my sensor broken? | Finding a part on the bus | A multimeter
+127	how do i know if my sensor is fake	offered	asks back: Testing a driver without the part | Is my sensor broken? | A mock or a fake? | lesson: A thermometer that does not touch (MLX90614)
+128	how do i fix a burnt board	right	Smoke, a burnt smell, or a hot part
+129	what does brownout mean	right	Brownout: the power dips
+130	what does stack overflow mean	right	The stack
+131	what does index out of bounds mean	right	Arrays: a fixed row of values
+132	what does cannot borrow mean	right	When the borrow checker complains
+133	what does unwrap on none mean	right	unwrap and expect
+134	why is my variable gone	right	Scope: where a name lives
+135	why can i not change my array	right	Changing one place of an array
+136	how do i add to a list	right	Growing list in Rust
+137	how do i remove from a list	right	Growing list in Rust
+138	how do i make a table of numbers	offered	asks back: Holding, clearing, saving the monitor | Values in columns, like a table | Readings into Excel | lesson: A four-digit display (TM1637)
+139	how do i use a struct for my sensor	right	Do I need a struct?
+140	how do i return two values	right	Multiple return values in Rust
+141	how do i use enum for states	right	Enums: one of several
+142	how do i write a state machine	right	A state machine
+143	how do i split my code into files	right	Code in a second file
+144	how do i write a test	right	Testing on the computer, without the chip
+145	how do i make the code run faster	right	The timing of your sketch
+146	how do i use both cores	right	Using the second core
+147	how do i use an interrupt for my button	right	Writing an interrupt handler
+148	how do i use dma	right	Using DMA in a program
+149	how do i read a register	right	Registers
+150	how do i write my own driver	right	Writing a driver of your own
+151	how do i use a crate from the internet	offered	asks back: Crates and Cargo | Adding a library | Does Liyab need the internet? | lesson: A crate of your own: structure and documentation
+152	how do i know which version to use	wrong	Which version this is
+153	how do i use github	offered	asks back: Where to get Liyab | The project behind a sketch | Keeping versions of your work
+154	how do i publish my project	wrong	Publishing a crate

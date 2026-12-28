@@ -514,7 +514,7 @@ lamp.hertz(1000);                 // a thousand rounds a second
 '''
 lesson = "part-of-the-time"
 manner = "time"
-see = ["how-fade", "servo", "motor"]
+see = ["pwm-for", "how-fade", "servo", "motor"]
 
 [[note]]
 id = "servo"
@@ -654,6 +654,7 @@ points = [
     "What is the difference between polling and interrupts?",
     "Should I use polling or an interrupt?",
     "When do I need an interrupt instead of polling?",
+    "Do I need an interrupt for a button?",
 ]
 say = "Polling is asking again and again in the loop: is the button down now? It is simple, and enough when the loop comes round fast. An interrupt is for what must not be missed or must be timed exactly. With async, a task simply awaits the pin, which is as readable as polling and as prompt as an interrupt."
 lesson = "async-pins"
@@ -1193,7 +1194,6 @@ title = "Sensors that give a voltage"
 ask = "thermistor|potentiometer|soil moisture|gas sensor|mq2|analog sensor|light sensor|knob"
 points = [
     "How do I read a sensor that changes resistance?",
-    "How do I use a light-dependent resistor?",
     "How do I read a thermistor or a potentiometer?",
 ]
 say = "Many simple sensors are a resistor that changes: with light, heat, damp or a turned knob. Put it in a voltage divider with a fixed resistor and measure the point between them with an analog pin. The number is a share of the supply, and a little arithmetic or a table turns it into the thing measured."

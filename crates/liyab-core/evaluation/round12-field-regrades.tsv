@@ -164,3 +164,14 @@ final	electronics	100627	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46c
 dev	electronics	35956	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
 dev	arduino	30905	6e9940f88731ffd191b251cb499b3984d61df6975d818a60d9a1a0ef004aa09d	outside	helpful	nyyyy	How fast a motor turns
 final	arduino	79011	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+# Round 25: answers that changed with the candidate of Round 25 (liyab-check 87m, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	1092	e77fe9d37374274eac1e16d14464d4c37ea0b4b0588fccb00db174a5508d0bd6	key	helpful	nyyyy	JSON
+final	arduino	84091	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	38197	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	electronics	355008	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	1714	a45b0fd41d8db906714ccb012c1ed4f9b3910779a1054e04d22720a33eadf8d7	outside	helpful	nyyyy	How fast a small stepper turns
+dev	arduino	1534	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	91307	675b0a9ec29f7feac4ae13dad891d773bd15430698fbc372bd0fb31a6589dbf8	outside	helpful	nyyyy	The three legs of a transistor

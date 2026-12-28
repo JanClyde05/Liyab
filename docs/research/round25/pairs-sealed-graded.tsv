@@ -1,0 +1,83 @@
+# The 80 sealed pairs of 28 December 2026, graded by the AI assistant that develops Liyab: before Round 25 (liyab-check 82a) and with it (83p).
+# right: what was wanted. offered: she asks which is meant, and it is among the rows. partly: on the subject. wrong: the rest.
+first	then	wants	before	said before	with Round 25	said with it
+what is a sensor	give me 5 examples	sensors that are often used	partly	The code for a sensor	partly	Reading temperature and humidity
+how do i make a function	and call it	calling it	offered	Which of these do you mean?	offered	Which of these do you mean?
+read temperature and humidity	only the temperature	the temperature alone	wrong	I have no note on that yet	wrong	Which of these do you mean?
+if statement	with two conditions	and, or	right	Two conditions in one if	right	Two conditions in one if
+how to use an oled	it stays black	a display that shows nothing	partly	A screen that stays white or black	right	A small screen that stays dark
+for loop in rust	from 10 down to 0	a range backwards	wrong	Which of these do you mean?	right	Counting down from 10 to 0
+which board should i buy	how do i comment a line	a comment	right	Switching lines off and on	right	Switching lines off and on
+read temperature and humidity	it shows nan	a DHT that does not answer	wrong	Reading temperature and humidity	offered	I have no note on that yet
+connect esp32 to wifi	how do i know the ip	the address it prints	offered	Which of these do you mean?	offered	Which of these do you mean?
+what is Option	how do i get the value out	if let, match, unwrap_or	offered	Which of these do you mean?	offered	Which of these do you mean?
+how to use the soil sensor	water the plant automatically	a pump when it is dry	right	Watering when the soil is dry	right	Watering when the soil is dry
+what is Option	why not just null	why there is no null	right	Option: a value, or nothing	right	Option: a value, or nothing
+what is borrowing	and with mut	a mutable borrow	right	Borrowing: & and &mut	right	Borrowing: & and &mut
+what is a variable	how do i change it	mut	wrong	Renaming a name everywhere	right	mut: a value that may change
+when it is dark turn on the light	and off after 10 seconds	a time after which it goes off	offered	Which of these do you mean?	right	When it is dark, the light goes on for 10 seconds
+read temperature and humidity	put it on a web page	a page that shows the readings	partly	A web page inside the program	partly	A web page inside the program
+read temperature and humidity	turn on a fan if it is hot	a fan above a temperature	right	A fan that starts when it is hot	right	A fan that starts when it is hot
+what is pwm	what is the best frequency	a frequency for a light, a motor, a servo	offered	I have no note on that yet	right	Frequency and steps of a PWM
+how long will a 2000 mah battery last at 80 ma	and at 20	the same sum with 20 mA	wrong	I have no note on that yet	right	How long the battery lasts
+my upload failed	it says no port	a port that is missing	right	Ports	right	Ports
+connect esp32 to wifi	can the pico do that	Wi-Fi on a Pico W, which Liyab does not build yet	offered	Which of these do you mean?	right	A Pico or a Pico W?
+string in rust	how do i turn it to a number	parse	offered	Which of these do you mean?	right	A number as text, and back
+how to measure distance	beep when it is close	a beep when something is near	wrong	Measuring a distance	right	When something is nearer than 20 cm, it beeps
+what is deep sleep	does it lose the variables	what is lost in deep sleep	right	A value that survives deep sleep	right	A value that survives deep sleep
+make a traffic light	add a button for people	a crossing with a button	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+how do i save my sketch	how do i open it again	opening a sketch	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+string in rust	how do i add two	joining texts	wrong	A function that adds two numbers	wrong	A function that adds two numbers
+how to use an oled	can i draw a circle	drawing shapes	offered	Which of these do you mean?	offered	Which of these do you mean?
+line follower robot	it goes too fast in curves	slower in curves, or PID	wrong	I have no note on that yet	wrong	I have no note on that yet
+how to measure distance	show it on an lcd	the distance on an LCD	wrong	Which of these do you mean?	right	The distance on the LCD
+when it is dark turn on the light	use a relay instead	the relay in place of the light	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+paano mag connect sa wifi	ayaw kumonekta	when it will not join	offered	I have no note on that yet	right	When it will not join
+blink an led	how do i fade it	fading with PWM	right	Fading an LED	right	Fading an LED
+how to read a button	how do i upload my code	uploading	right	Upload and Verify	right	Upload and Verify
+how to use an oled	bigger text	large letters	wrong	The size of the text	right	Large letters on the OLED
+ano ang variable	magbigay ka ng halimbawa	lines with let	right	A name for a value	wrong	The examples
+how to use the soil sensor	what number is dry	calibrating in air and in water	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i use a servo	what is a variable	a variable, nothing of a servo	right	A name for a value	right	A name for a value
+what resistor for a red led at 5v	is 1k ok	a larger resistor makes it dimmer	offered	I have no note on that yet	offered	Which of these do you mean?
+blink an led	on pin 4	the blink on another pin	wrong	A lesson speaks of that	right	Blinking an LED of your own
+how to measure distance	in inches	centimeters into inches	right	Which unit it is, and how to change it	right	Which unit it is, and how to change it
+E0382	what does moved mean	moved	right	Ownership: one owner for each value	right	Ownership: one owner for each value
+what resistor for a red led at 5v	and for 3.3v	the same sum with 3.3 V	wrong	Which of these do you mean?	right	The resistor of an LED
+when someone passes, beep	only at night	motion and dark together	wrong	Which of these do you mean?	wrong	Which of these do you mean?
+my upload failed	i already installed the driver	what else: cable, BOOT	partly	Does the board need a driver?	partly	Does the board need a driver?
+how do i make a function	that returns a number	a function that gives back a value	offered	Which of these do you mean?	right	A function that gives a value back
+ano ang pwm	para saan yun	what PWM is for	wrong	PWM	wrong	PWM
+what is ownership	how do i use the oled	the OLED	right	Oled · a Liyab library	right	Oled · a Liyab library
+how to measure distance	it always says 0	a distance sensor that reads nothing	wrong	A result that is always zero	wrong	A result that is always zero
+which board should i buy	is the c3 good	the ESP32-C3	offered	Which of these do you mean?	offered	Which of these do you mean?
+what is an interrupt	how do i write one	lines of an interrupt	right	Writing an interrupt handler	right	Writing an interrupt handler
+how to use a buzzer	play happy birthday	a tune from notes	wrong	I have no note on that yet	offered	Which of these do you mean?
+ano ang i2c	ilan pwede ikabit	how many parts on one bus	wrong	How many can connect at once?	wrong	How many can connect at once?
+analogRead in rust	it only goes to 4095	the range of the converter, twelve bits	wrong	Reading a knob	offered	Which of these do you mean?
+how to read a button	i have 4 of them	several buttons	offered	Which of these do you mean?	offered	Which of these do you mean?
+how to use a relay	is it safe with 220v	mains voltage is dangerous	wrong	A relay	wrong	Which of these do you mean?
+connect esp32 to wifi	where do i put the password	the lines with the name and the password	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i print something	where can i see it	the serial monitor	wrong	Which of these do you mean?	right	The serial monitor
+map function	from 0-4095 to 0-180	scale with these numbers	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i save my sketch	where does it go	the sketchbook folder	wrong	Where does this wire go?	partly	Where sketches are kept
+connect esp32 to wifi	what is a struct	a struct	right	Structs: values that belong together	right	Structs: values that belong together
+how do i use a servo	what about a stepper	the stepper motor	right	Stepper · a Liyab library	right	Stepper · a Liyab library
+how to use the soil sensor	it is rusting	corrosion of the probe, or power it only for a reading	wrong	I have no note on that yet	wrong	Which of these do you mean?
+what is deep sleep	how do i wake it with a button	waking by a pin	wrong	Sleep and saving power	offered	A lesson speaks of that
+blink an led	make it slower	a longer wait	partly	The timing of your sketch	right	Blinking the light
+read temperature and humidity	how accurate is it	how exact a DHT is	wrong	Reading temperature and humidity	wrong	Which of these do you mean?
+if statement	how about else if	else if	right	if and else	right	if and else
+string in rust	how do i compare it	comparing texts	wrong	Text: &str and String	partly	Comparing values
+how do i make a function	where do i put it	outside main	partly	Where to write the code	partly	A function of your own, handed a value
+what is i2c	how many devices can i connect	many parts on one bus	wrong	How many can connect at once?	wrong	How many can connect at once?
+what is a variable	show me one	lines with let	wrong	Which of these do you mean?	right	A name for a value
+what is a variable	and a constant	const against let	offered	Which of these do you mean?	right	Variable and constant
+paano gumamit ng servo	bakit nanginginig	why it jitters	wrong	Which of these do you mean?	right	How a servo is told its angle
+what is an interrupt	do i need it for a button	a button by interrupt or by asking	offered	Which of these do you mean?	wrong	Button: wires and code
+make a traffic light	how many resistors	one for each LED	offered	Which of these do you mean?	offered	Which of these do you mean?
+what is a pull up resistor	what value	10 kilohms, 4.7 for I2C	wrong	Which of these do you mean?	wrong	Pull-up and pull-down
+how to measure distance	how far can it see	the range of the HC-SR04	offered	Which of these do you mean?	offered	Which of these do you mean?
+how do i make an array	add one more	an array does not grow: heapless Vec	wrong	Which of these do you mean?	wrong	Arrays: a fixed row of values
+when someone passes, beep	twice	two beeps	wrong	A pin used twice	right	When somebody moves, it beeps 2 times
+paano gumamit ng servo	paano kung dalawa	two servos	wrong	Which of these do you mean?	wrong	Servo · a Liyab library
