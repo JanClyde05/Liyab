@@ -1,8 +1,8 @@
 //! A servo: its arm goes where the width of a pulse says.
 //!
 //! Wiring: the signal wire (orange or yellow) on {{PIN_A}}, the red wire on 5V and the
-//! brown or black wire on GND. A small servo such as the SG90 can run from the board; a
-//! larger one needs a supply of its own, with the grounds joined.
+//! brown or black wire on GND. A small servo such as the SG90 can run from the board;
+//! a larger one needs a supply of its own, with the grounds joined.
 
 #![no_std]
 #![no_main]
@@ -22,8 +22,8 @@ use esp_hal::{
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-// A pulse comes every 20 000 microseconds. Its width is the angle: about 500 for 0 degrees
-// and 2400 for 180. Servos differ a little; these suit an SG90.
+// A pulse comes every 20 000 microseconds. Its width is the angle: about 500 for 0
+// degrees and 2400 for 180. Servos differ a little; these suit an SG90.
 const PERIOD: u32 = 20_000;
 const AT_0: u32 = 500;
 const AT_180: u32 = 2400;

@@ -1097,12 +1097,25 @@ impl App {
         };
         self.show_sketch(&path, text);
         self.note(format!("Opened {name}, from {folder}."));
+        // The whole path is in the line at the foot. In her words the folder is enough, and it is not cut off.
         self.say(format!(
-            "{name}. A sketch of yours, kept in {folder}. Ctrl+S saves what you change in it."
+            "{name}. A sketch of yours, kept in the folder {}. Ctrl+S saves what you change in it.",
+            Self::folder_name(&path)
         ));
         // She holds the sheet it is written on.
         let now = self.now();
         self.studio.fidget(Pose::Paper, now, 2.2);
+    }
+
+    /// The folder a file lies in, by its own name; at the top of a drive, the drive.
+    fn folder_name(file: &std::path::Path) -> String {
+        let Some(folder) = file.parent() else {
+            return String::new();
+        };
+        match folder.file_name() {
+            Some(name) => name.to_string_lossy().to_string(),
+            None => folder.display().to_string(),
+        }
     }
 
     /// The sketches in the sketchbook, in the order a person reads their names:
@@ -1277,8 +1290,9 @@ impl App {
             .unwrap_or_default();
         self.note(format!("Saved as {}.rs, in {folder}.", self.buffer.name));
         self.say(format!(
-            "{}.rs is yours now, kept in {folder}. Ctrl+S saves what you change in it.",
-            self.buffer.name
+            "{}.rs is yours now, kept in the folder {}. Ctrl+S saves what you change in it.",
+            self.buffer.name,
+            Self::folder_name(&path)
         ));
         let now = self.now();
         self.studio.fidget(Pose::Keep, now, 1.8);

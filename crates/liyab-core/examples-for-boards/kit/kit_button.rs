@@ -1,7 +1,7 @@
 //! The button of the board with the Liyab kit.
 //!
-//! No wiring: the {{BOARD}} has a button a program can read. The light is on while it is
-//! held, and each press is counted on the serial monitor.
+//! No wiring: the {{BOARD}} has a button a program can read. The light is
+//! on while it is held, and each press is counted on the serial monitor.
 
 #![no_std]
 #![no_main]

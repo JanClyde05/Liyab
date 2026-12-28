@@ -1,7 +1,7 @@
 //! Memory that survives power off (AT24C32): counting the starts.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VCC on 3V3, GND on GND. The EEPROM on the back of
-//! a DS3231 clock module answers at 0x57, a chip on its own at 0x50.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VCC on 3V3, GND on GND. The EEPROM on the
+//! back of a DS3231 clock module answers at 0x57, a chip on its own at 0x50.
 
 #![no_std]
 #![no_main]
@@ -45,8 +45,8 @@ fn main() -> ! {
             starts += 1;
             println!("This board has started {} times.", starts);
 
-            // Write: the place, then the bytes. The chip then needs a moment to burn them
-            // in, and does not answer while it does.
+            // Write: the place, then the bytes. The chip then needs a moment to burn
+            // them in, and does not answer while it does.
             let [a, b, c, d] = starts.to_le_bytes();
             let _ = i2c.write(MEMORY, &[PLACE[0], PLACE[1], a, b, c, d]);
             delay.delay_millis(10);

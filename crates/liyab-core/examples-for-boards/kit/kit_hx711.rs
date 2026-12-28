@@ -1,8 +1,8 @@
 //! Weight with a load cell, an HX711 and the Liyab kit.
 //!
-//! Wiring: VCC on 3V3, GND on GND, DT on {{PIN_A}}, SCK on {{PIN_B}}. Start with nothing
-//! on the scale. To find the number for your scale, put a weight you know on it and divide
-//! what is printed by its grams.
+//! Wiring: VCC on 3V3, GND on GND, DT on {{PIN_A}}, SCK on {{PIN_B}}. Start with nothing on
+//! the scale. To find the number for your scale, put a weight you know on it and
+//! divide what is printed by its grams.
 
 #![no_std]
 #![no_main]

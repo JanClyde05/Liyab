@@ -11,6 +11,27 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## What looking at the pictures found, 28 December 2026
+
+The app was built with everything of Rounds 22 to 24 in it, all 41 scenes were run at 1366 by 705, and their pictures were looked at, those of the Ask panel in their own size.
+
+- **Four scenes had to be brought up to date,** and none had found a fault: "how do I add two numbers" gives a small program now and not a note, a relay that fails leads to the note on
+  relays that do not click, the lines of PWM can be read and not put in, and "what does tapping on the shoulder mean" has said since Round 22 that there is no note, with the lesson below.
+  *They had not been run since 22 December.*
+- **Found and mended in the Ask panel:** a strip of bright half letters under the fade at the foot of her panel (what is scrolled is drawn three points beyond its room); remarks of a program that
+  went on at the left edge as if they were lines of their own; a caption that stopped in the middle of a sentence although the whole would have fitted; "Put it in the sketch" half under the fold;
+  the handle of the scroll bar on the last letter of a line; the words in the box for a question at its top and not in its middle; `main` among the words that are offered.
+- **Found and mended in the lessons:** in the list at the left, and in the panel beside the count of the steps, the titles of two lessons in three were cut off before the word that tells them apart.
+  They have two lines now. And what is spelled for her voice was drawn as it is spelled, in some 90 places: "the E S P thirty two family", "the key F five", "board dot led". It is drawn as ESP32, F5
+  and board.led now, and what she says stays the same (`for_the_eye.rs`; a test reads every step of every lesson and every note).
+- **Found and mended in the editor:** the first lines of the program that opens first, and of 72 other examples, ran out of the window of a laptop with 1366 columns by a few letters. Their remarks are
+  broken earlier, in as many lines as before, so that no lesson points at another line. 103 blocks of remarks in the examples for `esp-hal` are still wider by a word, and so are long lines of code.
+- **A sketch that is saved under a name** was said to be kept in a path that was cut at the first blank. She names the folder now, and the line at the foot has the whole path.
+- **A new scene, `41-wishes`:** a wish with its wires, a count on a display, deep sleep, a small program, a board that is named, a board that Liyab does not build for, and three questions about Liyab itself.
+
+All 41 scenes pass at 1366 by 705, and the 15 that show what was mended last pass again with the program that has it. The guards hold: of the 600 common questions 569 right and 31 offered, of the 300
+about Liyab 251 right, 47 offered and 2 stopped, none lost. 152 tests of the window pass, eight of them new, 621 of the core and 9 of `liyab-sense`.
+
 ## Questions about Liyab itself, and the older field sets, 28 December 2026
 
 What changed in the program, in one commit: 42 notes more, 978 in all, 29 of them made from sentences that stood in a list of the window; a small judge for

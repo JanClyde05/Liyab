@@ -35,8 +35,8 @@ fn main() -> ! {
 
     loop {
         for input in 0..4u8 {
-            // Sixteen bits of settings: measure once, this input against ground, a range
-            // of 4.096 V, 128 readings a second.
+            // Sixteen bits of settings: measure once, this input against ground, a
+            // range of 4.096 V, 128 readings a second.
             let high = 0b1100_0011 | input << 4;
             let low = 0b1000_0011;
             if i2c.write(SENSOR, &[SETTINGS, high, low]).is_err() {

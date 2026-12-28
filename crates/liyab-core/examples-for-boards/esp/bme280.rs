@@ -1,7 +1,7 @@
 //! Temperature, humidity and pressure (BME280), read with a crate.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. The crate `bme280` holds
-//! the long sums of the datasheet, so the sketch does not have to.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. The crate `bme280`
+//! holds the long sums of the datasheet, so the sketch does not have to.
 
 #![no_std]
 #![no_main]

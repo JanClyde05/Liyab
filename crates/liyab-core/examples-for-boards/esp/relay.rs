@@ -1,8 +1,8 @@
 //! A relay: a small pin switches a large load.
 //!
-//! Wiring for a relay module: IN on {{PIN_A}}, VCC on 5V, GND on GND. The button is the one
-//! marked BOOT. Many modules switch on when IN is low: if yours clicks the wrong way round,
-//! swap ON and OFF below.
+//! Wiring for a relay module: IN on {{PIN_A}}, VCC on 5V, GND on GND. The button is the
+//! one marked BOOT. Many modules switch on when IN is low: if yours clicks the wrong
+//! way round, swap ON and OFF below.
 
 #![no_std]
 #![no_main]

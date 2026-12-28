@@ -1,8 +1,8 @@
 //! A GPS module (NEO-6M): where am I?
 //!
-//! Wiring: TX of the module on {{RX}}, VCC on 3V3, GND on GND. Its RX may stay open. Near a
-//! window or outside, the first fix takes up to a few minutes: the light on the module
-//! starts to blink once it has one.
+//! Wiring: TX of the module on {{RX}}, VCC on 3V3, GND on GND. Its RX may stay open.
+//! Near a window or outside, the first fix takes up to a few minutes: the light on the
+//! module starts to blink once it has one.
 
 #![no_std]
 #![no_main]

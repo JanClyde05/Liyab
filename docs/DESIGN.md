@@ -993,6 +993,27 @@ everywhere."
 - **A language she does not read is said to be one.** Spanish went through as if it were English, and "calor" was read as "color". She
   names the language, says what she reads, and offers what the names in the question lead to (`tutor/languages.rs`).
 
+## The panel of Lia on a laptop with 768 rows (28 December)
+
+Most students of this course sit before one, and so does its author. The panel has room for some forty letters and twenty rows there.
+
+- **Lines of a program are broken where a person would break them** (`fit_code.rs`). A remark that does not fit behind its line goes above it, as far
+  in as the line stands. A long line goes on four letters further in, behind a comma, a bracket or the names of a closure. Broken at the edge,
+  the rest had stood at the very left and looked like a line of its own. What is copied or put into the sketch stays as it was written.
+- **What she says is shown whole when that takes no more height** than a page with its arrows, and else it stops at the end of a sentence or at a
+  comma, and not in the middle of a thought.
+- **The three quick questions give way to an answer** in a low window, so that "Put it in the sketch" is in sight. An error that is open and
+  the hint of a step stay.
+- **One way to say "it goes on below"** for the menus, the lists and her panel (`widgets::more_below`): the last line fades, and an arrow stands
+  in a band of its own under it. The handle of a scroll bar runs in the margin, and not over the last letters.
+- **`main` is not offered while somebody types.** The chip calls it, and nobody else.
+- **The title of a lesson is never cut off.** In the list its row grows by a line, and in the panel it takes two rows of smaller letters in the
+  same height. "Debug mode: stop …" and "Step through: watch a …" said too little to choose by.
+- **What is spelled for the voice is written for the eye** (`for_the_eye.rs`). She reads "press Alt with F twelve", and the caption shows Alt+F12, as
+  the menus do. The table has a row for each name and each word of a program; keys and single letters go by a rule. The recordings are made of
+  the words as they stand in the lesson, so those stay.
+- **The remarks at the top of an example fit a window of 1366 columns:** 87 letters with both panels open.
+
 ## Where an answer comes from (26 December)
 
 She is asked many things that no note can answer, because there are a hundred of a kind: the wires of a part, a word of Python, the memory of a

@@ -262,43 +262,6 @@ impl Menus {
     }
 }
 
-/// Where a menu has more lines than its room shows, its foot fades out and an arrow says
-/// so. A menu that is merely cut off looks like all there is: in a window 540 points high
-/// the Edit menu ended at "Find what is selected", with Replace and the two sizes of text
-/// under it where nobody could know of them, and the list of boards ended at its eighth
-/// (seen on 21 December 2026). The wheel and the touchpad move it, as they did.
-///
-/// The arrow stands in a narrow band of the ground of its own, and the lines go out
-/// above that band: drawn straight onto the last line, it stood on the last letter of
-/// whatever that line said.
-fn more_below<R>(ui: &Ui, scrolled: &egui::scroll_area::ScrollAreaOutput<R>) {
-    let below = scrolled.content_size.y - scrolled.state.offset.y - scrolled.inner_rect.height();
-    if below <= 8.0 {
-        return;
-    }
-    const BAND: f32 = 13.0;
-    const FADE: f32 = 20.0;
-    let ground = ui.visuals().window_fill();
-    let edge = scrolled.inner_rect;
-    let band = egui::Rect::from_min_max(pos2(edge.left(), edge.bottom() - BAND), edge.max);
-    let fade = egui::Rect::from_min_max(pos2(edge.left(), band.top() - FADE), band.right_top());
-    let mut mesh = egui::Mesh::default();
-    mesh.colored_vertex(fade.left_top(), theme::with_alpha(ground, 0.0));
-    mesh.colored_vertex(fade.right_top(), theme::with_alpha(ground, 0.0));
-    mesh.colored_vertex(fade.left_bottom(), ground);
-    mesh.colored_vertex(fade.right_bottom(), ground);
-    mesh.add_triangle(0, 1, 2);
-    mesh.add_triangle(1, 2, 3);
-    ui.painter().add(egui::Shape::mesh(mesh));
-    ui.painter().rect_filled(band, 0.0, ground);
-    crate::icons::paint(
-        ui.painter(),
-        egui::Rect::from_center_size(band.center(), vec2(12.0, 12.0)),
-        Icon::ChevronDown,
-        theme::TEXT_DIM,
-    );
-}
-
 impl App {
     fn open_menu(&mut self, menu: Menu, cascade: Option<&'static str>) {
         if self.menus.open != Some(menu) {
@@ -434,7 +397,7 @@ impl App {
                     let scrolled = egui::ScrollArea::vertical().max_height(room).show(ui, |ui| {
                         chosen = self.menu_lines(ui, menu);
                     });
-                    more_below(ui, &scrolled);
+                    widgets::more_below(ui, &scrolled, ui.visuals().window_fill());
                 });
             });
         let panel = drawn.response.rect;
@@ -472,7 +435,7 @@ impl App {
                                 chosen = picked;
                             }
                         });
-                        more_below(ui, &scrolled);
+                        widgets::more_below(ui, &scrolled, ui.visuals().window_fill());
                     });
                 });
             self.menus.cascade_panel = Some(beside.response.rect);

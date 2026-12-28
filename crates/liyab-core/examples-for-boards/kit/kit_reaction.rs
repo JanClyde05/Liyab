@@ -1,7 +1,7 @@
 //! A reaction game with the Liyab kit.
 //!
-//! No wiring. The light of the {{BOARD}} goes off, and comes on again after a wait nobody
-//! can guess. Press the button as fast as you can: the time is on the serial monitor.
+//! No wiring. The light of the {{BOARD}} goes off, and on again after a
+//! wait nobody can guess. Press the button at once: the serial monitor shows the time.
 
 #![no_std]
 #![no_main]

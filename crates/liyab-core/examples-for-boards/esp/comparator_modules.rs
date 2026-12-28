@@ -1,8 +1,8 @@
 //! Modules with a threshold: flame, obstacle, line, sound and rain.
 //!
-//! These boards carry a small blue screw and two lights. The screw sets a limit, and the
-//! pin marked DO says whether the sensor is past it. Wiring: VCC on 3V3, GND on GND, DO on
-//! {{PIN_A}}. Most of them pull DO low when they see what they look for.
+//! These boards carry a small blue screw and two lights. The screw sets a limit, and
+//! the pin marked DO says whether the sensor is past it. Wiring: VCC on 3V3, GND on
+//! GND, DO on {{PIN_A}}. Most of them pull DO low when they see what they look for.
 
 #![no_std]
 #![no_main]

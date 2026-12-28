@@ -1,7 +1,7 @@
 //! UDP: short messages with no connection.
 //!
-//! Put the real name (SSID) and password of your network in the two lines below. Put the program
-//! on two boards, and each prints what the other calls out.
+//! Put the real name (SSID) and password of your network in the two lines below. Put
+//! the program on two boards, and each prints what the other calls out.
 
 #![no_std]
 #![no_main]

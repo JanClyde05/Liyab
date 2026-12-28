@@ -1,7 +1,7 @@
 //! Joining Wi-Fi: the board gets an address on your network.
 //!
-//! Put the real name (SSID) and password of your network in the two lines below. The board joins
-//! a 2.4 GHz network; it cannot see a 5 GHz one.
+//! Put the real name (SSID) and password of your network in the two lines below. The
+//! board joins a 2.4 GHz network; it cannot see a 5 GHz one.
 
 #![no_std]
 #![no_main]

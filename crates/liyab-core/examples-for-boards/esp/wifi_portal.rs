@@ -336,8 +336,8 @@ fn write_quoted(text: &str, out: &mut String<1536>) {
     let _ = out.push('"');
 }
 
-/// One field of a form: `Home net` for `name` in `name=Home%20net&password=...`. A browser writes
-/// every letter with a meaning of its own as `%` and two digits.
+/// One field of a form: `Home net` for `name` in `name=Home%20net&password=...`. A
+/// browser writes every letter with a meaning of its own as `%` and two digits.
 fn field<const LONG: usize>(form: &str, name: &str) -> String<LONG> {
     let written = form
         .split('&')
@@ -502,8 +502,8 @@ fn answer_name(question: &[u8], answer: &mut [u8; 272]) -> Option<usize> {
         return None;
     }
     answer[..end].copy_from_slice(&question[..end]);
-    // An answer, and nothing went wrong. One question, one answer, and nothing more. Asked for an
-    // address of the longer kind, there is none.
+    // An answer, and nothing went wrong. One question, one answer, and nothing more.
+    // Asked for an address of the longer kind, there is none.
     let has_one = kind == 1;
     answer[2..12].copy_from_slice(&[0x81, 0x80, 0, 1, 0, has_one as u8, 0, 0, 0, 0]);
     if !has_one {

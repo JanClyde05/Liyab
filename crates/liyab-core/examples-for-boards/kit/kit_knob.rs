@@ -1,6 +1,6 @@
 //! A knob with the Liyab kit: a potentiometer read as a voltage.
 //!
-//! Wiring: the middle leg of the potentiometer on {{ANALOG}}, the outer legs on 3V3 and GND.
+//! Wiring: the middle leg of the potentiometer on {{ANALOG}}, the others on 3V3 and GND.
 
 #![no_std]
 #![no_main]

@@ -1,7 +1,7 @@
 //! Carbon dioxide (SCD40): how stale the air of a room is.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VDD on 3V3, GND on GND. The first reading comes
-//! five seconds after power on.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VDD on 3V3, GND on GND. The first reading
+//! comes five seconds after power on.
 
 #![no_std]
 #![no_main]

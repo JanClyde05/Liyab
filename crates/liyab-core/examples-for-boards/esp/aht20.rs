@@ -49,8 +49,8 @@ fn main() -> ! {
             println!("it was not ready");
             continue;
         }
-        // Byte 3 is shared: its upper half ends the humidity, its lower half begins the
-        // temperature.
+        // Byte 3 is shared: its upper half ends the humidity, its lower half begins
+        // the temperature.
         let h = (raw[1] as u32) << 12 | (raw[2] as u32) << 4 | (raw[3] as u32) >> 4;
         let t = (raw[3] as u32 & 0x0F) << 16 | (raw[4] as u32) << 8 | raw[5] as u32;
         let full = (1u32 << 20) as f32;

@@ -1,8 +1,8 @@
 //! Soil moisture with the Liyab kit, and any other sensor that answers with a voltage.
 //!
-//! Wiring: VCC of the probe on 3V3, GND on GND, AOUT on {{ANALOG}}. A capacitive probe gives
-//! a high voltage in dry soil and a low one in water. Read your own two numbers off the
-//! serial monitor, in air and in a glass of water, and write them below.
+//! Wiring: VCC of the probe on 3V3, GND on GND, AOUT on {{ANALOG}}. A capacitive probe
+//! gives a high voltage in dry soil and a low one in water. Read your own two numbers
+//! off the serial monitor, in air and in a glass of water, and write them below.
 
 #![no_std]
 #![no_main]

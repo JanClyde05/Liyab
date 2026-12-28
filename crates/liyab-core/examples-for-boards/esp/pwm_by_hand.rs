@@ -1,7 +1,7 @@
 //! PWM by hand: a light made dim by being on only part of the time.
 //!
-//! The light is the one of the board, on {{LED}}. Nothing here is special to the chip: the
-//! pin is switched by the program itself, a hundred times a second.
+//! The light is the one of the board, on {{LED}}. Nothing here is special to the chip:
+//! the pin is switched by the program itself, a hundred times a second.
 
 #![no_std]
 #![no_main]

@@ -1,7 +1,7 @@
 //! Weather with a BME280 (or a BMP280) and the Liyab kit.
 //!
-//! Wiring: VIN on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. If no sensor is found,
-//! yours may be at the other address: write `Bme280::at(&bus, 0x77)`.
+//! Wiring: VIN on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. If no sensor is
+//! found, yours may be at the other address: write `Bme280::at(&bus, 0x77)`.
 
 #![no_std]
 #![no_main]

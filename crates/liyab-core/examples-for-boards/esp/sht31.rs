@@ -62,8 +62,8 @@ fn main() -> ! {
         }
         let t = u16::from_be_bytes([raw[0], raw[1]]) as f32;
         let h = u16::from_be_bytes([raw[3], raw[4]]) as f32;
-        // The sums are from the datasheet: the full range of sixteen bits is spread over
-        // 175 degrees and over 100 percent.
+        // The sums are from the datasheet: the full range of sixteen bits is spread
+        // over 175 degrees and over 100 percent.
         let celsius = -45.0 + 175.0 * t / 65535.0;
         let humidity = 100.0 * h / 65535.0;
         println!("{:.1} degrees, {:.0} %", celsius, humidity);

@@ -1,10 +1,10 @@
-//! A module on a serial port, with the Liyab kit: what you type goes to it, and what it says
-//! is shown.
+//! A module on a serial port, with the Liyab kit: what you type goes to it, and what
+//! it says is shown.
 //!
-//! Wiring: the two wires cross. TX of the module on {{RX}}, RX of the module on {{TX}}, GND
-//! on GND. With no module at hand, one wire from {{TX}} to {{RX}} will do: the board then
-//! hears itself.
-//! Open the serial monitor, type a line such as AT, and send it.
+//! Wiring: the two wires cross. TX of the module on {{RX}}, RX of the module on
+//! {{TX}}, GND on GND. With no module at hand, one wire from {{TX}} to {{RX}} will do:
+//! the board then hears itself. Open the serial monitor, type a line such as AT, and
+//! send it.
 
 #![no_std]
 #![no_main]

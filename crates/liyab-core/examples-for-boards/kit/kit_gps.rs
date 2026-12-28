@@ -1,7 +1,7 @@
 //! A GPS module (NEO-6M) with the Liyab kit: where the board is.
 //!
-//! Wiring: TX of the module on {{RX}}, RX of the module on {{TX}}, VCC on 3V3 or 5V as the
-//! module says, GND on GND. The small square antenna has to see the sky.
+//! Wiring: TX of the module on {{RX}}, RX of the module on {{TX}}, VCC on 3V3 or 5V as
+//! the module says, GND on GND. The small square antenna has to see the sky.
 
 #![no_std]
 #![no_main]

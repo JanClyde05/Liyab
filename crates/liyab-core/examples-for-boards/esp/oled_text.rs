@@ -37,8 +37,8 @@ fn main() -> ! {
     .with_sda(peripherals.{{SDA}})
     .with_scl(peripherals.{{SCL}});
 
-    // The screen is 128 dots wide and 64 high. A picture of it is kept in memory, drawn
-    // on there, and sent to the glass all at once.
+    // The screen is 128 dots wide and 64 high. A picture of it is kept in memory,
+    // drawn on there, and sent to the glass all at once.
     let mut display = Ssd1306::new(
         I2CDisplayInterface::new(i2c),
         DisplaySize128x64,

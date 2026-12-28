@@ -1,7 +1,7 @@
 //! A dice with the Liyab kit.
 //!
-//! No wiring. Press the button of the {{BOARD}}: the light blinks a number from one to six,
-//! and the number is written to the serial monitor.
+//! No wiring. Press the button of the {{BOARD}}: the light blinks a number
+//! from one to six, and the number is written to the serial monitor.
 
 #![no_std]
 #![no_main]

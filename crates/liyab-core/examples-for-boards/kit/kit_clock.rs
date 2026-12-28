@@ -1,7 +1,7 @@
 //! The time from a DS3231 clock module, with the Liyab kit.
 //!
-//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. Hold the button of the
-//! board while it starts to set the clock to the time written below.
+//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. Hold the button of
+//! the board while it starts to set the clock to the time written below.
 
 #![no_std]
 #![no_main]

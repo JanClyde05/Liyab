@@ -304,6 +304,8 @@ impl App {
             ),
         );
         let mut inner = ui.new_child(egui::UiBuilder::new().max_rect(body));
+        // The handle of the scroll bar runs in the margin of the panel, and not over the last letters of a line.
+        inner.spacing_mut().scroll.bar_outer_margin = -6.0;
         let scrolled = egui::ScrollArea::vertical()
             .id_salt(("right", self.side as usize, page))
             .auto_shrink([false, false])
@@ -332,6 +334,9 @@ impl App {
         let above = scrolled.state.offset.y;
         if above > 1.0 {
             let edge = scrolled.inner_rect;
+            // What is scrolled is drawn a few points beyond its room, and that strip goes as well.
+            let beyond = ui.visuals().clip_rect_margin;
+            ui.painter().rect_filled(Rect::from_min_max(edge.min - vec2(beyond, beyond), edge.right_top() + vec2(beyond, 0.0)), 0.0, theme::PANEL);
             let fade = Rect::from_min_max(
                 edge.min,
                 pos2(edge.right(), edge.top() + above.min(18.0)),
@@ -345,27 +350,7 @@ impl App {
             mesh.add_triangle(1, 2, 3);
             ui.painter().add(egui::Shape::mesh(mesh));
         }
-        // Where there is more below than fits, the foot of what shows fades out and an
-        // arrow says so. Text that is merely cut off looks like all there is.
-        let below = scrolled.content_size.y - scrolled.state.offset.y - scrolled.inner_rect.height();
-        if below > 8.0 {
-            let edge = scrolled.inner_rect;
-            let fade = Rect::from_min_max(pos2(edge.left(), edge.bottom() - 30.0), edge.max);
-            let mut mesh = egui::Mesh::default();
-            mesh.colored_vertex(fade.left_top(), theme::with_alpha(theme::PANEL, 0.0));
-            mesh.colored_vertex(fade.right_top(), theme::with_alpha(theme::PANEL, 0.0));
-            mesh.colored_vertex(fade.left_bottom(), theme::PANEL);
-            mesh.colored_vertex(fade.right_bottom(), theme::PANEL);
-            mesh.add_triangle(0, 1, 2);
-            mesh.add_triangle(1, 2, 3);
-            ui.painter().add(egui::Shape::mesh(mesh));
-            icons::paint(
-                ui.painter(),
-                Rect::from_center_size(fade.center_bottom() - vec2(0.0, 8.0), vec2(12.0, 12.0)),
-                Icon::ChevronDown,
-                theme::TEXT_DIM,
-            );
-        }
+        widgets::more_below(ui, &scrolled, theme::PANEL);
         if in_lesson || away {
             let place = Rect::from_min_max(
                 pos2(whole.left(), whole.bottom() - NAV_HEIGHT),
@@ -505,12 +490,15 @@ impl App {
         let player = &mut self.studio.voice;
         let playing = player.active() && player.key == key;
         let paused = playing && player.paused();
-        // The title of a step takes one line. An answer may be called by a whole question, or by a pin and
-        // the board it is on: it has two lines, so that nobody misses which board that is.
+        // An answer may be called by a whole question, or by a pin and the board it is on: it has two
+        // lines, so that nobody misses which board that is. So has the title of a lesson, in letters small
+        // enough that the row grows no higher: two of three were cut off here until 28 December 2026.
         let room = (ui.available_width() - if lesson { 118.0 } else { 66.0 }).max(40.0);
-        let mut job = egui::text::LayoutJob::simple(title.to_owned(), theme::heading(14.0), theme::TEXT, room);
-        job.wrap.max_rows = if lesson { 1 } else { 2 };
-        let title = ui.fonts(|fonts| fonts.layout_job(job));
+        let laid_out = |size: f32| widgets::in_two_lines(ui, title, theme::heading(size), theme::TEXT, room);
+        let mut title = laid_out(14.0);
+        if lesson && title.rows.len() > 1 {
+            title = laid_out(12.0);
+        }
         let (bar, _) = ui.allocate_exact_size(vec2(ui.available_width(), (title.size().y + 4.0).max(34.0)), Sense::hover());
         ui.painter().galley(pos2(bar.left(), bar.center().y - title.size().y / 2.0), title, theme::TEXT);
         // The step and how many there are, over a step of a lesson: an answer in Ask has
@@ -601,6 +589,8 @@ impl App {
     }
 
     fn caption(&mut self, ui: &mut Ui, text: &str, key: &str) {
+        // What is spelled for her voice is drawn as a reader knows it: F10, ESP32, board.led.
+        let text = &*crate::for_the_eye::for_the_eye(text);
         let pages = caption_pages(text);
         if pages.is_empty() {
             return;
@@ -755,6 +745,7 @@ impl App {
             let entry = ui.add_sized(
                 [width, 30.0],
                 egui::TextEdit::singleline(&mut self.studio.question)
+                    .vertical_align(egui::Align::Center)
                     .char_limit(240)
                     .hint_text(
                         egui::RichText::new(prompt)
@@ -793,6 +784,9 @@ impl App {
             (Icon::Debug, "Trace"),
             (Icon::Crate, "Crates"),
         ];
+        // In a low window these three give way to an answer: with them, "Put it in the sketch" lay under the fold of a laptop
+        // with 768 rows. The error that is open and the hint of a step stay.
+        let gives_way = self.studio.reply.is_some() && self.trouble.is_none() && self.lesson.is_none() && ui.ctx().screen_rect().height() < 800.0;
         if revisable {
             ui.horizontal_wrapped(|ui| {
                 widgets::mark(ui, Some(Icon::Pulse), "Sensor plan", theme::GREEN)
@@ -804,6 +798,8 @@ impl App {
                     self.start_fresh();
                 }
             });
+        } else if gives_way {
+            ui.add_space(-5.0);
         } else if let Some(index) = widgets::action_row(ui, &suggestions, true) {
             submit = Some([context.2, "Explain this sketch", "Add a library"][index].to_owned());
         }
@@ -2471,17 +2467,25 @@ fn percent(text: &str) -> String {
 
 /// Prefer complete thoughts to a fixed character cut. Each slice borrows from
 /// the original UTF-8 text so there is no second copy to keep in sync.
+///
+/// What takes no more height whole than a page with its arrows is shown whole: a fourth row is as high as the foot. And where
+/// no sentence ends in reach, a comma is a better place to stop than the middle of a thought: "so that it does not flicker
+/// when the number stands right at" was a page of its own until 28 December 2026.
 fn caption_pages(mut text: &str) -> Vec<&str> {
+    const WHOLE: usize = 180;
+    const PAGE: usize = 148;
     let mut pieces = Vec::new();
     text = text.trim();
-    while text.chars().count() > 148 {
+    if text.chars().count() <= WHOLE {
+        return if text.is_empty() { pieces } else { vec![text] };
+    }
+    while text.chars().count() > PAGE {
         let end = text.char_indices().nth(137).map_or(text.len(), |p| p.0);
         let head = &text[..end];
-        let stop = head
-            .match_indices(['.', '!', '?', ';', ':'])
-            .filter(|(i, _)| *i > 45 && text[*i + 1..].starts_with(' '))
-            .last()
-            .map(|(i, _)| i + 1);
+        let last_of = |marks: &[char]| {
+            head.match_indices(marks).filter(|(i, _)| *i > 45 && text[*i + 1..].starts_with(' ')).last().map(|(i, _)| i + 1)
+        };
+        let stop = last_of(&['.', '!', '?', ';', ':']).or_else(|| last_of(&[',']));
         let mut cut = stop.or_else(|| head.rfind(' ')).unwrap_or(end);
         if cut == 0 {
             cut = end;
@@ -2527,7 +2531,7 @@ mod tests {
             for step in &lesson.steps {
                 let pieces = caption_pages(&step.say);
                 assert_eq!(pieces.join(" "), step.say);
-                assert!(pieces.iter().all(|c| c.chars().count() <= 148));
+                assert!(pieces.iter().all(|c| c.chars().count() <= if pieces.len() == 1 { 180 } else { 148 }));
             }
         }
     }

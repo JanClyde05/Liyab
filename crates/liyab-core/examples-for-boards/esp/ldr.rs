@@ -1,7 +1,7 @@
 //! A light sensor: the light of the board comes on when the room goes dark.
 //!
-//! Wiring: a light-dependent resistor from 3V3 to {{ANALOG}}, and a 10 kilohm resistor from
-//! {{ANALOG}} to GND. More light gives a higher voltage on the pin.
+//! Wiring: a light-dependent resistor from 3V3 to {{ANALOG}}, and a 10 kilohm resistor
+//! from {{ANALOG}} to GND. More light gives a higher voltage on the pin.
 
 #![no_std]
 #![no_main]

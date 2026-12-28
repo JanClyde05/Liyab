@@ -24,8 +24,8 @@ fn main() -> ! {
     let peripherals = esp_hal::init(esp_hal::Config::default());
     let delay = Delay::new();
 
-    // A row is pulled low when it is its turn, and let go otherwise. Open drain, so that two
-    // keys held at once cannot join a high row to a low one.
+    // A row is pulled low when it is its turn, and let go otherwise. Open drain, so
+    // that two keys held at once cannot join a high row to a low one.
     let row = OutputConfig::default().with_drive_mode(DriveMode::OpenDrain);
     let mut rows = [
         Output::new(peripherals.{{PIN_A}}, Level::High, row),

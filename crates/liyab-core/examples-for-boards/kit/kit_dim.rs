@@ -1,9 +1,9 @@
 //! A light that breathes, with the Liyab kit: PWM.
 //!
-//! Wiring: the long leg of an LED on {{PIN_A}}, the short leg through a resistor of 220 ohm
-//! to GND.
-//! The chip switches the pin on and off a thousand times a second by itself. The longer it
-//! is on each time, the brighter the LED looks.
+//! Wiring: the long leg of an LED on {{PIN_A}}, the short leg through a resistor
+//! of 220 ohm to GND. The chip switches the pin on and off a thousand times a
+//! second by itself. The longer it is on each time, the brighter the LED
+//! looks.
 
 #![no_std]
 #![no_main]

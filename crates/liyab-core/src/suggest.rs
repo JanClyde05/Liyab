@@ -374,7 +374,8 @@ pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
             all.extend(
                 index
                     .standing_alone()
-                    .filter(|definition| definition.in_the_sketch() && definition.kind != peek::Kind::Variable)
+                    // Nobody calls `main`: the chip does.
+                    .filter(|definition| definition.in_the_sketch() && definition.kind != peek::Kind::Variable && definition.name != "main")
                     .map(of_the_sketch),
             );
             // The libraries: the words that stand alone, the parts, and the fixed
@@ -640,6 +641,9 @@ mod tests {
         let found = at(&text, "        bl", false).unwrap();
         let blink = found.items.iter().find(|one| one.name == "blink_twice").unwrap();
         assert_eq!((blink.put.as_str(), blink.cursor), ("blink_twice()", 12));
+        // The chip calls `main`, and nobody else.
+        let text = SKETCH.replace("        wa\n", "        ma\n");
+        assert!(at(&text, "        ma", true).is_none_or(|found| !names(&found).contains(&"main")));
         // A fixed value of the sketch, and one of the board.
         let text = SKETCH.replace("        wa\n", "        PA\n");
         assert!(names(&at(&text, "        PA", false).unwrap()).contains(&"PAUSE"));

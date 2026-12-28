@@ -72,8 +72,8 @@ fn main() -> ! {
     let peripherals = esp_hal::init(esp_hal::Config::default());
     let delay = Delay::new();
 
-    // An open-drain pin only ever pulls low. Left alone, the resistor takes the wire high,
-    // so the chip and the sensor can both speak on it and never fight.
+    // An open-drain pin only ever pulls low. Left alone, the resistor takes the wire
+    // high, so the chip and the sensor can both speak on it and never fight.
     let mut wire = Flex::new(peripherals.{{PIN_A}});
     wire.apply_output_config(
         &OutputConfig::default()

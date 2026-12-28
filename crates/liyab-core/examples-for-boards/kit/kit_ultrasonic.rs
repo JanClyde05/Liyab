@@ -1,7 +1,7 @@
 //! Distance with an HC-SR04 and the Liyab kit.
 //!
-//! Wiring: VCC on 5V, GND on GND, Trig on {{PIN_A}}. Echo gives 5 V and a pin takes 3.3 V:
-//! put 1 kilohm from Echo to {{PIN_B}}, and 2 kilohm from {{PIN_B}} to GND.
+//! Wiring: VCC on 5V, GND on GND, Trig on {{PIN_A}}. Echo gives 5 V and a pin takes 3.3
+//! V: put 1 kilohm from Echo to {{PIN_B}}, and 2 kilohm from {{PIN_B}} to GND.
 
 #![no_std]
 #![no_main]

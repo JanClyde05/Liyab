@@ -1,7 +1,7 @@
 //! A desk clock: a DS3231 and a TM1637 display, with the Liyab kit.
 //!
-//! Wiring: the DS3231 on the bus, SDA on {{SDA}} and SCL on {{SCL}}. The display with CLK
-//! on {{PIN_A}} and DIO on {{PIN_B}}. Both get 3V3 and GND. Set the clock once with the
+//! Wiring: the DS3231 on the bus, SDA on {{SDA}} and SCL on {{SCL}}. The display with
+//! CLK on {{PIN_A}} and DIO on {{PIN_B}}. Both get 3V3 and GND. Set the clock once with the
 //! example "The time from a DS3231".
 
 #![no_std]

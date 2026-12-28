@@ -1,7 +1,7 @@
 //! A night light: a light sensor and an LED, with the Liyab kit.
 //!
-//! Wiring: a light-dependent resistor from 3V3 to {{ANALOG}}, and 10 kilohm from {{ANALOG}}
-//! to GND. An LED from {{PIN_A}}, through a resistor, to GND. Cover the sensor with a hand
+//! Wiring: a light-dependent resistor from 3V3 to {{ANALOG}}, and 10 kilohm from {{ANALOG}} to
+//! GND. An LED from {{PIN_A}}, through a resistor, to GND. Cover the sensor with a hand
 //! and read the two numbers off the serial monitor to choose your own limits.
 
 #![no_std]

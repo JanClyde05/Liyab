@@ -1,0 +1,54 @@
+# What Rounds 23 and 24 brought: a wish gets its program and its wires, a program with small tasks and no
+# parts, a board that is named and one that Liyab does not build for, and questions about Liyab itself.
+# Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+# When this happens, do that: nobody wrote a note for this pair.
+ask when it gets dark turn the lamp on
+wait 1.4
+expect ask (these lines can be put in)
+shot scratch\shots\41-wish.png
+ask count the presses and show them on the screen
+wait 1.4
+expect ask (these lines can be put in)
+shot scratch\shots\41-count.png
+ask go to deep sleep and wake up every ten minutes
+wait 1.2
+expect ask deep_sleep
+shot scratch\shots\41-sleep.png
+# A program without any part: it was run before she was given it.
+ask sort a list of numbers from large to small
+wait 1.2
+expect ask (these lines can be put in)
+shot scratch\shots\41-small-program.png
+# A board that is named is the one that is meant.
+ask blink the light of my pico every second
+wait 1.2
+expect ask Raspberry Pi Pico
+shot scratch\shots\41-named-board.png
+ask can i use my arduino uno
+wait 1.0
+expect ask Not yet.
+shot scratch\shots\41-not-yet.png
+# About Liyab itself.
+ask what is liyab
+wait 1.0
+expect ask What Liyab is
+shot scratch\shots\41-what-is-liyab.png
+ask how do i bring my old arduino sketch over
+wait 1.2
+expect ask Bringing an Arduino sketch over
+shot scratch\shots\41-from-arduino.png
+ask the animations are annoying
+wait 0.8
+expect ask Less movement
+shot scratch\shots\41-other-words.png
+ask what is the crab in your hair
+wait 0.8
+expect ask hair clip
+shot scratch\shots\41-crab.png
+quit

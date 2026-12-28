@@ -1,9 +1,9 @@
 //! Eight more pins over the bus (PCF8574), with the Liyab kit.
 //!
-//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. With A0, A1 and A2 on GND
-//! the chip answers at 0x20 (a PCF8574A at 0x38: `Pcf8574::at(&bus, 0x38)`). An LED goes
-//! from 3V3 through 1 kilohm to P0. The chip pulls a pin low strongly and high only weakly,
-//! so the LED is lit while its bit is 0. A button goes from P7 to GND.
+//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. With A0, A1 and A2 on
+//! GND it answers at 0x20 (a PCF8574A at 0x38: `Pcf8574::at(&bus, 0x38)`). An LED goes
+//! from 3V3 through 1 kilohm to P0. The chip pulls low strongly and high weakly, so the
+//! LED is lit while its bit is 0. A button goes from P7 to GND.
 
 #![no_std]
 #![no_main]

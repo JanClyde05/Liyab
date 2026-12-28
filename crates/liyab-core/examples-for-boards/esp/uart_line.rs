@@ -1,8 +1,8 @@
 //! Reading a line: gather bytes until the end of the line.
 //!
-//! Wiring: the TX of another device (a GPS, a second board, a USB-to-serial cable at 3.3 V)
-//! on {{RX}}, and its GND on GND. To try it with nothing else, put a wire from {{TX}} to
-//! {{RX}}: the board then reads the lines it sends itself.
+//! Wiring: the TX of another device (a GPS, a second board, a USB-to-serial cable at
+//! 3.3 V) on {{RX}}, and its GND on GND. To try it with nothing else, put a wire from
+//! {{TX}} to {{RX}}: the board then reads the lines it sends itself.
 
 #![no_std]
 #![no_main]

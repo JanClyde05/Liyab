@@ -65,6 +65,13 @@ pub fn paint_line(
     size.x
 }
 
+/// A title that takes a second line where one is too short for it, and ends in dots where two are.
+pub fn in_two_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32) -> std::sync::Arc<egui::Galley> {
+    let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, width.max(40.0));
+    job.wrap.max_rows = 2;
+    ui.fonts(|fonts| fonts.layout_job(job))
+}
+
 /// The same for words with words of a program in them, each between backticks: see `words`.
 pub fn paint_words(ui: &Ui, left: egui::Pos2, text: &str, font: FontId, color: Color32, width: f32) {
     let mut job = with_code(text, font, color);
@@ -653,11 +660,49 @@ pub fn mark(ui: &mut Ui, icon: Option<Icon>, text: &str, color: Color32) -> Resp
     response
 }
 
+/// Where a menu, a list or a page has more than its room shows, its foot fades out and an arrow says so. What is merely cut
+/// off looks like all there is: in a window 540 points high the Edit menu ended at "Find what is selected", with Replace and
+/// the two sizes of text under it where nobody could know of them (seen on 21 December 2026).
+///
+/// The arrow stands in a narrow band of the ground of its own, and the lines go out above that band: drawn straight onto the
+/// last line, it stood on the last letter of whatever that line said. And what is scrolled is drawn a few points beyond its
+/// room. In the panel of Lia a strip of half letters shone under the fade for that (seen on 28 December), so the band covers
+/// that strip as well.
+pub fn more_below<R>(ui: &Ui, scrolled: &egui::scroll_area::ScrollAreaOutput<R>, ground: Color32) {
+    let below = scrolled.content_size.y - scrolled.state.offset.y - scrolled.inner_rect.height();
+    if below <= 8.0 {
+        return;
+    }
+    const BAND: f32 = 13.0;
+    const FADE: f32 = 20.0;
+    let beyond = ui.visuals().clip_rect_margin;
+    let edge = scrolled.inner_rect;
+    let band = Rect::from_min_max(pos2(edge.left() - beyond, edge.bottom() - BAND), edge.max + vec2(beyond, beyond));
+    let fade = Rect::from_min_max(pos2(band.left(), band.top() - FADE), band.right_top());
+    let mut mesh = egui::Mesh::default();
+    mesh.colored_vertex(fade.left_top(), theme::with_alpha(ground, 0.0));
+    mesh.colored_vertex(fade.right_top(), theme::with_alpha(ground, 0.0));
+    mesh.colored_vertex(fade.left_bottom(), ground);
+    mesh.colored_vertex(fade.right_bottom(), ground);
+    mesh.add_triangle(0, 1, 2);
+    mesh.add_triangle(1, 2, 3);
+    ui.painter().add(egui::Shape::mesh(mesh));
+    ui.painter().rect_filled(band, 0.0, ground);
+    icons::paint(
+        ui.painter(),
+        Rect::from_center_size(pos2(band.center().x, edge.bottom() - BAND * 0.5), vec2(12.0, 12.0)),
+        Icon::ChevronDown,
+        theme::TEXT_DIM,
+    );
+}
+
 /// Lines of a program on a dark ground of their own, in the colors the editor gives
-/// them. A line that is too long for the room goes on to the next, where it has a space.
+/// them. A line that is too long for the room is broken where a person would break it.
 pub fn code_box(ui: &mut Ui, code: &str) -> Response {
     let width = ui.available_width();
-    let mut job = crate::highlight::job(code, theme::mono(11.0), None, &[]);
+    let letter = ui.fonts(|fonts| fonts.glyph_width(&theme::mono(11.0), 'm')).max(1.0);
+    let code = crate::fit_code::fitted(code, ((width - 18.0) / letter) as usize);
+    let mut job = crate::highlight::job(&code, theme::mono(11.0), None, &[]);
     job.wrap.max_width = (width - 18.0).max(60.0);
     let galley = ui.fonts(|fonts| fonts.layout_job(job));
     let (rect, response) = ui.allocate_exact_size(vec2(width, galley.size().y + 14.0), Sense::hover());

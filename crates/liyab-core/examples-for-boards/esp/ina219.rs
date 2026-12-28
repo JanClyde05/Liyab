@@ -1,8 +1,8 @@
 //! Current and power (INA219): how much a circuit draws.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VCC on 3V3, GND on GND. The supply of the thing
-//! you measure goes into VIN+ and comes out of VIN- to that thing: the current passes
-//! through the small resistor on the board.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VCC on 3V3, GND on GND. The supply of the
+//! thing you measure goes into VIN+ and comes out of VIN- to that thing: the current
+//! passes through the small resistor on the board.
 
 #![no_std]
 #![no_main]

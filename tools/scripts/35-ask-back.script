@@ -20,7 +20,7 @@ wait 0.4
 shot scratch\shots\35-the-first-one.png
 click
 wait 0.6
-expect ask Join the pump to its supply by hand first,
+expect ask Its little light comes on and nothing clicks:
 shot scratch\shots\35-the-one-that-was-meant.png
 # None of them: she says that she has no note, and no longer offers anything.
 ask Relay module not working
@@ -45,7 +45,7 @@ expect ask PWM switches a pin on and off
 ask show me an example
 wait 0.5
 expect ask Here are lines that use it
-expect ask (these lines can be put in)
+expect ask let mut lamp = board.pwm(PIN_A);
 shot scratch\shots\35-an-example-of-it.png
 ask what is PWM?
 wait 0.4

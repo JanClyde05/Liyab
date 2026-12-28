@@ -2556,17 +2556,24 @@ points = [
     "Is there a tool that turns Arduino code into Rust?",
     "Where do I begin when my old program is for Arduino?",
 ]
-say = "Liyab has no translator, and it does not open files that end in .ino. By hand it is not long. Open the old sketch in Notepad beside Liyab and begin a new one here. What stands in setup goes into main before the loop, and what stands in loop goes inside it. Then take one part at a time: the light, the button, the sensor. Find its words under Libraries, write its lines, and press Verify before the next. Below, the line of Arduino stands beside each line."
+say = "Liyab has no translator, and it does not open files that end in .ino. By hand it is not long. Open the old sketch in Notepad beside Liyab and begin a new one here. What stands in setup goes into main before the loop, and what stands in loop goes inside it. Then take one part at a time: the light, the button, the sensor. Find its words under Libraries, write its lines, and press Verify before the next. Below, the line of Arduino stands above each line."
 more = '''
-let mut button = Button::at(PIN_B);   // setup: pinMode(4, INPUT_PULLUP);
-loop {                                // void loop()
-    if button.is_pressed() {          // if (digitalRead(4) == LOW)
-        board.led.on();               // digitalWrite(LED_BUILTIN, HIGH);
-        println!("pressed");          // Serial.println("pressed");
+// setup: pinMode(4, INPUT_PULLUP);
+let mut button = Button::at(PIN_B);
+// void loop()
+loop {
+    // if (digitalRead(4) == LOW)
+    if button.is_pressed() {
+        // digitalWrite(LED_BUILTIN, HIGH);
+        board.led.on();
+        // Serial.println("pressed");
+        println!("pressed");
     } else {
-        board.led.off();              // digitalWrite(LED_BUILTIN, LOW);
+        // digitalWrite(LED_BUILTIN, LOW);
+        board.led.off();
     }
-    wait_ms(50);                      // delay(50);
+    // delay(50);
+    wait_ms(50);
 }
 '''
 put = true

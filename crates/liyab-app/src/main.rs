@@ -55,6 +55,8 @@ mod app;
 mod aside;
 mod autoplay;
 mod files;
+mod fit_code;
+mod for_the_eye;
 mod guide;
 mod highlight;
 mod highlight_web;

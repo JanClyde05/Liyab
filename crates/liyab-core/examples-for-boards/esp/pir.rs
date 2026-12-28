@@ -1,7 +1,7 @@
 //! A PIR motion sensor: it notices a warm body that moves.
 //!
-//! Wiring for an HC-SR501: VCC on 5V, GND on GND, OUT on {{PIN_A}}. Its OUT is 3.3 V, so it
-//! may go straight to the pin. Give it a minute to settle after power on.
+//! Wiring for an HC-SR501: VCC on 5V, GND on GND, OUT on {{PIN_A}}. Its OUT is 3.3 V, so
+//! it may go straight to the pin. Give it a minute to settle after power on.
 
 #![no_std]
 #![no_main]

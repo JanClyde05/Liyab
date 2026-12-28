@@ -1,7 +1,7 @@
 //! Text on an OLED screen (SSD1306, 128 by 64) with the Liyab kit.
 //!
-//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. The screen holds 8 rows
-//! of 21 letters.
+//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. The screen holds 8
+//! rows of 21 letters.
 
 #![no_std]
 #![no_main]

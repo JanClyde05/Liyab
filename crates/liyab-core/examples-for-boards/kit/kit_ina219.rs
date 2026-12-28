@@ -1,7 +1,7 @@
 //! Voltage and current with an INA219 and the Liyab kit.
 //!
-//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. The supply of the circuit
-//! to be measured goes into VIN+ and comes out of VIN- to the circuit. This example assumes a 0.1 ohm shunt.
+//! Wiring: VCC on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}. The supply to be
+//! measured goes into VIN+ and out of VIN- to the circuit. The shunt is 0.1 ohm here.
 
 #![no_std]
 #![no_main]

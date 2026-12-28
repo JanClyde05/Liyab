@@ -18,8 +18,8 @@ use esp_println::println;
 
 esp_bootloader_esp_idf::esp_app_desc!();
 
-// What the main program and the interrupt both use. A Mutex lets only one of them at it
-// at a time.
+// What the main program and the interrupt both use. A Mutex lets only one of them at
+// it at a time.
 static BUTTON: Mutex<RefCell<Option<Input>>> = Mutex::new(RefCell::new(None));
 static PRESSES: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
 

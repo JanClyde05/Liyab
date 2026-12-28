@@ -1,8 +1,8 @@
-//! Two things at once, with the Liyab kit: a light that blinks, and a button that is heard.
+//! Two things at once with the Liyab kit: a light that blinks, a button that is heard.
 //!
-//! No wiring. A wait stops everything: while a program waits it cannot look at a button.
-//! Here nothing waits. The light has a rhythm of its own, and the loop goes round freely,
-//! so a press on the button of the {{BOARD}} is seen at once.
+//! No wiring. A wait stops everything: a program that waits cannot look at a button.
+//! Here nothing waits. The light has a rhythm of its own, and the loop goes round
+//! freely, so a press on the button of the {{BOARD}} is seen at once.
 
 #![no_std]
 #![no_main]

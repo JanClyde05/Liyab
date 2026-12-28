@@ -1,7 +1,7 @@
 //! A color sensor (TCS34725): how much red, green and blue.
 //!
-//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. Hold something colored
-//! a centimeter in front of it.
+//! Wiring: SDA on {{SDA}}, SCL on {{SCL}}, VIN on 3V3, GND on GND. Hold something
+//! colored a centimeter in front of it.
 
 #![no_std]
 #![no_main]

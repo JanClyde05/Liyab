@@ -3,8 +3,8 @@
 //! Wiring: an LED from {{PIN_A}} and one from {{PIN_B}}, each through a resistor of 220
 //! to 1000 ohm to GND.
 //!
-//! Each light has a task: a function that waits with `.await` and so lets the other run.
-//! Neither knows of the other, and neither is held up by it.
+//! Each light has a task: a function that waits with `.await` and so lets the other
+//! run. Neither knows of the other, and neither is held up by it.
 
 #![no_std]
 #![no_main]

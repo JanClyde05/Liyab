@@ -9,11 +9,15 @@ rail none
 think 0
 side ask
 # No note says it, and a lesson does.
-ask what does tapping on the shoulder mean
+ask touch screen display
 wait 0.6
 expect ask A lesson speaks of that
-expect ask lesson: A button by interrupt
 shot scratch\shots\36-in-a-lesson.png
+# Less sure of it, she says that she has no note, and the lesson stands below all the same.
+ask what does tapping on the shoulder mean
+wait 0.6
+expect ask I have no note on that yet
+expect ask lesson: A button by interrupt
 point-lia lesson
 wait 0.4
 shot scratch\shots\36-the-row-of-the-lesson.png

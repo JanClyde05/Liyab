@@ -1,7 +1,7 @@
 //! A motion sensor (HC-SR501) with the Liyab kit.
 //!
-//! Wiring: VCC on 5V, GND on GND, OUT on {{PIN_A}}. The output of this sensor is 3.3 V, so
-//! it goes straight to the pin. It needs a minute after power-up before it is steady.
+//! Wiring: VCC on 5V, GND on GND, OUT on {{PIN_A}}. The sensor gives 3.3 V, so OUT goes
+//! straight to the pin. It needs a minute after power-up before it is steady.
 
 #![no_std]
 #![no_main]

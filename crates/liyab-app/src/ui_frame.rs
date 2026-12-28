@@ -1194,7 +1194,9 @@ impl App {
             ui.add_space(5.0);
         }
         ui.add_space(4.0);
-        egui::ScrollArea::vertical()
+        // The handle runs in the margin of the panel, short of the strip that makes the panel wider.
+        ui.spacing_mut().scroll.bar_outer_margin = -4.0;
+        let scrolled = egui::ScrollArea::vertical()
             .id_salt((
                 rail.title(),
                 rail == Rail::Lessons && !self.workspace.lesson_filter.is_empty(),
@@ -1211,6 +1213,7 @@ impl App {
                     Rail::Libraries => self.library_shelf(ui),
                 }
             });
+        widgets::more_below(ui, &scrolled, theme::PANEL);
     }
 
     fn lesson_list(&mut self, ui: &mut Ui) {
@@ -1351,8 +1354,13 @@ impl App {
                 let fits = lesson.fits(self.board.family);
                 let selected = active == Some(&lesson.id);
                 let completed = self.settings.is_done(&lesson.id);
+                // A title that is too long for one line has two, and its row is so much higher. Of the lessons on a
+                // shelf two in three were cut off before the word that tells them apart.
+                let ink = if fits { theme::TEXT } else { theme::TEXT_FAINT };
+                let title = widgets::in_two_lines(ui, &lesson.title, theme::medium(12.5), ink, ui.available_width() - 39.0);
+                let more = if title.rows.len() > 1 { title.size().y / 2.0 } else { 0.0 };
                 let (rect, response) = ui.allocate_exact_size(
-                    vec2(ui.available_width(), 48.0),
+                    vec2(ui.available_width(), 48.0 + more),
                     if fits { Sense::click() } else { Sense::hover() },
                 );
                 let painter = ui.painter();
@@ -1369,7 +1377,7 @@ impl App {
                     for (show, sign) in [(i > 0, -1.0_f32), (i + 1 < ready_count, 1.0)] {
                         if show {
                             painter.line_segment(
-                                [center + vec2(0., 13. * sign), center + vec2(0., 28. * sign)],
+                                [center + vec2(0., 13. * sign), center + vec2(0., (28. + more / 2.) * sign)],
                                 egui::Stroke::new(1.0, if completed { theme::GREEN } else { theme::BORDER }),
                             );
                         }
@@ -1399,22 +1407,17 @@ impl App {
                         tint,
                     );
                 }
-                widgets::paint_line(
-                    ui,
-                    rect.left_top() + vec2(36.0, 15.0),
-                    &lesson.title,
-                    theme::medium(12.5),
-                    if fits { theme::TEXT } else { theme::TEXT_FAINT },
-                    rect.width() - 39.0,
-                );
+                let one_line = title.size().y - more;
+                painter.galley(rect.left_top() + vec2(36.0, 15.0 - one_line / 2.0), title, ink);
+                let under = 33.0 + more;
                 icons::paint(
                     painter,
-                    Rect::from_center_size(rect.left_top() + vec2(42.0, 33.0), vec2(11.5, 11.5)),
+                    Rect::from_center_size(rect.left_top() + vec2(42.0, under), vec2(11.5, 11.5)),
                     Icon::Clock,
                     theme::TEXT_FAINT,
                 );
                 painter.text(
-                    rect.left_top() + vec2(52.0, 33.0),
+                    rect.left_top() + vec2(52.0, under),
                     Align2::LEFT_CENTER,
                     format!("{} min", lesson.minutes),
                     theme::body(11.0),
@@ -1426,7 +1429,7 @@ impl App {
                 if has_audio {
                     icons::paint(
                         painter,
-                        Rect::from_center_size(rect.left_top() + vec2(98.0, 33.0), vec2(11.5, 11.5)),
+                        Rect::from_center_size(rect.left_top() + vec2(98.0, under), vec2(11.5, 11.5)),
                         Icon::Voice,
                         theme::TEXT_DIM,
                     );
@@ -1434,7 +1437,7 @@ impl App {
                 if lesson.is_workshop() {
                     let kind = if !lesson.code.is_empty() { "Rust model" }
                         else if has_audio { "Workshop" } else { "Read" };
-                    widgets::paint_line(ui, rect.left_top() + vec2(111.0, 33.0), kind,
+                    widgets::paint_line(ui, rect.left_top() + vec2(111.0, under), kind,
                         theme::medium(11.0), theme::AMBER, (rect.width() - 114.0).max(0.0));
                 }
                 if response

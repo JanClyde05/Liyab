@@ -1,7 +1,7 @@
 //! An infrared remote: receiving the code of a key.
 //!
-//! Wiring for a VS1838B or a KY-022 module: OUT on {{PIN_A}}, VCC on 3V3, GND on GND. Most
-//! small remotes send the NEC code, which this reads.
+//! Wiring for a VS1838B or a KY-022 module: OUT on {{PIN_A}}, VCC on 3V3, GND on GND.
+//! Most small remotes send the NEC code, which this reads.
 
 #![no_std]
 #![no_main]

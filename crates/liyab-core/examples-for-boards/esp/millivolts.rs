@@ -1,8 +1,8 @@
 //! Millivolts: a reading the factory's own measurements have corrected.
 //!
-//! Wiring for a battery of up to 6.6 V: a 100 kilohm resistor from the battery's plus to
-//! {{ANALOG}}, another 100 kilohm from {{ANALOG}} to GND, and the battery's minus on GND. The
-//! two resistors halve the voltage, so that the pin never sees more than 3.3 V.
+//! Wiring for a battery of up to 6.6 V: a 100 kilohm resistor from the battery's plus
+//! to {{ANALOG}}, another 100 kilohm from {{ANALOG}} to GND, and the battery's minus on GND.
+//! The two resistors halve the voltage, so that the pin never sees more than 3.3 V.
 
 #![no_std]
 #![no_main]

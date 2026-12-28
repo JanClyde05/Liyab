@@ -1,7 +1,7 @@
 //! UART: two wires, one byte at a time.
 //!
-//! Wiring: one wire from {{TX}} to {{RX}}, so that the board hears itself. This is a second
-//! serial port: the one to your computer stays free for println.
+//! Wiring: one wire from {{TX}} to {{RX}}, so that the board hears itself. This is a
+//! second serial port: the one to your computer stays free for println.
 
 #![no_std]
 #![no_main]

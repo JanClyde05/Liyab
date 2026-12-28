@@ -1,7 +1,7 @@
 //! A sketch of your own, with the Liyab kit.
 //!
-//! The frame every sketch begins as: a place for what runs once, and a place for what runs
-//! again and again. No program is in it yet. No wiring.
+//! What every sketch begins as: a place for what runs once, and one for what
+//! runs again and again. No program is in it yet. No wiring.
 
 #![no_std]
 #![no_main]

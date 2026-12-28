@@ -1,7 +1,7 @@
 //! ESP-NOW: boards that talk to each other with no router.
 //!
-//! Put this same program on two boards. Every three seconds each one calls out a number
-//! to whoever is listening, and prints what it hears from the other.
+//! Put this same program on two boards. Every three seconds each one calls out a
+//! number to whoever is listening, and prints what it hears from the other.
 
 #![no_std]
 #![no_main]

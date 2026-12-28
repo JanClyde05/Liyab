@@ -1,7 +1,7 @@
 //! A tune on a passive buzzer with the Liyab kit.
 //!
-//! Wiring: the + leg of a passive buzzer on {{PIN_A}}, the other leg on GND. A buzzer that
-//! only clicks is an active one, which makes one tone of its own.
+//! Wiring: the + leg of a passive buzzer on {{PIN_A}}, the other leg on GND. A buzzer
+//! that only clicks is an active one, which makes one tone of its own.
 
 #![no_std]
 #![no_main]

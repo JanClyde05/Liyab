@@ -75,8 +75,8 @@ impl Reader<'_> {
         self.write(TX_CONTROL, antenna | 0x03); // the antenna on
     }
 
-    /// Sends bytes to a card and collects its answer. `last_bits` is how many bits of the
-    /// last byte to send: 0 for all eight.
+    /// Sends bytes to a card and collects its answer. `last_bits` is how many bits of
+    /// the last byte to send: 0 for all eight.
     fn exchange(&mut self, send: &[u8], last_bits: u8, answer: &mut [u8]) -> Option<usize> {
         self.write(COMMAND, 0x00); // stop whatever was going on
         self.write(INTERRUPTS, 0x7F); // forget old events

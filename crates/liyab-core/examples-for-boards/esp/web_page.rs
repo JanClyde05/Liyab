@@ -1,9 +1,9 @@
 //! A web page made of files of its own: what is on it, how it looks, and what it does.
 //!
-//! The three files lie beside this program: their tabs are over the editor. One line for each
-//! takes it into the program, and it goes to the board with it. Put the real name (SSID) and
-//! password of your network in the two lines below. When the board has joined, type the address
-//! it prints into a browser on the same network.
+//! The three files lie beside this program: their tabs are over the editor. One line
+//! for each takes it into the program, and it goes to the board with it. Put the real
+//! name (SSID) and password of your network in the two lines below. When the board has
+//! joined, type the address it prints into a browser on the same network.
 
 #![no_std]
 #![no_main]

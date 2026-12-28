@@ -13,6 +13,11 @@ Only this build tool needs Kokoro. The player in Liyab is native Rust.
 
 A recording is kept in scratch/lia-ogg under the mark of what was said and how, so a line
 that did not change is not recorded again. `tools/check_voice.py` then listens to the bank.
+
+    PYTHON tools/make_lia.py MODEL --lighter  packs the bank anew with every recording pressed
+                                              harder: 260 MB and not 421. Do it when all of the
+                                              bank was heard: what was heard in a recording holds
+                                              for its lighter copy, which is measured against it.
 """
 import hashlib
 import io
@@ -31,6 +36,16 @@ from kokoro_onnx import Kokoro
 from lia_words import BANK, NAME, ROOT, SOUND, WORDS, lines, speak_as
 
 CACHE = ROOT / 'scratch' / 'lia-ogg'
+# The same recordings as they go into a light bank. The writer gives every file another serial number, so a file that was
+# made once is kept: its mark stays.
+LIGHT_CACHE = ROOT / 'scratch' / 'lia-ogg-light'
+# How hard a recording is pressed when it is made, and for the light bank: from nothing to one.
+AS_MADE = 0.52
+LIGHT = 0.8
+# How far a lighter copy may be from its recording: how alike the two waves are, and by how many decibels the loudness of 24
+# bands may move on average. 80 of them, measured on 28 December 2026, had 0.970 and 1.8 at the worst.
+WAVES_ALIKE = 0.955
+BANDS_APART = 2.5
 
 
 def sounds(tts, words):
@@ -86,20 +101,59 @@ def render(tts, words, speed, phonemes):
     # So a recording is read back, and one that comes back near full scale is made again
     # a little quieter.
     for loudest in (0.85, 0.72, 0.6):
-        data = io.BytesIO()
-        # A second at a time. Handed a long line in one piece, the Vorbis writer of
-        # libsndfile runs out of stack on Windows and takes Python with it, with no word of
-        # why: found on 14 December 2026, when the lines of Ask were first recorded
-        # (0xC00000FD, in soundfile.write, for a line of about twenty seconds).
-        with sf.SoundFile(data, mode='w', samplerate=hz, channels=1, format='OGG', subtype='VORBIS',
-                          compression_level=0.52) as out:
-            scaled = pcm * (loudest / abs(pcm).max())
-            for start in range(0, len(scaled), hz):
-                out.write(scaled[start:start + hz])
-        back, _ = sf.read(io.BytesIO(data.getvalue()))
+        data, back = pressed(pcm * (loudest / abs(pcm).max()), hz, AS_MADE)
         if np.isfinite(back).all() and abs(back).max() < 0.98:
             break
-    return data.getvalue()
+    return data
+
+
+def pressed(samples, hz, level):
+    """The samples as a file, and what comes back out of it."""
+    data = io.BytesIO()
+    # A second at a time. Handed a long line in one piece, the Vorbis writer of
+    # libsndfile runs out of stack on Windows and takes Python with it, with no word of
+    # why: found on 14 December 2026, when the lines of Ask were first recorded
+    # (0xC00000FD, in soundfile.write, for a line of about twenty seconds).
+    with sf.SoundFile(data, mode='w', samplerate=hz, channels=1, format='OGG', subtype='VORBIS',
+                      compression_level=level) as out:
+        for start in range(0, len(samples), hz):
+            out.write(samples[start:start + hz])
+    back, _ = sf.read(io.BytesIO(data.getvalue()))
+    return data.getvalue(), back
+
+
+def in_bands(samples):
+    """How loud each of 24 bands is, in decibels, in frames of 25 milliseconds."""
+    frames = np.lib.stride_tricks.sliding_window_view(samples, 600)[::240] * np.hanning(600)
+    power = np.abs(np.fft.rfft(frames, axis=1)) ** 2
+    edges = np.unique(np.geomspace(2, power.shape[1] - 1, 25).astype(int))
+    return np.stack([10 * np.log10(power[:, low:high].mean(axis=1) + 1e-7) for low, high in zip(edges[:-1], edges[1:])], axis=1)
+
+
+def apart(samples, back):
+    """How alike two waves are, and how far the loudness of their bands is apart where somebody speaks."""
+    own, other = in_bands(samples), in_bands(back)
+    speaks = own.max(axis=1) > own.max() - 45
+    return float(np.corrcoef(samples, back)[0, 1]), float(np.abs(own - other)[speaks].mean())
+
+
+def lighter(file):
+    """The recording of a file pressed harder. It is made once, and measured against what it was made from."""
+    light = LIGHT_CACHE / file.name
+    if light.is_file():
+        return light.read_bytes()
+    samples, hz = sf.read(file)
+    for quieter in (1.0, 0.9, 0.8):
+        data, back = pressed(samples * quieter, hz, LIGHT)
+        if np.isfinite(back).all() and abs(back).max() < 0.98:
+            break
+    alike, decibels = apart(samples * quieter, back)
+    if len(back) != len(samples) or alike < WAVES_ALIKE or decibels > BANDS_APART:
+        raise ValueError(f'{file.name}: the lighter copy is {alike:.3f} alike and {decibels:.2f} dB apart')
+    part = light.with_suffix('.part')
+    part.write_bytes(data)
+    part.replace(light)
+    return data
 
 
 def voice(model):
@@ -153,9 +207,30 @@ def record(model, backwards=False):
     return 0
 
 
-def main(model):
+def carry_over(marks):
+    """What was heard in a recording, and what was judged by ear, holds for its lighter copy: the marks go over to it."""
+    for name in ('lia-heard.json', 'lia-by-ear.json'):
+        path = ROOT / 'assets' / name
+        if not path.is_file():
+            continue
+        entries = json.loads(path.read_text(encoding='utf8'))
+        went = 0
+        for key, (as_made, light) in marks.items():
+            entry = entries.get(key)
+            if entry and entry.get('mark') == as_made:
+                entry['mark'] = light
+                entry['heard_in'] = as_made
+                went += 1
+        path.write_text(json.dumps(entries, ensure_ascii=False, indent=1), encoding='utf8')
+        print(f'{name}: {went} marks went over', flush=True)
+
+
+def main(model, light=False):
     CACHE.mkdir(exist_ok=True, parents=True)
+    if light:
+        LIGHT_CACHE.mkdir(exist_ok=True, parents=True)
     tts = voice(model)
+    marks = {}
     index = {}
     body = bytearray()
     total = 0
@@ -166,6 +241,10 @@ def main(model):
             file.write_bytes(render(tts, words, speed, phonemes))
             made += 1
         data = file.read_bytes()
+        if light:
+            as_made = data
+            data = lighter(file)
+            marks[key] = [hashlib.sha256(one).hexdigest()[:20] for one in (as_made, data)]
         samples, rate = sf.read(io.BytesIO(data))
         if key == 'hello':
             sf.write(ROOT / 'docs' / 'lia.wav', samples, rate)
@@ -186,6 +265,8 @@ def main(model):
     short = {key: entry[3] for key, entry in index.items() if '/' not in key}
     written = json.dumps(short, ensure_ascii=False, indent=1, sort_keys=True) + '\n'
     WORDS.write_text(written, encoding='utf-8', newline='\n')
+    if light:
+        carry_over(marks)
     print(f'{len(index)} clips, {made} recorded now, {total:.1f} seconds in {len(pack)} bytes')
 
 
@@ -199,4 +280,4 @@ if __name__ == '__main__':
     elif len(sys.argv) > 2 and sys.argv[2] in ('--record', '--record-back'):
         sys.exit(record(folder, backwards=sys.argv[2] == '--record-back'))
     else:
-        main(folder)
+        main(folder, light='--lighter' in sys.argv[2:])

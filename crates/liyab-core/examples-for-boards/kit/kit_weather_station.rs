@@ -1,7 +1,7 @@
 //! A weather station: a BME280 and an LCD, with the Liyab kit.
 //!
-//! Wiring: both on the bus, SDA on {{SDA}} and SCL on {{SCL}}. The BME280 on 3V3. For the
-//! LCD and its 5 V, read the note in its own example first.
+//! Wiring: both on the bus, SDA on {{SDA}} and SCL on {{SCL}}. The BME280 on 3V3. For
+//! the LCD and its 5 V, read the note in its own example first.
 
 #![no_std]
 #![no_main]
@@ -14,7 +14,7 @@ use liyab::prelude::*;
 fn main() -> ! {
     let mut board = Board::start();
     let bus = board.i2c(SDA, SCL);
-    // Each part is handed `&bus`: the two wires are shared, and each part has an address.
+    // Each part is handed `&bus`: they share the two wires, and each has an address.
     let mut sensor = Bme280::new(&bus);
     let mut screen = Lcd::new(&bus);
     loop {

@@ -23,8 +23,8 @@ struct ShiftRegister<'d> {
 }
 
 impl ShiftRegister<'_> {
-    /// Eight bits go in one after another. Only at the latch do the outputs change, all
-    /// at once.
+    /// Eight bits go in one after another. Only at the latch do the outputs change,
+    /// all at once.
     fn show(&mut self, bits: u8) {
         for n in (0..8).rev() {
             self.data.set_level((bits >> n & 1 == 1).into());

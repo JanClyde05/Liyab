@@ -1,7 +1,7 @@
 //! 1-Wire: a DS18B20 thermometer.
 //!
-//! Wiring: the red wire on 3V3, black on GND, yellow (data) on {{PIN_A}}, and a 4.7 kilohm
-//! resistor from data to 3V3.
+//! Wiring: the red wire on 3V3, black on GND, yellow (data) on {{PIN_A}}, and a 4.7
+//! kilohm resistor from data to 3V3.
 
 #![no_std]
 #![no_main]

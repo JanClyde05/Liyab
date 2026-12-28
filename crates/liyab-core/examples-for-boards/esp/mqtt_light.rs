@@ -1,8 +1,8 @@
 //! MQTT: a light that listens to a topic, with every packet read by hand.
 //!
-//! Put the real name (SSID) and password of your network in the two lines below. Then send the
-//! word on or off to the topic from anywhere, for example with the Mosquitto tools:
-//! mosquitto_pub -h test.mosquitto.org -t liyab/demo/light -m on
+//! Put the real name (SSID) and password of your network in the two lines below. Then
+//! send the word on or off to the topic from anywhere, for example with the Mosquitto
+//! tools: mosquitto_pub -h test.mosquitto.org -t liyab/demo/light -m on
 
 #![no_std]
 #![no_main]

@@ -1,8 +1,8 @@
 //! Colors with the Liyab kit.
 //!
-//! A board whose light is a colored one, such as the RP2040-Zero, shows red, green, blue
-//! and the colors between. On a board with a plain light, the light is on for every color
-//! but black. Each color is three numbers from 0 to 255: red, green, blue.
+//! A board whose light is a colored one, such as the RP2040-Zero, shows red, green,
+//! blue and the colors between. On a board with a plain light, the light is on for
+//! every color but black. Each color is three numbers from 0 to 255: red, green, blue.
 
 #![no_std]
 #![no_main]

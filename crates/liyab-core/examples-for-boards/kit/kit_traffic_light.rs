@@ -1,7 +1,7 @@
 //! A traffic light with the Liyab kit.
 //!
-//! Wiring: three LEDs, each through a resistor of 220 to 1000 ohm to GND. Red on {{PIN_A}},
-//! yellow on {{PIN_B}}, green on {{PIN_C}}.
+//! Wiring: three LEDs, each through a resistor of 220 to 1000 ohm to GND. Red on
+//! {{PIN_A}}, yellow on {{PIN_B}}, green on {{PIN_C}}.
 
 #![no_std]
 #![no_main]

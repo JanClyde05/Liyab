@@ -1,11 +1,11 @@
 //! Deep sleep with one word of the Liyab kit: measure, tell, and sleep.
 //!
-//! No wiring. The light is on while the board is awake. It measures the pin {{ANALOG}}, says
-//! what it found, and sleeps for ten seconds. Then the program begins again at its first line.
+//! No wiring. The light is on while the board is awake. It measures {{ANALOG}}, says what
+//! it found and sleeps for ten seconds. Then the program begins again at the top.
 //!
-//! On an ESP32 nearly everything is off meanwhile, and a battery lasts for months. The port of
-//! an ESP32-C3 is off as well: the Serial tab loses it for ten seconds, and to upload the next
-//! sketch hold BOOT while you plug the cable in. An RP2040 and an STM32 only wait.
+//! An ESP32 turns nearly everything off meanwhile: a battery lasts for months. The
+//! port of an ESP32-C3 is off too: the Serial tab loses it for ten seconds, and for
+//! the next upload hold BOOT while you plug it in. An RP2040 and an STM32 only wait.
 
 #![no_std]
 #![no_main]

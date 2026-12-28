@@ -593,7 +593,7 @@ points = [
     "How long does one lesson take?",
     "How many lessons should I do in a day?",
 ]
-say = "Each lesson says beside its name how many minutes it takes: from 4 to 14, and 8 for most. The first shelf, Start here, is five lessons and half an hour, and at its end a light blinks. The whole course comes to about 22 hours, without the short workshops behind it. Nobody needs all of it. Do the first shelf, then the lessons for what you want to build, one or two a day with the board beside you, and come back for more."
+say = "Each lesson says beside its name how many minutes it takes: 5 for most, and never more than 14. The first shelf, Start here, is ten of them and takes an hour, and the second one makes a light blink. All of them together come to about 42 hours, and nobody needs all of them. Do the first shelf, then the lessons for what you want to build, one or two a day with the board beside you, and come back for more."
 lesson = "the-lists"
 manner = "idea"
 see = ["learn", "lessons-list", "window-how-far-you-are-in-course"]

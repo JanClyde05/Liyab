@@ -1,7 +1,7 @@
 //! Four more analog pins with an ADS1115 and the Liyab kit.
 //!
-//! Wiring: VDD on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}, ADDR on GND. What is to
-//! be measured goes on A0 to A3, and must stay between GND and 3.3 V.
+//! Wiring: VDD on 3V3, GND on GND, SDA on {{SDA}}, SCL on {{SCL}}, ADDR on GND. What is
+//! to be measured goes on A0 to A3, and must stay between GND and 3.3 V.
 
 #![no_std]
 #![no_main]

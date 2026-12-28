@@ -1,8 +1,8 @@
 //! Which parts are on the I2C bus, with the Liyab kit.
 //!
 //! Wiring: SDA of each part on {{SDA}}, SCL on {{SCL}}, power on 3V3, GND on GND. A part
-//! that does not show up is not wired or not powered: this is the first thing to run when a
-//! sensor says nothing.
+//! that does not show up is not wired or not powered: this is the first thing to run
+//! when a sensor says nothing.
 
 #![no_std]
 #![no_main]

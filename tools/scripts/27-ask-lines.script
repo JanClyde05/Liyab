@@ -56,7 +56,8 @@ shot scratch\shots\27-the-word-that-was-meant.png
 # What her notes had no answer for on 15 December 2026.
 ask how do I add two numbers
 wait 0.5
-expect ask Adding, taking away, multiplying, dividing
+expect ask Two numbers added
+expect ask let sum = first + second;
 ask how do I find a word in my code
 wait 0.5
 expect ask Finding and replacing

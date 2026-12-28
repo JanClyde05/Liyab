@@ -205,13 +205,13 @@ async fn send_frame(socket: &mut TcpSocket<'_>, kind: u8, message: &[u8]) -> Res
     send_all(socket, &message[..long]).await
 }
 
-/// The first whole frame of what has arrived: its kind, and where its message begins and ends.
-/// Nothing while a part of it is still on its way.
+/// The first whole frame of what has arrived: its kind, and where its message begins
+/// and ends. Nothing while a part of it is still on its way.
 fn first_frame(bytes: &mut [u8]) -> Option<(u8, usize, usize)> {
     let (&first, &second) = (bytes.first()?, bytes.get(1)?);
     let long = (second & 0x7F) as usize;
-    // 126 and 127 announce a longer message. The page here never sends one, and the buffer
-    // fills up and ends the connection if somebody else does.
+    // 126 and 127 announce a longer message. The page here never sends one, and the
+    // buffer fills up and ends the connection if somebody else does.
     if long > 125 {
         return None;
     }
