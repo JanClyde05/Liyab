@@ -71,7 +71,10 @@ const WHOLE: &[(&str, &str)] = &[
     (
         "explain|explain this|explain it|explain that|explain to me|explain this to me|explain it to me|can you explain|can you explain this|\
          can you explain it|what is this|what is that|what is it|what is this for|what does this do|what does it do|what is happening|\
-         what is happening here|what is going on|what is going on here|what does this mean|what does it mean",
+         what is happening here|what is going on|what is going on here|what does this mean|what does it mean|can you explain my code|\
+         can you explain my sketch|can you explain my program|can you explain the code|walk me through my code|walk me through my sketch|\
+         walk me through it|explain my code line by line|explain my sketch line by line|what is my code doing|tell me what my code does|\
+         tell me what my sketch does|explain my code step by step",
         THE_SKETCH,
     ),
     (
@@ -99,9 +102,10 @@ const WHOLE: &[(&str, &str)] = &[
     ),
     (
         "how do i use this app|how to use this app|how do i use the app|how does the app work|what can i do here|how do i use liyab|\
-         how does liyab work|show me the app|how do i use this program|how to use this|what is this app",
+         how does liyab work|show me the app|how do i use this program|how to use this",
         "What the parts of the window are for",
     ),
+    ("what is this app|what is this program for|what does this app do|what is this app for", "What Liyab is"),
     (
         "give me a project|give me a project idea|give me an idea|give me ideas|give me project ideas|project ideas|project idea|projects|ideas|\
          any ideas|any project ideas|what can i build|what can i make|what can i do with this|what should i build|what should i make|what to build|\

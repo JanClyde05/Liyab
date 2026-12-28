@@ -113,7 +113,7 @@ points = [
     "Is it all right to use a heap on a microcontroller?",
     "Do I need a heap for a buffer?",
 ]
-say = "The heap is memory handed out and given back while the program runs. It lets things grow, at a price: it can run out, or break into pieces too small to use. So small programs do without one: an array, or a Vec of the crate heapless, has a fixed size and needs no heap. Where one is needed, it is all right to use it: take what you need at the start and keep it. The radio of an ESP32 needs a heap, and those sketches set one aside at the top of main."
+say = "The heap is memory handed out and given back while the program runs. It can run out, or break into pieces too small to use, so small programs do without: an array, or a Vec of the crate heapless, has a fixed size. Where one is needed, take what you need at the start and keep it. When the compiler asks for a global memory allocator, one of your crates uses alloc, and cargo tree lists them. The radio of an ESP32 needs a heap, set aside at the top of main."
 lesson = "heapless"
 manner = "chip"
 see = ["stack", "vec", "heapless"]
@@ -210,7 +210,7 @@ points = [
     "Which value does a pull-up resistor have?",
     "Where does a pull-up resistor go?",
 ]
-say = "An input with nothing driving it reads at random. A pull-up is a resistor from the pin to 3.3 volts that holds it gently high, so a button from the same pin to ground reads low when pressed and high when let go. A pull-down goes to ground and holds it low. The chip has both inside, weak ones of some 50 kilohms, switched on from the program. One of your own has 10 kilohms, and 4.7 on the two wires of I2C. A pin that measures a voltage wants neither."
+say = "An input with nothing driving it reads at random. A pull-up is a resistor from the pin to 3.3 volts that holds it gently high, so a button from the same pin to ground reads low when pressed. A pull-down goes to ground and holds it low. The chip has both inside, weak ones of some 50 kilohms, switched on from the program. Your own has 10 kilohms, or 4.7 on the wires of I2C, and may stand beside the one inside. A pin that measures a voltage wants neither."
 more = '''
 let button = board.input_pullup(PIN_A);
 if button.is_low() {
@@ -464,7 +464,7 @@ points = [
     "How do I smooth noisy readings?",
     "How do I reduce noise on an analog input?",
 ]
-say = "A measured value never stands quite still. Take several readings and use their mean, or let each new one move a running value a little way: both calm it at the price of answering later. Short wires, a common ground and a small capacitor at the sensor help at the source."
+say = "A measured value never stands quite still. Take several readings and use their mean, or let each new one move a running value a little way: both calm it at the price of answering later. One that is far off is better left out: of three readings take the middle one. Short wires, a common ground and a small capacitor at the sensor help at the source."
 more = '''
 let mut total = 0;
 for _ in 0..8 {
@@ -1053,7 +1053,7 @@ points = [
     "How does a watchdog recover a hung program?",
     "Why does my board restart by itself with a watchdog?",
 ]
-say = "A watchdog is a timer that restarts the chip unless the program resets it in time. A program that has hung stops doing so, and the board recovers by itself. It is how a device runs for months unattended. A loop that never gives the watchdog its turn causes a restart by mistake."
+say = "A watchdog is a timer that restarts the chip unless the program resets it in time. A program that has hung stops doing so, and the board recovers by itself. It is how a device runs for months unattended. If a board restarts again and again, its loop takes too long, or never gives the watchdog its turn. One outside the chip, such as a TPL5010, helps even when the clock of the chip itself stands still."
 manner = "chip"
 see = ["reset", "panic"]
 

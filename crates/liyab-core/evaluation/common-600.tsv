@@ -125,7 +125,7 @@
 44	How do I mock a pin	fake-bus
 43	please explain this borrow error	borrow-error
 43	which port	ports
-43	how to save my data to file	readings-to-excel
+43	how to save my data to file	readings-to-excel,rule:wish-reading
 43	What does unwrap mean here	unwrap
 43	how to make rust blink	how-blink
 43	Which pin is analog	rule:pins-to-use
@@ -136,7 +136,7 @@
 42	why no println	print-no-std
 42	what is a struct and why i need it	structs
 42	where do I connect the ground wire	rule:pin-where,where-wires-go
-42	why is the plotter line jumping so much	how-average
+42	why is the plotter line jumping so much	how-average,noise
 42	how to make the led blink on my pico	pico-light
 42	i2c address wrong	sensor-address,i2c-scan,i2c-wiring
 41	my screen is blank	oled-nothing
@@ -214,7 +214,7 @@
 33	how make button interrupt	interrupt-write
 33	how do i set the correct serial speed	serial-settings
 33	why is the serial output so slow	slower-print
-33	My light blink fast	rule:the-timing
+33	My light blink fast	rule:the-timing,how-blink
 33	how to make loop wait longer	how-wait
 33	Board light is on but nothing	builds-nothing
 32	how to share data between tasks	channels,task-argument
@@ -489,7 +489,7 @@
 20	what is the clock tree and why does it matter?	clock-tree
 20	interrupt vs polling	polling
 20	how do i make the led fade in and out slower	how-fade
-20	can i read two sensors at the same time	bus-for-two
+20	can i read two sensors at the same time	bus-for-two,how-two-sensors
 20	Is Rust better C	why-rust
 20	Why does the compiler say my pin type is wrong?	typestate
 20	make it beep	how-beep

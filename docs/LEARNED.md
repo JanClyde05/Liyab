@@ -2183,3 +2183,12 @@ hours of packaging, certifying and verifying it.
   build before, and copied the old program. *Rule: set a result to nothing before waiting for it, and compare the hash of what was copied.*
 - **The window that held the work was closed at night.** All files were whole, and 130 grades that had only been in the memory were gone. *Rule: every grade goes into a
   file the moment it is given, and long work runs in a process of its own.*
+- **What only its own users ask is in no collection.** Lia had been measured with thousands of questions of other people, and "What is Liyab?" got a card about the libraries. *Rule: sit down as somebody who
+  has just installed the program, write 40 questions before looking at anything, and ask them. Do it again after every change, with 40 new ones.*
+- **A sentence that says "I cannot" grows old in silence.** "A whole project I do not write for you" stood in a note three rounds after she had begun to write programs. *Rule: when she learns to do
+  something, search her own texts for the sentences that say she does not.*
+- **A thing in a list is not found by its meaning.** 29 things of the window had a sentence in a list of words and no note, so only their exact words found them. *Rule: whatever she can say has to stand where
+  the search by meaning looks.*
+- **A new judge has to be allowed to say "not mine", and to mean it.** Its note was said at 0.46 where "none of these" stood at 0.53, for a question about baud rates. *Rule: compare with "none" first, and only then
+  with the bar.*
+- **A search through the whole scratch folder took ten minutes, again.** *Rule: a log is read from the folder where logs go.*

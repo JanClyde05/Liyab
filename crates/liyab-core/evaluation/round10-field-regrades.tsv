@@ -151,3 +151,17 @@ dev	stackoverflow	73693257	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a
 dev	stackoverflow	60040389	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 final	stackoverflow	70625312	8defdbd37e59377bea48f6fabd87e2b0f8c9ed99fd84b00265873620341234da	outside	helpful	Can I use an Arduino library?
 dev	stackoverflow	42368675	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+# After Round 24 (28 December 2026): answers that changed while Rounds 23 and 24 and the mends after them were made, read again with
+# the same rubric, and those that had been off target were mended first: a note got the sentence it lacked, or the question goes to
+# another one. The reader is the AI assistant that develops Liyab, and no person. Regression cases, not evidence.
+final	electronics	47098	b7a731620e888dda233027919439984c1d8bd089ef892c24efa1be637a2f1feb	key	helpful	Measure small currents with an INA219
+final	arduino	80925	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	637152	b7a731620e888dda233027919439984c1d8bd089ef892c24efa1be637a2f1feb	key	helpful	Measure small currents with an INA219
+dev	arduino	42965	6249f15c87a49b93bec6a483c9ddf19115cedaf61bac7bc19ae5cdb71bb057b0	outside	helpful	Rounding a number
+final	arduino	83602	6249f15c87a49b93bec6a483c9ddf19115cedaf61bac7bc19ae5cdb71bb057b0	outside	helpful	Rounding a number
+final	arduino	13718	c765e96608afc4b2092543f8dbe21979ac9bae28c53bf114350c1a18116b7c08	key	helpful	Sleep and saving power
+final	arduino	74540	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+dev	electronics	32257	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+dev	stackoverflow	65722396	b1e81072a359797df316476af5009bc4fe3b529ec22ddb26591f41c199d7b547	outside	helpful	A crate the program names is not there
+dev	stackoverflow	72791679	558c08f2891a38cd762785c95e04d6a8579f69aa88a8e8184701190082dbeb53	key	helpful	The heap
+final	stackoverflow	70883797	593b31294f6b16e420d4d886db50f1c26b2f38476e4a0c8d97baafbdab3e63bc	outside	helpful	Serial.print in Rust

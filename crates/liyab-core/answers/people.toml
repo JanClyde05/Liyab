@@ -238,14 +238,15 @@ see = ["upload", "simulator", "bug", "fix-it-for-me"]
 
 [[note]]
 id = "fix-it-for-me"
-title = "Can I mend it for you?"
-ask = "can you fix my code|fix this for me|can you just fix the code|please fix my code|repair my program|write the code for me|can you write the program for me|do it for me|make the code for me"
+title = "What I mend and write for you"
+ask = "can you fix my code|fix this for me|can you just fix the code|please fix my code|repair my program|write the code for me|can you write the program for me|do it for me|make the code for me|can you write code|can you write the whole program for me|write me a program"
 points = [
     "Can you fix my code for me?",
     "Can you write the program for me?",
     "How much can Lia do for me?",
+    "Can you write a program from what I say?",
 ]
-say = "Half of it. Press Verify: where I know the line that mends an error, it stands under my words with a button that puts it in, and Control Z takes it back. And for many small things I have lines that go into your sketch with one press: ask me how to blink, to read a button, to show a number. A whole project I do not write for you. It would work, and you would have learned nothing."
+say = "Yes, what is small. Press Verify: where I know the line that mends an error, it stands under my words with a button that puts it in, and Control Z takes it back. Or say what a board should do, such as switch a fan on above 30 degrees, and I write the small program with its wires, or tell you which part of it I cannot. Read it before you upload it. A large project I do not write whole: we go part by part, and you join them."
 lesson = "when-it-goes-red"
 manner = "tool"
 see = ["did-you-mean", "examples-list", "who-is-lia", "check-my-code"]
@@ -253,13 +254,14 @@ see = ["did-you-mean", "examples-list", "who-is-lia", "check-my-code"]
 [[note]]
 id = "no-answer"
 title = "When I have no answer"
-ask = "why does lia not answer|the helper does not answer my question|that is not what i asked|you did not understand me|the answer is wrong|why can you not answer|lia gives the wrong answer"
+ask = "why does lia not answer|the helper does not answer my question|that is not what i asked|you did not understand me|the answer is wrong|why can you not answer|lia gives the wrong answer|does lia learn from what i ask|do you learn from my questions"
 points = [
     "Why does Lia not answer my question?",
     "What do I do when her answer is not what I asked?",
     "How do I ask so that she understands me?",
+    "Does Lia learn from what I ask?",
 ]
-say = "I answer from notes and lessons on this computer, and I would rather say that I have none than guess. Ask again in a few plain words, with the name of the part or the number of the error. Short is fine: read a button, wire a servo. When I offer you a few things, press the nearest one. And if an answer is wrong, the button Report under it tells Liyab's maker, and then I get a better one."
+say = "I answer from notes and lessons on this computer, and I would rather say that I have none than guess. Ask again in a few plain words, with the name of the part or the number of the error. Short is fine: read a button, wire a servo. When I offer you a few things, press the nearest one. If an answer is wrong, press Report under it. That tells Liyab's maker, and it is the one way I get better: I learn nothing by myself from what you ask."
 lesson = "lia-and-ask"
 manner = "tool"
 see = ["who-is-lia", "ask-well", "offline"]
@@ -1436,7 +1438,7 @@ points = [
     "Does a buzzer need a resistor?",
     "Which leg of a buzzer goes where?",
 ]
-say = "The plus leg, the longer one, goes to a free pin, and the other leg to ground. A small buzzer may hang straight on the pin, and 100 ohms in between are kind to it. A module has three pins: plus to 3V3, minus to ground, and S to the pin. An active buzzer sings as soon as the pin is high. A passive one needs a tone from the program, and if it only clicks, it is a passive one that gets a plain high."
+say = "The plus leg, the longer one, goes to a free pin, and the other leg to ground. A small buzzer may hang straight on the pin. A module has three pins: plus to 3V3, minus to ground, and S to the pin. A bare piezo disc with a third wire gives back some of its own signal there: leave that one free. An active buzzer sings as soon as the pin is high. A passive one needs a tone from the program, and only clicks without."
 lesson = "a-buzzer"
 manner = "wire"
 see = ["buzzer-kinds", "how-beep", "buzzer-odd"]
@@ -1697,7 +1699,7 @@ see = ["dust-sensor", "sensor-needs-time", "data-logger"]
 [[note]]
 id = "see-on-phone"
 title = "Seeing it on the phone"
-ask = "see the sensor on my phone|show the data on my phone|check my plant from my phone|control it from my phone|app for my phone|read the temperature on my phone|light the led from my phone|how do i send it to my phone"
+ask = "see the sensor on my phone|show the data on my phone|check my plant from my phone|control it from my phone|app for my phone|read the temperature on my phone|light the led from my phone|how do i send it to my phone|can i make a phone app with this|make a phone app for my board"
 points = [
     "How do I see my sensor on the phone?",
     "How do I control the board from my phone?",
@@ -2439,7 +2441,7 @@ see = ["how-fade", "motor", "how-knob-sets", "pwm"]
 [[note]]
 id = "window-tour"
 title = "What the parts of the window are for"
-ask = "what do i press first|why are there so many buttons|what are the parts of the window|how does this app work|where is the run button|what is this app for|show me around|what do i click"
+ask = "what do i press first|why are there so many buttons|what are the parts of the window|how does this app work|where is the run button|show me around|what do i click"
 points = [
     "What do I press first?",
     "What are the parts of the window for?",
@@ -2542,7 +2544,119 @@ points = [
 say = "Look first whose code it is. If it says void setup, it is for Arduino, written in C++, and not Rust. If it uses std and has no loop, it is Rust for a computer. If it names another chip, it wants that board. And crates change: lines from two years ago may use names that are gone. Two programs pasted into each other give two mains: put a whole program in the place of what stands there. Ask me about its first error, that one tells the most."
 lesson = "what-a-build-says"
 manner = "fix"
-see = ["arduino-sketch", "where-to-type", "errors", "code-for-my-board"]
+see = ["how-from-arduino", "arduino-sketch", "where-to-type", "errors", "code-for-my-board"]
+
+[[note]]
+id = "how-from-arduino"
+title = "Bringing an Arduino sketch over"
+ask = "convert arduino code to rust|how do i convert an arduino sketch|port arduino code to rust|translate my arduino sketch|rewrite my arduino program in rust|turn arduino code into rust code|move my arduino project to rust|bring my old sketch to liyab|open an ino file|import an arduino sketch|use my old arduino sketch here|is there a converter from arduino to rust|i have the program in arduino and want it in rust"
+points = [
+    "How do I bring an Arduino sketch over to Rust?",
+    "Can Liyab open a file that ends in .ino?",
+    "Is there a tool that turns Arduino code into Rust?",
+    "Where do I begin when my old program is for Arduino?",
+]
+say = "Liyab has no translator, and it does not open files that end in .ino. By hand it is not long. Open the old sketch in Notepad beside Liyab and begin a new one here. What stands in setup goes into main before the loop, and what stands in loop goes inside it. Then take one part at a time: the light, the button, the sensor. Find its words under Libraries, write its lines, and press Verify before the next. Below, the line of Arduino stands beside each line."
+more = '''
+let mut button = Button::at(PIN_B);   // setup: pinMode(4, INPUT_PULLUP);
+loop {                                // void loop()
+    if button.is_pressed() {          // if (digitalRead(4) == LOW)
+        board.led.on();               // digitalWrite(LED_BUILTIN, HIGH);
+        println!("pressed");          // Serial.println("pressed");
+    } else {
+        board.led.off();              // digitalWrite(LED_BUILTIN, LOW);
+    }
+    wait_ms(50);                      // delay(50);
+}
+'''
+put = true
+lesson = "one-line-at-the-top"
+manner = "code"
+see = ["arduino-sketch", "arduino-words", "arduino-types", "arduino-library"]
+
+[[note]]
+id = "liyab-or-arduino"
+title = "Liyab beside the Arduino IDE"
+ask = "difference between liyab and the arduino ide|liyab or arduino ide|liyab vs arduino ide|why use liyab and not the arduino ide|why not just use the arduino ide|is liyab better than arduino|what does liyab have that the arduino ide does not|should i use liyab or arduino|compare liyab with arduino"
+points = [
+    "What is the difference between Liyab and the Arduino IDE?",
+    "Why should I use Liyab and not the Arduino IDE?",
+    "What can the Arduino IDE do that Liyab cannot?",
+]
+say = "You will find your way at once: a sketch, Verify, Upload, the serial monitor and the plotter are where you know them. The language differs. The Arduino IDE builds C++, and Liyab builds Rust, which finds many mistakes before the program is on the board. Liyab has lessons, a look into the running program, and me, all without a network. The Arduino IDE knows far more boards and libraries, the Arduino Uno among them. Both can live on one computer."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["how-from-arduino", "why-rust", "boards-supported", "back-to-arduino"]
+
+[[note]]
+id = "back-to-arduino"
+title = "The same board with Arduino again"
+ask = "go back to arduino|use my board with arduino again|can i still use my board with arduino|liyab and the arduino ide on the same computer|switch back to the arduino ide|use both liyab and the arduino ide|does liyab change my board for ever|undo what liyab did to my board|will arduino still work after liyab|arduino ide does not find the board after liyab"
+points = [
+    "Can I use my board with the Arduino IDE again after Liyab?",
+    "How do I go back to Arduino?",
+    "Can Liyab and the Arduino IDE be on the same computer?",
+]
+say = "Yes, and nothing has to be undone. An upload puts one program in the place of the other, and on an ESP32 or an RP2040 the part that takes in a new one is built into the chip. So upload from the Arduino IDE as you always did. If it does not find the board the first time, hold BOOT while you plug the cable in, and try again. The two share the port: close the serial monitor of the one before the other uploads."
+lesson = "getting-a-program-onto-a-board"
+manner = "tool"
+see = ["liyab-or-arduino", "can-it-break", "upload-fails", "boot-mode"]
+
+[[note]]
+id = "only-rust"
+title = "Python, C++ or blocks in here"
+ask = "can i use python here|can i write c++ in liyab|python in liyab|micropython in liyab|c in liyab|can i program with blocks|scratch blocks|does liyab support python|which languages can i write in|javascript for my board|is it only rust"
+points = [
+    "Can I use Python in Liyab?",
+    "Can I write C++ in Liyab?",
+    "Can I write in another programming language here?",
+]
+say = "Liyab builds Rust and nothing else: no Python, no C++ of Arduino, and no blocks. A file beside a sketch may be HTML, CSS or JavaScript, for the browser reads those, and not the board. If you know Python or C++, ask me how a word of it is written in Rust, such as a list, or time.sleep. And if you want to stay with Python, MicroPython runs on the ESP32 and the RP2040, and has editors of its own, such as Thonny."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["python-vs-rust", "c-vs-rust", "how-from-arduino", "data-files"]
+
+[[note]]
+id = "code-colors"
+title = "The colors in the editor"
+ask = "what do the colors in the code mean|why is this word orange|why is my code green|colors of the words in the editor|syntax highlighting|why are some words blue|what does the purple mean in my code|everything after this line is green|why did my code change color"
+points = [
+    "What do the colors in the code mean?",
+    "Why is everything after a line green?",
+    "Why is a word in my code orange or blue?",
+]
+say = "Each kind of word has a color, so that a line can be read at a glance. Orange are the words of Rust itself, such as let and loop. Blue are types, such as Board. Yellow are functions, and turquoise is what ends in an exclamation mark, such as println. Texts in quotes are green, numbers and names in capitals purple, comments gray. When everything after a quote turns green, its closing quote is missing. A color is no verdict: a fault gets a wavy red line."
+lesson = "the-editor"
+manner = "tool"
+see = ["red-line", "look-of-liyab", "comments", "strings"]
+
+[[note]]
+id = "raspberry-computer"
+title = "A Raspberry Pi with Linux"
+ask = "raspberry pi 4|raspberry pi 5|raspberry pi zero 2 w|can i use liyab for a raspberry pi 4|rust on a raspberry pi|raspberry pi gpio in rust|program the pins of a raspberry pi|does liyab support the raspberry pi 5|raspberry pi with an esp32"
+points = [
+    "Can I use Liyab for a Raspberry Pi 4 or 5?",
+    "How do I use the pins of a Raspberry Pi in Rust?",
+    "Is a Raspberry Pi a microcontroller?",
+]
+say = "A Raspberry Pi 4, 5 or Zero is a small computer with Linux, and Liyab builds for chips that have no system. Only the Raspberry Pi Pico is such a chip, in spite of the name. On the large ones Rust runs as on any computer: install it there with rustup, make a project with cargo new, and add the crate rpi-pal for the pins. The two are a good pair on a USB cable: the small board does what has to come on time, the computer keeps the data and shows it."
+lesson = "what-is-inside-the-chip"
+manner = "chip"
+see = ["pico-first", "boards-supported", "without-liyab", "std-or-no-std"]
+
+[[note]]
+id = "homework"
+title = "Help with homework"
+ask = "can you do my homework|do my homework|do my assignment|write my assignment for me|can you answer my exam|help me with my homework|do my project for me|is it cheating to use lia|may i use lia for school"
+points = [
+    "Can you do my homework?",
+    "Will you help me with an assignment?",
+    "Is it cheating when Lia helps me?",
+]
+say = "I do it with you. Tell me the task one part at a time, such as switch a light on when it gets dark, and I give the wires, the lines and the reason. Then change something and see what happens, until you can say what every line is for. That is what a teacher will ask, and when a wire comes loose on the day you show it, nobody else is there to mend it. Whether you may have help is for your school to say. If you had some, write down from where."
+lesson = "lia-and-ask"
+manner = "idea"
+see = ["fix-it-for-me", "learn", "who-is-lia"]
 
 [[note]]
 id = "two-examples"
@@ -5109,7 +5223,7 @@ points = [
     "How do I make a ring buffer in Rust?",
     "Why do the kept readings not stand in their order?",
 ]
-say = "An array has a fixed number of places. So ten readings go into ten places, and the eleventh takes the place of the oldest: that is a ring buffer. The number of the place goes up by one each time, and the percent sign sends it back to zero behind the last. The array always holds the last ten, though not in the order they came: the oldest stands where the next one goes. An average or a highest does not mind. When the power goes, the readings are gone."
+say = "An array has a fixed number of places. So ten readings go into ten places, and the eleventh takes the place of the oldest: that is a ring buffer. The number of the place goes up by one each time, and the percent sign sends it back to zero behind the last. The array always holds the last ten, though not in the order they came: the oldest stands where the next one goes. At first the other places hold a zero: divide by how many readings there are."
 more = '''
 let mut knob = board.analog(ANALOG);
 let mut last = [0; 10];
@@ -5439,3 +5553,62 @@ put = true
 lesson = "many-parts-one-bus"
 manner = "code"
 see = ["bus-for-two", "i2c-scan", "i2c-limits", "sensor-on-screen"]
+
+[[note]]
+id = "servo-turns-on"
+title = "A servo that does not stop"
+ask = "servo will not stop|servo keeps spinning|servo turns without end|continuous rotation servo|360 degree servo|servo spins in one direction|how do i stop a continuous servo|servo does not stop at an angle|servo keeps rotating|fs90r"
+points = [
+    "Why does my servo keep turning?",
+    "What is a continuous rotation servo?",
+    "How do I stop a servo that spins?",
+]
+say = "Then it is most likely a servo for continuous rotation, sold as 360 degrees or FS90R. It knows no angle: the number says how fast it turns and which way, and 90, the middle, is a stop. If it creeps at 90, turn the small screw in its side until it rests, or try 88 or 92. An ordinary servo hums and pushes on when it cannot reach its angle: keep it between 10 and 170, and feed it from 5 volts of its own."
+more = '''
+let mut servo = Servo::new(board.pin(PIN_A));
+servo.turn_to(180, 1000);  // one way, for a second
+servo.turn_to(0, 1000);    // the other way
+servo.turn_to(90, 500);    // the middle: it rests
+'''
+lesson = "a-servo"
+manner = "code"
+see = ["servo", "how-servo-limits", "motor-upsets"]
+
+[[note]]
+id = "print-or-write"
+title = "print or write?"
+ask = "difference between print and write|serial print or serial write|when do i use write instead of print|print vs write|Serial.write vs Serial.print|what does serial write do that print does not|send a byte and not a text"
+points = [
+    "What is the difference between Serial.print and Serial.write?",
+    "When do I use write instead of print?",
+    "Why does write show an A for 65?",
+]
+say = "print turns a value into text that people read: 65 goes out as two letters, a 6 and a 5. write sends the bytes as they are: 65 goes out as one byte, and a terminal shows an A for it. So print is for eyes and for modules that take their orders as text, and write is for machines that agreed on bytes. A Serial of the Liyab libraries has both words. The println without a port in front goes to the computer."
+more = '''
+let mut port = board.serial(RX, TX, 9600);
+port.print(65);     // two letters: 6 and 5
+port.write(&[65]);  // one byte: a terminal shows an A
+'''
+lesson = "a-part-that-talks"
+manner = "code"
+see = ["uart", "serial", "baud-rates"]
+
+[[note]]
+id = "mcp3008"
+title = "An MCP3008: ten bits in three bytes"
+ask = "mcp3008|read an mcp3008|mcp3008 gives 16 bits|mcp3008 wrong values|external adc over spi|eight analog inputs over spi|mcp3208|more analog inputs with spi"
+points = [
+    "How do I read an MCP3008?",
+    "Why does the MCP3008 give more than ten bits?",
+    "How do I get more analog inputs?",
+]
+say = "The chip has eight inputs that measure, and speaks over SPI. You send three bytes and get three back: first a one to begin, then the number of the input in the upper half of the second byte. Of what comes back only the last ten bits count, two in the second byte and eight in the third. Take the other bits away, or the number is far too large. It goes from 0 to 1,023, where 1,023 is the voltage at its VREF pin."
+more = '''
+// For input 2 send 1, then (8 + 2) << 4, then 0, with CS low. Three bytes come back.
+let answer = [0u8, 0b10, 0x5A];  // an example of what comes
+let reading = (u16::from(answer[1] & 0b11) << 8) | u16::from(answer[2]);
+println!("{} of 1023", reading);
+'''
+lesson = "spi"
+manner = "code"
+see = ["spi", "adc-bits", "spi-wrong"]

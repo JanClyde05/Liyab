@@ -53,7 +53,7 @@ spi	How do you use SPI on an Arduino?	field round9	https://arduino.stackexchange
 shift-register	Is there a way to have more than 14 Output pins on arduino?	field round9	https://arduino.stackexchange.com/questions/117/is-there-a-way-to-have-more-than-14-output-pins-on-arduino	JVarhol	CC BY-SA 3.0
 regulator	What are the 5V and VIN pins for?	field round9	https://arduino.stackexchange.com/questions/4458/what-are-the-5v-and-vin-pins-for	Mads Skjern	CC BY-SA 3.0
 switch-choice	When is a MOSFET more appropriate as a switch than a BJT?	field round9	https://electronics.stackexchange.com/questions/13079/when-is-a-mosfet-more-appropriate-as-a-switch-than-a-bjt	Mark	CC BY-SA 4.0
-pull-up	Push-pull/open drain; pull-up/pull-down	field round9	https://electronics.stackexchange.com/questions/28091/push-pull-open-drain-pull-up-pull-down	Randomblue	CC BY-SA 3.0
+pin-modes	Push-pull/open drain; pull-up/pull-down	field round9	https://electronics.stackexchange.com/questions/28091/push-pull-open-drain-pull-up-pull-down	Randomblue	CC BY-SA 3.0
 how-toggle-on-press	Toggling a blinking led ON & OFF	field round10	https://arduino.stackexchange.com/questions/74753/toggling-a-blinking-led-on-off	Zaffresky	CC BY-SA 4.0
 how-blink-times	Trying to Pulse an LED a number of times outside of the main loop	field round10	https://arduino.stackexchange.com/questions/60794/trying-to-pulse-an-led-a-number-of-times-outside-of-the-main-loop	rcpilotp51	CC BY-SA 4.0
 millis-pattern	Time delay without using delay() and millis()	field round10	https://arduino.stackexchange.com/questions/35911/time-delay-without-using-delay-and-millis	Vignesh	CC BY-SA 3.0
@@ -91,7 +91,7 @@ how-temperature	DHT11 humidity and temperature sensor	field round13	https://ardu
 led	How much current and voltage has my resistor + LED	field round13	https://arduino.stackexchange.com/questions/5127/how-much-current-and-voltage-has-my-resistor-led	Samul	CC BY-SA 3.0
 analog-sensors	Understanding Soil Moisture Sensor Values	field round13	https://arduino.stackexchange.com/questions/33873/understanding-soil-moisture-sensor-values	Ciasto piekarz	CC BY-SA 3.0
 web-server	Why do people create web server on a microcontroller?	field round13	https://electronics.stackexchange.com/questions/72566/why-do-people-create-web-server-on-a-microcontroller	quantum231	CC BY-SA 3.0
-adc	Analog read not working while using WiFi	field round12	https://arduino.stackexchange.com/questions/84888/analog-read-not-working-while-using-wifi	Coder9390	CC BY-SA 4.0
+adc-wifi	Analog read not working while using WiFi	field round12	https://arduino.stackexchange.com/questions/84888/analog-read-not-working-while-using-wifi	Coder9390	CC BY-SA 4.0
 led-why-resistor	What happens to the Arduino if you don't use a resistor with an LED?	field round12	https://arduino.stackexchange.com/questions/206/what-happens-to-the-arduino-if-you-dont-use-a-resistor-with-an-led	Peter Bloomfield	CC BY-SA 3.0
 eeprom	EEPROM - Arduino	field round16 development	https://arduino.stackexchange.com/questions/48153/eeprom-arduino	Hasan	CC BY-SA 3.0
 servo	How do you power 6 servos	field round16 development	https://electronics.stackexchange.com/questions/125635/how-do-you-power-6-servos	Fraïssé	CC BY-SA 3.0

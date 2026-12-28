@@ -14,6 +14,8 @@ Round 24 (27 December 2026) taught Lia more kinds of wishes and a table of small
 | `sealed-wishes.tsv` | The 391 sealed lines, one a line: who asked, whether it is a small program, what each of the two programs did, its mark, and the reply of Round 24. |
 | `asked-back.tsv` | 80 of the 92 lines Round 24 asked back about, the notes it offered, and the best mark among them. |
 | `picture.py` | Draws the picture of study 35. |
+| `window-questions.tsv` | 1,711 questions about Liyab itself, each with the note that answers it best ([study 36](../36-what-nobody-outside-asks.md)). |
+| `in_window.py` | Teaches the small judge for questions about Liyab from them, and says how often it is right. With `--write` it makes `answers/in-window.bin`. |
 
 ## Doing it again
 

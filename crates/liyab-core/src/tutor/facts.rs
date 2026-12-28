@@ -518,6 +518,10 @@ fn how_to_upload(question: &str, chosen: &'static Board) -> Option<Answer> {
     if question.len() > 90 || !is_a_deed || !says_any(&words, "how can") || !words.iter().all(|word| is_in(word, BESIDE) || is_in(word, "upload uploading flash flashing")) {
         return None;
     }
+    // "Can I upload Arduino code with Liyab" asks about the code, and names no board.
+    if ["arduino code", "arduino sketch", "arduino program"].iter().any(|what| question.to_lowercase().contains(what)) {
+        return None;
+    }
     if belongs_to_another(question, "", &[]) {
         return None;
     }

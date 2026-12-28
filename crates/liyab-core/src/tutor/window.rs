@@ -23,15 +23,13 @@ struct Thing {
     name: String,
     #[serde(default)]
     also: String,
+    /// How it is said in other words, in the form of `wishes::is_said`, and the words that make another thing of it.
+    #[serde(default)]
+    when: String,
+    #[serde(default)]
+    unless: String,
     /// The note that answers.
-    #[serde(default)]
     note: String,
-    #[serde(default)]
-    say: String,
-    #[serde(default)]
-    see: Vec<String>,
-    #[serde(default)]
-    lesson: Option<String>,
     /// While a lesson is open, that answers in its own way.
     #[serde(default)]
     outside: bool,
@@ -79,35 +77,45 @@ fn wanted(question: &str) -> Option<&'static Thing> {
     })
 }
 
-/// The name of the recording of what she says of a thing.
-fn voice_of(thing: &Thing) -> String {
-    format!("ask/window-{}", plain(&thing.name).join("-"))
+/// The notes that something in the window leads to.
+#[cfg(test)]
+pub(super) fn notes() -> impl Iterator<Item = &'static str> {
+    things().iter().map(|thing| thing.note.as_str())
 }
 
-/// The answer to a question for a thing in this window: its note, or its own sentence.
+/// The ways to ask for a thing that say enough by themselves, each with the note it leads to: three words and more.
+pub(super) fn ways() -> impl Iterator<Item = (&'static str, &'static str)> {
+    things().iter().flat_map(|thing| thing.also.split('|').filter(|way| way.split_whitespace().count() >= 3).map(|way| (thing.note.as_str(), way)))
+}
+
+/// The answer to a question for a thing in this window.
 pub(super) fn answer(question: &str, in_a_lesson: bool, board: &Board) -> Option<Answer> {
-    let thing = wanted(question).filter(|thing| !(thing.outside && in_a_lesson) && !belongs_to_another(question, &thing.note, &thing.see))?;
-    if let Some(note) = answers::find(&thing.note) {
-        let mut answer = note_answer(note);
-        answer.also = figures_shown(note, &words_of(question), board);
-        return Some(answer);
+    let thing = wanted(question).filter(|thing| !(thing.outside && in_a_lesson) && !belongs_to_another(question, &thing.note, &[]))?;
+    shown(thing, question, board)
+}
+
+fn shown(thing: &Thing, question: &str, board: &Board) -> Option<Answer> {
+    let note = answers::find(&thing.note)?;
+    let mut answer = note_answer(note);
+    answer.also = figures_shown(note, &words_of(question), board);
+    Some(answer)
+}
+
+/// The answer to a question about Liyab itself that no list of ways has: "is Liyab just the Arduino IDE with Rust". It is
+/// looked at only where no note is sure (`tutor.rs`).
+///
+/// Round 24, 28 December 2026. Nobody outside asks about Liyab, so no collection of questions holds such ones, and of 40
+/// new ones she answered 16 at once. Whoever has just opened the program asks them first.
+pub(super) fn about(question: &str, board: &Board) -> Option<Answer> {
+    if question.len() > 120 || question.contains(['`', '{', '=', ';']) {
+        return None;
     }
-    Some(Answer {
-        lesson: thing.lesson.as_deref(),
-        related: thing.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone())).collect(),
-        ..Answer::new(thing.name.clone(), &thing.say).said_as(voice_of(thing)).in_the_manner(Manner::Tool)
-    })
-}
-
-/// The note that goes on from a thing that has none of its own.
-pub(super) fn note_behind(recording: &str) -> Option<&'static Note> {
-    let thing = things().iter().find(|thing| thing.note.is_empty() && voice_of(thing).strip_prefix("ask/") == Some(recording))?;
-    thing.see.iter().find_map(|id| answers::find(id))
-}
-
-/// Everything she says here, for the recorder: the name of each recording and its words.
-pub(super) fn spoken() -> impl Iterator<Item = (String, String)> {
-    things().iter().filter(|thing| thing.note.is_empty()).map(|thing| (voice_of(thing), thing.say.clone()))
+    let words = super::wires::plain(&question.to_lowercase().replace("c++", " cpp ").replace("c#", " csharp "));
+    if words.len() > 18 {
+        return None;
+    }
+    let is_so = |thing: &&Thing| !thing.when.is_empty() && wishes::is_said(&thing.when, &words) && !words.iter().any(|word| is_in(word, &thing.unless));
+    things().iter().find(is_so).and_then(|thing| shown(thing, question, board))
 }
 
 #[cfg(test)]
@@ -178,12 +186,62 @@ mod tests {
         }
     }
 
+    fn about_voice(question: &str) -> Option<String> {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        about(question, board).and_then(|answer| answer.voice).map(|voice| voice.trim_start_matches("ask/").to_string())
+    }
+
+    #[test]
+    fn a_question_about_liyab_finds_its_note_in_other_words_too() {
+        for (question, id) in [
+            ("tell me why i should switch from the arduino ide", Some("liyab-or-arduino")),
+            ("what is better for beginners, arduino ide or this", Some("liyab-or-arduino")),
+            ("if i use liyab will my esp32 still work in arduino ide", Some("back-to-arduino")),
+            ("can I use Liyab and the Arduino IDE on the same computer", Some("back-to-arduino")),
+            ("i want my old arduino uno program on the esp32 in rust", Some("how-from-arduino")),
+            ("can i run my sketch on a raspberry pi 5", Some("raspberry-computer")),
+            ("rust for raspberry pi zero 2 w gpio", Some("raspberry-computer")),
+            ("do you support java", Some("only-rust")),
+            ("i want to write c++ in this app", Some("only-rust")),
+            ("all my code is green now", Some("code-colors")),
+            ("do my school project please", Some("homework")),
+            ("is using lia cheating", Some("homework")),
+            ("make me a sketch from my description", Some("fix-it-for-me")),
+            ("do you get smarter over time", Some("no-answer")),
+            ("how big is the download of liyab", Some("what-computer")),
+            ("where should a complete beginner start", Some("learn")),
+            ("which one is easier to learn, rust or c++", Some("begin-rust")),
+            ("is this harder than arduino", Some("begin-rust")),
+            ("is liyab a replacement for arduino", Some("liyab-or-arduino")),
+            ("what happens to my arduino bootloader", Some("back-to-arduino")),
+            ("why is my variable name white", Some("code-colors")),
+            ("why are you offline", Some("offline")),
+            ("where can my friend get liyab", Some("window-where-to-get-liyab")),
+            ("can i use liyab in class with 30 students", Some("window-liyab-in-class")),
+            ("could you say this step once more", Some("window-hearing-step-again")),
+            ("your voice is a bit slow", Some("window-how-fast-i-speak")),
+            ("may i do a lesson twice", Some("window-doing-lesson-again")),
+            ("how can i cancel an upload", Some("stop-program")),
+            ("what does the small padlock mean next to the port", Some("choose-port")),
+            ("why is the led green", None),
+            ("why is my code underlined in yellow", None),
+            ("connect a raspberry pi 4 to an esp32 with uart", None),
+            ("which board is best for a beginner to start", None),
+            ("why does my blue pill not start its program", None),
+            ("how do I use an arduino library in this ide", None),
+            ("print the text in blue on the display", None),
+            ("java homework", None),
+        ] {
+            assert_eq!(about_voice(question).as_deref(), id, "{question}");
+        }
+    }
+
     /// What a note says it answers is that note's, and a thing gives way: a few such pairs are two good answers.
     #[test]
     fn a_thing_gives_way_to_a_note_that_declares_the_question() {
         let mut given_up = Vec::new();
         for (owner, question) in crate::tutor::declared_texts().into_iter().filter(|(owner, _)| !owner.contains('/')) {
-            let Some(thing) = wanted(&question).filter(|thing| belongs_to_another(&question, &thing.note, &thing.see)) else { continue };
+            let Some(thing) = wanted(&question).filter(|thing| belongs_to_another(&question, &thing.note, &[])) else { continue };
             assert_eq!(voice(&question, false), None, "{question}");
             given_up.push(format!("{question}: {} and not {owner}", thing.name));
         }
@@ -193,21 +251,13 @@ mod tests {
     #[test]
     fn every_thing_is_whole() {
         let mut ways = BTreeSet::new();
-        let mut voices = BTreeSet::new();
         for thing in things() {
             let name = &thing.name;
             for way in std::iter::once(name.as_str()).chain(thing.also.split('|')).filter(|way| !way.is_empty()) {
                 assert!(!plain(way).is_empty() && ways.insert(plain(way)), "{way} is said twice");
             }
-            assert!(voices.insert(voice_of(thing)), "{name}");
-            assert!(thing.see.iter().all(|id| answers::find(id).is_some()), "{name}: {:?}", thing.see);
-            assert!(thing.lesson.as_deref().is_none_or(|id| crate::lessons::find(id).is_some()), "{name}: {:?}", thing.lesson);
-            if !thing.note.is_empty() {
-                assert!(answers::find(&thing.note).is_some() && thing.say.is_empty(), "{name}: {}", thing.note);
-                continue;
-            }
-            assert!(thing.say.len() < 340 && thing.say.ends_with('.') && !thing.say.contains([';', '\u{2014}', '(', '{', '`']), "{name}: {}", thing.say);
-            assert!(!thing.see.is_empty() && thing.lesson.is_some(), "{name}");
+            assert!(answers::find(&thing.note).is_some(), "{name}: {}", thing.note);
+            assert!(thing.when.is_empty() || thing.when.split('|').all(|way| way.contains(" + ")), "{name}: one word alone says too little");
         }
         assert!(things().len() >= 70);
     }

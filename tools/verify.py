@@ -657,7 +657,7 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                               regrades12_set=round12.REGRADES_SHA, round13=current,
                               field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
                               regrades13_set=round13.REGRADES_SHA, common=often,
-                              common_set=common.COMMON_SHA, formulas=drawn, pieces=small))
+                              common_set=common.SETS, formulas=drawn, pieces=small))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
                    dialogues=reliability.score_dialogues(conversations),
@@ -1224,7 +1224,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
           and data['field12_set'] == round12.FIELD_SHA and data['grades12_set'] == round12.GRADES_SHA
           and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
           and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA
-          and data['common_set'] == common.COMMON_SHA,
+          and data['common_set'] == common.SETS,
           'wrong review set')
     check(data['gate'] == record['gate'] and reads_with_both(data['gate']),
           'Lia was not verified with the gate of meaning and the judge at work')

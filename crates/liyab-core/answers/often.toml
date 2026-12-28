@@ -110,7 +110,7 @@ points = [
     "Why does my motor only hum when it should turn slowly?",
     "How do I make a stepper faster?",
 ]
-say = "A small DC motor turns as fast as its voltage and its load let it. The program sets that with PWM: longer on, faster. A Motor of the Liyab libraries takes it as a speed from 0 to 100. Below 30 or so it often only hums. For strength at low speed use gears, not less PWM. A stepper turns as fast as you send its steps: begin slowly and get faster, or it stands and buzzes. A servo has no speed: send it there in small steps, with a short wait after each."
+say = "A small DC motor turns as fast as its voltage and its load let it. The program sets that with PWM: longer on, faster. A Motor of the Liyab libraries takes it as a speed from 0 to 100. Below 30 or so it often only hums. For strength at low speed use gears, not less PWM. A stepper turns as fast as its steps come, a 28BYJ-48 some 15 rounds a minute, and beyond that it buzzes. A servo has no speed: send it there in small steps, with a short wait after each."
 more = '''
 let mut motor = Motor::new(PIN_A, PIN_B);
 motor.speed(60);           // from 0 to 100
@@ -1225,7 +1225,7 @@ see = ["second-core", "critical-or-atomic", "channels", "executor"]
 [[note]]
 id = "begin-rust"
 title = "How to begin with Rust"
-ask = "rust for beginners|how do i start with rust|learn embedded rust|is rust hard|best book for rust|resources for embedded rust|no experience with rust|coming from arduino to rust|is rust hard for a beginner|is rust hard for a child|is rust too hard for me|how long does it take to learn rust|is rust difficult"
+ask = "rust for beginners|how do i start with rust|learn embedded rust|is rust hard|best book for rust|resources for embedded rust|no experience with rust|coming from arduino to rust|is rust hard for a beginner|is rust hard for a child|is rust too hard for me|how long does it take to learn rust|is rust difficult|is rust harder than arduino|is rust harder than c++"
 points = [
     "How do I begin with Rust on a microcontroller?",
     "Is Rust too hard for a beginner?",
@@ -1697,7 +1697,7 @@ points = [
     "Why does I2C use pull-ups and not pull-downs?",
     "Are the pull-ups inside the chip enough for I2C?",
 ]
-say = "Every part on the bus only pulls a wire low and never drives it high, so that two that talk at once do no harm. Something else has to bring the wire back up: a resistor to 3.3 volts on SDA and one on SCL. 4.7 kilohms suit most buses, 2.2 a fast or a long one. Most modules have them on board. The ones inside a chip have some 45: enough for one part on short wires, slowly. Many modules together make a small resistor: with five or more, take some off."
+say = "Every part on the bus only pulls a wire low and never drives it high. Something else has to bring the wire back up: a resistor to 3.3 volts on SDA and one on SCL. 4.7 kilohms suit most buses, 2.2 a fast or a long one. Most modules have them on board. The ones inside a chip have some 45: enough for one part on short wires, slowly, and they may stay on beside the others. Many modules together make a small resistor: with five or more, take some off."
 lesson = "i2c"
 manner = "wire"
 see = ["i2c", "pull-up", "i2c-limits", "pin-modes"]
@@ -2471,7 +2471,7 @@ see = ["pir", "esp32-kinds", "chip-memory", "distance"]
 [[note]]
 id = "without-liyab"
 title = "Rust for a board without Liyab"
-ask = "set up rust toolchain|rust toolchain for pico|use vs code|vscode|rust analyzer|install embedded rust|embedded rust in a terminal|leave liyab"
+ask = "set up rust toolchain|rust toolchain for pico|rust analyzer|install embedded rust|embedded rust in a terminal|leave liyab"
 points = [
     "How do I set up embedded Rust without Liyab?",
     "Can I use VS Code for embedded Rust?",

@@ -1,9 +1,12 @@
-"""The 600 questions that stand for the most others. Python 3.11+, standard library only.
+"""The 600 questions that stand for the most others, and 300 about Liyab itself. Python 3.11+, standard library only.
 
 Study 32 asked language models for the questions of students: 116,354 different ones, though many are one wish
 in other words. A greedy cover of their meanings (cosine above 0.84) leaves 600 that stand for 21,581 of them.
 They are short and bare ("how to delay", "what baud rate"), and the first thing a beginner types. The developer
 read all of her replies to them and wrote down which note answers each (docs/research/33-who-teaches-the-teacher.md).
+
+Nobody outside asks about Liyab, so those hold no question about the program. 300 of them were written, and stand in a
+file of their own (docs/research/36-what-nobody-outside-asks.md).
 
 This is a guard, not a measure: the questions were open while notes were written for them. It says that no later
 change lost one of them. A reply is
@@ -24,22 +27,33 @@ from lia_study import require
 
 C3 = study.C3
 COMMON_FILE = 'common-600.tsv'
-COMMON_SHA = 'c6524188c85990d0bb8fe1c89b7915bf467cbc33bd9f2d72bdf24b0fc154146d'
-COMMON_TOTAL = 600
+COMMON_SHA = 'c970c1e5303b2ac47b56238be4f6ccf89a7b62da3d48824c9286868209599c6b'
+OFTEN = 600
+ABOUT_FILE = 'about-liyab.tsv'
+ABOUT_SHA = 'a95bb380154badc3a5fb7a6d4c95a5209c2f08b49f5a9a9fb74c25f02ddc05f4'
+ABOUT = 300
+COMMON_TOTAL = OFTEN + ABOUT
+# Both files as they are, for the evidence.
+SETS = COMMON_SHA + '+' + ABOUT_SHA
 KEPT = ('right', 'offered', 'stopped')
 # What she says when she is not sure: these stand over what she offers.
 UNSURE = ('which-one', 'in-a-lesson', 'the-lessons', 'unknown', 'nothing-near', 'not-said')
 # At least so many are answered at once: a change that turns answers into questions back shows here.
 RIGHT_FLOOR = 560
+ABOUT_FLOOR = 240
 
 
 def common_rows(core):
     """How many questions it stands for, the question, and what is accepted: notes, `rule:` and `stop`."""
     rows = round9._pinned(core, COMMON_FILE, COMMON_SHA)
-    require(len(rows) == COMMON_TOTAL and all(len(row) == 3 and row[0].isdigit() for row in rows),
+    require(len(rows) == OFTEN and all(len(row) == 3 and row[0].isdigit() for row in rows),
             'incomplete set of common questions')
-    require(len({row[1].lower() for row in rows}) == len(rows), 'repeated common question')
-    return [(int(count), question, accepted.split(',')) for count, question, accepted in rows]
+    about = round9._pinned(core, ABOUT_FILE, ABOUT_SHA)
+    require(len(about) == ABOUT and all(len(row) == 3 for row in about), 'incomplete set of questions about Liyab')
+    for some in (rows, about):
+        require(len({row[1].lower() for row in some}) == len(some), 'repeated common question')
+    return ([(int(count), question, accepted.split(',')) for count, question, accepted in rows]
+            + [(1, question, accepted.split(',')) for _, question, accepted in about])
 
 
 def titles(core):
@@ -76,7 +90,7 @@ def score(core, records):
     weight = Counter()
     for (count, _, _), given in zip(rows, grades):
         weight[given] += count
-    return dict(total=len(rows), counts=dict(Counter(grades)), stands_for=dict(weight),
+    return dict(total=len(rows), counts=dict(Counter(grades[:OFTEN])), about=dict(Counter(grades[OFTEN:])), stands_for=dict(weight),
                 lost=[question for (_, question, _), given in zip(rows, grades) if given == 'lost'])
 
 
@@ -88,6 +102,8 @@ def engineering(summary):
         failed.append('lost: ' + ', '.join(summary.get('lost', ['?'])[:12]))
     if summary.get('counts', {}).get('right', 0) < RIGHT_FLOOR:
         failed.append(f"only {summary.get('counts', {}).get('right', 0)} answered at once, {RIGHT_FLOOR} wanted")
+    if summary.get('about', {}).get('right', 0) < ABOUT_FLOOR:
+        failed.append(f"only {summary.get('about', {}).get('right', 0)} about Liyab answered at once, {ABOUT_FLOOR} wanted")
     return failed
 
 
@@ -98,6 +114,8 @@ def release_reasons(summary):
 def line(summary):
     if not summary:
         return ''
-    counts = summary['counts']
-    return (f"Common questions: {counts.get('right', 0)} of {summary['total']} answered at once, "
-            f"{counts.get('offered', 0)} offered, {counts.get('stopped', 0)} stopped, {len(summary['lost'])} lost. ")
+    parts = []
+    for name, total, counts in (('Common questions', OFTEN, summary['counts']), ('About Liyab', ABOUT, summary['about'])):
+        parts.append(f"{name}: {counts.get('right', 0)} of {total} answered at once, {counts.get('offered', 0)} offered, "
+                     f"{counts.get('stopped', 0)} stopped. ")
+    return ''.join(parts) + f"{len(summary['lost'])} lost. "

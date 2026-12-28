@@ -221,8 +221,9 @@ pub(super) fn wants_a_lesson(words: &[String]) -> bool {
         let (one, other) = (two[0].as_str(), two[1].as_str());
         (one, other) == ("teach", "me")
             || one == "learn" && ["about", "how"].contains(&other)
-            || is_lesson(one) && ["on", "about", "for"].contains(&other)
-    }) || words.len() >= 2
+            || is_lesson(one) && ["on", "about", "for", "teaches", "teach", "explains", "explain", "covers"].contains(&other)
+    }) || words.windows(3).any(|three| is_lesson(&three[0]) && ["is", "are"].contains(&three[1].as_str()) && ["on", "about"].contains(&three[2].as_str()))
+        || words.len() >= 2
         && words.len() <= 5
         && words.last().is_some_and(|word| is_lesson(word))
         // "Next lesson" and "close my lesson" are about the lessons themselves.

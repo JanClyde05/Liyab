@@ -637,16 +637,22 @@ points = [
     "How do I average several readings?",
     "How do I smooth a reading by averaging?",
 ]
-say = "One reading of a pin always jumps about a little. That is noise, and no fault of yours. Add several up and divide by how many there were, and the jumps cancel. Eight readings a few milliseconds apart are plenty for a knob. The sum has to be made with let mut, because it grows."
+say = "One reading of a pin always jumps about a little. That is noise, and no fault of yours. Add several up and divide by how many there were, and the jumps cancel. A moving average needs no list and no longer wait: keep the sum of about eight, take an eighth of it away and add the new reading. Let it begin with the first reading and not with zero, or it takes a while to arrive."
 more = '''
 let mut knob = board.analog(ANALOG);
+// Eight readings, added up and divided by eight.
 let mut sum = 0;
 for _ in 0..8 {
     sum += knob.milVolts();
     wait_ms(5);
 }
-let average = sum / 8;
-println!("{} mV on average", average);
+println!("{} mV on average", sum / 8);
+// From here on it moves: an eighth goes, and the new reading comes.
+loop {
+    sum = sum - sum / 8 + knob.milVolts();
+    println!("{} mV", sum / 8);
+    wait_ms(10);
+}
 '''
 put = true
 lesson = "analog-input"
@@ -1043,7 +1049,7 @@ see = ["gpio", "pull-up", "how-own-button"]
 [[note]]
 id = "how-frame"
 title = "What every sketch begins with"
-ask = "what does a sketch need|empty sketch|minimum program|where do i write my code|setup and loop in liyab|where is setup|skeleton of a sketch|structure of a sketch|bare sketch"
+ask = "what does a sketch need|empty sketch|minimum program|what are the lines at the top of a sketch|the line with the hash at the top|why do all sketches begin the same|where do i write my code|setup and loop in liyab|where is setup|skeleton of a sketch|structure of a sketch|bare sketch"
 points = [
     "What does every sketch begin with?",
     "What are the lines at the top of a sketch?",
@@ -1100,7 +1106,7 @@ points = [
     "How do I measure a small current with an INA219?",
     "Why does the INA219 show zero milliamps?",
 ]
-say = "With a tenth of an ohm across the meter inputs, each step is a hundred microamps. Use microAmps before rounding. Seven steps are seven hundred microamps, but zero whole milliamps. No answer from the meter is different from a zero reading."
+say = "The INA219 sits in the plus wire, between the supply and what it feeds, and bears up to 26 volts there. With a tenth of an ohm across its inputs each step is a hundred microamps, so use microAmps before rounding: seven steps are seven hundred microamps, but zero whole milliamps. No answer from the meter is different from a zero reading."
 more = '''
 let bus = board.i2c(SDA, SCL);
 let mut meter = Ina219::new(&bus);
@@ -1109,6 +1115,9 @@ match meter.microAmps() {
     None => println!("Check the meter and the wires"),
 }
 // If you only want whole milliamps, use meter.milAmps().
+if let Some(voltage) = meter.milVolts() {
+    println!("{} mV at the load", voltage);
+}
 '''
 put = true
 lesson = "the-sensors"

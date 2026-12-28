@@ -176,7 +176,7 @@ points = [
     "How do I control an LED from a web page?",
     "How do I switch a light from my phone over Wi-Fi?",
 ]
-say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. A link on the page that the board looks for in the next request is enough to switch a light from a phone. It works inside your own network, where the board's address can be reached. The whole program is in the Examples list, under The internet of things. Put the name and the password of your Wi-Fi at its top."
+say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. So any phone shows its readings and switches its light, with no app to install: a link that the board looks for in the next request is enough. It works inside your own network, where its address can be reached. The whole program is in the Examples list, under The internet of things. Put the name and password of your Wi-Fi at its top."
 lesson = "a-web-server"
 manner = "radio"
 see = ["http", "ip-address", "websocket", "outside"]
@@ -234,9 +234,14 @@ points = [
     "How do I write JSON on a microcontroller?",
     "How do I read JSON without a heap?",
 ]
-say = "JSON is a way to write data as text that every language reads: names and values between braces. It suits what a board sends to a server. On a chip, writing it is easy with a formatted line. Reading it takes a parser that needs no heap: the crate serde-json-core does that."
+say = "JSON is a way to write data as text that every language reads: names and values between braces. It suits what a board sends to a server. On a chip, writing it is easy with a formatted line. To read it, the crate serde-json-core turns the text into a struct of yours and needs no heap. Where only one word counts, such as a light that shall be on or off, it is enough to look whether the text has it."
 more = '''
+// To write it: two braces in a println make one.
 println!("{{\"temperature\":{},\"humidity\":{}}}", temperature, humidity);
+// To look for one word in it: {"led":"on"}.
+if text.contains("\"led\":\"on\"") {
+    board.led.on();
+}
 '''
 lesson = "mqtt-a-sensor-that-reports"
 manner = "code"

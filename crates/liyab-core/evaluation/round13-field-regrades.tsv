@@ -153,3 +153,15 @@ final	electronics	214436	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362
 final	electronics	268033	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
 final	electronics	303956	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
 final	electronics	395870	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+# After Round 24 (28 December 2026): answers that changed while Rounds 23 and 24 and the mends after them were made, read again with
+# the same rubric, and those that had been off target were mended first: a note got the sentence it lacked, or the question goes to
+# another one. The reader is the AI assistant that develops Liyab, and no person. Regression cases, not evidence.
+dev	arduino	1105	823e212d62675d88896dc67310b17827016ac2bf6dd2c21eda24b6fc9bc86452	key	helpful	nyyyy	A web server on the board
+dev	arduino	10308	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	52462	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	84927	16e54a239c4e64b6a008dcdc3b4274e91477d3e88b0282a226049acebcb99d58	key	helpful	nyyyy	Readings that jump about
+dev	arduino	85008	062631daea3a29788698ed1971fe7e86ba43f6b9cf23ba376ddf0771e32b1088	key	helpful	nyyyy	Reading temperature and humidity
+final	arduino	17766	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	electronics	72566	823e212d62675d88896dc67310b17827016ac2bf6dd2c21eda24b6fc9bc86452	key	helpful	nyyyy	A web server on the board
+final	electronics	560763	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	51519	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

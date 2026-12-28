@@ -18,7 +18,7 @@
 //! `liyab-check declared`, into `answers/declared.bin`, which is in the repository. A test
 //! holds it to the notes as they are now.
 pub use liyab_sense::{
-    dot, graded_of, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Spoken, Taught, CHECKED_PIECES, WIDTH,
+    dot, graded_of, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Spoken, Subjects, Taught, CHECKED_PIECES, WIDTH,
 };
 use std::sync::OnceLock;
 
@@ -33,6 +33,8 @@ static DECLARED: &[u8] = include_bytes!("../answers/declared.bin");
 static TAUGHT: &[u8] = include_bytes!("../answers/taught.bin");
 /// Round 20: the numbers of what every step of the lessons says, worked out by `liyab-check steps`.
 static IN_LESSONS: &[u8] = include_bytes!("../answers/in-lessons.bin");
+/// Round 24: which note of the window a question is about, made by `docs/research/round24/in_window.py`.
+static IN_WINDOW: &[u8] = include_bytes!("../answers/in-window.bin");
 
 /// A network file that is used: the one built in, or the file of that name beside the program
 /// or in Liyab's home.
@@ -106,6 +108,14 @@ pub fn in_lessons() -> Option<&'static Spoken> {
     READ.get_or_init(|| Spoken::read(IN_LESSONS))
         .as_ref()
         .filter(|spoken| encoder().is_some_and(|encoder| encoder.weights_sha256 == spoken.model))
+}
+
+/// What tells the questions about the window, when the file reads and is of this encoder.
+pub fn in_window() -> Option<&'static Subjects> {
+    static READ: OnceLock<Option<Subjects>> = OnceLock::new();
+    READ.get_or_init(|| Subjects::read(IN_WINDOW))
+        .as_ref()
+        .filter(|subjects| encoder().is_some_and(|encoder| encoder.weights_sha256 == subjects.model))
 }
 
 /// Both halves, when this Liyab has an encoder and declared questions made by it.

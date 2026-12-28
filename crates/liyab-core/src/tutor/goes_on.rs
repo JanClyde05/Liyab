@@ -84,7 +84,6 @@ pub(super) fn note_of(answer: &Answer) -> Option<&'static Note> {
         .or_else(|| wires::parts().note_behind(recording))
         .or_else(|| projects::projects().note_behind(recording))
         .or_else(|| syntax::note_behind(recording))
-        .or_else(|| window::note_behind(recording))
 }
 
 /// The answer to a question that leans on the one before. Nothing when it stands on its own.

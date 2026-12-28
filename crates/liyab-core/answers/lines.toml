@@ -87,6 +87,18 @@ note = "sleep"
 for = "kit"
 
 [[lines]]
+note = "servo-turns-on"
+for = "kit"
+
+[[lines]]
+note = "print-or-write"
+for = "kit"
+
+[[lines]]
+note = "mcp3008"
+for = "kit"
+
+[[lines]]
 note = "serial"
 for = "kit"
 around = '''
@@ -273,7 +285,7 @@ why = "a request, as it goes over TCP"
 note = "json"
 for = "kit"
 around = '''
-fn lines(temperature: i32, humidity: u32) {
+fn lines(temperature: i32, humidity: u32, text: &str, board: &mut Board) {
 @@
 }
 '''

@@ -1,0 +1,1713 @@
+# Questions about Liyab itself, each with the note that answers it best: written by the AI assistant that develops Liyab,
+# 28 December 2026. in_window.py gives them twice the weight of the older questions in crates/liyab-core/training/taught.tsv.
+add-library	add a crate to my sketch
+add-library	add library
+add-library	add the servo library
+add-library	can i use a crate from crates io here
+add-library	how do i get the library for the dht22
+add-library	how do i include a library
+add-library	how do i use a library in my sketch
+add-library	how to add a library
+add-library	i need a library that is not there
+add-library	i need the library for my sensor
+add-library	import a library
+add-library	include library for lcd
+add-library	install a library for my display
+add-library	install library
+add-library	library manager
+add-library	search for a library
+add-library	where can i add more libraries
+add-library	where do i get libraries
+archive	bundle the sketch with its files
+archive	compress my sketch
+archive	how do i back up my sketch
+archive	how do i hand in everything in one file
+archive	i need my project as a zip file
+archive	make a zip of my sketch
+archive	pack my project into one file
+archive	save a copy of everything
+auto-format	align the lines
+auto-format	beautify my sketch
+auto-format	fix the indentation
+auto-format	format button
+auto-format	indent my code
+auto-format	make the code look nice
+auto-format	my code is crooked
+auto-format	my lines are not straight
+auto-format	tidy the spaces
+back-to-arduino	after liyab the arduino ide says no device found
+back-to-arduino	arduino ide and liyab at the same time
+back-to-arduino	both programs want the same com port
+back-to-arduino	can i have arduino ide installed next to liyab
+back-to-arduino	can i switch between arduino and liyab on one board
+back-to-arduino	can i use my board normally again
+back-to-arduino	can the same pico run arduino and liyab programs
+back-to-arduino	do i have to erase the board before i use arduino again
+back-to-arduino	do i have to reset the board to go back to arduino
+back-to-arduino	do i need to reinstall the bootloader for arduino
+back-to-arduino	does liyab overwrite the arduino bootloader
+back-to-arduino	does my esp32 still work with arduino after this
+back-to-arduino	does the board remember that it was used with rust
+back-to-arduino	how do i put arduino code back on the esp32
+back-to-arduino	how do i return my board to arduino
+back-to-arduino	i uploaded with liyab and now the arduino ide cannot upload
+back-to-arduino	is my board locked to rust now
+back-to-arduino	is the change to rust permanent
+back-to-arduino	make the board an arduino board again
+back-to-arduino	port is busy because the arduino ide is open
+back-to-arduino	restore the board for arduino
+back-to-arduino	upload from the arduino ide fails since i used liyab
+back-to-arduino	will liyab break my arduino setup
+begin-rust	can a child learn with this
+begin-rust	how difficult is rust compared with arduino
+begin-rust	is it harder than arduino c++
+begin-rust	is rust harder to learn than c++
+begin-rust	is rust too difficult for students
+begin-rust	is this more difficult than arduino
+begin-rust	rust or c++, which one is easier for a beginner
+begin-rust	will i manage rust as a beginner
+board-info	ask the board what it is
+board-info	how do i find out what board i plugged in
+board-info	how much flash does my board have, can liyab tell
+board-info	read the chip id
+board-info	show information about my board
+board-info	what chip is on my board
+board-info	what is get board info
+board-info	which esp32 do i have
+boards-supported	arduino mega support
+boards-supported	attiny85 support
+boards-supported	can i program the esp32 cam
+boards-supported	can i use a nucleo board
+boards-supported	can i use a teensy
+boards-supported	can i use this with stm32
+boards-supported	does it support the esp32 s3
+boards-supported	does it work with my board
+boards-supported	does it work with the nrf52
+boards-supported	does liyab support raspberry pi pico w
+boards-supported	does liyab work with arduino boards
+boards-supported	is my board supported
+boards-supported	is the arduino uno supported
+boards-supported	is the esp8266 supported
+boards-supported	list of the supported boards
+boards-supported	microbit support
+boards-supported	open the board list
+boards-supported	pic microcontroller support
+boards-supported	show me all boards
+boards-supported	what boards can i program here
+boards-supported	what chips can i program
+boards-supported	where is the list of boards
+boards-supported	which esp32 boards work
+boards-supported	which microcontrollers work with this
+boards-supported	will more boards be added
+breakpoints	f9
+breakpoints	halt when it reaches this line
+breakpoints	how do i pause at line 20
+breakpoints	make the simulator stop here
+breakpoints	red dot next to the line
+breakpoints	remove a breakpoint
+breakpoints	set a stop in the code
+breakpoints	stop at a certain line
+build-log	copy the full error text
+build-log	open the output tab
+build-log	see all messages of cargo
+build-log	show the whole error message
+build-log	the message was too long to read
+build-log	what is the text that runs by when i verify
+build-log	where do i read the compiler messages
+build-log	where is the output of the build
+build-log	which panel shows the errors
+choose-board	change board
+choose-board	how do i tell liyab that i use a pico
+choose-board	i plugged in another board
+choose-board	select esp32
+choose-board	set the board at the top
+choose-board	switch from esp32 to pico
+choose-board	where is the list to pick my board
+choose-board	which board do i pick for esp32 c3
+choose-board	wrong board selected
+choose-port	can i protect a port so that nothing is uploaded there
+choose-port	change the port at the top
+choose-port	how do i keep liyab away from one port
+choose-port	how do i select com5
+choose-port	how do i switch to another com port
+choose-port	there are three ports, which one is mine
+choose-port	what is the small lock beside the port
+choose-port	where is the list of ports
+choose-port	which com port is my board
+code-colors	can the colors tell me that something is wrong
+code-colors	colors of keywords and types
+code-colors	everything below my println is green
+code-colors	meaning of the text colors
+code-colors	my code lost its colors
+code-colors	the coloring of the code
+code-colors	the rest of my program has the color of a text
+code-colors	the whole rest of the file turned green
+code-colors	what color are keywords
+code-colors	what does a green word mean in the code
+code-colors	what does blue text in the editor mean
+code-colors	what does turquoise mean in the editor
+code-colors	what does yellow text mean in the editor
+code-colors	why are my constants purple
+code-colors	why are some words orange and some blue
+code-colors	why are the numbers purple
+code-colors	why did half of my code turn green
+code-colors	why does my code have so many colors
+code-colors	why is everything green in my editor
+code-colors	why is main yellow
+code-colors	why is the word let orange
+code-colors	why is this line gray
+comment-lines	turn several lines into comments at once
+course-length	are the lessons short
+course-length	can i finish the lessons in one weekend
+course-length	do i have to do all of the lessons
+course-length	do i need every lesson for my project
+course-length	how fast can i learn this
+course-length	how long does it take before i can build my own project
+course-length	how long until i am done with everything
+course-length	how many days for all lessons
+course-length	how many hours is this course
+course-length	how many lessons should i do every day
+course-length	how many minutes is one lesson
+course-length	how much time do the lessons need
+course-length	i only have ten minutes a day, is that enough
+course-length	is the course long
+course-length	must i finish every lesson
+course-length	when am i done with the course
+data-files	add a picture to my project
+data-files	folder for my files
+data-files	how do i add an html file
+data-files	how do i make a css file here
+data-files	plus button beside the sketch name
+data-files	put a table into my program
+data-files	second file for my sketch
+data-files	upload files to the esp32 with my sketch
+data-files	web page as a separate file
+debugging	find the mistake in my sketch
+debugging	help me find the bug
+debugging	how do i find a mistake in my program
+debugging	how do i find what is wrong
+debugging	it builds but it does not do what i want
+debugging	my code runs but the result is wrong
+debugging	my program does the wrong thing, how do i find out why
+debugging	my sketch behaves strangely
+debugging	something in my program is wrong but there is no error
+debugging	tips for finding bugs
+debugging	where do i start when nothing works as i want
+debugging	where is the error in my logic
+debugging	why does my program not do what i told it
+edit-keys	key for indenting
+edit-keys	key to comment a line
+edit-keys	keys for writing code faster
+edit-keys	move a line up or down
+edit-keys	shortcut for find
+edit-keys	shortcuts in the editor
+edit-keys	which keys help me when i type code
+examples-list	can i change an example
+examples-list	how do i open an example
+examples-list	how do i use the example sketches
+examples-list	is there an example for my sensor
+examples-list	show me code that already works
+examples-list	what examples come with liyab
+examples-list	where are the sample programs
+examples-list	where do i find ready programs
+find-replace	change all delay to another word
+find-replace	ctrl f
+find-replace	find a word
+find-replace	how do i look for a variable in the sketch
+find-replace	replace a word everywhere
+find-replace	search and replace
+find-replace	search in my code
+find-replace	where is search
+fix-it-for-me	can lia generate code
+fix-it-for-me	can lia write a whole program
+fix-it-for-me	can you build a program from a description
+fix-it-for-me	can you code
+fix-it-for-me	can you create a sketch for me
+fix-it-for-me	can you create the full code
+fix-it-for-me	can you make the whole sketch for me
+fix-it-for-me	can you program for me
+fix-it-for-me	can you write long programs
+fix-it-for-me	can you write rust code
+fix-it-for-me	correct my code
+fix-it-for-me	correct the mistakes in my sketch for me
+fix-it-for-me	correct the spelling in my code
+fix-it-for-me	do the coding for me
+fix-it-for-me	do you write code or only explain it
+fix-it-for-me	fix my code
+fix-it-for-me	fix my typos
+fix-it-for-me	generate a program from my words
+fix-it-for-me	generate code
+fix-it-for-me	how good are you at writing code
+fix-it-for-me	i describe it and you code it
+fix-it-for-me	make a program for me
+fix-it-for-me	make the program, i will tell you what it should do
+fix-it-for-me	please write my sketch
+fix-it-for-me	repair my sketch
+fix-it-for-me	what kind of programs can you write
+fix-it-for-me	will you make the code if i say what i need
+fix-it-for-me	will you write the code if i tell you what i want
+fix-it-for-me	write code for me
+fix-it-for-me	write the sketch, i tell you what it does
+fix-it-for-me	write the whole thing
+go-to-line	ctrl l
+go-to-line	go to a line number
+go-to-line	go to the end of the file
+go-to-line	how do i get to line 100 fast
+go-to-line	how do i get to the bottom of my code
+go-to-line	how do i get to the end of the sketch quickly
+go-to-line	jump to line 50
+go-to-line	jump to the end of my program
+go-to-line	jump to the last line
+go-to-line	line numbers
+go-to-line	the error says line 34, how do i get there
+go-to-line	what are the numbers at the left of the code
+go-to-line	where is line 12
+homework	am i allowed to use an ai for my assignment
+homework	answer my quiz
+homework	can i copy your code for my project
+homework	can i say that i wrote this code
+homework	can i submit your code
+homework	can i use lia for school
+homework	can you do my lab report
+homework	can you solve my exercise for me
+homework	can you take my exam for me
+homework	do i have to say that i used lia
+homework	do my activity for school
+homework	do my school work
+homework	do this assignment for me
+homework	finish my project for me please
+homework	finish my thesis for me
+homework	give me the answers to the test
+homework	help me pass my exam
+homework	help me with my school activity
+homework	homework help
+homework	i am lazy, do it all for me
+homework	i have an exam tomorrow
+homework	i have to hand in a project tomorrow, please do it for me
+homework	is it allowed to use you for homework
+homework	is it cheating
+homework	is it ok to submit code from an ai
+homework	make my thesis project
+homework	may i hand in what lia wrote
+homework	my teacher does not allow ai
+homework	please make my assignment
+homework	solve this assignment
+homework	will my teacher know that lia helped me
+homework	write a complete project for my class
+homework	write my lab report
+homework	write my project for me, it is due tomorrow
+how-from-arduino	arduino to rust converter
+how-from-arduino	automatic translation from arduino to rust
+how-from-arduino	can lia convert my arduino code
+how-from-arduino	can liyab read arduino files
+how-from-arduino	can this app import my old sketches from arduino
+how-from-arduino	change my arduino code into liyab code step by step
+how-from-arduino	chatgpt gave me arduino code, how do i make it rust
+how-from-arduino	do i have to rewrite all my arduino projects
+how-from-arduino	does copy and paste from the arduino ide work
+how-from-arduino	how do people port arduino projects to rust
+how-from-arduino	how much work is it to rewrite a sketch in rust
+how-from-arduino	how to carry over an old project from the arduino ide
+how-from-arduino	i found an arduino sketch online, how do i use it in liyab
+how-from-arduino	i have a big arduino project and want to continue in rust
+how-from-arduino	i have a finished arduino project, how do i get it into liyab
+how-from-arduino	i want the same program that i had in arduino
+how-from-arduino	is there an automatic way to get arduino code into liyab
+how-from-arduino	load an arduino sketch in this program
+how-from-arduino	my arduino program should run in rust, what do i do first
+how-from-arduino	my teacher gave us an arduino sketch, can i run it here
+how-from-arduino	paste arduino code into liyab
+how-from-arduino	reuse my arduino code
+how-from-arduino	steps to rewrite an arduino sketch in rust
+how-from-arduino	translate this c++ sketch please
+how-from-arduino	turn my ino sketch into a rust sketch
+how-from-arduino	what is the easiest way to bring c++ arduino code to rust
+how-from-arduino	what must i change in an arduino sketch so that it runs in liyab
+how-from-arduino	where do i put my arduino setup code when i move to rust
+how-from-arduino	why does my arduino code not work in liyab
+how-from-arduino	will liyab translate c++ for me
+icons-mean	button with two arrows what is it
+icons-mean	explain the buttons at the top
+icons-mean	i do not know what these icons do
+icons-mean	i do not understand the pictures
+icons-mean	meaning of the icons
+icons-mean	the button with the check mark
+icons-mean	the icons are confusing
+icons-mean	there is a picture of a bug, what is it
+icons-mean	what are the pictures at the left for
+icons-mean	what do the symbols on the left do
+icons-mean	what does the gear do
+icons-mean	what does the picture with the lightning mean
+icons-mean	what does this symbol mean
+icons-mean	what is the icon beside the name of my sketch
+icons-mean	what is the little arrow for
+icons-mean	what is the magnifier for
+icons-mean	what is the plug icon
+icons-mean	what is the round button
+icons-mean	what is the thing at the top right
+icons-mean	what is this small picture
+icons-mean	what is this symbol
+icons-mean	which button is for what
+icons-mean	which icon is upload
+languages-of-lia	can i ask in tagalog
+languages-of-lia	can i have the app in filipino
+languages-of-lia	can i write to you in cebuano
+languages-of-lia	can the menus be in filipino
+languages-of-lia	do you know other languages
+languages-of-lia	does lia understand taglish
+languages-of-lia	in which language should i ask
+languages-of-lia	is everything here in english
+languages-of-lia	is there a filipino version of the lessons
+languages-of-lia	naiintindihan mo ba ang tagalog
+languages-of-lia	translate your answer into filipino
+learn	best way to use the lessons
+learn	first steps
+learn	how do i start learning
+learn	i am a total beginner, where do i begin
+learn	i am new to all of this
+learn	i have never programmed, where do i begin
+learn	i just installed liyab, what now
+learn	i know nothing about programming, where do i start
+learn	i opened liyab for the first time, what do i do
+learn	in which order should i do the lessons
+learn	never used a microcontroller before
+learn	start for absolute beginners
+learn	teach me from zero
+learn	what is the best first lesson for me
+learn	what is the right order to learn
+learn	what now after installing
+learn	what should i do first in liyab
+learn	where do i begin
+learn	which lesson is the first one
+leave-lesson	can i stop in the middle of a lesson
+leave-lesson	cancel the lesson
+leave-lesson	close the tutorial
+leave-lesson	end the lesson now
+leave-lesson	exit lesson
+leave-lesson	get back to my sketch from the lesson
+leave-lesson	how do i get out of here, i am in a lesson
+leave-lesson	i do not want to do this lesson any more
+leave-lesson	i want to stop the tutorial
+leave-lesson	leave
+leave-lesson	quit this tutorial
+leave-lesson	stop the guide
+leave-lesson	where is my sketch after i leave the lesson
+lessons-list	how do i get to the next lesson
+lessons-list	how do i open a lesson
+lessons-list	how many lessons does liyab have
+lessons-list	in what order are the lessons
+lessons-list	list the lessons
+lessons-list	show me all lessons
+lessons-list	what comes after this lesson
+lessons-list	what topics do the lessons cover
+lessons-list	where do i see what i can learn here
+licence	are there ads in this app
+licence	can i publish my project
+licence	can i use it for my business
+licence	do i have to pay for the course
+licence	do i have to pay later
+licence	do i need to buy liyab
+licence	do the lessons cost anything
+licence	does the store version cost money
+licence	does this cost money
+licence	free for students
+licence	free trial or free forever
+licence	is it allowed to use liyab in a thesis
+licence	is it free
+licence	is it free for ever
+licence	is it open source
+licence	is the course free
+licence	is there a paid version of liyab
+licence	is there a subscription
+licence	license for schools
+licence	may i change liyab and share it
+licence	may i sell a product that i made with this
+licence	may i use this program for my capstone
+licence	price of liyab
+licence	which license does liyab have
+licence	who owns the code i write
+liyab-or-arduino	advantages of liyab over the arduino ide
+liyab-or-arduino	can the arduino ide do everything that liyab does
+liyab-or-arduino	can the arduino ide run rust code
+liyab-or-arduino	do i still need the arduino ide
+liyab-or-arduino	does liyab have the same buttons as the arduino ide
+liyab-or-arduino	does liyab replace the arduino ide
+liyab-or-arduino	does the arduino ide support rust
+liyab-or-arduino	how does liyab compare to the arduino ide
+liyab-or-arduino	is arduino easier than liyab
+liyab-or-arduino	is liyab based on arduino
+liyab-or-arduino	is the arduino ide better than liyab
+liyab-or-arduino	is this a copy of the arduino ide
+liyab-or-arduino	liyab against arduino ide, pros and cons
+liyab-or-arduino	move a sketch from liyab back to arduino
+liyab-or-arduino	open my liyab sketch in the arduino ide
+liyab-or-arduino	our school uses the arduino ide, why should we change
+liyab-or-arduino	reasons to use liyab
+liyab-or-arduino	should beginners use arduino or liyab
+liyab-or-arduino	what can arduino do that liyab cannot
+liyab-or-arduino	what can liyab do that arduino cannot
+liyab-or-arduino	what do i lose when i leave the arduino ide
+liyab-or-arduino	what is liyab good for if i already have the arduino ide
+liyab-or-arduino	what is special about liyab
+liyab-or-arduino	what makes liyab different from arduino
+liyab-or-arduino	which is easier, liyab or the arduino ide
+liyab-or-arduino	which program should i use for my esp32, arduino ide or liyab
+liyab-or-arduino	why did you not just make an arduino library
+liyab-or-arduino	why should i use liyab
+liyab-or-arduino	why would anybody use this and not arduino
+look-of-liyab	can i choose my own theme
+look-of-liyab	can i make liyab pink
+look-of-liyab	can i make the app brighter
+look-of-liyab	change the background color
+look-of-liyab	change the color of the window
+look-of-liyab	change the look of the app
+look-of-liyab	dark mode
+look-of-liyab	dark theme or light theme
+look-of-liyab	high contrast mode
+look-of-liyab	how do i get the night mode
+look-of-liyab	i do not like the colors of the app
+look-of-liyab	i want a white background
+look-of-liyab	is there a theme for color blind people
+look-of-liyab	it is too dark
+look-of-liyab	light mode please
+look-of-liyab	make it white
+look-of-liyab	make the editor light
+look-of-liyab	other colors for the window please
+look-of-liyab	other theme
+look-of-liyab	switch the theme to light
+look-of-liyab	the dark screen is hard to read in the sun
+menus	what can i find under sketch
+menus	what does each menu do
+menus	what is in the tools menu
+menus	where is the edit menu
+menus	where is the help menu
+messy-code	clean up my program
+messy-code	good style for my code
+messy-code	how do i make my code easier to read
+messy-code	make my code shorter
+messy-code	my code is a mess
+messy-code	my sketch got too long and confusing
+messy-code	organize my code
+new-sketch	begin with a blank page
+new-sketch	create a sketch
+new-sketch	empty sketch
+new-sketch	how do i make a new sketch
+new-sketch	i want to write a new program
+new-sketch	new file
+new-sketch	new project
+new-sketch	open an empty editor
+new-sketch	start a new program
+no-answer	are you trained on what i ask
+no-answer	can i teach you something new
+no-answer	can i train lia
+no-answer	do you keep what i tell you
+no-answer	do you learn from our chats
+no-answer	does lia get smarter when i ask her things
+no-answer	does lia remember our last talk
+no-answer	how can i teach lia a new thing
+no-answer	how do i ask you better
+no-answer	how does lia get better
+no-answer	lia does not know anything
+no-answer	lia gives strange answers
+no-answer	that is not what i meant
+no-answer	why can you not answer simple questions
+no-answer	why do you always ask which one i mean
+no-answer	why do you say you have no note
+no-answer	will you know more tomorrow
+no-answer	will you remember this tomorrow
+no-answer	you do not understand my question
+no-answer	your answer has nothing to do with my question
+no-answer	your answer was wrong
+no-board-yet	can i start without an esp32
+no-board-yet	do i need a board for the lessons
+no-board-yet	i cannot afford a board
+no-board-yet	i forgot my board at school
+no-board-yet	i have no board yet
+no-board-yet	learn without buying anything
+no-board-yet	my board has not arrived
+no-board-yet	what can i do without hardware
+offline	can i learn here without a connection
+offline	can i use it on the bus without wifi
+offline	can i use this at school where there is no internet
+offline	can i verify without internet
+offline	do i need a connection for the lessons
+offline	do i need data for this app
+offline	do the lessons load from the internet
+offline	does lia need the internet to answer
+offline	does lia work when i am offline
+offline	does liyab need wifi to work
+offline	how much data does liyab use
+offline	i have no internet at home, can i still use this
+offline	i have slow internet, is that a problem
+offline	internet needed or not
+offline	is anything downloaded while i work
+offline	is this a cloud program
+offline	must my computer be online
+offline	no internet here
+offline	what does not work without internet
+offline	will it work in a place with no signal
+offline	will the build work without internet
+offline	works without wifi or not
+only-rust	any other language than rust
+only-rust	assembly language in liyab
+only-rust	can i choose another programming language
+only-rust	can i mix c++ and rust in liyab
+only-rust	can i mix languages
+only-rust	can i program in c++ with this app
+only-rust	can i program the esp32 in micropython here
+only-rust	can i use arduino c++ in this ide
+only-rust	can i use blockly here
+only-rust	can i use typescript or go for my board
+only-rust	can i write java for the esp32 here
+only-rust	can i write my program in python instead
+only-rust	can liyab run a python script
+only-rust	can my little brother drag blocks in liyab
+only-rust	do i have to use rust
+only-rust	does it run circuitpython
+only-rust	does liyab open c files
+only-rust	does liyab understand c code
+only-rust	does the editor accept python
+only-rust	does this app run micropython
+only-rust	does this ide support other programming languages
+only-rust	i do not know rust, can i use c
+only-rust	i do not like rust, can i use something else here
+only-rust	i know c++ better, can i write that
+only-rust	i only know python, can i use liyab
+only-rust	i want to use c, not rust
+only-rust	is micropython supported
+only-rust	is rust the only language in liyab
+only-rust	is there a drag and drop mode for kids
+only-rust	is there a python mode
+only-rust	is there an option to write c++
+only-rust	is there block programming like scratch
+only-rust	javascript or python for my esp32
+only-rust	open a python file in liyab
+only-rust	program the board in c instead of rust here
+only-rust	python support
+only-rust	support for arduino c++ code
+only-rust	switch the language to c++
+only-rust	visual programming with blocks
+only-rust	write python code for my board in this app
+own-keys	assign another key
+own-keys	can i use ctrl s for upload
+own-keys	change a shortcut
+own-keys	customize the keys
+own-keys	different key for verify
+own-keys	keys like in vs code
+own-keys	my own keyboard shortcuts
+own-library	can i add my own library to the list
+own-library	can i write a library for liyab
+own-library	create a custom library
+own-library	create library
+own-library	how can i reuse a function in all my sketches
+own-library	how do i put my functions into my own library
+own-library	how do i structure my own library
+own-library	how do people write libraries
+own-library	i want to make a library for my classmates
+own-library	i want to reuse my code in other sketches
+own-library	keep my functions in a separate file
+own-library	make a library out of my code
+own-library	my own module for my sensor
+own-library	put my code in a library file
+own-library	share my library
+own-library	turn my sensor code into a library
+own-library	where do i save my own functions
+own-library	write a driver and use it in every sketch
+peek	go to definition
+peek	how is wait_ms made
+peek	look inside a function
+peek	open the code behind a library word
+peek	peek definition
+peek	show me the source of this word
+peek	what does this function do
+peek	what is behind this function
+peek	where is this word defined
+plotter	draw a curve of my sensor
+plotter	graph of the temperature
+plotter	how do i see the numbers as a line
+plotter	live chart
+plotter	plot two values
+plotter	serial plotter
+plotter	show the values as a graph
+plotter	where is the plotter
+ports	liyab does not find my board
+ports	my board does not show up
+ports	my esp32 is not recognized
+ports	nothing appears when i plug the board in
+ports	plugged in but not detected
+ports	the board disappeared from the list of ports
+ports	the computer does not see my esp32
+ports	the port list is empty
+ports	usb device not found
+ports	why can i not see my pico
+privacy	can my teacher see what i asked lia
+privacy	can others see my sketches
+privacy	can the app see my screen
+privacy	can the developer see my code
+privacy	do i need to log in
+privacy	do you keep my data
+privacy	do you share my questions
+privacy	do you store what i type
+privacy	does lia listen to my microphone
+privacy	does lia report me to my school
+privacy	does lia send anything to the maker
+privacy	does liyab spy on me
+privacy	does the app collect data
+privacy	does the app watch what i do
+privacy	does this app use my camera or microphone
+privacy	is anything uploaded
+privacy	is my code secret
+privacy	is my data safe
+privacy	is my school project safe here
+privacy	is my sketch uploaded anywhere on the internet
+privacy	is there tracking in this app
+privacy	what information does liyab send
+privacy	where does my question go when i ask lia
+privacy	who can read my code
+raspberry-computer	blink an led on a raspberry pi 4 with rust
+raspberry-computer	blink led raspberry pi 4
+raspberry-computer	can i program my raspberry pi with this
+raspberry-computer	can i use my raspberry pi 4 with liyab
+raspberry-computer	control raspberry pi pins
+raspberry-computer	does it work with raspberry pi
+raspberry-computer	does liyab work with raspberry pi 5
+raspberry-computer	does this work with a raspberry pi 3b
+raspberry-computer	how do i control gpio on a raspberry pi in rust
+raspberry-computer	i bought a raspberry pi and not a pico
+raspberry-computer	i have a raspberry pi 3
+raspberry-computer	i only have a raspberry pi 4, what can i do
+raspberry-computer	is a raspberry pi the same as a pico
+raspberry-computer	is a raspberry pi zero a microcontroller
+raspberry-computer	is the raspberry pi 5 supported
+raspberry-computer	jetson nano or raspberry pi with liyab
+raspberry-computer	orange pi or banana pi
+raspberry-computer	program a raspberry pi 3 in rust
+raspberry-computer	raspberry pi 4 support
+raspberry-computer	raspberry pi 5 and rust
+raspberry-computer	raspberry pi os and rust
+raspberry-computer	raspberry pi zero w
+raspberry-computer	read a sensor with a raspberry pi 4 and rust
+raspberry-computer	rppal or rpi-pal
+raspberry-computer	run rust on my raspberry pi
+raspberry-computer	rust gpio on raspbian
+raspberry-computer	rust on a computer with linux and pins
+raspberry-computer	single board computer support
+raspberry-computer	turn on an led with rust on a raspberry pi 5
+raspberry-computer	upload a sketch to a raspberry pi 4
+raspberry-computer	use an esp32 together with a raspberry pi
+raspberry-computer	which crate reads the gpio of a raspberry pi
+raspberry-computer	why is my raspberry pi 4 not in the list of boards
+rename	change a name at once in the whole sketch
+rename	change the name of a function everywhere
+rename	f2
+rename	i want another name for my variable
+rename	rename a variable
+rename	rename in all places
+right-button	context menu
+right-button	menu when i press the right mouse button
+right-button	right click in the editor
+right-button	right click menu
+right-button	what can i do with a right click on a word
+right-button	what does the right click do
+save-sketch	how do i open a file from my downloads
+save-sketch	how do i open a program i saved
+save-sketch	how do i save under a new name
+save-sketch	i want to change the folder of my sketches
+save-sketch	in which folder are my files
+save-sketch	open a sketch that my friend sent me
+save-sketch	save it to my usb stick
+save-sketch	where does liyab keep my programs
+save-sketch	where is the save button
+serial	how do i see println
+serial	open the monitor
+serial	read the messages from my esp32
+serial	see what my program prints
+serial	serial tab
+serial	show the output of the board
+serial	where do the prints go
+serial	where is the console
+serial-settings	115200 or 9600
+serial-settings	change the baud rate
+serial-settings	set the speed of the monitor
+serial-settings	strange characters in the monitor
+serial-settings	the monitor shows garbage
+serial-settings	which baud rate
+serial-settings	wrong baud
+serial-tools	copy all lines from the monitor
+serial-tools	delete the old lines in the monitor
+serial-tools	how do i empty the serial monitor
+serial-tools	how do i search in the serial output
+serial-tools	save the serial output to a file
+serial-tools	show the time beside each line
+serial-tools	stop the monitor from scrolling
+serial-tools	the monitor scrolls too fast, how do i hold it
+serial-tools	write what the board prints into a text file
+several-sketches	can i have two programs open at the same time
+several-sketches	can i open liyab twice
+several-sketches	compare two of my programs
+several-sketches	how do i look at two sketches side by side
+several-sketches	how do i switch between my sketches
+several-sketches	i want tabs for my sketches
+several-sketches	open a second editor
+share-sketch	can my classmate and i work on the same sketch
+share-sketch	email my code to somebody
+share-sketch	hand in my program
+share-sketch	how can my partner work on the same sketch
+share-sketch	how do i give my program to my teacher
+share-sketch	how do i pass my project to my teacher
+share-sketch	how do i show my code to a friend
+share-sketch	how do we work together on one program
+share-sketch	how to share code with my group
+share-sketch	post my code in a group chat
+share-sketch	put my code on facebook
+share-sketch	send my friend the sketch
+share-sketch	send my sketch
+share-sketch	send this sketch to my groupmate
+share-sketch	share by email
+share-sketch	show my program to someone else
+share-sketch	submit my code
+share-sketch	upload my code to google classroom
+share-sketch	work on the same code with my group
+shortcuts	all shortcuts of liyab
+shortcuts	hotkeys
+shortcuts	is there a key for upload
+shortcuts	keyboard shortcuts
+shortcuts	list of the keys
+shortcuts	shortcut for upload
+shortcuts	shortcut for verify
+shortcuts	what does ctrl r do
+shortcuts	which key uploads
+simulator	can i test my sketch before i upload it
+simulator	can i try my code without a board
+simulator	can liyab pretend to be a board
+simulator	debug mode
+simulator	follow the program line by line
+simulator	go through my code slowly
+simulator	how do i use debug
+simulator	how do i use step through
+simulator	how does step through work
+simulator	is there a simulator
+simulator	look at the variables while it runs
+simulator	pause my program and look inside
+simulator	run the code line by line
+simulator	run without hardware
+simulator	see what my code does step by step
+simulator	see which line runs now
+simulator	simulate my code
+simulator	test without esp32
+simulator	virtual board
+simulator	watch my program run on the screen
+simulator	what is the debug button for
+sketch-options	change the name of my program
+sketch-options	copy a sketch
+sketch-options	delete sketch
+sketch-options	duplicate my sketch
+sketch-options	how do i throw away a sketch
+sketch-options	make a second version of my sketch
+sketch-options	remove an old sketch from the list
+sketch-options	rename sketch
+sketch-options	right click on a sketch in the list
+sound-off	be quiet
+sound-off	disable the voice of the lessons
+sound-off	how do i get the sound back
+sound-off	how do i silence the lessons
+sound-off	i am in class, how do i mute this
+sound-off	i cannot hear the voice
+sound-off	i want silence
+sound-off	less talking please
+sound-off	lia does not stop talking
+sound-off	lia should not explain everything
+sound-off	mute the app
+sound-off	no sound please
+sound-off	no voice please
+sound-off	shut up lia
+sound-off	stop speaking
+sound-off	the voice is annoying
+sound-off	the voice is too loud
+sound-off	there is no sound from lia
+sound-off	turn her voice down
+sound-off	turn off lia's voice
+sound-off	turn the voice on again
+sound-off	voice off
+sound-off	where is the volume
+sound-off	why does lia not talk to me
+sound-off	why is lia always talking
+start-over	begin again from zero
+start-over	clear everything
+start-over	delete all my code
+start-over	i want to start over
+start-over	reset my sketch
+start-over	start from the beginning with my program
+start-over	throw it all away and begin new
+stop-program	abort the build
+stop-program	cancel uploading
+stop-program	end the program that runs on the esp32
+stop-program	erase my program from the board
+stop-program	halt the program
+stop-program	how do i cancel the upload
+stop-program	how do i interrupt verify
+stop-program	how do i kill the program on the board
+stop-program	how do i make the board stop
+stop-program	how do i switch my program off
+stop-program	how do i take my program off the board
+stop-program	how to stop the sketch
+stop-program	i pressed upload by mistake, how do i stop it
+stop-program	my program does not stop
+stop-program	remove the sketch from the board
+stop-program	stop my esp32
+stop-program	stop running
+stop-program	stop the board
+stop-program	the led keeps blinking, how do i stop that
+stop-program	the motor keeps running, how do i stop it
+stop-program	turn the sketch off
+stop-program	verify takes too long, can i cancel it
+suggestions	autocomplete
+suggestions	code completion
+suggestions	how do i accept a suggestion
+suggestions	it does not suggest anything
+suggestions	the editor offers words while i type
+suggestions	the list of words that pops up
+suggestions	turn off the suggestions
+suggestions	turn the hints off while typing
+suggestions	what is the box that opens when i type
+typed-lines	can the board read what i type
+typed-lines	how do i write something in the serial monitor
+typed-lines	send a number to my program
+typed-lines	send text to the board
+typed-lines	talk to my board with the keyboard
+typed-lines	the box at the bottom of the monitor
+typed-lines	type a command to my esp32
+undo-redo	ctrl z
+undo-redo	go back one step in the editor
+undo-redo	i deleted a line, how do i get it back
+undo-redo	i made a mistake while typing
+undo-redo	redo
+undo-redo	take back the last change
+undo-redo	undo
+undo-redo	undo several times
+unsaved-changes	do i lose my code when liyab crashes
+unsaved-changes	does it keep my work if the power goes out
+unsaved-changes	does verify save my sketch
+unsaved-changes	i closed the window, did it keep my changes
+unsaved-changes	i forgot to save, does it warn me
+unsaved-changes	is there auto save
+unsaved-changes	what is the dot next to the name
+unsaved-changes	when is my sketch saved
+unsaved-changes	will it save when i close it
+upload	can i upload to two boards after another
+upload	difference between the two buttons at the top
+upload	do i have to press verify before upload
+upload	flash my board
+upload	how do i put the sketch on my esp32
+upload	how do i run it
+upload	how do i run my code
+upload	how do i send my program to the board
+upload	how to upload
+upload	play button
+upload	run the program
+upload	send code to esp32
+upload	upload to board
+upload	verify or upload
+upload	what does verify do
+upload	what happens when i press upload
+upload	what is the arrow at the top
+upload	where do i start the program
+upload	which button starts the program on the board
+verify-grey	buttons are not clickable
+verify-grey	cannot press the button at the top
+verify-grey	i cannot click on upload
+verify-grey	i press upload and nothing happens because it is gray
+verify-grey	the buttons at the top do nothing
+verify-grey	the run button is dark
+verify-grey	the upload button is disabled
+verify-grey	upload button gray
+verify-grey	verify is greyed out
+verify-grey	why can i not press verify
+verify-grey	why is everything at the top gray
+verify-grey	why is the verify button dark
+what-computer	32 bit windows
+what-computer	can i install liyab on a school computer
+what-computer	can i put liyab on my tablet
+what-computer	can i run it on a mac with parallels
+what-computer	can i use it on my phone
+what-computer	can i use liyab in the browser
+what-computer	does it need a graphics card
+what-computer	does it need a strong computer
+what-computer	does it run on android
+what-computer	does it run on linux
+what-computer	does it run on mac
+what-computer	does it run on windows 10
+what-computer	does it work on an ipad
+what-computer	how big is liyab when it is installed
+what-computer	how many gb
+what-computer	how many gigabytes does liyab need
+what-computer	how much does liyab download
+what-computer	how much room does it take on my disk
+what-computer	how much space do i need
+what-computer	ipad version
+what-computer	is 4 gb of ram enough for liyab
+what-computer	is my pc good enough
+what-computer	is there a linux version
+what-computer	is there a version for chromebook
+what-computer	liyab is slow on my computer
+what-computer	minimum requirements
+what-computer	my computer is slow, can i use this
+what-computer	my laptop has only 4 gb of memory, will it work
+what-computer	system requirements
+what-computer	will it work on windows 7
+what-computer	will liyab run on my old laptop
+what-computer	windows 11 support
+what-computer	works on a raspberry pi computer
+what-is-liyab	can this be used to build a thesis prototype
+what-is-liyab	describe liyab to my teacher
+what-is-liyab	explain this software
+what-is-liyab	explain what liyab is in simple words
+what-is-liyab	for whom is this
+what-is-liyab	give me a short introduction to this app
+what-is-liyab	i heard about liyab, what is it
+what-is-liyab	is liyab a board
+what-is-liyab	is liyab a programming language
+what-is-liyab	is liyab an editor or a compiler
+what-is-liyab	is liyab an ide
+what-is-liyab	is liyab for beginners or for professionals
+what-is-liyab	is liyab made for students
+what-is-liyab	is this an arduino ide for rust
+what-is-liyab	is this app only for esp32
+what-is-liyab	is this good enough for a thesis
+what-is-liyab	meaning of this app
+what-is-liyab	our thesis uses an esp32, is this program good for that
+what-is-liyab	tell me what this software does
+what-is-liyab	what can this program do
+what-is-liyab	what can you do with this software
+what-is-liyab	what do i get with liyab
+what-is-liyab	what do people use liyab for
+what-is-liyab	what is it for
+what-is-liyab	what is liyab ide
+what-is-liyab	what is liyab in one sentence
+what-is-liyab	what is liyab made for
+what-is-liyab	what is the idea behind liyab
+what-is-liyab	what is the purpose of this software
+what-is-liyab	what is this app for
+what-is-liyab	what is this thing i opened
+what-is-liyab	what kind of program is this
+what-is-liyab	what makes this app useful
+what-is-liyab	what problem does liyab solve
+what-is-liyab	who should use liyab
+what-is-liyab	why does this program exist
+what-is-liyab	why was liyab created
+what-is-liyab	will liyab work for our capstone project
+who-is-lia	are you a robot
+who-is-lia	are you real
+who-is-lia	are you smart
+who-is-lia	can i ask you anything
+who-is-lia	how does lia work
+who-is-lia	introduce yourself
+who-is-lia	is lia a person
+who-is-lia	what are you
+who-is-lia	what can lia help me with
+who-is-lia	what do you know
+who-is-lia	what kind of questions can i ask
+who-is-lia	which ai are you
+who-is-lia	who are you
+why-rust	is rust a better choice than c++ on small chips
+window-built-program	bin file for esptool
+window-built-program	can i flash the file with another tool
+window-built-program	export compiled program
+window-built-program	find the file that verify created
+window-built-program	firmware file location
+window-built-program	folder with the built file
+window-built-program	get a uf2 of my sketch
+window-built-program	give the finished program to a friend without the code
+window-built-program	how do i export the compiled binary
+window-built-program	how do i get the firmware file out of liyab
+window-built-program	how do i send only the finished program
+window-built-program	i need the binary for another tool
+window-built-program	i need the hex file
+window-built-program	save the compiled program
+window-built-program	where are the build results
+window-built-program	where does the compiled program go
+window-built-program	where does the elf go
+window-built-program	where is the bin file
+window-built-program	where is the finished file after verify
+window-built-program	where is the output file
+window-built-program	where is the uf2 file
+window-closing-liyab	alt f4 or what
+window-closing-liyab	close
+window-closing-liyab	close everything
+window-closing-liyab	does it ask before it closes
+window-closing-liyab	end liyab
+window-closing-liyab	exit
+window-closing-liyab	exit button
+window-closing-liyab	how can i exit this
+window-closing-liyab	how do i end this program
+window-closing-liyab	how do i get back to windows
+window-closing-liyab	how do i leave the app
+window-closing-liyab	how do i quit full screen and close it
+window-closing-liyab	how to close the app
+window-closing-liyab	i cannot find the close button
+window-closing-liyab	i want to quit
+window-closing-liyab	leave liyab
+window-closing-liyab	log out
+window-closing-liyab	shut it down please
+window-closing-liyab	stop this app
+window-closing-liyab	there is no close button in full screen
+window-closing-liyab	turn this program off
+window-closing-liyab	what happens when i close liyab
+window-closing-liyab	what is the key to quit
+window-closing-liyab	where is the x to close it
+window-copy-and-paste	copy all of my code to another program
+window-copy-and-paste	copy my sketch into a message
+window-copy-and-paste	copy paste not working
+window-copy-and-paste	copy the sketch to word
+window-copy-and-paste	ctrl c does not work
+window-copy-and-paste	cut and paste a line
+window-copy-and-paste	drag to select text
+window-copy-and-paste	duplicate what i selected
+window-copy-and-paste	how do i copy a line
+window-copy-and-paste	how do i copy one line only
+window-copy-and-paste	how do i cut text
+window-copy-and-paste	how do i mark several lines
+window-copy-and-paste	how do i paste something here
+window-copy-and-paste	how do i put copied code here
+window-copy-and-paste	how do i select text with the keyboard
+window-copy-and-paste	how to copy the whole program
+window-copy-and-paste	how to select all code
+window-copy-and-paste	i copied code from a website, where do i paste it
+window-copy-and-paste	mark all text
+window-copy-and-paste	paste code from a website
+window-copy-and-paste	paste does not work
+window-copy-and-paste	paste from the clipboard
+window-copy-and-paste	right click and copy
+window-copy-and-paste	select everything in the editor
+window-copy-and-paste	what is the key for paste
+window-doing-lesson-again	begin the lesson from step one
+window-doing-lesson-again	can i do the first lesson once more
+window-doing-lesson-again	can i open a finished lesson
+window-doing-lesson-again	can i take the same lesson twice
+window-doing-lesson-again	do i lose my tick when i repeat it
+window-doing-lesson-again	go back to the beginning of the lesson
+window-doing-lesson-again	go through the lesson a second time
+window-doing-lesson-again	how can i review a lesson
+window-doing-lesson-again	how do i go back to lesson one
+window-doing-lesson-again	how do i return to an old lesson
+window-doing-lesson-again	how to restart lesson
+window-doing-lesson-again	i already finished it but want to see it again
+window-doing-lesson-again	i forgot what the lesson said, can i do it again
+window-doing-lesson-again	i want to do lesson two again
+window-doing-lesson-again	i want to repeat what i learned yesterday
+window-doing-lesson-again	lesson again please
+window-doing-lesson-again	play the lesson from the start
+window-doing-lesson-again	repeat the lesson about buttons
+window-doing-lesson-again	reset this lesson
+window-doing-lesson-again	restart from the first step
+window-doing-lesson-again	review old lessons
+window-doing-lesson-again	run the first lesson again
+window-doing-lesson-again	start this lesson over
+window-finding-lesson	do you have a lesson on displays
+window-finding-lesson	find lesson for wifi
+window-finding-lesson	find the lesson about the display
+window-finding-lesson	how do i find a certain topic
+window-finding-lesson	how do i find an old lesson again
+window-finding-lesson	how do i search in the lessons
+window-finding-lesson	i am looking for the lesson about buttons
+window-finding-lesson	i want to learn about interrupts, which lesson
+window-finding-lesson	is ownership in the lessons
+window-finding-lesson	is there a lesson about servos
+window-finding-lesson	is there any lesson for mqtt
+window-finding-lesson	is there something about interrupts in the lessons
+window-finding-lesson	lesson about servo
+window-finding-lesson	lesson for the ultrasonic sensor
+window-finding-lesson	search box for lessons
+window-finding-lesson	search lessons
+window-finding-lesson	show me a lesson about structs
+window-finding-lesson	where can i learn pwm
+window-finding-lesson	where do i learn about pwm in here
+window-finding-lesson	where is the lesson on wifi
+window-finding-lesson	which lesson explains loops
+window-finding-lesson	which lesson for a beginner in electronics
+window-finding-lesson	which lesson is about i2c
+window-finding-lesson	which lesson teaches me to read a sensor
+window-focus-editor-alone	bring lia back
+window-focus-editor-alone	can i hide lia for a while
+window-focus-editor-alone	close the left list
+window-focus-editor-alone	distraction free mode
+window-focus-editor-alone	exit focus mode
+window-focus-editor-alone	focus mode
+window-focus-editor-alone	hide everything except the editor
+window-focus-editor-alone	hide panels
+window-focus-editor-alone	how do i bring back the panel with lia
+window-focus-editor-alone	how do i close the list of lessons
+window-focus-editor-alone	how do i get rid of the panels
+window-focus-editor-alone	how do i hide the left side
+window-focus-editor-alone	i can only see a few lines of the program
+window-focus-editor-alone	i closed the lessons panel, how do i open it
+window-focus-editor-alone	i pressed something and the side panel is gone
+window-focus-editor-alone	i want to see only my code
+window-focus-editor-alone	lia disappeared
+window-focus-editor-alone	lia is not on the screen any more
+window-focus-editor-alone	make room for a long line of code
+window-focus-editor-alone	only code on the screen please
+window-focus-editor-alone	see more lines of my code at once
+window-focus-editor-alone	show me the libraries panel again
+window-focus-editor-alone	show the side bar again
+window-focus-editor-alone	the lessons list disappeared
+window-focus-editor-alone	the panel is gone
+window-focus-editor-alone	too much on the screen, i want only the editor
+window-focus-editor-alone	where is lia
+window-focus-editor-alone	where is the assistant gone
+window-hearing-step-again	back to the last step
+window-hearing-step-again	can i go back one step
+window-hearing-step-again	can lia read the lesson to me
+window-hearing-step-again	can you repeat that
+window-hearing-step-again	continue speaking
+window-hearing-step-again	go back in the lesson
+window-hearing-step-again	go on speaking
+window-hearing-step-again	how do i go to the step before
+window-hearing-step-again	how do i listen to the step a second time
+window-hearing-step-again	how do i make lia read it again
+window-hearing-step-again	how do i pause lia
+window-hearing-step-again	i did not hear what you said
+window-hearing-step-again	i missed what you said
+window-hearing-step-again	i want to hear that again
+window-hearing-step-again	once more please
+window-hearing-step-again	pause
+window-hearing-step-again	pause the lesson voice
+window-hearing-step-again	play the voice of this lesson again
+window-hearing-step-again	previous step
+window-hearing-step-again	read it to me again
+window-hearing-step-again	read this step aloud
+window-hearing-step-again	repeat please
+window-hearing-step-again	replay
+window-hearing-step-again	say again
+window-hearing-step-again	say the last thing again
+window-hearing-step-again	stop talking for a moment
+window-hint	can you give me the answer of the exercise
+window-hint	explain this step in other words
+window-hint	give me a clue
+window-hint	help me with this exercise
+window-hint	help, the step is not done
+window-hint	how do i finish this step
+window-hint	how do i solve this step
+window-hint	i am confused about this step
+window-hint	i am stuck in this lesson
+window-hint	i do not get this step
+window-hint	i do not know what the lesson wants
+window-hint	i followed the lesson but it is still wrong
+window-hint	i need help with the task
+window-hint	i need help with this lesson
+window-hint	i typed it but the lesson says wrong
+window-hint	it does not accept my code
+window-hint	it says not yet, why
+window-hint	lesson too hard
+window-hint	next button is not working in the lesson
+window-hint	show me the solution of this lesson
+window-hint	tell me the answer
+window-hint	the lesson does not go on
+window-hint	the task is not clear
+window-hint	this step is too hard
+window-hint	what am i supposed to do here
+window-hint	what does the lesson want from me
+window-hint	what is the solution
+window-hint	what should i type here
+window-hint	why can i not press next
+window-hint	why does the lesson not continue
+window-hint	why is my answer not accepted
+window-how-far-you-are-in-course	can i see my score
+window-how-far-you-are-in-course	certificate of completion
+window-how-far-you-are-in-course	continue where i stopped
+window-how-far-you-are-in-course	did i finish this lesson
+window-how-far-you-are-in-course	do i get points
+window-how-far-you-are-in-course	does it save which lessons i did
+window-how-far-you-are-in-course	does liyab remember my progress
+window-how-far-you-are-in-course	how do i prove that i did the course
+window-how-far-you-are-in-course	how do i reset my progress
+window-how-far-you-are-in-course	how many are left
+window-how-far-you-are-in-course	how many lessons have i finished
+window-how-far-you-are-in-course	how much of the course is left
+window-how-far-you-are-in-course	is there a badge or a reward
+window-how-far-you-are-in-course	lessons done so far
+window-how-far-you-are-in-course	mark a lesson as done
+window-how-far-you-are-in-course	my lesson progress
+window-how-far-you-are-in-course	progress bar over the lessons
+window-how-far-you-are-in-course	proof that i finished the course
+window-how-far-you-are-in-course	show me what i have already done
+window-how-far-you-are-in-course	what do the two numbers over the lessons mean
+window-how-far-you-are-in-course	what does the tick next to the lesson mean
+window-how-far-you-are-in-course	what is the bar over the list of lessons
+window-how-far-you-are-in-course	what is the green check beside a lesson
+window-how-far-you-are-in-course	what is the green tick
+window-how-far-you-are-in-course	what lesson comes next for me
+window-how-far-you-are-in-course	where did i stop last time
+window-how-far-you-are-in-course	where do i see my progress
+window-how-far-you-are-in-course	which lesson was i at
+window-how-far-you-are-in-course	which lessons did i skip
+window-how-far-you-are-in-course	why does this lesson have a check mark
+window-how-far-you-are-in-course	will i get a certificate
+window-how-fast-i-speak	can lia have a male voice
+window-how-fast-i-speak	can the voice speak filipino
+window-how-fast-i-speak	can you talk a bit slower please
+window-how-fast-i-speak	change the speed at which lia talks
+window-how-fast-i-speak	i want a different voice for lia
+window-how-fast-i-speak	is there another voice
+window-how-fast-i-speak	lia speaks too slowly
+window-how-fast-i-speak	make the voice faster
+window-how-fast-i-speak	set the voice to half speed
+window-how-fast-i-speak	you speak too quickly for me
+window-less-movement	animations off
+window-less-movement	can i have a calm version
+window-less-movement	can you stop moving
+window-less-movement	disable moving background
+window-less-movement	how do i switch off the glowing
+window-less-movement	i get a headache from the animations
+window-less-movement	is there a mode without motion
+window-less-movement	lia is too active
+window-less-movement	lia keeps moving and it distracts me
+window-less-movement	make lia sit still
+window-less-movement	make the app calmer
+window-less-movement	no moving things please
+window-less-movement	please sit still
+window-less-movement	reduce the effects
+window-less-movement	slow computer, switch off effects
+window-less-movement	stop the animation of lia
+window-less-movement	the animations use too much of my battery
+window-less-movement	the moving things make me dizzy
+window-less-movement	the pointer in the lessons keeps moving
+window-less-movement	the screen flickers and glows, turn that off
+window-less-movement	too many animations for my slow laptop
+window-less-movement	turn off motion
+window-less-movement	turn the effects off
+window-less-movement	why does everything glow
+window-liyab-in-class	can a whole class use this
+window-liyab-in-class	can i use it for my embedded systems course
+window-liyab-in-class	can our school use liyab for free
+window-liyab-in-class	can students use it at home too
+window-liyab-in-class	can the whole class use it at the same time
+window-liyab-in-class	do the students need accounts
+window-liyab-in-class	does every student need a board
+window-liyab-in-class	does the computer lab need internet
+window-liyab-in-class	for my students
+window-liyab-in-class	how do i set up liyab in a computer lab
+window-liyab-in-class	how many boards do i need for thirty students
+window-liyab-in-class	i am a teacher and want to try this
+window-liyab-in-class	i want to teach my brother programming
+window-liyab-in-class	i want to teach my students with liyab
+window-liyab-in-class	install for all students
+window-liyab-in-class	is liyab good for teaching
+window-liyab-in-class	is there a version for schools
+window-liyab-in-class	lesson plan for my class with liyab
+window-liyab-in-class	many computers in a lab
+window-liyab-in-class	teaching embedded rust to a class
+window-liyab-in-class	use in school
+window-liyab-in-class	use it in our laboratory course
+window-liyab-in-class	what do i need for a workshop with twenty people
+window-liyab-in-class	what does each student need
+window-new-lessons-and-examples	add more examples please
+window-new-lessons-and-examples	are the examples updated
+window-new-lessons-and-examples	are there more examples on the internet
+window-new-lessons-and-examples	are there other tutorials
+window-new-lessons-and-examples	can i write a lesson for liyab
+window-new-lessons-and-examples	can teachers add lessons
+window-new-lessons-and-examples	can you add a lesson about gps
+window-new-lessons-and-examples	download new examples from the internet
+window-new-lessons-and-examples	i finished everything, what now
+window-new-lessons-and-examples	i finished the course, what comes next
+window-new-lessons-and-examples	i have done all lessons
+window-new-lessons-and-examples	i miss a lesson about my sensor
+window-new-lessons-and-examples	i want more lessons
+window-new-lessons-and-examples	is there a lesson pack to download
+window-new-lessons-and-examples	make my own lesson
+window-new-lessons-and-examples	more sample code please
+window-new-lessons-and-examples	only these lessons
+window-new-lessons-and-examples	update the lessons
+window-new-lessons-and-examples	when does the next lesson come out
+window-new-lessons-and-examples	when will you add new lessons
+window-new-lessons-and-examples	where are more tutorials
+window-new-lessons-and-examples	where can i get other examples
+window-new-lessons-and-examples	will there be more lessons
+window-opening-of-liyab	can i jump over the beginning
+window-opening-of-liyab	can i watch the opening again
+window-opening-of-liyab	can liyab start faster
+window-opening-of-liyab	do not show the intro every time
+window-opening-of-liyab	how do i get rid of the start screen
+window-opening-of-liyab	how do i replay the intro
+window-opening-of-liyab	how do i turn off the start video
+window-opening-of-liyab	i do not want to see the intro
+window-opening-of-liyab	i want to see the start animation again
+window-opening-of-liyab	intro too long
+window-opening-of-liyab	play intro
+window-opening-of-liyab	press what to skip the beginning
+window-opening-of-liyab	remove the splash screen
+window-opening-of-liyab	start directly in the editor
+window-opening-of-liyab	start up is slow because of the animation
+window-opening-of-liyab	stop the opening animation
+window-opening-of-liyab	switch off the opening movie
+window-opening-of-liyab	the animation at the start takes too long
+window-opening-of-liyab	the app starts very slowly
+window-opening-of-liyab	the intro plays every time
+window-opening-of-liyab	turn the start animation off
+window-opening-of-liyab	why is there a movie when it starts
+window-project-behind-sketch	can i build my sketch in a terminal
+window-project-behind-sketch	can i continue my project in vs code
+window-project-behind-sketch	can i put my project on github
+window-project-behind-sketch	can i use rustrover for my sketch
+window-project-behind-sketch	compile it with cargo myself
+window-project-behind-sketch	edit my sketch with another program
+window-project-behind-sketch	how do i continue in another ide
+window-project-behind-sketch	how do i edit cargo toml in liyab
+window-project-behind-sketch	how do i get a normal rust project out of this
+window-project-behind-sketch	how do i open the project in a terminal
+window-project-behind-sketch	how do i use my sketch outside of liyab
+window-project-behind-sketch	i prefer vs code, can i use it with this
+window-project-behind-sketch	i want to see the cargo project
+window-project-behind-sketch	i want to use my own editor
+window-project-behind-sketch	open the sketch folder in vscode
+window-project-behind-sketch	open this project in visual studio code
+window-project-behind-sketch	show me the files that liyab makes
+window-project-behind-sketch	show project button what does it do
+window-project-behind-sketch	turn my sketch into a cargo project
+window-project-behind-sketch	use neovim with my sketch
+window-project-behind-sketch	use sublime text for my sketch
+window-project-behind-sketch	what does liyab generate for my sketch
+window-project-behind-sketch	where are the build files
+window-project-behind-sketch	where does liyab keep the rust project
+window-project-behind-sketch	where is main.rs
+window-project-behind-sketch	where is the folder that cargo uses
+window-project-behind-sketch	where is the folder with cargo toml
+window-putting-lines-into-your-sketch	add these lines for me
+window-putting-lines-into-your-sketch	add this to my sketch
+window-putting-lines-into-your-sketch	can you put that into my code
+window-putting-lines-into-your-sketch	can you write it directly into the editor
+window-putting-lines-into-your-sketch	copy this answer to the editor
+window-putting-lines-into-your-sketch	copy your lines into my sketch
+window-putting-lines-into-your-sketch	how do i add your code to my program
+window-putting-lines-into-your-sketch	how do i copy the code from your answer
+window-putting-lines-into-your-sketch	how do i take over the lines from the answer
+window-putting-lines-into-your-sketch	how do i take your example over
+window-putting-lines-into-your-sketch	how do i undo the lines you put in
+window-putting-lines-into-your-sketch	how do i use the example you gave me
+window-putting-lines-into-your-sketch	i pressed put it in the sketch and nothing happened
+window-putting-lines-into-your-sketch	insert the answer into my editor
+window-putting-lines-into-your-sketch	insert this code
+window-putting-lines-into-your-sketch	move the code from the chat to the editor
+window-putting-lines-into-your-sketch	paste your lines for me
+window-putting-lines-into-your-sketch	put it in
+window-putting-lines-into-your-sketch	put it in my program please
+window-putting-lines-into-your-sketch	put these lines into my program
+window-putting-lines-into-your-sketch	the button puts the code in the wrong line
+window-putting-lines-into-your-sketch	the lines went to the wrong line
+window-putting-lines-into-your-sketch	use this code
+window-putting-lines-into-your-sketch	what does put it in the sketch do
+window-putting-lines-into-your-sketch	what happens when i press put it in the sketch
+window-putting-lines-into-your-sketch	where do i paste what you wrote
+window-putting-lines-into-your-sketch	where does your code go when i press the button
+window-putting-lines-into-your-sketch	where should the cursor be before i press it
+window-putting-lines-into-your-sketch	your code landed in the wrong place
+window-settings-of-liyab	change liyab settings
+window-settings-of-liyab	does it remember my settings
+window-settings-of-liyab	does liyab have a config file
+window-settings-of-liyab	how do i configure this
+window-settings-of-liyab	how do i customize this program
+window-settings-of-liyab	i cannot find the settings
+window-settings-of-liyab	i want to change how liyab behaves
+window-settings-of-liyab	is there a menu for settings
+window-settings-of-liyab	is there a settings page
+window-settings-of-liyab	open settings
+window-settings-of-liyab	open the preferences
+window-settings-of-liyab	reset all settings
+window-settings-of-liyab	set it up the way i like
+window-settings-of-liyab	settings
+window-settings-of-liyab	what can i switch on or off
+window-settings-of-liyab	what options does liyab have
+window-settings-of-liyab	where are the options of this program
+window-settings-of-liyab	where can i change settings
+window-settings-of-liyab	where do i turn things on and off
+window-settings-of-liyab	where to change options
+window-size-of-text	change the letter size in the editor
+window-size-of-text	enlarge the code for a presentation
+window-size-of-text	how do i zoom into the code
+window-size-of-text	how do i zoom out again
+window-size-of-text	i cannot read the code, it is tiny
+window-size-of-text	i need glasses to read this
+window-size-of-text	is there a bigger font
+window-size-of-text	make the words larger
+window-size-of-text	my teacher cannot read it on the projector
+window-size-of-text	normal text size again
+window-size-of-text	the letters are gigantic now
+window-size-of-text	the text got huge, how do i undo that
+window-size-of-text	the writing is too small for my eyes
+window-size-of-text	what key makes the text larger
+window-sketch-on-paper	code on a4 paper
+window-sketch-on-paper	connect a printer to print the sketch
+window-sketch-on-paper	export the code as a pdf
+window-sketch-on-paper	how can i get a hard copy
+window-sketch-on-paper	how do i print this
+window-sketch-on-paper	how do i print with line numbers
+window-sketch-on-paper	how do i put my code into my report on paper
+window-sketch-on-paper	i have to hand in my code on paper
+window-sketch-on-paper	i need my code on paper
+window-sketch-on-paper	make a pdf of my code
+window-sketch-on-paper	my teacher wants a printed copy
+window-sketch-on-paper	print code
+window-sketch-on-paper	print my program with the colors
+window-sketch-on-paper	print my sketch
+window-sketch-on-paper	print to a printer
+window-sketch-on-paper	printout of the program
+window-sketch-on-paper	put the code in my thesis document
+window-sketch-on-paper	save the sketch as a pdf
+window-sketch-that-is-gone	after the update my sketches are gone
+window-sketch-that-is-gone	bring my code back
+window-sketch-that-is-gone	everything i wrote is gone
+window-sketch-that-is-gone	how do i recover my work
+window-sketch-that-is-gone	how do i restore an old version of my sketch
+window-sketch-that-is-gone	i cannot find my program from yesterday
+window-sketch-that-is-gone	i cannot find my sketch any more
+window-sketch-that-is-gone	i closed the program and my code is gone
+window-sketch-that-is-gone	i deleted my work by mistake
+window-sketch-that-is-gone	i did not save and now it is empty
+window-sketch-that-is-gone	i opened an example and my code is gone
+window-sketch-that-is-gone	i overwrote my sketch
+window-sketch-that-is-gone	i pressed new and lost everything
+window-sketch-that-is-gone	is there a backup of my sketch
+window-sketch-that-is-gone	is there a recycle bin for sketches
+window-sketch-that-is-gone	lost my code
+window-sketch-that-is-gone	my code vanished
+window-sketch-that-is-gone	my file is not in the list any more
+window-sketch-that-is-gone	my sketch disappeared after the lesson
+window-sketch-that-is-gone	my sketch is empty now
+window-sketch-that-is-gone	my work is lost
+window-sketch-that-is-gone	old version of my code
+window-sketch-that-is-gone	recover deleted sketch
+window-sketch-that-is-gone	sketch missing from the list
+window-sketch-that-is-gone	the computer crashed and my code is gone
+window-sketch-that-is-gone	the lesson replaced my code, where is it
+window-sketch-that-is-gone	trash bin
+window-sketch-that-is-gone	undelete a sketch
+window-sketch-that-is-gone	where do deleted sketches go
+window-sketch-that-is-gone	where is my sketch
+window-sketch-that-is-gone	where is the sketch i wrote last week
+window-start-fresh	begin again with another project
+window-start-fresh	clear the conversation
+window-start-fresh	clear what we talked about
+window-start-fresh	delete the chat
+window-start-fresh	erase the chat history
+window-start-fresh	forget the plan
+window-start-fresh	how do i end our conversation
+window-start-fresh	i changed my mind, new project
+window-start-fresh	i want to ask something completely new
+window-start-fresh	let us begin a new plan
+window-start-fresh	lia still talks about the old plan
+window-start-fresh	new question, forget the old one
+window-start-fresh	reset our conversation
+window-start-fresh	start a new conversation with you
+window-start-fresh	start fresh button
+window-start-fresh	stop talking about the last project
+window-start-fresh	why do you still think about the old project
+window-start-fresh	you mix it up with my last question
+window-taking-library-out	clean up the libraries i do not use
+window-taking-library-out	do unused libraries make my program bigger
+window-taking-library-out	how do i delete a library again
+window-taking-library-out	how do i get rid of a library i do not need
+window-taking-library-out	i added the wrong library
+window-taking-library-out	remove a crate from my sketch
+window-taking-library-out	take the dht library out
+window-taking-library-out	uninstall a library
+window-taking-liyab-off-this-computer	how do i delete liyab completely
+window-taking-liyab-off-this-computer	how do i free the space that liyab takes
+window-taking-liyab-off-this-computer	how do i remove this program from my pc
+window-taking-liyab-off-this-computer	i do not need liyab any more
+window-taking-liyab-off-this-computer	remove the app from windows
+window-taking-liyab-off-this-computer	uninstall it without losing my code
+window-taking-liyab-off-this-computer	what stays on my computer after i uninstall
+window-taking-liyab-off-this-computer	will uninstalling delete my sketches
+window-telling-maker-of-liyab	can i ask the developer for a feature
+window-telling-maker-of-liyab	can i give this app a rating
+window-telling-maker-of-liyab	can i talk to the person who made this
+window-telling-maker-of-liyab	contact
+window-telling-maker-of-liyab	customer service
+window-telling-maker-of-liyab	email address of the maker
+window-telling-maker-of-liyab	email of the developer
+window-telling-maker-of-liyab	how do i give feedback
+window-telling-maker-of-liyab	how do i send you a suggestion
+window-telling-maker-of-liyab	how do i tell jan clyde about a problem
+window-telling-maker-of-liyab	how to contact support
+window-telling-maker-of-liyab	i found a wrong answer of lia
+window-telling-maker-of-liyab	i found an error in a lesson
+window-telling-maker-of-liyab	i have an idea for this app
+window-telling-maker-of-liyab	i want a new feature
+window-telling-maker-of-liyab	i want to help to make liyab better
+window-telling-maker-of-liyab	is there a forum or a group for liyab
+window-telling-maker-of-liyab	liyab crashed, where do i report it
+window-telling-maker-of-liyab	liyab does not work, who can i ask
+window-telling-maker-of-liyab	please add a feature
+window-telling-maker-of-liyab	please make a mac version
+window-telling-maker-of-liyab	report a bug in the app
+window-telling-maker-of-liyab	something in the lesson is not right
+window-telling-maker-of-liyab	the app has a bug
+window-telling-maker-of-liyab	there is a typo in lesson three
+window-telling-maker-of-liyab	this app has an error
+window-telling-maker-of-liyab	where do i complain
+window-telling-maker-of-liyab	where do i leave a review
+window-telling-maker-of-liyab	who do i write to when something is broken in liyab
+window-telling-maker-of-liyab	write to the developer
+window-tour	explain the interface
+window-tour	explain the screen to me
+window-tour	explain the six lists on the left side
+window-tour	how do i get around in liyab
+window-tour	how is this program organized
+window-tour	i am lost in this program
+window-tour	i do not know where to click
+window-tour	i opened the app and do not know what to do with the window
+window-tour	overview of the window
+window-tour	show me around the window
+window-tour	too many buttons, help
+window-tour	what are all these panels
+window-tour	what are the lists at the left for
+window-tour	what are the parts of this screen
+window-tour	what do i see here
+window-tour	what is at the bottom of the window
+window-tour	what is on the left side
+window-tour	what is the area below the editor
+window-tour	what is the panel on the right
+window-tour	where are the tools
+window-tour	where do i find things
+window-tour	where is everything in this window
+window-tour	which list holds what
+window-updating-liyab	do i have to pay for updates
+window-updating-liyab	do i have to update by hand
+window-updating-liyab	does it update automatically
+window-updating-liyab	does liyab update itself
+window-updating-liyab	get the newest liyab
+window-updating-liyab	how do i get the new version
+window-updating-liyab	how do i install the update
+window-updating-liyab	how do i upgrade liyab
+window-updating-liyab	how often are there updates
+window-updating-liyab	how to update
+window-updating-liyab	is my liyab up to date
+window-updating-liyab	is there an update for liyab
+window-updating-liyab	is there something newer
+window-updating-liyab	new version of this app
+window-updating-liyab	there is a new version, how do i get it
+window-updating-liyab	turn on automatic updates
+window-updating-liyab	update
+window-updating-liyab	update available
+window-updating-liyab	update failed
+window-updating-liyab	what is new in this version
+window-updating-liyab	when is the next version coming
+window-updating-liyab	will my progress be deleted when i update
+window-updating-liyab	will my sketches still be there after an update
+window-what-is-installed-on-this-computer	do i have to download the esp tools
+window-what-is-installed-on-this-computer	do i need rust on my computer already
+window-what-is-installed-on-this-computer	do i need to install python or git
+window-what-is-installed-on-this-computer	do i need to set up anything before my first sketch
+window-what-is-installed-on-this-computer	does it bring its own compiler
+window-what-is-installed-on-this-computer	does liyab install drivers and tools by itself
+window-what-is-installed-on-this-computer	first time use, what must i install
+window-what-is-installed-on-this-computer	get ready button what is it
+window-what-is-installed-on-this-computer	get ready stopped in the middle
+window-what-is-installed-on-this-computer	how do i check whether the tools are there
+window-what-is-installed-on-this-computer	how do i install the tools for my board
+window-what-is-installed-on-this-computer	how do i know that everything is installed
+window-what-is-installed-on-this-computer	how long does get ready take
+window-what-is-installed-on-this-computer	i already have rust, will liyab use it
+window-what-is-installed-on-this-computer	i skipped get ready, how do i start it again
+window-what-is-installed-on-this-computer	is espflash included
+window-what-is-installed-on-this-computer	is it safe to press get ready
+window-what-is-installed-on-this-computer	is my computer ready for the esp32
+window-what-is-installed-on-this-computer	is the compiler already inside
+window-what-is-installed-on-this-computer	it says something is missing on this computer
+window-what-is-installed-on-this-computer	list of the tools on my computer
+window-what-is-installed-on-this-computer	liyab wants to download something, what is it
+window-what-is-installed-on-this-computer	must i download rust before i use this
+window-what-is-installed-on-this-computer	my computer is new, nothing is installed
+window-what-is-installed-on-this-computer	need to install anything for stm32
+window-what-is-installed-on-this-computer	rust not installed, is that a problem
+window-what-is-installed-on-this-computer	setup before the first upload
+window-what-is-installed-on-this-computer	the get ready card, should i press it
+window-what-is-installed-on-this-computer	what does liyab download when i press get ready
+window-what-is-installed-on-this-computer	what else do i have to install
+window-what-is-installed-on-this-computer	what is the card get ready
+window-what-is-installed-on-this-computer	what must be on my pc before i begin
+window-what-is-installed-on-this-computer	what will be installed on my computer
+window-what-is-installed-on-this-computer	which programs does this need on my pc
+window-what-is-installed-on-this-computer	why does it need two gigabytes of tools
+window-what-is-installed-on-this-computer	will liyab install the compiler for me
+window-where-to-get-liyab	can i carry liyab on a usb stick
+window-where-to-get-liyab	can i share this app with my classmates
+window-where-to-get-liyab	copy liyab to another computer
+window-where-to-get-liyab	github repository of this project
+window-where-to-get-liyab	how can my classmate install it too
+window-where-to-get-liyab	how do i get my sketches onto my new computer
+window-where-to-get-liyab	how do i install liyab on my other laptop
+window-where-to-get-liyab	how do i install this on another pc
+window-where-to-get-liyab	how do people install this
+window-where-to-get-liyab	i got a new laptop, how do i move everything
+window-where-to-get-liyab	install liyab on my computer at home
+window-where-to-get-liyab	is liyab on github
+window-where-to-get-liyab	is there an installer
+window-where-to-get-liyab	is this in the windows store
+window-where-to-get-liyab	liyab download link
+window-where-to-get-liyab	liyab for my brother's laptop
+window-where-to-get-liyab	move my liyab to a new laptop
+window-where-to-get-liyab	my friend wants liyab too, where does he get it
+window-where-to-get-liyab	put liyab on the school computers
+window-where-to-get-liyab	send me the link to liyab
+window-where-to-get-liyab	setup file for liyab
+window-where-to-get-liyab	source code of this app
+window-where-to-get-liyab	take my sketches to a new computer
+window-where-to-get-liyab	website of this app
+window-where-to-get-liyab	where did this program come from
+window-where-to-get-liyab	where do i download this program
+window-where-to-get-liyab	where is the source code of liyab
+window-which-version-this-is	about liyab ide
+window-which-version-this-is	am i using the latest version
+window-which-version-this-is	check my version of liyab
+window-which-version-this-is	do i have an old version
+window-which-version-this-is	how do i know which liyab this is
+window-which-version-this-is	is this the newest liyab
+window-which-version-this-is	liyab version number
+window-which-version-this-is	show version
+window-which-version-this-is	version of liyab
+window-which-version-this-is	what is the current version
+window-which-version-this-is	what is the number of this version
+window-which-version-this-is	when was this version made
+window-which-version-this-is	where can i read the version
+window-which-version-this-is	where is the about page
+window-which-version-this-is	which build of liyab is this
+window-which-version-this-is	which release do i use
+window-which-version-this-is	which version am i running
+window-whole-screen-or-window	can i drag the border between the parts
+window-whole-screen-or-window	can i move the serial monitor somewhere else
+window-whole-screen-or-window	can liyab run in a window and not full screen
+window-whole-screen-or-window	drag the panel
+window-whole-screen-or-window	escape from full screen
+window-whole-screen-or-window	full screen off
+window-whole-screen-or-window	how do i change the size of the window
+window-whole-screen-or-window	how do i enlarge the bottom panel
+window-whole-screen-or-window	how do i get liyab off the whole screen
+window-whole-screen-or-window	how do i make the panel at the bottom taller
+window-whole-screen-or-window	how do i make the program smaller so i see my browser
+window-whole-screen-or-window	how do i minimize this
+window-whole-screen-or-window	how do i move the panels
+window-whole-screen-or-window	how do i reset the layout
+window-whole-screen-or-window	i pressed something and now everything looks different
+window-whole-screen-or-window	i want more space for the plotter
+window-whole-screen-or-window	i want to see my desktop
+window-whole-screen-or-window	make the area with the messages larger
+window-whole-screen-or-window	make the editor wider
+window-whole-screen-or-window	make the left panel wider
+window-whole-screen-or-window	make the monitor area bigger
+window-whole-screen-or-window	make the panel at the left wider
+window-whole-screen-or-window	make window smaller
+window-whole-screen-or-window	put the panels back where they were
+window-whole-screen-or-window	put the window next to another one
+window-whole-screen-or-window	resize panels
+window-whole-screen-or-window	switch between full screen and window
+window-whole-screen-or-window	the bottom part takes too much room
+window-whole-screen-or-window	the list at the left is too narrow
+window-whole-screen-or-window	the output is only two lines high
+window-whole-screen-or-window	the serial monitor is too small, how do i make it bigger
+window-whole-screen-or-window	the window is too big
+window-whole-screen-or-window	two programs side by side on the screen
+window-whole-screen-or-window	where did my taskbar go
+window-whole-screen-or-window	window does not fit my screen
+window-whole-screen-or-window	window mode

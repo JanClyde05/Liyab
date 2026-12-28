@@ -11,6 +11,24 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Questions about Liyab itself, and the older field sets, 28 December 2026
+
+What changed in the program, in one commit: 42 notes more, 978 in all, 29 of them made from sentences that stood in a list of the window; a small judge for
+questions about the program (`tutor/in_window.rs`, `answers/in-window.bin`); word patterns for the same things; 1,806 questions taught to her memory; mends of ten notes and nine rules that the older
+field sets had shown.
+
+- **The older field sets are graded to the end again.** Of today's replies to the 628 field questions of Rounds 9 to 13, 23 stood off target and 39 changed ones had no grade. All 628 have one now, and none is off
+  target. They were mended with those questions in sight, so this says that nothing is lost and not how good she is.
+- **Two blind sets about Liyab, 90 questions, before and after:** 22 at once and 18 of them right, then 55 at once and 49 of them right
+  ([study 36](research/36-what-nobody-outside-asks.md)). Written, and the replies read, by the AI assistant that develops Liyab.
+- **A guard of 300 questions about Liyab** (`evaluation/about-liyab.tsv`) is asked in every verification beside the 600 common ones: 251 at once, 47 offered, 2 with nothing, none lost. Of the 600: 569 at once, 31
+  offered, none lost. Four of those had said another right note since Round 23, and what is accepted for them was read again and widened.
+- **125,000 questions by the rules alone:** 25 more are answered than on 27 December and 6 fewer, and all 31 were read. Five of the six had got the `for` loop for "can I use Rust for this".
+- **2,600 graded questions about other things:** the small judge changes 39 of them, and about four of those for the worse.
+- **The lines build:** 2,154 programs and lines and those of 157 notes on each of the ten boards, 0 warnings.
+- **621 tests of the core, 9 of the networks and 75 of the verifier pass.** The contracts of all rounds hold: 60 answers, 112 conversations, 210 with numbers, and the six groups of Rounds 9 to 13.
+- **Not run:** no person has asked her these questions. The texts that are new or changed were not all recorded yet when this was written: see the next entry.
+
 ## The libraries can sleep, 28 December 2026
 
 What changed in the program: the word `deep_sleep(seconds)` in the libraries, its example (`kit-sleep`), a step in the lesson on deep sleep, the note on sleep, the cards of Arduino's words for it, and small programs for wishes such as "read the

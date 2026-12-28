@@ -219,7 +219,7 @@ pub fn of_code(code: &str, message: &str) -> Option<Help> {
         ),
         "E0463" => help(
             "A crate the program names is not there",
-            "If it is `std`: a microcontroller has no operating system, and the program must say so with `#![no_std]` as its first line. If it is another crate, it is not part of this project.",
+            "If it is `std` or `test`: a microcontroller has no operating system. The program says so with `#![no_std]` as its first line, and tests are run on the computer instead, for the target of the computer. If it is `core`, the part of Rust for this chip is not installed yet. Any other crate is not part of this project.",
             &["Make sure the sketch begins with `#![no_std]` and `#![no_main]`."],
             None,
         ),

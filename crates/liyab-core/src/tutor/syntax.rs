@@ -109,7 +109,16 @@ fn wanted(question: &str) -> Option<&'static Word> {
     if question.len() > 100 {
         return None;
     }
-    let said = plain(question);
+    let mut said = plain(question);
+    // "Serial.println from the Arduino C++ API": where a word comes from asks for nothing, when it is written as in a program.
+    // "Move my code from Arduino to Rust" writes no word of a program.
+    let is_written = |token: &str| token.trim_end_matches(['?', '.', ',', '!']).contains(['.', '(', '_']);
+    if question.split_whitespace().any(is_written) {
+        while let Some(at) = said.windows(2).position(|pair| pair[0] == "from" && is_in(&pair[1], OF_THE_LANGUAGE)) {
+            said.remove(at);
+        }
+        said.retain(|word| word != "api");
+    }
     let of_the_language = said.iter().any(|word| is_in(word, OF_THE_LANGUAGE));
     // "How do I test Liyab" asks about this program, and "delay in Liyab" about its word for the one of Arduino.
     let of_arduino = question.contains("()") || said.iter().any(|word| word == "liyab");
@@ -117,10 +126,48 @@ fn wanted(question: &str) -> Option<&'static Word> {
         let word = &words()[*at];
         let from = said.windows(name.len()).position(|window| window == name.as_slice())?;
         let mut rest = said[..from].iter().chain(&said[from + name.len()..]);
+        // "A replacement for Arduino": the loop is meant where nothing follows, or the language does.
+        if matches!(name.as_slice(), [one] if one == "for") && said.get(from + 1).is_some_and(|next| !is_in(next, "loop in rust syntax statement keyword example work works do does")) {
+            return None;
+        }
         let is_everyday = matches!(name.as_slice(), [one] if is_in(one, EVERYDAY));
         let is_meant = of_the_language || !is_everyday || (word.arduino && of_arduino);
         (is_meant && rest.all(|word| is_in(word, ASKS))).then_some(word)
     })
+}
+
+/// The note for who has a program in another language and wants it here. "How do I move my Arduino code to Rust" has a word
+/// of Rust in it, `move`, and asks for something else.
+fn brought_over(question: &str) -> Option<&'static Note> {
+    const BRINGS: &str = "move moving port porting ports convert converting converts converter translate translating translates translator turn turning \
+        turns change rewrite rewriting bring bringing migrate migrating transfer adapt transform transpile transpiler import";
+    let said = plain(question);
+    let names = |list: &str| said.iter().any(|word| is_in(word, list));
+    if said.len() > 16 || names("library libraries driver drivers header headers on off error errors") {
+        return None;
+    }
+    let is_of_arduino = said.windows(2).any(|pair| pair[0] == "arduino" && is_in(&pair[1], "code sketch sketches program programs"));
+    let is_used_here = is_of_arduino && names("liyab here") && names("upload use using run open load paste copy put build verify work works");
+    if names("ino") || is_used_here {
+        return answers::find("how-from-arduino");
+    }
+    let goes = |ways: &str| said.windows(2).any(|pair| is_in(&pair[0], ways) && is_in(&pair[1], "rust liyab"));
+    if !names(BRINGS) || !(goes("to into") || names("rewrite rewriting") && goes("in")) {
+        return None;
+    }
+    let a_program = names("code sketch sketches program programs project projects");
+    let from_arduino = said.windows(3).any(|three| three[0] == "arduino" && is_in(&three[1], "to into") && is_in(&three[2], "rust liyab"));
+    let id = match (a_program, from_arduino) {
+        (true, _) if names("arduino wiring") => "how-from-arduino",
+        // Somebody who moves, and no program.
+        (false, true) if names("moving move migrate migrating change") => return answers::find("arduino-sketch").filter(|_| said.len() <= 9),
+        (false, true) => "how-from-arduino",
+        (true, _) if names("c cpp") => "c-vs-rust",
+        (true, _) if names("python micropython circuitpython") => "python-vs-rust",
+        (true, _) if names("sketch sketches") && names("old existing") => "how-from-arduino",
+        _ => return None,
+    };
+    answers::find(id)
 }
 
 /// Whether a note says of itself that it answers this very question, and it is neither the one that a list leads to nor
@@ -145,6 +192,11 @@ fn voice_of(word: &Word) -> String {
 
 /// The answer to a question for a word: its note, the card of its part, or its own sentence and lines.
 pub(super) fn answer(question: &str, board: &Board) -> Option<Answer> {
+    if let Some(note) = brought_over(question) {
+        let mut answer = note_answer(note);
+        answer.also = figures_shown(note, &words_of(question), board);
+        return Some(answer);
+    }
     let word = wanted(question).filter(|word| !belongs_to_another(question, &word.note, &word.see))?;
     if let Some(part) = wires::parts().find(&word.part) {
         return Some(wires::shown(part, question, board));
@@ -193,6 +245,7 @@ mod tests {
         for (question, wanted) in [
             ("digitalWrite in rust", "rust-digitalwrite"),
             ("what is the rust equivalent of analogRead?", "rust-analogread"),
+            ("What is the Rust equivalent of Serial.println from the Arduino C++ API?", "rust-serial-print"),
             ("digitalWrite()", "rust-digitalwrite"),
             ("how do i use Serial.println", "rust-serial-print"),
             ("millis", "rust-millis"),
@@ -205,6 +258,37 @@ mod tests {
             ("PROGMEM", "rust-progmem"),
         ] {
             assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
+        }
+    }
+
+    #[test]
+    fn a_program_in_another_language_is_brought_over() {
+        for (question, wanted) in [
+            ("How do I move this code from arduino to rust", "how-from-arduino"),
+            ("how do i move my arduino code to rust", "how-from-arduino"),
+            ("convert arduino to rust", "how-from-arduino"),
+            ("is there a tool that converts arduino code to rust", "how-from-arduino"),
+            ("how can I rewrite my arduino program in rust", "how-from-arduino"),
+            ("how do I open an .ino file", "how-from-arduino"),
+            ("can I upload Arduino code with Liyab", "how-from-arduino"),
+            ("will my old arduino sketch work here", "how-from-arduino"),
+            ("bring my old sketch to liyab", "how-from-arduino"),
+            ("moving from arduino to rust", "arduino-sketch"),
+            ("how do I move code from C++ to Rust", "c-vs-rust"),
+            ("how do i move a program from python to rust", "python-vs-rust"),
+        ] {
+            assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
+        }
+        for question in [
+            "port an arduino library to rust",
+            "how do I convert an int to a float in rust",
+            "turn on an led, arduino code in rust",
+            "how do I bring the pin to high",
+            "how do I move a program to another board",
+            "how do I upload a sketch to an arduino",
+            "I am moving from Arduino to Rust and I don't know how to represent unsigned longs.",
+        ] {
+            assert_eq!(brought_over(question).map(|note| note.id.as_str()), None, "{question}");
         }
     }
 
@@ -231,6 +315,7 @@ mod tests {
         }
         for question in [
             "how do i test liyab",
+            "is liyab a replacement for arduino",
             "how do i use the liyab interface",
             "show me a short program in rust",
             "is there any way to do this in rust",
@@ -294,6 +379,10 @@ mod tests {
         let mut given_up = Vec::new();
         for (owner, question) in crate::tutor::declared_texts().into_iter().filter(|(owner, _)| !owner.contains('/')) {
             let Some(word) = wanted(&question).filter(|word| belongs_to_another(&question, &word.note, &word.see)) else { continue };
+            if let Some(note) = brought_over(&question) {
+                assert_eq!(note.id, owner, "{question}");
+                continue;
+            }
             assert!(answer(&question, board).is_none(), "{question}");
             given_up.push(format!("{question}: {} and not {owner}", word.name));
         }

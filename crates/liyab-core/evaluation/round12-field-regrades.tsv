@@ -153,3 +153,14 @@ dev	arduino	56712	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed75345
 dev	electronics	79279	a8485b3b7561874e7b797c785ff5f5dc82ae58624fdca724202ee1eca7affbae	outside	helpful	nyyyy	How long will the battery last?
 final	arduino	3380	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	146482	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+# After Round 24 (28 December 2026): answers that changed while Rounds 23 and 24 and the mends after them were made, read again with
+# the same rubric, and those that had been off target were mended first: a note got the sentence it lacked, or the question goes to
+# another one. The reader is the AI assistant that develops Liyab, and no person. Regression cases, not evidence.
+dev	arduino	84888	adc94610399d02edfdd6d7a6150136f952da96ef8c23dad32c06f4ded1c2f16d	outside	helpful	nyyyy	Analog pins and Wi-Fi
+final	arduino	3535	6775f1a70cbcdc9d22ca9abd583c5f90e0d8024ba0539ae910f190f14795083d	outside	helpful	nyyyy	Wiring: WS2812 strip
+dev	arduino	6	c765e96608afc4b2092543f8dbe21979ac9bae28c53bf114350c1a18116b7c08	key	helpful	nyyyy	Sleep and saving power
+final	electronics	18212	ef2e52ab5532f85e07146dd88cf970cd73a76a70c11ed9e91a07fa66d235f134	outside	helpful	nyyyy	Wiring a buzzer
+final	electronics	100627	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	key	helpful	nyyyy	Smoothing a reading by its average
+dev	electronics	35956	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+dev	arduino	30905	6e9940f88731ffd191b251cb499b3984d61df6975d818a60d9a1a0ef004aa09d	outside	helpful	nyyyy	How fast a motor turns
+final	arduino	79011	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet

@@ -22,6 +22,7 @@ mod facts;
 mod formulas;
 mod goes_on;
 mod in_lessons;
+mod in_window;
 mod letters;
 mod pins;
 mod projects;
@@ -528,6 +529,7 @@ fn asked() -> &'static [(&'static str, &'static str)] {
 /// Round 14: every question that something she answers with declares it answers, with whose
 /// it is: for each note its points, its ways of being asked, its title, the questions in
 /// students' own words that find it and, since Round 16, the questions of `answers/asked.tsv`;
+/// since Round 24 the ways in the list of the window (`answers/window.toml`);
 /// the ways of asking about the board and the sketch that are open; and the requests the coach
 /// is for, from its training corpus. This is the order of `answers/declared.bin`, which
 /// `liyab-check declared` writes from it.
@@ -558,6 +560,17 @@ pub fn declared_texts() -> Vec<(String, String)> {
                 add(&note.id, question);
             }
         }
+    }
+    // Round 24: and the list of the window, where nothing says the same of itself.
+    let said: BTreeSet<String> = answers::all()
+        .iter()
+        .flat_map(|note| note.points.iter().map(String::as_str).chain(note.ask.split('|')).chain([note.title.as_str()]))
+        .chain(IN_STUDENTS_WORDS.iter().map(|(question, _)| *question))
+        .chain(asked().iter().map(|(_, question)| *question))
+        .map(|way| way.trim().to_lowercase())
+        .collect();
+    for (note, way) in window::ways().filter(|(_, way)| !said.contains(&way.to_lowercase())) {
+        add(note, way);
     }
     for &(intent, ways) in ABOUT_WHAT_IS_OPEN {
         for way in ways.split('|') {
@@ -2445,7 +2458,8 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         let of_a_note = |notes: &[&'static Note]| {
             notes.first().filter(|_| named.is_empty()).and_then(|note| note.lesson.as_deref())
         };
-        let decided = decide::reply(&weighed);
+        let names_lessons = wants_a_lesson && !named.is_empty();
+        let decided = in_window::heard(&read, &weighed, decide::reply(&weighed), names_lessons);
         // Round 22: "what is SRAM" has no note that is sure enough, and what the letters stand for says it all. And for
         // "TDS sensor" there is the card of the part and for "weather station" that of the project, with the notes that
         // came near below it.
@@ -2496,6 +2510,9 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
             // Who has nothing to make yet wants ideas. And a thing that is not in the table is planned as every other is.
             let is_unsure = !matches!(decided, decide::Reply::Say(_));
             let planned = || answers::find("plan-project").filter(|_| matches!(decided, decide::Reply::Stop(_)) && projects::is_a_wish(question));
+            if let Some(answer) = Some(()).filter(|()| is_unsure && !names_lessons).and_then(|()| window::about(question, cx.board)) {
+                return answer;
+            }
             let noted = || wishes::noted::note_for(question).filter(|_| is_unsure);
             if let Some(note) = projects::wants_an_idea(question).filter(|_| is_unsure).or_else(noted).or_else(planned) {
                 return note_answer(note);
@@ -2504,7 +2521,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         match decided {
             _ if is_about_what_is_open => {}
             decide::Reply::Say(note) => best = Some(Intent::Note(note)),
-            decide::Reply::AskBack(notes) | decide::Reply::Stop(notes) if wants_a_lesson && !named.is_empty() => {
+            decide::Reply::AskBack(notes) | decide::Reply::Stop(notes) if names_lessons => {
                 return Answer {
                     lessons: named,
                     related: titles(&notes),
@@ -3433,6 +3450,12 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     if asked.iter().any(|word| of_a_crate.contains(&word.as_str())) {
         return None;
     }
+    // "The difference between Serial.write and Serial.print" asks what sets two words apart, and neither of them says it.
+    let compares = asked.iter().any(|word| matches!(word.as_str(), "difference" | "vs" | "versus" | "or" | "between"));
+    let is_dotted = |token: &&str| token.trim_end_matches(['?', ',', '.']).split('.').filter(|piece| !piece.is_empty()).count() == 2;
+    if compares && question.split_whitespace().filter(is_dotted).count() >= 2 {
+        return None;
+    }
     // A word asked for with the part it belongs to, as looking inside a word asks:
     // `Light::toggle`, `light.toggle`.
     for token in question.split_whitespace() {
@@ -3771,7 +3794,6 @@ pub fn spoken_lines() -> Vec<(String, String)> {
     lines.extend(wires::parts().spoken());
     lines.extend(projects::projects().spoken());
     lines.extend(syntax::spoken());
-    lines.extend(window::spoken());
     for note in answers::all() {
         lines.push((note.voice(), note.say.clone()));
     }

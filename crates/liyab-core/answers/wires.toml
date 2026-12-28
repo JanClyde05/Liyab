@@ -1467,7 +1467,7 @@ legs = [
     "5V: 5V, for up to ten lights",
     "GND: GND",
 ]
-say = "Follow the arrows on the strip: the data go in at DIN. Each light can take 60 milliamps, so more than about ten want a supply of 5 volts of their own, with its ground joined to that of the board."
+say = "Follow the arrows on the strip: the data go in at DIN. Each light can take 60 milliamps, so more than about ten want a supply of 5 volts of their own, with its ground joined to that of the board. A strip with four wires, marked 12V, R, G and B, is another kind: each color wants a MOSFET."
 crate = "smart-leds"
 see = ["strip-wiring", "many-leds", "neopixel"]
 

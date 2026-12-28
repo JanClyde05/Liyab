@@ -288,12 +288,19 @@ fn wanted(question: &str) -> Option<&'static Part> {
     let is_a_light = part.name.contains("LED") || part.name.contains("WS2812");
     // "Is it safe to plug in the fan now" wants a yes or a no.
     let asks_whether = words.first().is_some_and(|word| is_in(word, "is are")) && says("safe safely");
-    if (is_a_light && says("color colors")) || (is_a_simple_one && of_the_board && says("connected")) || asks_whether {
+    if (is_a_light && says("color colors")) || (is_a_simple_one && of_the_board && says("connected")) || asks_whether || is_in_the_chip(part, &words) {
         return None;
     }
     // "Where does the red wire go" asks by a word of its own, and "the pins of my motor are bent" does not ask for wires.
     let asks = says(CONNECTS) || asks_for_legs || asks_for_code;
     (asks && rest.iter().all(|word| may_stand_beside(word, part))).then_some(part)
+}
+
+/// "How to read and write EEPROM in ESP8266" is about a place inside the chip, and no module on two wires is meant.
+fn is_in_the_chip(part: &Part, words: &[String]) -> bool {
+    let says = |list: &str| words.iter().any(|word| is_in(word, list));
+    const OF_A_CHIP: &str = "in inside internal builtin emulated esp32 esp8266 pico rp2040 stm32 arduino uno nano mega attiny85";
+    part.name == "EEPROM module" && says(OF_A_CHIP) && !says("module external i2c at24c32 at24c256 24c32 24c256 24lc256 chip wire wires connect")
 }
 
 /// Whether a word asks for nothing more than the part it stands beside: a word of asking, its bus, or what it gives.
@@ -316,7 +323,7 @@ pub(super) fn of_the_part(question: &str, chosen: &Board) -> Option<Answer> {
     if question.len() > 140 || question.contains(['`', '{', '(', '=', ';']) || words.iter().any(|word| is_in(word, ASKS_FOR_MORE)) {
         return None;
     }
-    let (part, rest, _) = parts().named_in(&words)?;
+    let (part, rest, _) = parts().named_in(&words).filter(|(part, ..)| !is_in_the_chip(part, &words))?;
     rest.iter().all(|word| may_stand_beside(word, part)).then(|| shown(part, question, chosen))
 }
 
@@ -494,6 +501,7 @@ mod tests {
             ("how do i connect a tcs3200 color sensor", "TCS3200"),
             ("how do i connect a color sensor", "TCS34725"),
             ("paano ikonekta ang relay sa esp32", "relay module"),
+            ("how do i connect an eeprom module to my esp32", "EEPROM module"),
         ] {
             let told = on("esp32-c3-supermini", question).unwrap_or_else(|| panic!("{question}"));
             assert_eq!(told.voice, named(name), "{question}");
@@ -505,6 +513,7 @@ mod tests {
             "connect a relay to a pump",
             "how do i connect my phone",
             "connect to wifi",
+            "How to read and write EEPROM in ESP8266",
             "how do i wire a servo with an external battery",
             "is my relay wired wrong",
             "my oled does not work how do i connect it",

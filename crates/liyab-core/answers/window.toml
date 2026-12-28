@@ -4,177 +4,168 @@
 # 77. The notes had most of it, and a few plain words about a button say too little for a search by meaning. A helper who
 # lives in this window has to know it, so it stands in a list.
 #
-#   name     as it is shown over an answer of its own
-#   also     the other ways to ask for it, with a bar between them. Marks do not count, and neither do a, an, the and my
-#   note     the note that answers. What has a note of its own has nothing else here
-#   say      what she says, for a thing without a note. It is recorded
-#   see      the notes that go on
-#   lesson   the lesson that shows it
+#   name     what it is called, and the first way to ask for it
+#   also     the other ways, with a bar between them. Marks do not count, and neither do a, an, the and my. Each of three
+#            words or more is also a question that the note declares, so that her memory finds it by meaning
+#   note     the note that answers
+#   when     how it is said in other words: groups that must all be there, with " + " between them and a bar between two
+#            such ways. It is looked at only where no note is sure
+#   unless   the words that make another thing of it
 #   outside  true for what a lesson answers in its own way while one is open: a hint
+#
+# Until 28 December 2026, 29 of these had a sentence of their own here and no note, and only their exact words found them.
 #
 # A menu, a button or a key that changes in the window changes here as well.
 
 [[thing]]
 name = "Closing Liyab"
 also = "close liyab|close the app|close the program|close the window|close this app|quit|quit liyab|quit the app|exit liyab|exit the app|shut down liyab|turn off liyab|alt f4|how do i get out of here|get out of the app"
-say = "File, Close Liyab does it, and so do Alt with F4 and the cross at the top right. When a sketch has changes that are not saved, a small window asks first what becomes of them."
-see = ["unsaved-changes", "menus"]
-lesson = "the-menus"
+note = "window-closing-liyab"
+when = "close quit exit shut + liyab app program window ide + how where can"
+unless = "lesson sketch tab file files monitor save saved saving work changes readings panel board upload port serial loop function without lose lost arduino"
 
 [[thing]]
 name = "The whole screen, or a window"
-also = "full screen|fullscreen|make it full screen|make liyab full screen|fill the screen|whole screen|exit full screen|leave full screen|get out of full screen|minimize|minimize the window|minimize liyab|minimise|maximize|maximize the window|maximise|make the window smaller|make the window bigger|smaller window|bigger window|resize the window|resize the panels|resize the editor|make the editor bigger|make the editor wider|make the panel wider|move the window|hide the window|f11|put it on the taskbar|drag the borders"
-say = "F11 fills the whole screen, and F11 again steps down into a window. The buttons at the top right do the same with the mouse, and one more puts the window away on the taskbar. The borders between the parts can be dragged, and a double click puts them back."
-see = ["window-tour", "shortcuts"]
-lesson = "the-editor"
+also = "full screen|fullscreen|make it full screen|make liyab full screen|fill the screen|whole screen|exit full screen|leave full screen|get out of full screen|minimize|minimize the window|minimize liyab|minimise|maximize|maximize the window|maximise|make the window smaller|make the window bigger|smaller window|bigger window|resize the window|resize the panels|resize the editor|make the editor bigger|make the editor wider|make the code window bigger|make the code area bigger|make the panel wider|move the window|hide the window|f11|put it on the taskbar|drag the borders"
+note = "window-whole-screen-or-window"
+when = "bigger larger smaller maximize resize wider fullscreen + window editor panel panels + how can make the my"
+unless = "oled lcd tft text letters font led time serial watchdog moving sharp"
 
 [[thing]]
 name = "Focus: the editor alone"
 also = "focus|focus mode|exit focus|hide the lessons|hide the lesson list|hide the list|hide the lists|hide the panels|hide the panel|hide the sidebar|hide the side panels|hide lia|close the lia panel|show the lists again|show the panels again|bring lia back|bring the list back|the list is gone|the panel is gone|the sidebar is gone|where did the list go|where did lia go|lia is gone|where is lia|more room for the code|only the editor|shift f11"
-say = "Focus, at the top of the window, puts the list at the left and my panel away, so that only the editor is left. Press it again, or Shift with F11, and they come back."
-see = ["window-tour", "shortcuts"]
-lesson = "the-bar-at-the-top"
+note = "window-focus-editor-alone"
+when = "hide close remove open show + panel panels sidebar + left right side lia list lists|see + whole more entire + code lines program sketch + once screen"
+unless = "display oled web page control solar"
 
 [[thing]]
 name = "The size of the text"
 also = "larger text|smaller text|bigger text|bigger letters|make the text bigger|make the text larger|make the text smaller|make the font bigger|make the font smaller|make the letters bigger|text is too small|text too small|the letters are too small|the font is too small|zoom|zoom in|zoom out|reset the zoom|font size|text size|change the font size|change the text size|increase the font size|decrease the font size|change the font|font|i cannot read the text|text is too big|ctrl plus|ctrl minus|ctrl 0|text is so small|text is small|letters are small|make it bigger|make it larger"
-say = "Control with plus makes the text of the editor larger, and Control with minus makes it smaller. Control and the wheel of the mouse does the same. Control with 0 puts it back to its ordinary size."
-see = ["shortcuts", "look-of-liyab"]
-lesson = "the-editor"
+note = "window-size-of-text"
+when = "font + size bigger smaller larger change increase|text letters writing words + bigger larger smaller increase decrease size tiny small zoom + editor code liyab read here this my"
+unless = "oled lcd display tft serial print flash array string buffer led matrix memory ram program bytes u8 pixels garbage phone blog"
 
 [[thing]]
 name = "Copy and paste"
 also = "copy|paste|cut|copy paste|cut and paste|copy my code|copy text|copy all|copy everything|copy a line|paste code|cut text|select all|select everything|select text|select the whole sketch|select code|ctrl c|ctrl v|ctrl x|ctrl a"
-say = "Select the text with the mouse, or with Shift and the arrow keys. Control with C copies it, Control with X takes it out as well, and Control with V puts it in where the cursor is. Control with A selects the whole sketch. The Edit menu has all of them."
-see = ["share-sketch", "right-button", "edit-keys"]
-lesson = "the-edit-menu"
+note = "window-copy-and-paste"
 
 [[thing]]
 name = "The opening of Liyab"
 also = "skip the opening|skip the intro|turn off the intro|turn off the opening|disable the intro|remove the intro|no intro|stop the intro|play the opening|play the opening again|play the intro|play the intro again|see the intro again|watch the intro again|watch the intro|show the intro again|the intro is too long|the opening is too long|start without the intro|the intro|the opening"
-say = "A click ends it while it plays, and so do Escape and the space bar. Skip the opening, in the Tools menu, starts Liyab without it from the next time on. And Play the opening, in the Help menu, shows it again."
-see = ["menus"]
-lesson = "tools-and-keys"
+note = "window-opening-of-liyab"
+when = "skip stop disable off remove shorter again play watch see long + intro opening + the liyab this animation app"
+unless = "light led door valve gate"
 
 [[thing]]
 name = "Less movement"
 also = "reduce motion|turn off the animations|turn off animation|stop the animations|stop the animation|disable animations|no animations|no animation|less animation|less motion|fewer animations|lia moves too much|stop lia from moving|make lia stand still|the animations are distracting|the animation is distracting|animations"
-say = "Reduce motion, in the Tools menu, stills what moves: the pointer of a lesson, the glow of a list, and my fidgeting. My voice has a switch of its own, the loudspeaker at the top."
-see = ["sound-off", "menus"]
-lesson = "tools-and-keys"
+note = "window-less-movement"
+when = "stop disable off less fewer reduce + animation animations moving movement fidgeting + lia liyab you app screen window"
+unless = "led servo motor light matrix strip neopixel"
 
 [[thing]]
 name = "What is installed on this computer"
-also = "what is installed|installed tools|which tools are installed|what tools are installed|what tools do i have|which rust do i have|which rust version do i have|what version of rust do i have|get this computer ready|getting this computer ready|it says getting this computer ready|get ready|get my computer ready|make this computer ready|install the tools|install the compiler|tools are missing|a tool is missing|the compiler is missing|missing tools|tools list"
-say = "What is installed, in the Tools menu, lists what Liyab found on this computer: which Rust, and which tools. If your board needs more, a card at the top of that list fetches it. It says first what it takes, from where and how much, and you can go on working meanwhile."
-see = ["offline", "what-computer"]
-lesson = "tools-and-keys"
+also = "what is installed|installed tools|which tools are installed|what tools are installed|what tools do i have|which rust do i have|which rust version do i have|what version of rust do i have|get this computer ready|getting this computer ready|it says getting this computer ready|get ready|get my computer ready|make this computer ready|install the tools|install the compiler|tools are missing|a tool is missing|the compiler is missing|missing tools|tools list|install rust|install rust first|install rust before|need rust installed|have rust installed"
+note = "window-what-is-installed-on-this-computer"
+when = "install installed need download + rust rustup cargo toolchain compiler + first before separately myself + do need have"
+unless = "library crate libraries why ecosystem no_std impl implement"
 
 [[thing]]
 name = "Which version this is"
 also = "about liyab|about liyab ide|about this app|liyab version|version of liyab|version|which version is this|what version is this|which version do i have|what version do i have|what version am i using|version number|version of the app|version of this app"
-say = "About Liyab IDE, the last line of the Help menu, says which version you have and who made it."
-see = ["menus"]
-lesson = "the-menus"
+note = "window-which-version-this-is"
+when = "version + liyab app + which what where see check know"
+unless = "library crate chip board esp rust"
 
 [[thing]]
 name = "Updating Liyab"
 also = "update liyab|update the app|update this app|update the program|upgrade liyab|upgrade the app|new version|new version of liyab|newest version|latest version|get the latest version|is there an update|is there a new version|check for updates|updates"
-say = "If Liyab came from the Microsoft Store, the Store brings each new version by itself. To look for one at once, open the Store and let it check for updates. Your sketches and your progress stay as they are."
-see = ["save-sketch"]
-lesson = "tools-and-keys"
+note = "window-updating-liyab"
+when = "update upgrade updated updates + liyab app + how when is does can automatically itself new"
+unless = "firmware ota board air crate library libraries"
 
 [[thing]]
 name = "Taking Liyab off this computer"
 also = "uninstall|uninstall liyab|uninstall the app|uninstall this app|remove liyab|remove the app|delete liyab|delete the app|delete this app|get rid of liyab|take liyab off my computer"
-say = "Windows does that: open its Settings, then Apps, find Liyab IDE in the list and choose Uninstall. Your sketches are files in your documents, and they stay there."
-see = ["save-sketch"]
-lesson = "your-sketches"
+note = "window-taking-liyab-off-this-computer"
+when = "uninstall remove delete + liyab app + computer laptop pc how completely"
+unless = "library sketch sketches file lesson crate"
 
 [[thing]]
 name = "Telling the maker of Liyab"
 also = "report a bug|report a mistake|report a problem|report an error|report an issue|report|found a bug|i found a bug|i found a mistake|there is a bug in liyab|send feedback|give feedback|feedback|contact the maker|contact support|suggest a feature|request a feature|ask for a feature|i have a suggestion|i have an idea for liyab"
-say = "Under each answer of mine stands the button Report. It opens a page in your browser with your question and my answer filled in, and nothing is sent unless you send it there. For anything else about Liyab, write on that page what you did and what happened."
-see = ["when-i-am-wrong", "privacy"]
-lesson = "lia-and-ask"
+note = "window-telling-maker-of-liyab"
+when = "report tell contact email write send + maker developer author creator + liyab you app bug idea"
+unless = "data sensor message mqtt telegram"
 
 [[thing]]
 name = "How far you are in the course"
-also = "course progress|my progress|how far am i|which lessons did i finish|which lessons have i done|which lessons are done|how many lessons did i finish|how many lessons have i done|how many lessons are left|where did i stop|green tick|what does the green tick mean"
-say = "Over the list of lessons stands a bar with two numbers: how many you have finished, and how many there are. A lesson that is finished has a green tick in the list, so the next one is the first without. Liyab remembers them when you close it."
-see = ["learn", "leave-lesson"]
-lesson = "the-lists"
+also = "course progress|my progress|how far am i|which lessons did i finish|which lessons have i done|which lessons are done|how many lessons did i finish|how many lessons have i done|how many lessons are left|where did i stop|green tick|what does the green tick mean|is there a certificate|is there a certificate at the end|is there a diploma|do i get a diploma|is there a diploma when i finish|is there a certificate when i finish|do i get a certificate|certificate at the end"
+note = "window-how-far-you-are-in-course"
+when = "finished finish done completed progress + lesson lessons course + how many which where much"
+unless = "led sensor code upload"
 
 [[thing]]
 name = "The settings of Liyab"
 also = "settings|setting|liyab settings|preferences|options|change the settings|configure liyab|configuration of liyab|settings menu|settings page|customize liyab|customise liyab"
-say = "There is no page for them. The Tools menu has three switches: Reduce motion, Skip the opening, and my voice. The size of the text is Control with plus and minus, and the borders between the parts can be dragged. Liyab remembers all of it."
-see = ["look-of-liyab", "sound-off", "own-keys"]
-lesson = "tools-and-keys"
+note = "window-settings-of-liyab"
 
 [[thing]]
 name = "A sketch on paper"
 also = "print my code|print my sketch|print on paper|print the code on paper|print it on paper|put my code on paper"
-say = "Liyab does not print on paper. Press Control with A and Control with C, and paste the sketch into a program that prints, such as Word or Notepad. Take a font there in which all letters are equally wide, so that the lines stand as they do here."
-see = ["share-sketch", "archive"]
-lesson = "your-sketches"
+note = "window-sketch-on-paper"
+when = "print printer paper + code sketch program + paper printer printed"
+unless = "3d thermal receipt pcb"
 
 [[thing]]
 name = "Finding a lesson"
 also = "search a lesson|find a lesson|search lessons|search for a lesson|look for a lesson|filter the lessons|search box|search the list|clear the search|lessons are missing|lesson search"
-say = "Type a word into the box over the list of lessons, and only those with it are left. The lists of examples and of libraries have such a box as well. Or ask me about the thing itself: under many answers stands the lesson that goes with it."
-see = ["learn", "examples-list", "find-library"]
-lesson = "the-lists"
+note = "window-finding-lesson"
+when = "find search look + lesson lessons + about for on"
+unless = "sensor library"
 
 [[thing]]
 name = "Putting my lines into your sketch"
 also = "put it in the sketch|put it in|put in|put in the lines|put the lines in|put your lines in|put your code in|put it into my sketch|use your code|use your lines|use these lines|use this code|use the code you gave me|insert the code|insert your code|add your code to my sketch|copy your answer|copy your code|undo what lia did|undo what you did|take your lines out|remove your lines|take it out again"
-say = "Click in your sketch first, on the line under which my lines should stand, inside main. Then press Put it in the sketch, under my answer. Control with Z takes them out again. The button Copy only keeps them, to be pasted where you like."
-see = ["how-frame", "undo-redo"]
-lesson = "lia-and-ask"
+note = "window-putting-lines-into-your-sketch"
 
 [[thing]]
 name = "Start fresh"
 also = "start fresh button|clear the chat|new chat|forget what i said|reset lia"
-say = "That button is there while we build a sketch together, one change at a time. It makes me forget the plan, so that your next question begins a new one. The sketch in the editor stays as it is."
-see = ["who-is-lia"]
-lesson = "lia-and-ask"
+note = "window-start-fresh"
 
 [[thing]]
 name = "A hint"
 also = "hints|give me a hint|i need a hint|get a hint|another hint|a small hint"
-say = "In a lesson, press Hint under the box where you ask, and I say what the step wants. With a sketch of your own, ask me to explain it, or name the line that puzzles you. If Verify found something, press Error there, and I explain it."
-see = ["errors", "who-is-lia"]
-lesson = "lia-and-ask"
+note = "window-hint"
 outside = true
 
 [[thing]]
 name = "The built program"
 also = "show the built program|where is the built program|where is the hex file|hex file|bin file|where is the bin file|get the bin file|get the hex file|where is the uf2|get the uf2 file|export the binary|export compiled binary|the compiled file|where is the compiled file"
-say = "Show the built program, in the Sketch menu, opens the folder with the file that Verify made: the program as the chip takes it. It is there after the first Verify."
-see = ["elf-file", "archive"]
-lesson = "your-sketches"
+note = "window-built-program"
 
 [[thing]]
 name = "The project behind a sketch"
 also = "show the project|open the project|open the project folder|project folder|where is the project|where is cargo toml|find cargo toml|open cargo toml|edit cargo toml|open it in vs code|open my sketch in vs code|use vs code|vs code|vscode|use my own editor|use another editor|use a different editor|other editor|external editor"
-say = "Show the project, in the Sketch menu, opens the Cargo project that Liyab writes around your sketch. It is an ordinary one: cargo builds it without Liyab, and another editor such as VS Code can open it. It is there after the first Verify."
-see = ["project-files", "without-liyab"]
-lesson = "your-sketches"
+note = "window-project-behind-sketch"
+when = "vscode + open use edit + how can|vs + code + open use edit + how can sketch project"
+unless = "error debug probe"
 
 [[thing]]
 name = "A sketch that is gone"
-also = "recover a lost sketch|recover my sketch|i lost my sketch|i lost my code|lost my code|lost my sketch|my sketch is gone|my code is gone|my sketch disappeared|my code disappeared|my sketch is missing|where did my sketch go|where did my code go|find my old sketch|get my sketch back|get my code back|i closed it without saving|closed without saving|i deleted my sketch by accident|i deleted my sketch by mistake|bring back a deleted sketch|restore a deleted sketch|restore my sketch"
-say = "Look in three places. Sketches, at the left, lists all that are kept in your sketchbook. The File menu has the last few you had open, also those from another folder. And one that was deleted lies in the Recycle Bin of Windows. What was never saved cannot be brought back."
-see = ["save-sketch", "unsaved-changes", "sketch-options"]
-lesson = "your-sketches"
+also = "recover a lost sketch|recover my sketch|i lost my sketch|i lost my code|lost my code|lost my sketch|my sketch is gone|my code is gone|my sketch disappeared|my code disappeared|my sketch is missing|where did my sketch go|where did my code go|find my old sketch|get my sketch back|get my code back|i closed it without saving|closed without saving|closed liyab without saving|closed without saving is my work gone|closed liyab without saving is my work gone|forgot to save|i deleted my sketch by accident|i deleted my sketch by mistake|bring back a deleted sketch|restore a deleted sketch|restore my sketch"
+note = "window-sketch-that-is-gone"
+when = "lost deleted disappeared vanished recover restore + sketch code work + my|gone + is where + my + sketch work"
+unless = "pin function lesson port board library power memory bootloader signal packet data eeprom why semicolon"
 
 [[thing]]
 name = "Taking a library out"
 also = "remove a library|delete a library|uninstall a library|take a library out|remove a crate|delete a crate|remove a library i dont use"
-say = "Open Libraries at the left and go to Crates. A crate that your sketch uses has the button Remove on its card. It takes away the line at the top that I put there, and your own code stays. A library you do not call costs nothing on the chip."
-see = ["how-many-libraries", "add-library"]
-lesson = "the-libraries-list"
+note = "window-taking-library-out"
+when = "remove delete uninstall + library crate libraries + how can sketch from"
+unless = "error"
 
 [[thing]]
 name = "Keyboard shortcuts"
@@ -193,7 +184,9 @@ note = "edit-keys"
 
 [[thing]]
 name = "Comment or uncomment"
-also = "uncomment lines|switch a line off|turn a line off|disable a line|ctrl slash"
+also = "comment out many lines|comment out several lines|comment out code|comment out a block|comment many lines|switch lines off|uncomment lines|switch a line off|turn a line off|disable a line|ctrl slash"
+when = "comment uncomment + lines line block + many several out all at once"
+unless = "what why python"
 note = "comment-lines"
 
 [[thing]]
@@ -204,36 +197,50 @@ note = "find-replace"
 [[thing]]
 name = "Opening and saving a sketch"
 also = "open a sketch|open my sketches|open an old sketch|open a saved sketch|open a file|open a project from my computer|save my sketch|save my code|save my work|save|save a file|save as|save under another name|save it under another name|save with another name|save it with a new name|sketchbook|open the sketchbook|open the sketchbook folder|sketchbook folder|where is my code saved|where are my sketches saved|where does it save|show it in its folder|show my sketch in its folder|open the folder of my sketch|recent sketches|recent files|recent|save to another folder|save it in another folder|save to a usb stick|load a sketch|load a file|import a sketch|import a file|ctrl s|ctrl o|where are my files kept|where are my files saved"
+when = "where + sketch sketches + saved kept stored folder located location"
+unless = "eeprom flash sd board"
 note = "save-sketch"
 
 [[thing]]
 name = "New sketch"
 also = "make a new sketch|start a new sketch|create a new sketch|create a sketch|make a sketch|new program|start a new program|new project|start a new project|create a new project|make a new project|blank sketch|empty sketch|ctrl n"
+when = "new empty blank + sketch + start make create open + how can i"
+unless = "from led button sensor library save saved file files happens over"
 note = "new-sketch"
 
 [[thing]]
 name = "Changes that are not saved"
-also = "auto save|autosave|auto saving|save by itself|does it save by itself|save itself|does it save itself|does it save automatically|save automatically|is my work saved|is my code saved|is my sketch saved|did it save|dot beside the name|dot next to the name|dot next to my sketch|dot in the tab|save your changes|it asks to save|yellow dot|orange dot|why is there a dot|why is there a yellow dot|why is there an orange dot"
+also = "auto save|autosave|auto saving|save by itself|does it save by itself|save itself|does it save itself|save my work by itself|save my work automatically|save my code automatically|does it save automatically|save automatically|is my work saved|is my code saved|is my sketch saved|did it save|dot beside the name|dot next to the name|dot next to my sketch|dot in the tab|save your changes|it asks to save|yellow dot|orange dot|why is there a dot|why is there a yellow dot|why is there an orange dot"
+when = "save saved saves saving + automatically itself autosave + sketch code work changes|keep keeps + changes + exit close quit"
+unless = "eeprom flash sd restart reboot power data value count number board"
 note = "unsaved-changes"
 
 [[thing]]
 name = "Renaming and deleting sketches"
 also = "rename my sketch|change the name of my sketch|delete my sketch|duplicate my sketch|copy a sketch|move a sketch|three dots|three dots beside a sketch"
+when = "rename delete duplicate + sketch sketches"
+unless = "library lines line all led from board flash memory"
 note = "sketch-options"
 
 [[thing]]
 name = "Files beside a sketch"
 also = "data folder|show the data folder|open the data folder|new data file|data file|make a new file|new file|create a file|create a new file|make a file|add a file|add a file to my sketch|add another file|make an html file|create an html file|add an html file|html file|make a text file|create a text file|make a css file|add an image|add a picture|add a web page|add a page|plus beside the name|delete a file"
+when = "add put use import + html css picture image csv json + sketch project liyab"
+unless = "sd spiffs littlefs error parse library oled display"
 note = "data-files"
 
 [[thing]]
 name = "Archive the sketch"
 also = "zip my sketch|zip file|make a zip|export my sketch|back up my sketch|backup my sketch|back up my work|hand in my sketch|submit my sketch"
+when = "zip archive backup + sketch sketches code project work"
+unless = "data sd board current real inside"
 note = "archive"
 
 [[thing]]
 name = "Sharing a sketch"
-also = "copy for a forum|share my code|share my sketch|share|post my code|send my code to a friend|give my sketch to a friend|send my sketch to my teacher|send my sketch to a friend|send my code to my teacher"
+also = "copy for a forum|share my code|share my sketch|share|post my code|send my code to a friend|give my sketch to a friend|send my sketch to my teacher|send my sketch to a friend|send my code to my teacher|two people work on one sketch|work on one sketch together|work together on one sketch"
+when = "share send give hand + sketch code project program + friend teacher classmate somebody someone classmates|two both together classmate friend + same one + sketch + work edit write"
+unless = "mqtt data sensor board boards led"
 note = "share-sketch"
 
 [[thing]]
@@ -244,11 +251,15 @@ note = "upload"
 [[thing]]
 name = "Stopping a build"
 also = "stop the build|cancel the build|stop verifying|stop verification|cancel verify|stop the upload|cancel the upload|stop uploading|stop button"
+when = "stop cancel abort + build building verify verifying upload uploading + how can to"
+unless = "error fails failed keeps why led motor bluetooth huge pressing red because interrupt"
 note = "stop-program"
 
 [[thing]]
 name = "Debug: step through a sketch"
 also = "step through|step through it|step through my code|step through my sketch|go through my code step by step|debug mode|debugger|open the debugger|use the debugger|bug button|bug icon|simulator|open the simulator|start the simulator|start the simulator again|restart the simulator|simulate|simulate my code|simulate my sketch|simulation|step back|go back a step|jump to the next event|next event|play and pause|pause the simulator|f10|f5|f8|debug button|what does debug do|what is debug|button for debug|button to debug|use debug|debug tab"
+when = "line + by + line + run go code program sketch + how can|line + time + one + code program sketch run|step + through + code program sketch + how can"
+unless = "motor stepper error why background hardware board pico real"
 note = "simulator"
 
 [[thing]]
@@ -259,6 +270,8 @@ note = "breakpoints"
 [[thing]]
 name = "The serial monitor"
 also = "open the serial monitor|open the monitor|show the serial monitor|see the serial monitor|find the serial monitor|serial tab|see what the board prints|see what my board says|see the output of my board|see what it prints|ctrl shift m"
+when = "where how + see open find + serial + monitor output"
+unless = "why nothing empty garbage strange not lcd oled without"
 note = "serial"
 
 [[thing]]
@@ -279,16 +292,22 @@ note = "serial-settings"
 [[thing]]
 name = "The plotter"
 also = "serial plotter|open the plotter|open the serial plotter|see the plotter|make a graph|show a graph|draw a graph|see a graph|graph my sensor|plot my data|plot a sensor|draw a chart"
+when = "draw graph plot chart curve + values sensor readings numbers data + liyab here monitor screen live serial editor"
+unless = "web page oled lcd display tft server website why fix types two"
 note = "plotter"
 
 [[thing]]
 name = "Choosing the board"
 also = "choose my board|change the board|select the board|pick my board|set the board|switch boards|switch the board|board menu"
+when = "change choose select switch + board + how where can + menu list top liyab dropdown type another other"
+unless = "led pin resistor why between buy which best address wire"
 note = "choose-board"
 
 [[thing]]
 name = "Choosing the port"
 also = "choose a port|change the port|select the port|set the port|port menu|lock the port|lock my board|unlock the port|padlock|protect my board|protect my board from uploads"
+when = "padlock lock + port ports mean symbol icon list"
+unless = "door servo solenoid rfid relay motor mutex"
 note = "choose-port"
 
 [[thing]]
@@ -304,6 +323,8 @@ note = "board-info"
 [[thing]]
 name = "Adding a library"
 also = "manage libraries|library manager|install a library|add a crate|add library|libraries button"
+when = "install add get download + library libraries crate crates + dht sensor how where new servo can i"
+unless = "why error not arduino publish own write make without remove which"
 note = "add-library"
 
 [[thing]]
@@ -315,6 +336,8 @@ note = "menus"
 name = "The parts of the window"
 also = "what are the parts of the window|lessons about this window|lessons about the window|learn the window|tour|give me a tour|take the tour|show me around|how does this window work|how does this app work|how does liyab work|explain the window|explain this window|explain the app|what is on the screen|tabs at the bottom|output tab|problems tab"
 note = "window-tour"
+when = "lists panels icons pictures tabs + left side right top bottom + what which difference explain mean"
+unless = "led pin pins board wire display oled lcd web page array vec tab"
 
 [[thing]]
 name = "What a button means"
@@ -324,6 +347,8 @@ note = "icons-mean"
 [[thing]]
 name = "The examples"
 also = "example list|example sketches|example programs|open an example|find an example|see the examples|show me the examples|load an example|where are the examples|sample programs|sample code"
+when = "example examples + where find open show list more + sketch sketches liyab ready"
+unless = "of for in how why syntax code"
 note = "examples-list"
 
 [[thing]]
@@ -333,32 +358,44 @@ note = "look-of-liyab"
 
 [[thing]]
 name = "The voice of Lia"
-also = "mute|mute lia|unmute|unmute lia|mute the voice|turn off the voice|turn off your voice|turn off lias voice|turn off lia voice|turn off the sound|turn the sound off|sound off|turn on the voice|turn the voice on|turn on your voice|turn the sound on|lias voice|lia voice|volume|change the volume|make lia louder|lower the volume|lia is too loud|lia talks too loud|you are too loud|lia talks too much|i cannot hear lia|i cannot hear you|i cant hear you|no sound|there is no sound|lia does not speak|loudspeaker|speaker button|talks too loud|too loud|talk quieter|quieter|louder"
+also = "mute|mute lia|unmute|unmute lia|mute the voice|turn off the voice|turn off your voice|turn off lias voice|turn off lia voice|turn off the sound|turn the sound off|sound off|turn on the voice|turn the voice on|turn on your voice|turn the sound on|lias voice|lia voice|volume|change the volume|make lia louder|lower the volume|lia is too loud|lia talks too loud|you are too loud|lia talks too much|i cannot hear lia|i cannot hear you|i cant hear you|no sound|there is no sound|lia does not speak|loudspeaker|speaker button|make lia quiet|make you quiet|lia be quiet|quiet lia|lia should not talk|talks too loud|too loud|talk quieter|quieter|louder"
+when = "mute quiet silent stop off + voice lia talking speaking sound + you lia your"
+unless = "buzzer speaker sensor alarm"
 note = "sound-off"
 
 [[thing]]
 name = "Leaving a lesson"
 also = "leave the lesson|exit the lesson|exit this lesson|close the lesson|close this lesson|quit the lesson|stop the lesson|stop this lesson|end the lesson|get out of the lesson|get out of this lesson|go back to my sketch|go back to my code"
+when = "skip leave exit quit stop + lesson lessons"
+unless = "motor stepper led delete repeat again"
 note = "leave-lesson"
 
 [[thing]]
 name = "Does it work offline"
 also = "offline|work offline|does this work offline|use it offline|need internet|without internet|without wifi|need wifi to use liyab|internet connection"
+when = "offline internet wifi network + liyab lia you ide"
+unless = "board esp esp32 sensor data send server sketch code hang join connect"
 note = "offline"
 
 [[thing]]
 name = "Which computer it needs"
-also = "mac version|liyab on a mac|liyab for mac|run on a mac|linux version|liyab on linux|liyab for linux|run on linux|liyab on my phone|liyab for android|run on a phone|run on android|run on a chromebook|system requirements|requirements|which computer do i need"
+also = "mac version|liyab on a mac|liyab for mac|run on a mac|linux version|liyab on linux|liyab for linux|run on linux|liyab on my phone|liyab for android|run on a phone|run on android|run on a chromebook|system requirements|requirements|which computer do i need|how much space does liyab need|how much space|how big is liyab|how large is liyab|how much memory does liyab need|disk space|run on my laptop|run on my old laptop|old laptop"
+when = "big large much many size + liyab app + download install installed disk gigabytes gb space room"
+unless = "file sketch program memory flash"
 note = "what-computer"
 
 [[thing]]
 name = "What it costs"
 also = "is liyab free|is it free|does it cost money|does liyab cost money|price|how much does liyab cost|how much does it cost to use|license|licence|sell what i make|can i sell what i make"
+when = "free cost costs price pay + liyab|is does + this + app ide + free cost"
+unless = "board memory ram space heap sensor chip phone videos windows"
 note = "licence"
 
 [[thing]]
 name = "Two sketches at once"
 also = "two sketches|open two sketches|several sketches|tabs|tab|close a tab|open a new tab|split the screen|split view|split the editor|side by side|two windows|open a second window"
+when = "two both several many + sketches sketch windows + open same time side"
+unless = "board boards combine merge one"
 note = "several-sketches"
 
 [[thing]]
@@ -404,11 +441,15 @@ note = "who-is-lia"
 [[thing]]
 name = "When I do not know"
 also = "you do not understand me|lia does not understand me|lia does not understand|you do not understand|lia does not know|why do you not know|why do you not answer"
+when = "you lia + smarter remember learn learning + time yesterday asked ask questions chats"
+unless = "how which where should can"
 note = "no-answer"
 
 [[thing]]
 name = "Private"
-also = "is my code private|privacy|does liyab send my code|do you send my code|do you send my questions|who sees my code|is my code sent anywhere|account|do i need an account|log in|login|sign in|sign up"
+also = "is my code private|privacy|does liyab send my code|do you send my code|do you send my questions|send my code to internet|send my sketch to internet|send my questions to internet|who sees my code|is my code sent anywhere|account|do i need an account|log in|login|sign in|sign up"
+when = "tell show send + teacher parents anyone somebody others + you lia liyab will"
+unless = "sensor data board print value help message mqtt"
 note = "privacy"
 
 [[thing]]
@@ -428,7 +469,9 @@ note = "verify-grey"
 
 [[thing]]
 name = "Where to begin"
-also = "first lesson|start the course|start the lessons|start learning|begin the course|begin|where do i begin|where should i begin|where should i start|which lesson first|which lesson should i start with|what lesson should i start with"
+also = "first lesson|start the course|start the lessons|start learning|begin the course|begin|where do i begin|where should i begin|where should i start|which lesson first|which lesson should i start with|what lesson should i start with|where do i start as a beginner|which lesson should i do first|which lesson do i do first|i am new here|i am new to this|start with liyab|begin with liyab|first steps with liyab"
+when = "beginner beginners newbie + start begin starting + where which what"
+unless = "stm32 pico board boards os rtos arduino cpp c kit esp32 rp2040 buy hard book crate"
 note = "learn"
 
 [[thing]]
@@ -449,14 +492,144 @@ note = "messy-code"
 [[thing]]
 name = "Starting over"
 also = "start over|start again|begin again|start from the beginning|start from zero|start from scratch"
+when = "start + over + clear everything sketch code liyab how"
+unless = "loop keeps board why restarts itself new buffer task serial"
 note = "start-over"
 
 [[thing]]
 name = "Where the lessons are"
 also = "lessons|all lessons|list of lessons|lesson list|open a lesson|start a lesson|open the lessons|show me the lessons|where are the lessons|what lesson is next|which lesson is next|next lesson|pick up where i left off|continue where i left off|continue the course|continue my lesson|continue learning|go to the next lesson|find lessons|look for lessons|see the lessons|see all lessons"
+when = "where + lessons + find are see|list + lessons + all where"
+unless = "for about that with need buy on"
 note = "lessons-list"
 
 [[thing]]
 name = "Without a board"
 also = "run without a board|test without a board|try it without a board|test my code without a board|test my sketch without a board|use it without a board|i have no board|no board|i do not have a board|i dont have a board|simulate without a board|learn without a board|practice without a board"
 note = "no-board-yet"
+
+[[thing]]
+name = "A program from me"
+also = "write the whole program for me|write whole program|can you write programs|can you write code|can you code|program it for me|write my program for me|write my code for me"
+when = "write make create generate code + program sketch code + me you lia + description describe full whole entire complete"
+unless = "how why what error does dont test erase delete flash memory"
+note = "fix-it-for-me"
+
+[[thing]]
+name = "The colors in the code"
+also = "colors in the program|colors of the code|colors of the words|what do the colors in the code mean|what do the colors mean|syntax colors|syntax highlighting"
+when = "code program text texts word words letters editor name line + green orange blue purple turquoise yellow gray grey white colored coloured + why what my all"
+unless = "led leds light lights lamp bulb neopixel strip pixel ring wire wires display oled lcd tft screen cable board pin resistor rgb button red matrix underlined underline wavy pill says under triangle"
+note = "code-colors"
+
+[[thing]]
+name = "Liyab or the Arduino IDE"
+also = "liyab or arduino|liyab vs arduino|liyab vs arduino ide|difference between liyab and arduino|difference between liyab and arduino ide"
+when = "arduino + ide + why better worse compare compared comparison difference different differ switch change instead reason reasons vs versus than just like same replace replaces replacement leave advantage advantages + liyab this app from you|arduino + liyab + replacement replace replaces better instead vs versus compare"
+unless = "port ports upload uploads uploading board boards again back library libraries code sketch sketches project projects monitor plotter serial com driver debug crash menu time computer laptop pc"
+note = "liyab-or-arduino"
+
+[[thing]]
+name = "Python in here"
+also = "use python here|use python in liyab|python in liyab|write python here|write python in liyab|does liyab support python|use c here|use cpp here|write cpp in liyab|use blocks here|code in c here|code in cpp here|code in python here|write in c here"
+when = "micropython python java javascript kotlin c cpp csharp scratch blockly blocks circuitpython lua typescript + write code program use support supports + here liyab app ide you"
+unless = "library libraries driver sensor sensors crate convert translate port file files page html data why how what logic style"
+note = "only-rust"
+
+[[thing]]
+name = "Hearing a step again"
+also = "hear it again|say it again|say that again|say it once more|repeat that|listen again|play it again|hear the lesson again|hear the step again|repeat the step|pause the voice|pause lia|pause you|replay the voice|round button"
+note = "window-hearing-step-again"
+when = "hear listen say play repeat + again once more aloud + lesson step you voice lia"
+unless = "buzzer sensor microphone radio wifi sound tone heat"
+
+[[thing]]
+name = "How fast I speak"
+also = "speak slower|talk slower|speak faster|talk faster|slow down the voice|slow down your voice|speed of the voice|speed of your voice|voice speed|you talk too fast|you speak too fast|lia talks too fast|lia speaks too fast|you talk too slowly|lia talks too slowly|another voice|change your voice|change the voice of lia"
+note = "window-how-fast-i-speak"
+when = "slow slower slowly fast faster speed + voice speak speaks speaking talk talks talking + you your lia the"
+unless = "servo motor serial baud led buzzer board loop"
+
+[[thing]]
+name = "Doing a lesson again"
+also = "repeat a lesson|do a lesson again|do it again|redo a lesson|restart a lesson|start the lesson again|open a lesson again|lesson from the beginning"
+note = "window-doing-lesson-again"
+when = "repeat again redo restart twice beginning + lesson lessons + how can do i"
+unless = "voice hear listen say aloud board"
+
+[[thing]]
+name = "New lessons and examples"
+also = "new lessons|more lessons|new examples|more examples|download more examples|download more lessons|download lessons|get more lessons|get new lessons|get more examples|are there more lessons|when do new lessons come|add my own lesson"
+note = "window-new-lessons-and-examples"
+when = "new more download additional + lessons examples + get find where when how liyab"
+unless = "sensor why error print"
+
+[[thing]]
+name = "Liyab in a class"
+also = "use liyab in class|liyab in a classroom|liyab for my class|liyab for my students|liyab for a school|liyab at school|teach with liyab|liyab for teachers|i am a teacher|install liyab on many computers|install it on many computers|install it on all computers|use it in the lab"
+note = "window-liyab-in-class"
+when = "class classroom school teacher teachers students lab laboratory + liyab app + use using install teach can for"
+unless = "struct type"
+
+[[thing]]
+name = "Where to get Liyab"
+also = "download liyab|where can i download liyab|get liyab|where can i get liyab|install liyab|install liyab on another computer|liyab on the microsoft store|is liyab on the microsoft store|is liyab in the microsoft store|microsoft store|liyab on github|github page of liyab|how do my friends get liyab|website of liyab"
+note = "window-where-to-get-liyab"
+when = "download get install store microsoft github website + liyab + where how can friend another store is"
+unless = "library libraries crate update space big size rust driver"
+
+[[thing]]
+name = "Back to Arduino"
+also = "go back to arduino|back to the arduino ide|use my board with arduino again|arduino again|liyab and the arduino ide on one computer"
+when = "arduino + again back still return works work + after liyab this rust + board esp32 pico chip ide liyab|arduino + ide + liyab this + same both together + computer laptop pc time|arduino + bootloader + happens gone lose lost overwrite erase"
+unless = "library libraries code sketch sketches program programs project projects sensor wire why not dont doesnt says"
+note = "back-to-arduino"
+
+[[thing]]
+name = "An old Arduino sketch"
+also = "my old arduino code|my old arduino program|my old arduino project"
+when = "arduino + program sketch code project + rust liyab + old want have"
+unless = "library libraries driver upload error board boards"
+note = "how-from-arduino"
+
+[[thing]]
+name = "A Raspberry Pi with Linux"
+also = "raspberry pi 4|raspberry pi 5|raspberry pi 3|raspberry pi zero|raspberry pi 400"
+when = "raspberry + pi + 3 3b 4 4b 5 400 zero os"
+unless = "pico rp2040 connect uart serial i2c between together"
+note = "raspberry-computer"
+
+[[thing]]
+name = "Help with homework"
+also = "do my homework|do my assignment|homework help"
+when = "homework assignment exam exams coursework + do write make finish solve + me my please|do write make finish + school + project homework work + me my please|cheat cheating cheats + lia you ai this liyab"
+unless = "how why what error java sql r matlab chemistry math html c cpp python assembly pin which show idea ideas watchdog"
+note = "homework"
+
+[[thing]]
+name = "Is Rust hard"
+also = "is it hard to learn|is rust harder than arduino|rust or c++ for a beginner"
+when = "easier harder easy hard difficult + rust + cpp arduino python + learn than or|harder easier + this + than + arduino"
+unless = "why borrow crate library blinking wire sensor"
+note = "begin-rust"
+
+[[thing]]
+name = "What Liyab is"
+also = "what liyab is for|what does liyab do|who is liyab for|purpose of liyab|goal of liyab|point of liyab|idea behind liyab|introduce liyab|tell me about liyab|describe liyab"
+note = "what-is-liyab"
+when = "what why who + purpose point goal idea made created exist exists kind useful + liyab this + liyab app program"
+unless = "arduino library libraries lesson sketch error code sensor board version"
+
+[[thing]]
+name = "How long the lessons take"
+also = "how long is the course|how long is a lesson|how long does a lesson take|how long does the course take|how much time do the lessons take|how many hours is the course|how many minutes is a lesson"
+note = "course-length"
+when = "long hours minutes time days weeks fast + lesson lessons course + how many much finish take takes need"
+unless = "sensor delay timer upload build first"
+
+[[thing]]
+name = "A library of your own"
+also = "make my own library|write my own library|create my own library|make a custom library|build my own library|how do i write a library"
+note = "own-library"
+when = "make write create build + library + own my custom"
+unless = "add install arduino error remove publish import"

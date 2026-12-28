@@ -7,13 +7,17 @@
 use super::*;
 
 /// How a wish is said, in the form of `ways`, the words that make another thing of it, and the note.
-const NOTES: [(&str, &str, &str); 6] = [
+const NOTES: [(&str, &str, &str); 7] = [
     (
         "function functions method fn + blink blinks blinking flash flashes toggle toggles turn turns led light",
         "button sensor interrupt timer closure async every each second seconds motor servo",
         "how-function",
     ),
-    ("running rolling moving + average mean", "plotter filter noise", "how-average"),
+    (
+        "running rolling moving + average mean",
+        "plotter filter noise circuit capacitor opamp amplifier discard discarding divergent outlier outliers spike spikes bad",
+        "how-average",
+    ),
     ("twice double two + press presses pressed click clicks clicked + button switch", "buttons light led relay motor pump beep buzzer", "how-double-click"),
     (
         "keep keeps save saves store stores remember remembers preserve persist persists hold restore resume load read survive survives stay stays continue \
@@ -22,10 +26,12 @@ const NOTES: [(&str, &str, &str); 6] = [
         "sleep bin button_state led light lights motor relay fan pump card sd file phone web wifi mqtt battery saving code sketch program firmware time clock timer",
         "how-keep-number",
     ),
+    // An AVR sleeps in its own way, and has a note of its own.
+    ("sleep sleeps sleeping + attiny attiny85 atmega atmega328 avr", "serial watchdog", "attiny-sleep"),
     (
         "deep + sleep sleeps sleeping|sleep sleeps sleeping + for until after between minutes minute hours hour seconds timer battery power board chip esp32 mode|\
          wake wakes waking + up from|low + power + mode",
-        "display screen oled lcd motor servo stepper project alarm clock baby fish thread wakes_me wake_me wake_word retain keep kept ram remember connection wifi",
+        "display screen oled lcd motor servo stepper project alarm clock baby fish thread wakes_me wake_me wake_word retain keep kept ram remember connection wifi watchdog mpu6050 serial interrupt attiny attiny85 atmega328",
         "sleep",
     ),
     (

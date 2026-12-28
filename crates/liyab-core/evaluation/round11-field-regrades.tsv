@@ -197,3 +197,28 @@ final	arduino	78183	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed753
 final	arduino	54563	3a43873c22d9db24b05a1182e0b98fa90457acc226fa95a75e5f667f4e4a340e	outside	helpful	nyyyy	Which pins for I2C and SPI?
 final	arduino	65429	6787fb15266aaf738cebc234b885848a82bb185cd0d92c2b2869ced8a3570bc5	outside	helpful	nyyyy	Sending and reading a remote
 final	arduino	93628	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+# After Round 24 (28 December 2026): answers that changed while Rounds 23 and 24 and the mends after them were made, read again with
+# the same rubric, and those that had been off target were mended first: a note got the sentence it lacked, or the question goes to
+# another one. The reader is the AI assistant that develops Liyab, and no person. Regression cases, not evidence.
+dev	arduino	25353	61c195b784a5a16e24ae1271e13b56adeecc86a26535c637120b5c7c89fe15e6	key	helpful	nyyyy	Pull-up and pull-down
+final	arduino	84016	61c195b784a5a16e24ae1271e13b56adeecc86a26535c637120b5c7c89fe15e6	outside	helpful	nyyyy	Pull-up and pull-down
+final	arduino	13448	13d364bbe43b48ea75ad40e1101ea3689174bc9b84f00946e34a6ae0f1912536	outside	helpful	nyyyy	The pull-up resistors of I2C
+final	electronics	1849	13d364bbe43b48ea75ad40e1101ea3689174bc9b84f00946e34a6ae0f1912536	outside	helpful	nyyyy	The pull-up resistors of I2C
+dev	arduino	3182	6a23c13ee56b424a416774f85cdaee07be96e03f05f67637b7888439eae4ebdf	outside	helpful	nyyyy	Frequency and steps of a PWM
+dev	arduino	25609	fd0d005bf50a000fcb8b7022f8f9050e37e5af4f8359c233037d53a221266462	outside	helpful	nyyyy	A pin at 25000 hertz
+final	electronics	242293	6a23c13ee56b424a416774f85cdaee07be96e03f05f67637b7888439eae4ebdf	outside	helpful	nyyyy	Frequency and steps of a PWM
+final	arduino	1321	5c59a1c1a6bcd1f03d24c06647c67cc3ed3d72a6522636a096eb5d6feb3b91e9	outside	helpful	nyyyy	A servo that does not stop
+final	arduino	22898	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	18106	d407220d9a443c43800ae6fe4721bda940891a3998e14079e3b0f3ba6b39421d	outside	helpful	nyyyy	Strange characters in the Serial tab
+final	arduino	70284	0fcaa7e01c37ab80cc84bcd3c0b4a0aa5d6df78fbd3c8997bc128811a8e516c1	outside	helpful	nyyyy	An ATtiny85 on a battery
+final	electronics	7348	c765e96608afc4b2092543f8dbe21979ac9bae28c53bf114350c1a18116b7c08	key	helpful	nyyyy	Sleep and saving power
+dev	arduino	2922	872f6771b09c8cc777ec800d39f5c5d1234a2a2e813a461251828c78534d317d	key	helpful	nyyyy	The watchdog
+dev	electronics	406925	872f6771b09c8cc777ec800d39f5c5d1234a2a2e813a461251828c78534d317d	outside	helpful	nyyyy	The watchdog
+final	arduino	25945	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	29701	6775f1a70cbcdc9d22ca9abd583c5f90e0d8024ba0539ae910f190f14795083d	outside	helpful	nyyyy	Wiring: WS2812 strip
+dev	arduino	18163	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	25563	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet
+final	arduino	10088	8e70dd36d68791041695bd0f911e92eee24f243e758287e5bdb919f7a4659725	outside	helpful	nyyyy	print or write?
+final	arduino	5106	4589f8510b879a1482f4716a85c0e99a559dbadda6c0801c431c74d609e45db3	outside	helpful	nyyyy	GPIO9 on the ESP32-C3 Super Mini
+dev	arduino	11824	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	stackoverflow	76535572	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	yyyyy	I have no note on that yet

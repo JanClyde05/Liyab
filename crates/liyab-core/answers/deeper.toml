@@ -770,9 +770,23 @@ manner = "fix"
 see = ["panic", "hardfault", "fault-handler"]
 
 [[note]]
+id = "own-library"
+title = "A library of your own"
+ask = "make my own library|write my own library|how do i create a library|library of my own|use my functions in another sketch|put my functions into a library|share functions between my sketches|write a library for my sensor"
+points = [
+    "Can I make a library of my own?",
+    "How do I use my functions in a second sketch?",
+    "How do I write a library for a sensor?",
+]
+say = "Begin small. A function under main is a word of your own already, and you call it by its name. When several belong to one part, put them into a struct with an impl, so that they share its pins. Liyab has no shelf for libraries of your own yet: for a second sketch, copy those lines over. When they are good enough for everybody, they can become a crate, and then they are added from the Libraries list like any other."
+lesson = "functions"
+manner = "code"
+see = ["how-function", "methods", "publish-crate", "add-library"]
+
+[[note]]
 id = "publish-crate"
 title = "Publishing a crate"
-ask = "publish a crate|cargo publish|crates.io account|write my own library|make a crate|document my crate|cargo doc"
+ask = "publish a crate|cargo publish|crates.io account|make a crate|document my crate|cargo doc"
 points = [
     "How do I publish my own crate?",
     "How do I write documentation for my crate?",
@@ -1186,7 +1200,7 @@ points = [
     "Why does a higher PWM frequency give fewer steps?",
     "How do I get exactly 50 hertz for a servo?",
 ]
-say = "With the Liyab libraries you say hertz and a number. Underneath, a PWM counts clock ticks up to a top value and starts again. The frequency is the speed of the clock divided by the number of ticks, and that number is also how many steps of brightness you have: a higher frequency leaves fewer steps. For a light stay above 200 hertz, for a small motor take about a thousand, for a servo exactly 50. When the count gets too large, a divider slows the clock."
+say = "In the Liyab libraries you say hertz and a number, and it is 1,000 without. An Arduino Uno makes 490. Underneath, a PWM counts clock ticks up to a top value and starts again. That value is also how many steps of brightness you have, so a higher frequency leaves fewer steps. For a light stay above 200 hertz. A small motor takes a thousand, or 20,000 where it must not whistle, and a servo exactly 50. When the count gets too large, a divider slows the clock."
 more = '''
 let mut signal = board.pwm(PIN_A);
 signal.hertz(50);       // fifty rounds a second, as a servo wants it

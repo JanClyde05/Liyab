@@ -147,3 +147,17 @@ dev	arduino	176	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594
 dev	electronics	1069	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
 final	electronics	3203	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 dev	electronics	28091	89576ed4e349cf1d26508795ccd0b083bbc14481545da1d275a130a3383fb4c3	helpful	off-target	Pull-up and pull-down
+# After Round 24 (28 December 2026): answers that changed while Rounds 23 and 24 and the mends after them were made, read again with
+# the same rubric, and those that had been off target were mended first: a note got the sentence it lacked, or the question goes to
+# another one. The reader is the AI assistant that develops Liyab, and no person. Regression cases, not evidence.
+final	arduino	994	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	helpful	helpful	Smoothing a reading by its average
+final	arduino	61496	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	53962	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	33798	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	helpful	helpful	Smoothing a reading by its average
+final	electronics	30370	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	stop	helpful	Smoothing a reading by its average
+final	electronics	12686	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b052213362ed7534504	stop	stop	I have no note on that yet
+final	electronics	55816	90791ff9bc18ca2e12aca38c5a095e00ac93520fdddf675a146b584c1990fbf5	stop	helpful	An MCP3008: ten bits in three bytes
+final	arduino	80546	b7a731620e888dda233027919439984c1d8bd089ef892c24efa1be637a2f1feb	helpful	helpful	Measure small currents with an INA219
+dev	electronics	28091	bd59cceb0c307251acd663d83bf4e2ed118d65131dc2c9d985c606848a414f45	helpful	helpful	The modes of a pin
+final	arduino	40	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	179	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?

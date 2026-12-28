@@ -664,7 +664,7 @@ fn take_times(words: &mut Vec<String>) -> Option<Times> {
 }
 
 /// One way to say a thing: groups of words that must all be there.
-fn is_said(ways: &str, words: &[String]) -> bool {
+pub(super) fn is_said(ways: &str, words: &[String]) -> bool {
     ways.split('|').any(|way| {
         way.split(" + ").all(|group| match group.trim() {
             ">" => has(ABOVE, words),

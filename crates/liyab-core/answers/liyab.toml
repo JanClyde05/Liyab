@@ -168,12 +168,12 @@ see = ["liyab-libraries", "save-sketch"]
 [[note]]
 id = "shortcuts"
 title = "Keys"
-ask = "shortcut|shortcuts|keyboard|keys|hotkey|ctrl r|ctrl u|f11|zoom in|bigger text"
+ask = "shortcut|shortcuts|keyboard|keys|hotkey|which keys can i press|ctrl r|ctrl u"
 find = "f5|f10"
 points = [
     "What are the keyboard shortcuts?",
     "What key verifies my sketch?",
-    "How do I make the text bigger?",
+    "Which keys does Liyab know?",
 ]
 say = "Control and R verifies, Control and U uploads, Control and S saves. Control and N starts a new sketch, and Control and O opens one from anywhere. Control with plus or minus changes the size of the text, and Control with the wheel does the same. F11 fills the screen and Shift F11 hides the side panels. F12 goes to where a word is defined, and Alt F12 peeks at it."
 lesson = "tools-and-keys"
@@ -197,7 +197,7 @@ see = ["first-build", "add-library"]
 [[note]]
 id = "licence"
 title = "May I use what I build?"
-ask = "licence|license|can i sell|mit|open source|copyright|commercial|share my code|who owns my program|is liyab free|do i have to pay"
+ask = "licence|license|can i sell|mit|open source|copyright|commercial|who owns my program|is liyab free|do i have to pay"
 points = [
     "May I sell what I build with Liyab?",
     "What licence do the Liyab libraries have?",
@@ -216,7 +216,7 @@ points = [
     "Who is Lia?",
     "What can Lia do?",
 ]
-say = "I am Lia. I live in Liyab and help you learn Rust for small chips. Ask me about a word of Rust, a part you want to wire, an error by its number, or your own sketch: say explain my sketch, or name a line. I answer from notes and lessons kept on this computer, so I never guess, and I say so when I have no note."
+say = "I am Lia. I live in Liyab and help you learn Rust for small chips. Ask me about a word of Rust, a part you want to wire, an error by its number, or your own sketch: say explain my sketch, or name a line. Say what a board should do, and I write the small program with its wires. I work from notes and lessons kept on this computer. When I have none I say so, and when I am not sure what you mean, I ask."
 lesson = "lia-and-ask"
 manner = "idea"
 see = ["simulator", "errors"]
@@ -298,7 +298,7 @@ see = ["arduino-words", "integers", "strings"]
 [[note]]
 id = "why-rust"
 title = "Why Rust on a microcontroller?"
-ask = "why rust|rust vs c|rust vs arduino|rust vs micropython|is rust good for embedded|advantages of rust|rust or c++|instead of c|better than c|why not c|why not arduino|benefits of rust|is it worth learning|should i choose rust|why is rust safe|is rust safe|memory safe|safe language|what makes rust safe"
+ask = "why rust|rust vs c|rust vs arduino|rust vs micropython|is rust good for embedded|advantages of rust|rust or c++|instead of c|better than c|why not c|why not arduino|benefits of rust|is it worth learning|should i choose rust|why is rust safe|is rust safe|memory safe|safe language|what makes rust safe|is rust better than c++|is rust better than c++ for microcontrollers|rust compared with c++"
 points = [
     "Why use Rust on a microcontroller?",
     "Is Rust as fast as C on a microcontroller?",
@@ -461,7 +461,7 @@ see = ["suggestions", "errors", "edit-keys"]
 [[note]]
 id = "archive"
 title = "Packing a sketch into one file"
-ask = "archive the sketch|zip my sketch|send my sketch|hand in my sketch|export the project|share my code|pack the sketch"
+ask = "archive the sketch|zip my sketch|send my sketch|hand in my sketch|export the project|pack the sketch"
 points = [
     "How do I hand in my sketch as one file?",
     "How do I archive a sketch?",
@@ -566,3 +566,432 @@ say = "Every crate has its pages at docs dot rs, under the crate's name. For the
 lesson = "lab-manifest"
 manner = "tool"
 see = ["datasheet", "peek", "add-library"]
+
+# ---- what stands in the window: until 28 December 2026 these were sentences of window.toml, and her memory could not find them ----
+
+[[note]]
+id = "what-is-liyab"
+title = "What Liyab is"
+ask = "what is liyab|what is liyab ide|what does liyab do|who is liyab for|what is the goal of liyab|what is the purpose of liyab|why did you make liyab|why is there a liyab|what is the point of liyab|tell me about liyab|what can i do with liyab"
+points = [
+    "What is Liyab?",
+    "Who is Liyab for?",
+    "What is the point of Liyab?",
+    "What can I do with Liyab?",
+]
+say = "Liyab is a program for writing Rust for small boards, such as an ESP32 or a Pico, and for putting it on them. That usually takes a compiler, a target, a linker script and a tool for each chip. Here all of it is behind two buttons, Verify and Upload, as in the Arduino IDE. It brings short words for the parts, lessons from the first light to the inside of the chip, and me. Jan Clyde T. Talosig made it, for students first of all."
+lesson = "what-liyab-is"
+manner = "idea"
+see = ["liyab-or-arduino", "learn", "liyab-libraries", "boards-supported"]
+
+[[note]]
+id = "course-length"
+title = "How long the lessons take"
+ask = "how long does the whole course take|how long does a lesson take|how many hours are the lessons|how much time do i need for the course|when will i be finished with the lessons|how long until i can build something|how many lessons a day|can i finish the course in a week"
+points = [
+    "How long does the course take?",
+    "How long does one lesson take?",
+    "How many lessons should I do in a day?",
+]
+say = "Each lesson says beside its name how many minutes it takes: from 4 to 14, and 8 for most. The first shelf, Start here, is five lessons and half an hour, and at its end a light blinks. The whole course comes to about 22 hours, without the short workshops behind it. Nobody needs all of it. Do the first shelf, then the lessons for what you want to build, one or two a day with the board beside you, and come back for more."
+lesson = "the-lists"
+manner = "idea"
+see = ["learn", "lessons-list", "window-how-far-you-are-in-course"]
+
+[[note]]
+id = "window-closing-liyab"
+title = "Closing Liyab"
+ask = "close liyab|close the app|close the program|close the window|close this app|quit liyab|quit the app"
+points = [
+    "How do I close Liyab?",
+    "Where is the button that ends the program?",
+    "How do I get out of the full screen and quit?",
+]
+say = "File, Close Liyab does it, and so do Alt with F4 and the cross at the top right. When a sketch has changes that are not saved, a small window asks first what becomes of them."
+lesson = "the-menus"
+manner = "tool"
+see = ["unsaved-changes", "menus"]
+
+[[note]]
+id = "window-whole-screen-or-window"
+title = "The whole screen, or a window"
+ask = "full screen|make it full screen|make liyab full screen|fill the screen|whole screen|exit full screen|leave full screen"
+points = [
+    "How do I make Liyab fill the screen?",
+    "How do I move the borders between the parts?",
+    "How do I make the serial monitor or the editor larger?",
+]
+say = "F11 fills the whole screen, and F11 again steps down into a window. The buttons at the top right do the same with the mouse, and one more puts the window away on the taskbar. The borders between the parts can be dragged, and a double click puts them back."
+lesson = "the-editor"
+manner = "tool"
+see = ["window-tour", "shortcuts"]
+
+[[note]]
+id = "window-focus-editor-alone"
+title = "Focus: the editor alone"
+ask = "focus mode|exit focus|hide the lessons|hide the lesson list|hide the list|hide the lists|hide the panels"
+points = [
+    "How do I hide the lists and the panel of Lia?",
+    "Where did the list at the left go?",
+    "How do I get more room for my code?",
+]
+say = "Focus, at the top of the window, puts the list at the left and my panel away, so that only the editor is left. Press it again, or Shift with F11, and they come back."
+lesson = "the-bar-at-the-top"
+manner = "tool"
+see = ["window-tour", "shortcuts"]
+
+[[note]]
+id = "window-size-of-text"
+title = "The size of the text"
+ask = "larger text|smaller text|bigger text|bigger letters|make the text bigger|make the text larger|make the text smaller"
+points = [
+    "How do I make the text larger?",
+    "Can I change the size of the letters?",
+    "Why is the text so small?",
+]
+say = "Control with plus makes the text of the editor larger, and Control with minus makes it smaller. Control and the wheel of the mouse does the same. Control with 0 puts it back to its ordinary size."
+lesson = "the-editor"
+manner = "tool"
+see = ["shortcuts", "look-of-liyab"]
+
+[[note]]
+id = "window-copy-and-paste"
+title = "Copy and paste"
+ask = "copy paste|cut and paste|copy my code|copy text|copy all|copy everything|copy a line"
+points = [
+    "How do I copy my code?",
+    "How do I paste code from somewhere else?",
+    "How do I select the whole sketch?",
+]
+say = "Select the text with the mouse, or with Shift and the arrow keys. Control with C copies it, Control with X takes it out as well, and Control with V puts it in where the cursor is. Control with A selects the whole sketch. The Edit menu has all of them."
+lesson = "the-edit-menu"
+manner = "tool"
+see = ["share-sketch", "right-button", "edit-keys"]
+
+[[note]]
+id = "window-opening-of-liyab"
+title = "The opening of Liyab"
+ask = "skip the opening|skip the intro|turn off the intro|turn off the opening|disable the intro|remove the intro|no intro"
+points = [
+    "How do I skip the opening?",
+    "How do I see the opening again?",
+    "Can I turn the intro off for good?",
+]
+say = "A click ends it while it plays, and so do Escape and the space bar. Skip the opening, in the Tools menu, starts Liyab without it from the next time on. And Play the opening, in the Help menu, shows it again."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["menus"]
+
+[[note]]
+id = "window-less-movement"
+title = "Less movement"
+ask = "reduce motion|turn off the animations|turn off animation|stop the animations|stop the animation|disable animations|no animations"
+points = [
+    "How do I stop the animations?",
+    "Can Lia stand still?",
+    "How do I turn off what moves?",
+]
+say = "Reduce motion, in the Tools menu, stills what moves: the pointer of a lesson, the glow of a list, and my fidgeting. My voice has a switch of its own, the loudspeaker at the top."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["sound-off", "menus"]
+
+[[note]]
+id = "window-what-is-installed-on-this-computer"
+title = "What is installed on this computer"
+ask = "what is installed|installed tools|which tools are installed|what tools are installed|what tools do i have|which rust do i have|which rust version do i have"
+points = [
+    "Do I have to install Rust first?",
+    "What does Get ready do?",
+    "Which tools does Liyab need, and which are there?",
+]
+say = "Nothing has to be installed beforehand. What is installed, in the Tools menu, lists what Liyab found on this computer: which Rust, and which tools. If your board needs more, the card Get ready at the top of that list fetches it. It says first what it takes, from where and how much, and you can go on working meanwhile."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["offline", "what-computer"]
+
+[[note]]
+id = "window-which-version-this-is"
+title = "Which version this is"
+ask = "about liyab|about liyab ide|about this app|liyab version|version of liyab|which version is this|what version is this"
+points = [
+    "Which version of Liyab do I have?",
+    "Where does the number of the version stand?",
+]
+say = "About Liyab IDE, the last line of the Help menu, says which version you have and who made it."
+lesson = "the-menus"
+manner = "tool"
+see = ["menus"]
+
+[[note]]
+id = "window-updating-liyab"
+title = "Updating Liyab"
+ask = "update liyab|update the app|update this app|update the program|upgrade liyab|upgrade the app|new version"
+points = [
+    "How do I update Liyab?",
+    "How do I get the newest version?",
+    "Will an update delete my sketches?",
+]
+say = "If Liyab came from the Microsoft Store, the Store brings each new version by itself. To look for one at once, open the Store and let it check for updates. Your sketches and your progress stay as they are."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["save-sketch"]
+
+[[note]]
+id = "window-taking-liyab-off-this-computer"
+title = "Taking Liyab off this computer"
+ask = "uninstall liyab|uninstall the app|uninstall this app|remove liyab|remove the app|delete liyab|delete the app"
+points = [
+    "How do I uninstall Liyab?",
+    "Are my sketches lost when I remove Liyab?",
+]
+say = "Windows does that: open its Settings, then Apps, find Liyab IDE in the list and choose Uninstall. Your sketches are files in your documents, and they stay there."
+lesson = "your-sketches"
+manner = "tool"
+see = ["save-sketch"]
+
+[[note]]
+id = "window-telling-maker-of-liyab"
+title = "Telling the maker of Liyab"
+ask = "report a bug|report a mistake|report a problem|report an error|report an issue|found a bug|i found a bug"
+points = [
+    "How do I report a mistake in Liyab?",
+    "How do I reach the maker of Liyab?",
+    "Where can I ask for a new feature?",
+]
+say = "Under each answer of mine stands the button Report. It opens a page in your browser with your question and my answer filled in, and nothing is sent unless you send it there. For anything else about Liyab, write on that page what you did and what happened."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["when-i-am-wrong", "privacy"]
+
+[[note]]
+id = "window-how-far-you-are-in-course"
+title = "How far you are in the course"
+ask = "course progress|my progress|how far am i|which lessons did i finish|which lessons have i done|which lessons are done|how many lessons did i finish"
+points = [
+    "How do I see which lessons I have done?",
+    "What does the green tick beside a lesson mean?",
+    "Do I get a certificate at the end?",
+]
+say = "Over the list of lessons stands a bar with two numbers: how many you have finished, and how many there are. A lesson that is finished has a green tick in the list, so the next one is the first without. Liyab remembers them when you close it. There is no certificate: what you can show is a board that works, and that you can say why."
+lesson = "the-lists"
+manner = "tool"
+see = ["learn", "leave-lesson"]
+
+[[note]]
+id = "window-settings-of-liyab"
+title = "The settings of Liyab"
+ask = "liyab settings|change the settings|configure liyab|configuration of liyab|settings menu|settings page|customize liyab"
+points = [
+    "Where are the settings?",
+    "What can I change in Liyab?",
+]
+say = "There is no page for them. The Tools menu has three switches: Reduce motion, Skip the opening, and my voice. The size of the text is Control with plus and minus, and the borders between the parts can be dragged. Liyab remembers all of it."
+lesson = "tools-and-keys"
+manner = "tool"
+see = ["look-of-liyab", "sound-off", "own-keys"]
+
+[[note]]
+id = "window-sketch-on-paper"
+title = "A sketch on paper"
+ask = "print my code|print my sketch|print on paper|print the code on paper|print it on paper|put my code on paper"
+points = [
+    "How do I print my code on paper?",
+    "Can Liyab print?",
+]
+say = "Liyab does not print on paper. Press Control with A and Control with C, and paste the sketch into a program that prints, such as Word or Notepad. Take a font there in which all letters are equally wide, so that the lines stand as they do here."
+lesson = "your-sketches"
+manner = "tool"
+see = ["share-sketch", "archive"]
+
+[[note]]
+id = "window-finding-lesson"
+title = "Finding a lesson"
+ask = "search a lesson|find a lesson|search lessons|search for a lesson|look for a lesson|filter the lessons|search box"
+points = [
+    "How do I find a lesson about one thing?",
+    "Can I search the lessons?",
+    "Which lesson teaches what I need?",
+]
+say = "Type a word into the box over the list of lessons, and only those with it are left. The lists of examples and of libraries have such a box as well. Or ask me about the thing itself: under many answers stands the lesson that goes with it."
+lesson = "the-lists"
+manner = "tool"
+see = ["learn", "examples-list", "find-library"]
+
+[[note]]
+id = "window-putting-lines-into-your-sketch"
+title = "Putting my lines into your sketch"
+ask = "put it in the sketch|put it in|put in|put in the lines|put the lines in|put your lines in|put your code in"
+points = [
+    "How do I put your lines into my sketch?",
+    "Where do the lines go when I press Put it in the sketch?",
+    "How do I use the code in your answer?",
+    "How do I copy the lines of your answer?",
+]
+say = "Click in your sketch first, on the line under which my lines should stand, inside main. Then press Put it in the sketch, under my answer. Control with Z takes them out again. The button Copy only keeps them, to be pasted where you like."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["how-frame", "undo-redo"]
+
+[[note]]
+id = "window-start-fresh"
+title = "Start fresh"
+ask = "start fresh button|clear the chat|new chat|forget what i said|reset lia"
+points = [
+    "What does Start fresh do?",
+    "How do I make Lia forget what we planned?",
+]
+say = "That button is there while we build a sketch together, one change at a time. It makes me forget the plan, so that your next question begins a new one. The sketch in the editor stays as it is."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["who-is-lia"]
+
+[[note]]
+id = "window-hint"
+title = "A hint"
+ask = "give me a hint|i need a hint|get a hint|another hint|a small hint"
+points = [
+    "How do I get a hint in a lesson?",
+    "What do I do when I do not understand a step?",
+    "I am stuck in a lesson, what now?",
+]
+say = "In a lesson, press Hint under the box where you ask, and I say what the step wants. With a sketch of your own, ask me to explain it, or name the line that puzzles you. If Verify found something, press Error there, and I explain it."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["errors", "who-is-lia"]
+
+[[note]]
+id = "window-built-program"
+title = "The built program"
+ask = "show the built program|where is the built program|where is the hex file|hex file|bin file|where is the bin file|get the bin file"
+points = [
+    "Where is the file that Verify made?",
+    "How do I get the program as a file, to put it on a board myself?",
+]
+say = "Show the built program, in the Sketch menu, opens the folder with the file that Verify made: the program as the chip takes it. It is there after the first Verify."
+lesson = "your-sketches"
+manner = "tool"
+see = ["elf-file", "archive"]
+
+[[note]]
+id = "window-project-behind-sketch"
+title = "The project behind a sketch"
+ask = "show the project|open the project|open the project folder|project folder|where is the project|where is cargo toml|find cargo toml"
+points = [
+    "Where is the Cargo project of my sketch?",
+    "Can I open my sketch in VS Code?",
+    "Can I use another editor?",
+]
+say = "Show the project, in the Sketch menu, opens the Cargo project that Liyab writes around your sketch. It is an ordinary one: cargo builds it without Liyab, and another editor such as VS Code can open it. It is there after the first Verify."
+lesson = "your-sketches"
+manner = "tool"
+see = ["project-files", "without-liyab"]
+
+[[note]]
+id = "window-sketch-that-is-gone"
+title = "A sketch that is gone"
+ask = "recover a lost sketch|recover my sketch|i lost my sketch|i lost my code|lost my code|lost my sketch|my sketch is gone"
+points = [
+    "My sketch is gone, where do I look?",
+    "Can I get back a sketch that I deleted?",
+    "I closed Liyab without saving, is my work lost?",
+]
+say = "Look in three places. Sketches, at the left, lists all that are kept in your sketchbook. The File menu has the last few you had open, also those from another folder. And one that was deleted lies in the Recycle Bin of Windows. What was never saved cannot be brought back."
+lesson = "your-sketches"
+manner = "tool"
+see = ["save-sketch", "unsaved-changes", "sketch-options"]
+
+[[note]]
+id = "window-taking-library-out"
+title = "Taking a library out"
+ask = "remove a library|delete a library|uninstall a library|take a library out|remove a crate|delete a crate|remove a library i dont use"
+points = [
+    "How do I take a library out of my sketch?",
+    "Does a library that I do not use cost anything?",
+]
+say = "Open Libraries at the left and go to Crates. A crate that your sketch uses has the button Remove on its card. It takes away the line at the top that I put there, and your own code stays. A library you do not call costs nothing on the chip."
+lesson = "the-libraries-list"
+manner = "tool"
+see = ["how-many-libraries", "add-library"]
+
+[[note]]
+id = "window-hearing-step-again"
+title = "Hearing a step again"
+ask = "hear it again|say it again|say that again|say it once more|repeat that|listen again|play it again"
+points = [
+    "How do I hear a step once more?",
+    "How do I pause your voice?",
+    "Can you say that again?",
+]
+say = "The round button under my picture, beside the small bars, says the step once more. While I speak it holds me, and another press lets me go on. Back, beside Next, returns to the step before. All that I say stands there to read as well."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["leave-lesson", "sound-off"]
+
+[[note]]
+id = "window-how-fast-i-speak"
+title = "How fast I speak"
+ask = "speak slower|talk slower|speak faster|talk faster|slow down the voice|slow down your voice|speed of the voice"
+points = [
+    "Can you speak slower?",
+    "Can I change your voice?",
+]
+say = "I have one voice and one speed so far. The round button under my picture holds me in the middle of a sentence and lets me go on, and what I say stands beside it, so you can read it as slowly as you like. If you want another speed, press Report under this answer and tell Liyab's maker."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["sound-off", "no-answer"]
+
+[[note]]
+id = "window-doing-lesson-again"
+title = "Doing a lesson again"
+ask = "repeat a lesson|do a lesson again|do it again|redo a lesson|restart a lesson|start the lesson again|open a lesson again"
+points = [
+    "Can I do a lesson a second time?",
+    "How do I start a lesson from the beginning?",
+]
+say = "Press it in the Lessons list. A lesson begins at its first step every time you open it, also when it has its green tick, and the tick stays. The sketch you had before is put away while the lesson runs, and comes back when you leave it."
+lesson = "the-lists"
+manner = "tool"
+see = ["leave-lesson", "learn"]
+
+[[note]]
+id = "window-new-lessons-and-examples"
+title = "New lessons and examples"
+ask = "new lessons|more lessons|new examples|more examples|download more examples|download more lessons|download lessons"
+points = [
+    "Where do I get more lessons?",
+    "Can I download more examples?",
+    "Can I add a lesson of my own?",
+]
+say = "They come with each new version of Liyab, and nothing has to be fetched one by one. All there is now stands in the lists at the left, with a search box at the top. If you miss a topic, press Report under this answer and name it. That is how new ones get written."
+lesson = "the-lists"
+manner = "tool"
+see = ["examples-list", "lessons-list"]
+
+[[note]]
+id = "window-liyab-in-class"
+title = "Liyab in a class"
+ask = "use liyab in class|liyab in a classroom|liyab for my class|liyab for my students|liyab for a school|liyab at school|teach with liyab"
+points = [
+    "Can I use Liyab with my class?",
+    "What does a school need for Liyab?",
+    "How do I get Liyab onto many computers?",
+]
+say = "It is made for that. Liyab costs nothing and wants no account, so every computer in the room may have it. Let each one get ready before the first class: that needs the internet once, and then no more. A board and a data cable for every two students is enough, and Debug runs many sketches without any board."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["what-computer", "offline", "parts-list"]
+
+[[note]]
+id = "window-where-to-get-liyab"
+title = "Where to get Liyab"
+ask = "download liyab|where can i download liyab|get liyab|where can i get liyab|install liyab|install liyab on another computer|liyab on the microsoft store"
+points = [
+    "Where can my friends get Liyab?",
+    "How do I put Liyab on another computer?",
+    "Is Liyab in the Microsoft Store?",
+]
+say = "The page of the project on GitHub, under JanClyde05 and Liyab, says where the newest one is and what it needs. It costs nothing, and there is no account to make. On another computer it gets ready once, over the internet. To take your sketches along, copy the Liyab folder in your documents."
+lesson = "what-liyab-is"
+manner = "tool"
+see = ["what-computer", "save-sketch", "licence"]

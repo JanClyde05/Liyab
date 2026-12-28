@@ -1586,6 +1586,10 @@ pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
 fn compose_here(text: &str, cx: &Context<'_>) -> Option<Answer> {
     let words = tokens(text);
     let any = |set: &[&str]| words.iter().any(|w| set.contains(&w.as_str()));
+    // "The volatile keyword for button debounce" asks for the word, and for no program.
+    if any(&["volatile", "keyword"]) {
+        return None;
+    }
     if !text.contains(['/', '+', '='])
         && !text
             .as_bytes()

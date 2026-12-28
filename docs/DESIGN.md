@@ -982,6 +982,12 @@ everywhere."
   when every word of it belongs to a question about a pin: "my sensor on pin 5 does not work" goes to the notes.
 - **An error on a line is asked of the error.** "Error on line 12" got the words of the debugger. It gets the error that is open now, or
   the advice to press Verify first.
+- **A question about Liyab itself has a small judge of its own.** "The animations are annoying", "our teacher wants to use this for 40 students":
+  nobody outside asks such things, so the questions she learned from hold next to none, and the signs and the judge were sure in one of
+  five. For each of 99 notes of the window there is one line through the numbers of the encoder and one line for "none of these", 43 KB in
+  all (`liyab_sense::Subjects`, `tutor/in_window.rs`, [study 36](research/36-what-nobody-outside-asks.md)). Where the others are not sure, its
+  note is said from 0.45 on. A note they were very sure of does not give way to it. Below it stand word patterns for the same things (`when`
+  in `answers/window.toml`).
 - **Bisaya is read as English,** as Tagalog is (`tutor/taglish.rs`). A sentence decides which of the two it is, for they share many
   words and give some another meaning.
 - **A language she does not read is said to be one.** Spanish went through as if it were English, and "calor" was read as "color". She
@@ -1005,7 +1011,7 @@ chip. Those stand in tables, and a rule finds the row. The rules are asked in th
 | what a chip or a board has | "how much RAM does the ESP32-C3 have" | `facts.rs` | `answers/chips.toml` |
 | a part, its wires and its code | "how do I connect an HC-SR04" | `wires.rs` | `answers/wires.toml` |
 | a thing to make | "how do I make a line follower" | `projects.rs` | `answers/projects.toml` |
-| something in this window | "how do I zoom in" | `window.rs` | `answers/window.toml` |
+| something in this window | "how do I zoom in" | `window.rs`, and in other words `in_window.rs` | `answers/window.toml`, `answers/in-window.bin` |
 | a word of another language, a form of Rust | "digitalWrite in Rust" | `syntax.rs` | `answers/syntax.toml` |
 | a pin of the board that is chosen | "what is pin 5" | `pins.rs` | `boards.rs` |
 | a small program with the values out of the question | "blink every 200 ms, five times" | `coach.rs`, `requests.rs` | itself |

@@ -63,7 +63,9 @@ pub(super) fn of_the_project(question: &str, chosen: &Board) -> Option<Answer> {
     let is_itself = behind.is_none_or(|word| [MAKES, WANTS, BESIDE, GOES_ON].iter().any(|list| is_in(word, list)));
     // "Scale a raw ADC code with 2 V" is an order, and no kitchen scale.
     let is_an_order = words.len() > 2 && words[0] == "scale";
-    ((is_named_alone || (says(MAKES) && is_itself)) && !says(TROUBLE) && !is_an_order).then(|| shown(project, question, chosen))
+    // "Creating a timer using a real time clock" makes the timer, and the clock is what it is made with.
+    let is_a_means = words.windows(2).any(|pair| pair[0] == "time" && pair[1] == "clock") && says("using with") && !is_named_alone;
+    ((is_named_alone || (says(MAKES) && is_itself)) && !says(TROUBLE) && !is_an_order && !is_a_means).then(|| shown(project, question, chosen))
 }
 
 /// Words that go on after a thing without making another one of it.
@@ -98,6 +100,8 @@ pub(super) fn is_a_wish(question: &str) -> bool {
         && makes.is_some_and(|at| at <= 6 && names_one(at))
         && words.iter().any(|word| is_in(word, THINGS))
         && !words.iter().any(|word| is_in(word, TROUBLE))
+        // "Design and debug a custom I2C master and slave" is about a bus and a program, and no thing that is built.
+        && !words.iter().any(|word| is_in(word, "i2c spi uart protocol driver library debug slave master class"))
 }
 
 #[cfg(test)]
@@ -182,6 +186,7 @@ mod tests {
             "how do i make a game controller",
             "how do i make my robot faster",
             "make a treasure chest that makes a sound when i lift the top",
+            "Creating a timer using a Real Time Clock with start and stop times",
         ] {
             assert!(of_the_project(question, board).is_none(), "{question}");
         }

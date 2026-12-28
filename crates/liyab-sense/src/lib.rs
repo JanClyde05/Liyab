@@ -1396,9 +1396,71 @@ impl Spoken {
     }
 }
 
+/// Round 24: which of some subjects a question belongs to, or that it belongs to none of them.
+///
+/// For each subject there is one line through the numbers of the encoder, for "none" one more, and a softmax over what they
+/// give. It learns from a few dozen questions for each subject, where the encoder itself would need thousands, and whoever
+/// uses it brings the questions: `docs/research/round24/in_window.py` makes the file.
+pub struct Subjects {
+    /// The SHA-256 of the weights of the encoder that made the numbers.
+    pub model: String,
+    pub names: Vec<String>,
+    /// A line for each name, and the one of "none" at the end.
+    lines: Rounded,
+    /// What each line adds by itself.
+    adds: Vec<f32>,
+}
+
+#[derive(Deserialize)]
+struct SubjectsHeader {
+    model: String,
+    names: Vec<String>,
+    adds: Vec<f32>,
+}
+
+impl Subjects {
+    pub fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LSUB0001") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: SubjectsHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let lines = Rounded::read(bytes.get(12 + length..)?);
+        let is_whole = lines.len() == header.names.len() + 1 && header.adds.len() == lines.len();
+        is_whole.then_some(Self { model: header.model, names: header.names, lines, adds: header.adds })
+    }
+
+    /// How probable each subject is for a question whose numbers are given, and at the end how probable it is that it is none.
+    pub fn chances(&self, asked: &[f32]) -> Vec<f32> {
+        let scores: Vec<f32> = self.lines.nearness(asked).iter().zip(&self.adds).map(|(score, adds)| score + adds).collect();
+        let most = scores.iter().fold(f32::NEG_INFINITY, |most, score| most.max(*score));
+        let raised: Vec<f32> = scores.iter().map(|score| (score - most).exp()).collect();
+        let sum: f32 = raised.iter().sum();
+        raised.iter().map(|one| one / sum).collect()
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_question_is_given_to_its_subject_or_to_none() {
+        let unit = |at: usize, long: f32| -> Vec<f32> { (0..WIDTH).map(|place| if place == at { long } else { 0.0 }).collect() };
+        let head = br#"{"model":"a","names":["one","two"],"adds":[0.0,0.0,1.0]}"#;
+        let mut file = b"LSUB0001".to_vec();
+        file.extend_from_slice(&u32::try_from(head.len()).unwrap().to_le_bytes());
+        file.extend_from_slice(head);
+        for line in [unit(0, 9.0), unit(1, 9.0), unit(2, 0.0)] {
+            Rounded::write(&line, &mut file);
+        }
+        let subjects = Subjects::read(&file).expect("the file is whole");
+        let first = subjects.chances(&unit(0, 1.0));
+        assert!(first[0] > 0.99 && (first.iter().sum::<f32>() - 1.0).abs() < 1e-5, "{first:?}");
+        let none = subjects.chances(&unit(7, 1.0));
+        assert!(none[2] > none[0] && none[2] > 0.5, "{none:?}");
+        assert!(Subjects::read(&file[..file.len() - 1]).is_none() && Subjects::read(b"nothing").is_none());
+    }
 
     #[test]
     fn halves_are_read_and_written_as_numpy_does() {

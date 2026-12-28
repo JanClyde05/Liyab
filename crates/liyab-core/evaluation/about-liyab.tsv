@@ -1,0 +1,304 @@
+# 300 questions about Liyab itself (docs/research/36-what-nobody-outside-asks.md): 90 plain ones of a newcomer, and five sets that were
+# written before the program that was then asked them was looked at. For each: the set, the question, and what is accepted: a note, a card
+# that answers by a rule (rule: and the name of its recording), or stop where she has nothing. Written, and the replies read, by the AI
+# assistant that develops Liyab, 28 December 2026. The sets are open: they guard, and measure nothing any more.
+newcomer	what is the difference between Liyab and the Arduino IDE	liyab-or-arduino
+newcomer	why should I use Liyab and not the Arduino IDE	liyab-or-arduino
+newcomer	can I use Liyab and the Arduino IDE on the same computer	back-to-arduino
+newcomer	can I still use my board with Arduino after I used Liyab	back-to-arduino
+newcomer	how do I go back to Arduino after uploading with Liyab	back-to-arduino
+newcomer	does uploading with Liyab damage my board	can-it-break,back-to-arduino
+newcomer	how do I get the original program back on my board	read-back
+newcomer	can I upload Arduino code with Liyab	how-from-arduino
+newcomer	do I need to install Rust first	window-what-is-installed-on-this-computer
+newcomer	do I need the internet for Liyab	offline
+newcomer	why is the first build so slow	first-build
+newcomer	how long does the first upload take	upload-slow
+newcomer	how do I update Liyab	window-updating-liyab
+newcomer	how do I uninstall Liyab	window-taking-liyab-off-this-computer
+newcomer	how much space does Liyab need	what-computer
+newcomer	can I use Liyab on a Mac	what-computer
+newcomer	can I use Liyab on Linux	what-computer
+newcomer	can I use Liyab on my phone	what-computer
+newcomer	can I use VS Code with this	window-project-behind-sketch
+newcomer	how do I open my sketch in VS Code	window-project-behind-sketch
+newcomer	how do I make the letters bigger	window-size-of-text
+newcomer	how do I make the code window bigger	window-whole-screen-or-window
+newcomer	is there a light mode	look-of-liyab
+newcomer	how do I change the theme	look-of-liyab
+newcomer	how do I turn off the voice	sound-off
+newcomer	how do I make Lia quiet	sound-off
+newcomer	can Lia speak Tagalog	languages-of-lia
+newcomer	can you speak Bisaya	languages-of-lia
+newcomer	how do I stop a lesson	leave-lesson
+newcomer	how do I leave the lesson	leave-lesson
+newcomer	where do I start as a beginner	learn
+newcomer	which lesson should I do first	learn
+newcomer	how many lessons are there	lessons-list
+newcomer	is there a certificate at the end	window-how-far-you-are-in-course
+newcomer	which board should I buy	which-chip,beginner-board
+newcomer	what do I need to buy to start	parts-list
+newcomer	how do I choose my board	choose-board
+newcomer	how do I choose the port	choose-port
+newcomer	my board is not in the list	board-not-listed
+newcomer	there is no port shown	ports
+newcomer	how do I install the driver	usb-driver
+newcomer	how do I open the serial monitor	serial
+newcomer	where do I see what the board prints	serial
+newcomer	how do I open the plotter	plotter
+newcomer	what does the verify button do	upload
+newcomer	what is the difference between verify and upload	upload
+newcomer	how do I save my sketch	save-sketch
+newcomer	where are the examples	examples-list
+newcomer	how do I add a library	add-library
+newcomer	where do I find the library manager	add-library
+newcomer	how do I see what a function does	peek
+newcomer	how do I use the debugger	simulator
+newcomer	what is Step through	simulator
+newcomer	can I debug on the real board	debug-on-board
+newcomer	how do I print my code on paper	window-sketch-on-paper
+newcomer	how do I share my sketch with my teacher	share-sketch
+newcomer	how do I send my program to a friend	share-sketch
+newcomer	can two people work on one sketch	share-sketch
+newcomer	does Liyab save my work by itself	unsaved-changes
+newcomer	I closed Liyab without saving, is my work gone	window-sketch-that-is-gone
+newcomer	how do I undo	undo-redo
+newcomer	how do I find a word in my code	find-replace
+newcomer	how do I format my code	auto-format
+newcomer	how do I comment out many lines	comment-lines
+newcomer	what are the shortcuts	shortcuts
+newcomer	why is my code underlined in red	red-line
+newcomer	what do the colors in the code mean	code-colors
+newcomer	who made Liyab	rule:talk-maker
+newcomer	is Liyab free	licence
+newcomer	is Lia an AI	who-is-lia
+newcomer	do you send my code to the internet	privacy
+newcomer	does Lia learn from what I ask	no-answer
+newcomer	can you write the whole program for me	fix-it-for-me
+newcomer	can you do my homework	homework
+newcomer	will this work for my thesis	licence,what-is-liyab,thesis-ideas,report-writing
+newcomer	can I sell what I make with Liyab	licence
+newcomer	is Rust better than C++ for microcontrollers	why-rust
+newcomer	is Rust harder than Arduino	begin-rust
+newcomer	why do I need the semicolon	semicolon
+newcomer	what is the line with the hash at the top	how-frame,attributes,no-std,entry
+newcomer	why does my program start with no_std	no-std
+newcomer	can I use Liyab for Raspberry Pi 4	raspberry-computer
+newcomer	can I use Liyab for an Arduino Nano	rule:board-standing
+newcomer	can I program an ESP8266 with this	rule:board-standing
+newcomer	can I use the ESP32-CAM	boards-supported,rule:wire-camera,rule:board-standing
+newcomer	can I program a PIC here	rule:board-standing
+newcomer	can I make a phone app with this	see-on-phone
+newcomer	can I use Python here	only-rust
+newcomer	what does Liyab mean	rule:talk-name
+newcomer	how do I report a bug	window-telling-maker-of-liyab
+blind-1	my classmates use arduino, can i still work with them if i use liyab	back-to-arduino,liyab-or-arduino
+blind-1	is liyab a replacement for arduino	liyab-or-arduino
+blind-1	can the arduino ide open my liyab sketch	liyab-or-arduino
+blind-1	how do i get my ino project into this	how-from-arduino
+blind-1	what happens to my arduino bootloader	back-to-arduino
+blind-1	i only learned c++ at school, is that a problem	begin-rust,learn,c-vs-rust,only-rust
+blind-1	why is my println line turquoise	code-colors
+blind-1	why is my variable name white	code-colors
+blind-1	can i change the orange color of the keywords	code-colors
+blind-1	will you tell my teacher	privacy,homework
+blind-1	are you smarter than chatgpt	who-is-lia,rule:talk-real,no-answer
+blind-1	are you chatgpt	rule:talk-real
+blind-1	why are you offline	offline
+blind-1	how do i get new lessons	window-new-lessons-and-examples
+blind-1	how do i download more examples	window-new-lessons-and-examples
+blind-1	where is my sketch folder	save-sketch
+blind-1	how do i delete a sketch	sketch-options
+blind-1	can i rename a sketch	sketch-options
+blind-1	how do i change the board	choose-board
+blind-1	my esp32 is not detected	ports,usb-driver
+blind-1	what does the padlock mean	choose-port
+blind-1	how do i see the value of a variable	see-a-value
+blind-1	how do i run my code one line at a time	simulator
+blind-1	what is the yellow triangle next to the line	red-line,warnings
+blind-1	how do i get rid of warnings	warnings
+blind-1	why is upload gray	verify-grey
+blind-1	how do i cancel an upload	stop-program
+blind-1	where is the reset button	boot-mode
+blind-1	how do i repeat a lesson	window-doing-lesson-again
+blind-1	can i skip a lesson	leave-lesson
+blind-1	how do i hear the lesson again	window-hearing-step-again
+blind-1	how do i slow down the voice	window-how-fast-i-speak
+blind-1	can i make my own library	own-library
+blind-1	how do i install the dht library	add-library
+blind-1	how do i know which pin is which on my board	what-pin-is-this
+blind-1	show me the pinout of my board	rule:board-pins
+blind-1	how much does an esp32 cost	project-cost
+blind-1	where can i buy an esp32 in the philippines	where-to-buy
+blind-1	can i use liyab in class with 30 students	window-liyab-in-class
+blind-1	is liyab on the microsoft store	window-where-to-get-liyab
+blind-2	does liyab work with arduino boards	boards-supported
+blind-2	can i open my old arduino projects here	how-from-arduino
+blind-2	what is the point of liyab	what-is-liyab
+blind-2	why did you make liyab	what-is-liyab
+blind-2	how do i make the serial monitor bigger	window-whole-screen-or-window
+blind-2	can i move the panels around	window-whole-screen-or-window
+blind-2	the letters are tiny on my laptop	window-size-of-text
+blind-2	where do i change the port	choose-port
+blind-2	it says no board found	ports
+blind-2	how do i know that my upload worked	is-it-working
+blind-2	can i upload to two boards at the same time	two-boards
+blind-2	how do i open two windows	several-sketches
+blind-2	how do i copy the answer	window-putting-lines-into-your-sketch
+blind-2	how do i put your code in my sketch	window-putting-lines-into-your-sketch
+blind-2	can you explain my code	rule:the-sketch
+blind-2	can you find the mistake in my program	debugging
+blind-2	what is the bar with the numbers over the lessons	window-how-far-you-are-in-course
+blind-2	how long does the whole course take	course-length
+blind-2	can i do the lessons without internet	offline
+blind-2	are the lessons free	licence
+blind-2	which lesson teaches wifi	rule:the-lessons,window-finding-lesson
+blind-2	teach me about interrupts	interrupts,rule:the-lessons
+blind-2	is there a lesson about motors	rule:the-lessons,window-finding-lesson
+blind-2	i do not understand this step	window-hint
+blind-2	what does the green check mean	window-how-far-you-are-in-course,is-it-working,icons-mean
+blind-2	how do i turn on dark mode	look-of-liyab
+blind-2	can i change the color of liyab	look-of-liyab
+blind-2	where do i see the errors	build-log
+blind-2	how do i copy the error message	build-log
+blind-2	how do i stop my program	stop-program,how-once
+blind-2	can i see the memory my program uses	memory-left
+blind-2	how do i write the output into a file	serial-tools
+blind-2	how do i clear the serial monitor	serial-tools
+blind-2	what is the button with the magnifying glass	icons-mean
+blind-2	how do i add a picture to my sketch	data-files
+blind-2	is my work saved when the power goes out	unsaved-changes
+blind-2	can i use a tablet	what-computer
+blind-2	who are you and what can you do	who-is-lia
+blind-2	do you understand filipino	languages-of-lia
+blind-2	how do i contact the developer	window-telling-maker-of-liyab
+blind-3	whats this software about	what-is-liyab
+blind-3	is this better than platformio	stop,liyab-or-arduino,without-liyab
+blind-3	can i put the app on a flash drive	what-computer,window-where-to-get-liyab
+blind-3	my screen is too small for this program	window-whole-screen-or-window,window-size-of-text
+blind-3	the code is too small to read on my monitor	window-size-of-text
+blind-3	why can't i see the left menu anymore	window-focus-editor-alone
+blind-3	how do i bring back the lessons list	window-focus-editor-alone
+blind-3	do i have to install something before using this	window-what-is-installed-on-this-computer
+blind-3	what is happening when it says getting ready	window-what-is-installed-on-this-computer
+blind-3	how do i know if there is a newer version	window-updating-liyab,window-which-version-this-is
+blind-3	how do i get your code into my editor	window-putting-lines-into-your-sketch
+blind-3	the lesson is stuck and next does not work	window-hint
+blind-3	i don't know what to do in this step	window-hint
+blind-3	how many lessons do i still have to do	window-how-far-you-are-in-course
+blind-3	do i get something when i finish all lessons	window-how-far-you-are-in-course
+blind-3	can you say it slower	window-how-fast-i-speak
+blind-3	repeat what you just said	window-hearing-step-again
+blind-3	how do i go to the previous step	window-hearing-step-again
+blind-3	i deleted a sketch by accident	window-sketch-that-is-gone
+blind-3	where did my file go	window-sketch-that-is-gone
+blind-3	how do i open this in vscode	window-project-behind-sketch
+blind-3	how do i get the uf2	uf2,window-built-program
+blind-3	how do i delete the library i added	window-taking-library-out
+blind-3	our teacher wants to use this for 40 students	window-liyab-in-class
+blind-3	how can i install this at home too	window-where-to-get-liyab
+blind-3	the animations are annoying	window-less-movement
+blind-3	how do i skip the start video	window-opening-of-liyab
+blind-3	how do i paste code i found online	window-copy-and-paste
+blind-3	who can help me when the app does not work	window-telling-maker-of-liyab,what-do-you-see
+blind-3	how do i find the lesson about sensors	window-finding-lesson
+blind-3	is there a way to see two files next to each other	several-sketches,second-rust-file,data-files
+blind-3	can lia read my sketch	who-is-lia,privacy,rule:the-sketch,check-my-code
+blind-3	what is liyab good at	what-is-liyab
+blind-3	how do i start a completely new program	new-sketch
+blind-3	how do i save the messages from the board	serial-tools
+blind-3	the upload button is gray	verify-grey
+blind-3	how do i turn the voice back on	sound-off
+blind-3	does this run on my phone	what-computer
+blind-3	is everything in here free	licence
+blind-3	can i learn rust here without any experience	begin-rust
+blind-4	i want to quit the tutorial	leave-lesson
+blind-4	how can i see the whole code at once	window-focus-editor-alone,window-whole-screen-or-window,window-size-of-text,stop
+blind-4	what are those colors	code-colors
+blind-4	what if i have no esp32	no-board-yet,boards-supported,board-for-project
+blind-4	why does lia keep talking	sound-off
+blind-4	can i get this in cebuano	languages-of-lia
+blind-4	is there a keyboard shortcut to upload	shortcuts
+blind-4	my laptop has no internet, will it build	offline
+blind-4	how do i rename my sketch	sketch-options
+blind-4	the app is in english only?	languages-of-lia
+blind-4	how do i get back to my own code after a lesson	leave-lesson
+blind-4	can i trust the answers	no-answer,when-i-am-wrong,who-is-lia
+blind-4	how do i know which com port to choose	choose-port
+blind-4	what does the plug with the cross mean	icons-mean,ports,stop
+blind-4	the serial text is too fast	slower-print
+blind-4	how do i compare two sketches	several-sketches,stop
+blind-4	why does verify take so long	first-build,upload-slow
+blind-4	where do i see what went wrong	debugging,build-log
+blind-4	how do i put comments in my code	comments
+blind-4	can i undo a deleted line	undo-redo
+blind-4	can the app read my screen	privacy
+blind-4	i want to teach my little sister with this	window-liyab-in-class,learn,begin-rust
+blind-4	does the app get updates	window-updating-liyab
+blind-4	my code is all in one color	code-colors
+blind-4	how do i send my code by email	share-sketch
+blind-4	how can i make the left side bigger	window-whole-screen-or-window
+blind-4	is there a limit on how many sketches i can have	save-sketch,several-sketches,stop
+blind-4	what should i learn after the first lesson	learn
+blind-4	how do i turn off tips	suggestions,stop
+blind-4	i pressed the wrong button and the window changed	window-tour,window-whole-screen-or-window,window-focus-editor-alone
+blind-4	what is the difference between a sketch and an example	examples-list,sketch-word
+blind-4	can i use my own sensor library here	own-library,find-library
+blind-4	how do i open the board list	boards-supported
+blind-4	why is there a lock icon	choose-port
+blind-4	how do i start over with an empty sketch	start-over
+blind-4	can you correct my spelling in the code	fix-it-for-me
+blind-4	what can i build with liyab	what-is-liyab
+blind-4	how do i export my sketch	archive
+blind-4	will my old laptop be fast enough	what-computer
+blind-4	who wrote the lessons	rule:talk-maker
+blind-5	what is the green bar over the lessons	window-how-far-you-are-in-course
+blind-5	is there a lesson that shows the whole window	window-tour
+blind-5	can i have the lessons on paper	window-sketch-on-paper,lessons-list,stop
+blind-5	why is lia asleep	rule:talk-sleep
+blind-5	can i change lia's clothes	rule:talk-clothes
+blind-5	does lia know my name	rule:talk-knows-you
+blind-5	i typed the password of my wifi in the code, can others see it	wifi-credentials,share-sketch,privacy
+blind-5	how do i get my program from this computer to my school computer	window-where-to-get-liyab,share-sketch,archive,save-sketch
+blind-5	can i run two boards with one sketch	two-boards
+blind-5	why is the list of ports empty	ports
+blind-5	what is the difference between the lists at the left	window-tour,stop
+blind-5	how do i make the error text bigger	window-size-of-text
+blind-5	the program opens very slowly	window-opening-of-liyab,what-computer
+blind-5	does it also work for esp8266	rule:board-standing
+blind-5	how do i tell lia to stop explaining	sound-off,window-less-movement
+blind-5	what if i press upload without a board	upload,upload-fails,no-board-yet
+blind-5	why do i have to verify first	upload,check-my-code
+blind-5	can i write notes in my sketch	comments
+blind-5	how do i find out what ctrl d does	edit-keys,shortcuts
+blind-5	how do i turn lines into comments	edit-keys,comment-lines
+blind-5	how do i go to the end of my program	go-to-line,edit-keys,stop
+blind-5	where is the trash	sketch-options,window-sketch-that-is-gone,stop
+blind-5	can i get back the example after i changed it	examples-list,start-over,save-sketch
+blind-5	is there an android app	see-on-phone,what-computer
+blind-5	how do i log the temperature to my computer	rule:wish-reading,readings-to-excel,serial-tools
+blind-5	where can i report a wrong answer	window-telling-maker-of-liyab
+blind-5	how do i ask for a new board to be supported	boards-supported,board-not-listed,window-telling-maker-of-liyab
+blind-5	i have a mac, what now	what-computer
+blind-5	can i do the course in one month	course-length
+blind-5	which lesson is about saving power	sleep,rule:the-lessons
+blind-5	i want to hear the answer again	window-hearing-step-again
+blind-5	the voice and the text are different	window-how-fast-i-speak,window-telling-maker-of-liyab,stop
+blind-5	show only the code please	window-focus-editor-alone
+blind-5	how do i get the panels back	window-focus-editor-alone
+blind-5	can i use liyab for my thesis	licence,what-is-liyab,thesis-ideas
+blind-5	must i pay for the microsoft store version	licence
+blind-5	what does verify check	upload
+blind-5	how do i see variables while the program runs	see-a-value
+blind-5	what happens to my sketch when i open an example	examples-list,unsaved-changes
+blind-5	how do i make a new file for a web page	data-files
+blind-5	how do i install liyab without admin rights	window-where-to-get-liyab
+blind-5	who is jan clyde	rule:talk-maker
+blind-5	what is the crab in lia's hair	rule:talk-crab
+blind-5	how do i put in a library that is not in the list	find-library,add-library,own-library
+blind-5	why is there a number beside each line	go-to-line,window-tour,stop
+blind-5	how do i move to the next lesson	lessons-list
+blind-5	the arduino ide had a serial plotter, where is it here	plotter
+blind-5	can i open .c files	only-rust,c-library
+blind-5	can i change the name of a sketch later	sketch-options
+blind-5	how do i stop the voice but keep the text	sound-off

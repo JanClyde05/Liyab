@@ -73,7 +73,8 @@ def perfect_round12():
 
 
 def perfect_common():
-    return dict(total=common.COMMON_TOTAL, counts=dict(right=common.COMMON_TOTAL), stands_for=dict(right=21581), lost=[])
+    return dict(total=common.COMMON_TOTAL, counts=dict(right=common.OFTEN), about=dict(right=common.ABOUT),
+                stands_for=dict(right=21881), lost=[])
 
 
 def perfect_formulas():
@@ -656,7 +657,7 @@ class Guardrails(unittest.TestCase):
     def test_the_common_questions_are_pinned_and_lead_to_notes_that_exist(self):
         rows = common.common_rows(v.CORE)
         self.assertEqual(len(rows), common.COMMON_TOTAL)
-        self.assertEqual(sum(count for count, _, _ in rows), 21581)
+        self.assertEqual(sum(count for count, _, _ in rows), 21581 + common.ABOUT)
         by_title = common.titles(v.CORE)
         notes = set(by_title.values())
         for _, question, accepted in rows:
@@ -850,6 +851,7 @@ class Guardrails(unittest.TestCase):
                                                                   | dict(agreement=dict(all=dict(kappa=0.59))))),
                              ('common', {}), ('common', perfect_common() | dict(lost=['how to delay'])),
                              ('common', perfect_common() | dict(counts=dict(right=common.RIGHT_FLOOR - 1, offered=41))),
+                             ('common', perfect_common() | dict(about=dict(right=common.ABOUT_FLOOR - 1, offered=61))),
                              ('common', perfect_common() | dict(total=599)),
                              ('formulas', {}), ('formulas', perfect_formulas() | dict(wrong=['-40 c in f: 104'])),
                              ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
