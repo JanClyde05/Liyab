@@ -130,6 +130,8 @@ const WITH_A_NAME: f32 = 0.93;
 const SURE: f32 = 0.55;
 const SURE_OF_PLAIN_WORDS: f32 = 0.75;
 const SURE_OF_ITSELF: f32 = 0.85;
+/// How sure a note has to be of a question that says all of it itself, to come before what is usual for the thing that was spoken of.
+const SURE_AND_WHOLE: f32 = 0.95;
 /// How near a sentence of the last answer has to come to a question to be the one that answers it.
 const IN_THERE: f32 = 0.37;
 const IN_ITS_OWN_WORDS: f32 = 0.25;
@@ -175,7 +177,14 @@ fn said_words(question: &str) -> Vec<String> {
 
 /// The words that name what a question is about.
 fn telling(question: &str) -> Vec<String> {
-    said_words(question).into_iter().filter(|word| !is_plain(word)).collect()
+    let words = said_words(question);
+    let short = names_a_short(&words);
+    words.into_iter().filter(|word| !is_plain(word) || short && word == "short").collect()
+}
+
+/// "Fix the short", "is this a short": a short circuit, and no wish for fewer words.
+fn names_a_short(words: &[String]) -> bool {
+    matches!(words, [.., before, last] if last == "short" && matches!(before.as_str(), "the" | "a" | "this" | "my"))
 }
 
 impl Answer {
@@ -246,6 +255,10 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
     if about.asked.is_empty() || said_words(&read).is_empty() || said_words(&read).len() > SHORT {
         return None;
     }
+    // The same question once more has the same answer.
+    if said_words(&read) == said_words(&about.asked) {
+        return None;
+    }
     // "Yeah, I will try that": the "yeah" is no manners here, and says that it is well.
     let wish = act_of(&said, &read).or_else(|| act_of(question.trim(), question.trim()).filter(|(act, _)| said != question.trim() && *act == Act::Good));
     if let Some(row) = wish.and_then(|(act, _)| row_of(act, last)) {
@@ -264,10 +277,7 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
         return Some(again);
     }
     // What is open in the editor is another thing than what she showed.
-    let is_of_the_sketch = said_words(&read).windows(2).any(|pair| {
-        matches!(pair[0].as_str(), "my" | "our" | "mine") && matches!(pair[1].as_str(), "code" | "sketch" | "program" | "project" | "error")
-    });
-    if is_of_the_sketch {
+    if is_of_the_sketch(&read) {
         return None;
     }
     // "Which pins can do it" may be a wish for another pin, and there may be a note on just that.
@@ -282,12 +292,21 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
     }
     // "How does it work", "is it digital or analog", asked of the part that was spoken of. What it needs, and what can stand
     // in its place, is said where the table of the usual questions has nothing nearer.
+    // "How do I tell if the board is dead", after a word on an LED, is asked of the board.
+    let is_of_the_board = {
+        let words = said_words(&read);
+        let names_it = words.windows(2).any(|pair| matches!(pair[0].as_str(), "the" | "my" | "this" | "is" | "a") && matches!(pair[1].as_str(), "board" | "boards"));
+        names_it && !words.iter().any(|word| matches!(word.as_str(), "it" | "its" | "them"))
+    };
     let of_the_part = |tells: fn(&str) -> Option<Answer>| {
-        let mut answer = part_of(about).and_then(|part| tells(&with_the_subject(&read, &part.name)))?;
+        let mut answer = part_of(about).filter(|_| !is_of_the_board).and_then(|part| tells(&with_the_subject(&read, &part.name)))?;
         goes_on_from(&mut answer, about, &read, true);
         Some(answer)
     };
-    if let Some(answer) = of_the_part(about_parts::answer).or_else(|| the_usual(about, &read, wish.map(|(act, _)| act), cx)).or_else(|| of_the_part(about_parts::more)) {
+    let of_it = || of_the_part(about_parts::answer).or_else(|| the_usual(about, &read, wish.map(|(act, _)| act), cx)).or_else(|| of_the_part(about_parts::more));
+    // "What is an actuator", after a word on a servo, names its own thing. "What is a broker", after one on MQTT, stands in what was said.
+    let names_its_own = beside::asks_what_it_is(&read) && answered(&read, *cx, None).voice != about.voice;
+    if let Some(answer) = (!names_its_own).then(of_it).flatten() {
         return Some(answer);
     }
     // She asked which of a few is meant, and is asked for more on it, or for the code: the first of them is taken.
@@ -298,6 +317,13 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
     });
     let about = chosen.as_ref().unwrap_or(about);
     if let Some((act, chance)) = wish {
+        // "Why is my reading always zero", after a word on a capacitor, which has no usual trouble: there is a note on just that.
+        if matches!(act, Act::NotWorking) && next::trouble_of(about).is_none() {
+            let alone = ByItself::of(&read, cx, about);
+            if alone.sure >= SURE_AND_WHOLE && alone.stands() {
+                return Some(alone.answer);
+            }
+        }
         let gives_way = chance < 0.7 || matches!(act, Act::OtherPin | Act::HowToUse | Act::AnotherWay | Act::WillItWork);
         if gives_way {
             let alone = ByItself::of(&read, cx, about);
@@ -341,6 +367,13 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
     Some(answer)
 }
 
+/// "Explain my code", "what is wrong with my sketch": what is open in the editor, whatever was spoken of.
+pub(super) fn is_of_the_sketch(question: &str) -> bool {
+    said_words(question).windows(2).any(|pair| {
+        matches!(pair[0].as_str(), "my" | "our" | "mine") && matches!(pair[1].as_str(), "code" | "sketch" | "program" | "project" | "error")
+    })
+}
+
 /// "How many can I connect", "it shakes", "does it need its own power": the usual next question about the thing that was
 /// spoken of stands in a table (`answers/next.toml`).
 fn the_usual(about: &Answer, question: &str, wish: Option<Act>, cx: &Context<'_>) -> Option<Answer> {
@@ -357,17 +390,27 @@ fn the_usual(about: &Answer, question: &str, wish: Option<Act>, cx: &Context<'_>
     // "How come it doesn't work": the thing has its own usual reasons.
     let trouble = || next::trouble_of(about).filter(|_| matches!(wish, Some(Act::NotWorking)));
     let found = next::after(about, question).filter(|(_, near)| *near >= next::NEAR);
-    // "How can I blink faster" is near to "how do I blink two", and by itself it has an exact answer.
-    let has_its_own = || {
+    // "How can I blink faster" is near to "how do I blink two", and by itself it has an exact answer. "Is the board broken", after a
+    // word on an LED, comes near to "is it broken", and there is a note on the board.
+    let has_its_own = |usual: &next::Next| {
         let alone = ByItself::of(question, cx, about);
-        alone.is_of_the_sketch || alone.is_by_rule && !alone.points && !alone.is_a_wish
+        let is_of_another = !alone.points && !alone.is_weak && alone.sure >= SURE_AND_WHOLE && leaves_out(usual, question);
+        alone.is_of_the_sketch || is_of_another || alone.is_by_rule && !alone.points && !alone.is_a_wish
     };
-    let usual = found.filter(|(_, near)| *near >= 0.9 || !has_its_own()).map(|(usual, _)| usual).or_else(trouble)?;
+    let usual = found.filter(|(usual, near)| *near >= 0.9 || !has_its_own(usual)).map(|(usual, _)| usual).or_else(trouble)?;
     // It is what she said just now: then the sentence that says it.
     let was_said = usual.note().is_some_and(|note| about.voice == Some(note.voice()));
     let mut answer = if was_said { in_what_was_said(about, question)? } else { usual.reply() };
     goes_on_from(&mut answer, about, question, true);
     Some(answer)
+}
+
+/// Whether a usual question says nothing of a thing that the one that was asked names: "the board", "the serial monitor".
+fn leaves_out(usual: &next::Next, question: &str) -> bool {
+    let its_words = words_of(&usual.in_words());
+    let is_said = |word: &String| its_words.iter().any(|known| known == word || known.strip_suffix('s') == Some(word.as_str()) || word.strip_suffix('s') == Some(known.as_str()));
+    let boards = said_words(question).into_iter().filter(|word| matches!(word.as_str(), "board" | "boards"));
+    telling(question).into_iter().chain(boards).any(|word| !is_said(&word))
 }
 
 /// She has said what she knows of it, and names what goes on from there.
@@ -445,7 +488,7 @@ fn act_of(said: &str, read: &str) -> Option<(Act, f32)> {
         return Some((Act::Code, 1.0));
     }
     let has = |list: &str| words.iter().any(|word| list.split_ascii_whitespace().any(|known| known == word));
-    let names_a_thing = words.iter().any(|word| !is_plain(word) && is_a_name(word));
+    let names_a_thing = names_a_short(&words) || words.iter().any(|word| !is_plain(word) && is_a_name(word));
     let has_a_strange_word = words.iter().any(|word| !is_plain(word) && !is_a_name(word));
     if !names_a_thing && words.len() <= 8 {
         // The judge takes "too fast" for a wish to be faster now and then, and the words say it plainly.
@@ -611,6 +654,10 @@ pub fn how_it_goes_on(first: &str, then: &str, cx: &Context<'_>) -> serde_json::
 fn says_again(question: &str) -> bool {
     let words = said_words(question);
     let has = |word: &str| words.iter().any(|said| said == word);
+    // "How do I repeat a lesson", "repeat the step": the window has a button for each.
+    if has("how") || has("lesson") || has("step") || has("loop") {
+        return false;
+    }
     words.len() <= 6 && words.iter().all(|word| is_plain(word) || word == "repeat") && (has("repeat") || has("again") && (has("say") || has("tell") || words.len() <= 2))
 }
 
@@ -1315,6 +1362,11 @@ pub(super) struct ByItself {
     goes_on_in_the_middle: bool,
     /// Whether only a look at the open sketch answers it: "how can I change the timing of this".
     is_of_the_sketch: bool,
+    /// Whether it asks what one thing is, by its name: "what is an actuator". That needs no question before it.
+    is_one_thing: bool,
+    /// Whether it asks for what every part has: "what is the accuracy", after a BME280. What the word means is told where nothing else is
+    /// found.
+    is_a_property: bool,
 }
 
 /// Whether a recording is that of a note about the window: how its text is made larger, where sketches are kept.
@@ -1326,7 +1378,7 @@ fn is_of_the_window(voice: Option<&str>) -> bool {
 /// Words that are said of the window. "How do I clear the screen", after a word on a display, has none of them.
 const OF_THE_WINDOW: &str = "liyab lia ide app editor window tab tabs menu sketch sketches lesson lessons verify verifying upload uploading monitor \
     plotter port ports debug breakpoint file files folder theme font library libraries crate crates example examples mouse keyboard shortcut \
-    undo redo install update voice sound code program project";
+    undo redo install update voice sound code program project software installed installing teacher students class classroom step";
 
 impl ByItself {
     fn of(question: &str, cx: &Context<'_>, about: &Answer) -> Self {
@@ -1334,9 +1386,12 @@ impl ByItself {
         let is_in = |word: &str, list: &str| list.split_ascii_whitespace().any(|known| known == word);
         // What is done is no name of a thing.
         let telling = telling(question).iter().filter(|word| !is_in(word, DOING)).count();
-        let goes_on_in_the_middle = words.first().is_some_and(|word| is_in(word, GOES_ON)) && telling <= 2;
-        // "RTIC vs Embassy" does nothing either, and is a question.
-        let says_no_deed = words.len() <= 3 && !words.iter().any(|word| is_in(word, DOING) || is_in(word, "my or vs versus between difference"));
+        // "As vs try_into" begins with a word of Rust.
+        let is_a_pair = words.iter().any(|word| is_in(word, "vs versus"));
+        let goes_on_in_the_middle = words.first().is_some_and(|word| is_in(word, GOES_ON)) && telling <= 2 && !is_a_pair;
+        // "RTIC vs Embassy" does nothing either, and is a question. "How to debug" names what is to be done.
+        let asks_how_to = telling > 0 && words.len() > 2 && words[0] == "how" && words[1] == "to";
+        let says_no_deed = words.len() <= 3 && !asks_how_to && !words.iter().any(|word| is_in(word, DOING) || is_in(word, "my or vs versus between difference"));
         let answer = answered(question, *cx, None);
         let note = decide::weighed(&Asked::of(question, cx.board)).first().map(|one| (one.note.id.as_str(), one.helps));
         // Round 26: "esp32 spi interface" and "rust struct example" name what they are about, and a table leads to the note.
@@ -1347,7 +1402,15 @@ impl ByItself {
             .is_some_and(|told| told.voice == answer.voice);
         let is_a_note = !is_in_a_table && answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).is_some_and(|name| answers::find(name).is_some());
         // "A lesson speaks of that" is said where no note is sure.
-        let points_at_it = words.iter().any(|word| is_in(word, POINTING));
+        // "This wire is hot" points at what lies on the table, and not at what was spoken of.
+        let is_on_the_table = telling > 0
+            && words.windows(2).any(|pair| matches!(pair[0].as_str(), "this" | "that" | "these" | "those") && matches!(pair[1].as_str(), "wire" | "wires" | "cable" | "cables"));
+        // "What is this software about" and "what do I do in this step" are asked of the window, whatever was spoken of. And "I know
+        // that it worked" points with one word less.
+        let is_said_of_the_window = is_of_the_window(answer.voice.as_deref()) && !is_of_the_window(about.voice.as_deref()) && words.iter().any(|word| is_in(word, OF_THE_WINDOW));
+        // "I know that the upload worked" has a "that" which joins two halves and points at nothing.
+        let joins = |at: usize| words[at] == "that" && at > 0 && at + 2 < words.len() && is_in(&words[at - 1], "know say says said so sure mean means true see think tell tells told notice");
+        let points_at_it = !is_on_the_table && !is_said_of_the_window && words.iter().enumerate().any(|(at, word)| is_in(word, POINTING) && !joins(at));
         // "How do I clear it", after a word on a display, is not asked about the Serial tab.
         let is_a_stranger = is_of_the_window(answer.voice.as_deref())
             && !is_of_the_window(about.voice.as_deref())
@@ -1356,8 +1419,9 @@ impl ByItself {
             && note.is_none_or(|(_, helps)| helps < 0.93);
         // "What can you help me with" is asked of her, whatever was spoken of.
         let is_about_her = is_of_the_window(answer.voice.as_deref()) && !points_at_it && words.iter().any(|word| matches!(word.as_str(), "you" | "your" | "lia"));
-        let is_weak = answer.is_unsure() || is_a_stranger && !is_about_her || answer.voice.as_deref() == Some("ask/in-a-lesson");
-        let telling = if is_about_her { telling.max(1) } else { telling };
+        let is_a_property = answer.voice.as_deref() == Some("ask/in-short") && beside::is_a_property(question);
+        let is_weak = answer.is_unsure() || is_a_stranger && !is_about_her || answer.voice.as_deref() == Some("ask/in-a-lesson") || is_a_property;
+        let telling = if is_about_her || is_said_of_the_window { telling.max(1) } else { telling };
         let is_by_rule = !is_weak && !is_a_note;
         let of_the_note = note.map_or(0.0, |(_, helps)| helps);
         let sure = if is_by_rule {
@@ -1379,6 +1443,8 @@ impl ByItself {
             goes_on_in_the_middle,
             is_a_wish: !words.first().is_some_and(|word| is_in(word, ASKING)),
             is_of_the_sketch: answer.voice.as_deref().is_some_and(|voice| matches!(voice, "ask/the-timing" | "ask/no-timing")),
+            is_one_thing: beside::asks_what_it_is(question) && answer.voice != about.voice,
+            is_a_property,
             answer,
         }
     }
@@ -1402,7 +1468,8 @@ impl ByItself {
     /// Whether it needs no question before it. "Show the temperature" may want it on the display that was spoken of.
     fn stands(&self) -> bool {
         let may_want_more = self.is_by_rule && !self.is_in_a_table && self.is_a_wish && self.telling <= 1;
-        self.telling > 0 && self.handicap() == 0.0 && !self.is_weak && !may_want_more
+        let is_whole = self.telling > 0 && self.handicap() == 0.0 && !may_want_more;
+        (is_whole || self.is_one_thing) && !self.is_weak
     }
 }
 
@@ -1443,7 +1510,8 @@ fn with_the_subject(question: &str, subject: &str) -> String {
 /// How surely an answer is one. A table and a sum are exact. A program she put together fits a wish, and not a question that
 /// begins with "can I". A note is as sure as the net and the judge are of it.
 fn surety(answer: &Answer, question: &str, is_a_wish: bool, cx: &Context<'_>) -> f32 {
-    if answer.is_unsure() || answer.is_small_talk() {
+    // "A lesson speaks of that" is said where no note is sure.
+    if answer.is_unsure() || answer.is_small_talk() || answer.voice.as_deref() == Some("ask/in-a-lesson") {
         return 0.0;
     }
     let recording = answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).unwrap_or("");
@@ -1474,7 +1542,9 @@ pub(super) fn readings(question: &str, alone: ByItself, cx: &Context<'_>, about:
         whole_question = joined(other, question);
         whole = answered(&whole_question, *cx, None);
     }
-    let is_the_same = whole.title == about.title && whole.more == about.more && whole.rows.iter().map(|row| &row.value).eq(about.rows.iter().map(|row| &row.value));
+    // "ESP32-C3 vs ESP32-S3, pinout of my board" has both boards in it still, and is answered as the question before was.
+    let is_the_pair = whole.voice.as_deref() == Some("ask/side-by-side") && beside::answer(one).is_some_and(|before| before.title == whole.title);
+    let is_the_same = is_the_pair || whole.title == about.title && whole.more == about.more && whole.rows.iter().map(|row| &row.value).eq(about.rows.iter().map(|row| &row.value));
     let sure = surety(&whole, &whole_question, alone.is_a_wish, cx);
     let subject = subject_of(about);
     let mut the_same = if is_the_same { sure } else { 0.0 };
@@ -1725,7 +1795,7 @@ fn together(question: &str, is_a_wish: bool, cx: &Context<'_>, about: &Answer) -
         Taken::Alone => return Some(read.alone.answer),
         // Round 25: the question by itself has a best guess, and the one before brings no other note near: it stays a guess,
         // with the others below it, as it is when it is asked first.
-        Taken::Unsure if keeps_its_guess(&read) => return Some(read.alone.answer),
+        Taken::Unsure if keeps_its_guess(&read) || read.alone.is_a_property => return Some(read.alone.answer),
         Taken::Unsure => match asks_which(&read) {
             Some(answer) => answer,
             None => return Some(read.alone.answer),
@@ -1743,7 +1813,8 @@ fn on_the_same_thing(question: &str, alone: &ByItself, about: &Answer, cx: &Cont
     const SURER: f32 = 0.9;
     let subject = subject_of(about);
     let asks_what_it_is = said_words(question).windows(2).any(|pair| pair[0] == "what" && matches!(pair[1].as_str(), "is" | "are"));
-    if subject.is_empty() || asks_what_it_is || alone.sure >= 0.97 {
+    let is_a_pair = alone.answer.voice.as_deref() == Some("ask/side-by-side");
+    if subject.is_empty() || asks_what_it_is || is_a_pair || alone.sure >= 0.97 {
         return None;
     }
     let found = decide::weighed(&Asked::of(&with_the_subject(question, &subject), cx.board));
@@ -1977,6 +2048,72 @@ mod tests {
         }
         // And what leans on the one before still does.
         assert_ne!(after(&["how do i use a servo", "with wifi"]).title, "Joining Wi-Fi");
+    }
+
+    /// Round 27: in a talk every question but the first has one before it, and what a thing is has to be told there as well.
+    #[test]
+    fn one_thing_is_told_in_a_talk_as_well() {
+        if sense::goes_on().is_none() {
+            return;
+        }
+        for (first, then, wanted) in [
+            ("rust vec remove by value", "what is a max31865", "MAX31865"),
+            ("how does a capacitor work", "what is an igbt", "IGBT"),
+            ("a4988 vs drv8825", "box vs rc in rust", "Box or Rc?"),
+            ("what is an igbt", "bme280 vs dht22", "BME280 or DHT22?"),
+            ("how do i use a servo", "how to use an igbt with esp32", "I have no note on that yet"),
+        ] {
+            assert_eq!(after(&[first, then]).title, wanted, "{first} / {then}");
+        }
+        // What an actuator is, and not what a servo is.
+        assert_eq!(after(&["how do i use a servo", "what is an actuator"]).title, "Actuator");
+        // What was said just now is not said again: the sentence in it is.
+        assert_eq!(after(&["what is mqtt", "what is a broker"]).voice.as_deref(), Some("ask/in-there"));
+        // And what leans on the one before still does: "the accuracy" is that of the sensor.
+        assert_ne!(after(&["how do i use an hc-sr04", "what resistors for it"]).title, "Resistor");
+        assert_ne!(after(&["how do i use a bme280", "what is the accuracy"]).title, "Accuracy");
+        assert_eq!(after(&["what is accuracy"]).title, "Accuracy");
+    }
+
+    /// Round 27: 823 plain questions were asked behind another one, and each of these had been answered better alone.
+    #[test]
+    fn a_question_that_names_its_own_thing_stands_in_a_talk() {
+        if sense::goes_on().is_none() {
+            return;
+        }
+        for (first, then, wanted) in [
+            // The usual question of an LED comes near, and says nothing of a lamp or a board.
+            ("blink the led every second", "why the lamp flickers", "A light that flickers"),
+            ("blink the led every second", "is board broken", "Is my board broken?"),
+            ("blink the led every second", "how do i tell if the board is dead", "Is my board broken?"),
+            ("how do i connect an oled", "why the serial monitor show nothing", "When the serial monitor stays empty"),
+            // "Repeat" is no wish to hear it again here, and "the short" none for fewer words.
+            ("how do i connect an oled", "how do i repeat a lesson", "Doing a lesson again"),
+            ("bme280 vs dht22", "fix the short", "A short circuit"),
+            // A lesson that speaks of it is no better than the note.
+            ("blink the led every second", "please explain this borrow error", "When the borrow checker complains"),
+            ("why is my esp32 not connecting", "this wire is hot", "A short circuit"),
+            ("why is my esp32 not connecting", "how to debug", "Finding a mistake"),
+            ("how does a capacitor work", "why is my reading always zero", "When a sensor gives nothing"),
+            // These are asked of the window.
+            ("how do i use a servo", "whats this software about", "What Liyab is"),
+            ("rust vec remove by value", "i don't know what to do in this step", "A hint"),
+            ("how does a capacitor work", "our teacher wants to use this for 40 students", "Liyab in a class"),
+            ("how do i use a servo", "how do i know that my upload worked", "Is it working?"),
+            ("esp32-c3 vs esp32-s3", "pinout of my board", "ESP32-C3 Super Mini"),
+            ("why is my esp32 not connecting", "as vs try_into", "as or try_into?"),
+            ("bme280 vs dht22", "BME280 vs DHT22?", "BME280 or DHT22?"),
+            // And these still lean on the one before.
+            ("how do i use a servo", "it shakes", "A servo that shakes"),
+            ("what is a variable", "what types are there", "Which type a variable has"),
+            ("how do i use a button", "do i need a resistor", "Does a button need a resistor?"),
+        ] {
+            assert_eq!(after(&[first, then]).title, wanted, "{first} / {then}");
+        }
+        let explains = |turns: &[&str]| after(turns).title;
+        assert_eq!(explains(&["why is my esp32 not connecting", "can you explain my code"]), explains(&["can you explain my code"]));
+        // To hear it again is still a wish.
+        assert_eq!(explains(&["what is a variable", "repeat that please"]), explains(&["what is a variable"]));
     }
 
     #[test]

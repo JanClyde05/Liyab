@@ -2361,7 +2361,7 @@ impl App {
         if self.found.toolchains.is_empty() {
             widgets::words(
                 ui,
-                "Rust was not found. It is installed from rustup.rs, in a few minutes.",
+                "Rust was not found. Get ready fetches it, into a folder of Liyab's own.",
                 theme::body(12.0),
                 theme::AMBER,
             );

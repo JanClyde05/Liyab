@@ -25,13 +25,14 @@ Four lists of 100 questions out of the suggestions of a search box stayed sealed
 
 Every grade stands beside its answer in `docs/research/round27/`. What the lists showed was mended after they had been graded, and that is not measured.
 
-- **The tests of the core:** 679 of 679 with everything that is mended, and 7 more beside them.
+- **The tests of the core:** 681 of 681 with everything that is mended, and 7 more beside them.
 - **Her voice:** 329 new lines were recorded on this computer and heard by a speech recognizer. Of all 5,693 recordings none is left to look at. One of the new ones, on the crates of embedded-hal, was judged by reading: the recognizer writes `SpiDevice` as "spy device". Whether a line sounds right only a person can say.
 - **Her own list, asked back:** "what is a ..." for each of the 884 things that stood on it by then. 307 had no sure answer, and 116 were answered with something else. Now all of them get their own line, and an answer that does not name what was asked gives way to it.
 - **The guard set** of 1,476 questions with known answers: 1,408 right at once, 60 offered, 8 rightly refused, none lost.
 - **The lines she offers:** 2,340 for each of the ten boards, 0 warnings (`liyab-check recipes`).
 - **New: the lines of 216 words of Rust run on a computer** (`tools/run_words.py`), and 167 comments that promise a value are held against what is printed. It found an example that did not build where it stands, and it is part of the first stage of the verification from now on.
-- **Mended before it could hurt:** the self-test of the verifier (`tools/test_verify.py`, 77 tests) still counted one answer as a question back. The long run would have stopped at its first stage.
+- **New: the same question twice** (`tools/behind_another.py`). 2,210 questions that say all of it themselves were asked alone and behind another one that has nothing to do with them. 56 were answered otherwise there before, and 33 are now, most of them rightly. 201 of the questions are asked twice in every verification from now on, and 3 of those differ.
+- **Mended before it could hurt:** the self-test of the verifier (`tools/test_verify.py`, 77 tests then and 79 now) still counted one answer as a question back. The long run would have stopped at its first stage.
 
 An AI assistant wrote the scripts and the program, and graded the replies. No person did.
 
@@ -397,8 +398,9 @@ and the three tests on that package.
     committed): the 31 scenes of the verification at 1366 x 705 (`scratch/review/light-scenes.ps1`), held point by
     point against the pictures of the night's verification. Before the mend, 205 of 225 pictures differ in more than
     1.5 % of their points, 115 in more than 7 %, and the menu of boards in 30 %; only the intro and the closing, which
-    draw every point themselves, are the same. After it, 5 differ in more than 1.5 %, by at most 2.4 %, and they are of
-    builds: the time a build took, Lia's words and the port the night's run had. All 62 runs ended with 0.
+    draw every point themselves, are the same. After it, 5 differ in more than 1.5 %, by at most 2.4 %. Three
+    are of builds: the time a build took, Lia's words and the port the night's run had. Two are not
+    (`22-a-sketch-from-elsewhere`, `l9-05-library-pcf8574`). Two of the five were opened. All 62 runs ended with 0.
 
 ![The File menu on a Windows set to light: before, egui's light menu; after, the same as on a Windows set to dark](pictures/deep-check-light.png)
 
@@ -425,9 +427,10 @@ and the three tests on that package.
     "Warning: Problem : timeout. Will retry in 2 seconds. 1 retry left.": a line that says curl will try again, from a
     curl that had stopped. On 21 December, before the deep check, it was "##O=# #  curl: (6) Could not resolve host:
     static.rust-lang.org"; mend 13 of the deep check (below) took the bar away, and the reason went with it. Windows'
-    own curl (8.13.0) writes why each attempt after the first failed on the line its bar was drawn on: `##O=#  #`, 66
-    spaces, `curl: (6) Could not resolve host: ...`, seen byte for byte on this computer with a host that cannot be
-    found. A line that begins with `#` was taken for a bar, whole. Such a line is now its bar and its words, which Get
+    own curl (8.13.0) writes why each attempt after the first failed on the line its bar was drawn on: `##O=#  #`,
+    spaces up to column 79, `curl: (6) Could not resolve host: ...`, seen on this computer with a host that cannot be
+    found. ("66 spaces, byte for byte" stood here, and nobody had counted. Counted on 30 December: 74, 73 and 71
+    behind three bars, each line filled to the same column.) A line that begins with `#` was taken for a bar, whole. Such a line is now its bar and its words, which Get
     ready reads, logs and shows apart, and a line in curl's own form of an error names one (`setup::parts_of`, one
     test of curl's output as it writes it: with the mend switched off it fails with the sandbox's reason). The Output
     tab and `liyab-check setup` now show each failed attempt in words.
@@ -452,8 +455,9 @@ and the three tests on that package.
   hash. The replies were compared again in Python, then by the mended script, which sets its module paths and never
   calls an empty hash the same.
 - **The pictures of this run**, all 900, set point by point against the run of the light mend: 2 differ in more than
-  1.5 % of their points, at most 3.3 %, both the toast of a build whose words Lia chooses. Against the night's run on
-  `68118cd`, the same as for the run of the light mend: on this computer, set to dark, nothing drawn has changed.
+  1.5 % of their points, at most 3.3 %, both the toast of a build whose words Lia chooses. They were not set against the
+  night's run on `68118cd` themselves. The run of the light mend was, so on this computer, set to dark, nothing drawn
+  should have changed.
 - **A clean checkout of `2423e9b` builds** (`scratch/release/clean-checkout.ps1`, 09:21 to 09:30, at below-normal
   priority beside the firmware stage): its 1,002 tracked files and nothing else, the workspace in 6 min 50 s and the
   seven lock tests in 1 min 19 s. Without Lia's voice, which is not in Git: the build says so.
@@ -462,8 +466,9 @@ and the three tests on that package.
   file the window stage of that run worked. The packages before it are kept in `scratch/msix/earlier-c531454b` and
   `scratch/msix/earlier-d27a5674`.
 - **The nine pictures of the listing** were taken again by the program of this run (`packaging/store-pictures.ps1
-  -Run 20261222-081852`, 10:24 to 10:25, 0 of 9 scenes failed), each looked at at full size (no path of this
-  computer, no name in any), and published to `docs/pictures/store`. Against those of the night of 22 December, at
+  -Run 20261222-081852`, 10:24 to 10:25, 0 of 9 scenes failed) and published to `docs/pictures/store`. Two were
+  looked at at full size, `3-error` and `4-library` (no path of this computer, no name), and seven were only held
+  against the pictures before by their points. Against those of the night of 22 December, at
   most 1.9 % of the points of one differ: no board was plugged in this time, so the port says "No port" and the bar
   asks for a board, and Lia chose other words.
 - **The certification kit passed on this package** (`packaging/sandbox-wack.ps1`, 10:27 to 10:33): OVERALL_RESULT PASS,

@@ -1,0 +1,204 @@
+# Questions that say all of it themselves, and the one that is asked before each of them (tools/behind_another.py).
+# Every eleventh of 2,210: pairs of things, "what is" of a list of things and of the words of the trade, and plain questions.
+# question <tab> the question before it. Written by an AI assistant, 29 and 30 December 2026.
+string vs &str rust	how do i use a servo
+iter vs iter_mut	what is the stack?
+while vs for rust	rust vec remove by value
+println vs print	how does a capacitor work
+cargo check vs cargo build	bme280 vs dht22
+self vs Self	why is my esp32 not connecting
+while let vs loop	blink the led every second
+integer vs float	what does mut mean
+channel vs mutex	error e0382
+kb vs kib	how do i connect an oled
+struct vs class	how do i use a servo
+adc vs dac	what is the stack?
+http vs websocket	rust vec remove by value
+series vs parallel	how does a capacitor work
+pic vs avr	bme280 vs dht22
+firmware vs software	why is my esp32 not connecting
+capacitor vs battery	blink the led every second
+can bus vs rs485	what does mut mean
+ws2811 vs ws2812	error e0382
+zigbee vs wifi	how do i connect an oled
+rust vs c for microcontrollers	how do i use a servo
+pull up vs pull down	what is the stack?
+micropython vs arduino	rust vec remove by value
+client vs server	how does a capacitor work
+sensor vs actuator	bme280 vs dht22
+html vs css	why is my esp32 not connecting
+ide vs compiler	blink the led every second
+gerber vs drill file	what does mut mean
+publish vs subscribe	error e0382
+gps or gsm module for tracking a car	how do i connect an oled
+pico vs pico 2	how do i use a servo
+irfz44n vs irlz44n	what is the stack?
+what is energy	rust vec remove by value
+what is breadboard rail	how does a capacitor work
+what is ram	bme280 vs dht22
+what is counter	why is my esp32 not connecting
+what is scheduler	blink the led every second
+what is linker script	what does mut mean
+what is borrow checker	error e0382
+what is type inference	how do i connect an oled
+what is embedded system	how do i use a servo
+what is opcode	what is the stack?
+what is binary	rust vec remove by value
+what is crc	how does a capacitor work
+what is high impedance	bme280 vs dht22
+what is breakdown voltage	why is my esp32 not connecting
+what is precision	blink the led every second
+what is rms	what does mut mean
+what is inductance	error e0382
+what is gatt	how do i connect an oled
+what is dhcp	how do i use a servo
+what is http	what is the stack?
+what is web server	rust vec remove by value
+what is wake up source	how does a capacitor work
+what is efficiency	bme280 vs dht22
+what is gerber	why is my esp32 not connecting
+what is multimeter	blink the led every second
+what is serial monitor	what does mut mean
+what is integration test	error e0382
+what is dac	how do i connect an oled
+what is actuator	how do i use a servo
+what is map function	what is the stack?
+what is boolean	rust vec remove by value
+what is global variable	how does a capacitor work
+what is open source	bme280 vs dht22
+what is iot	why is my esp32 not connecting
+what is scada	blink the led every second
+what is heat shrink	what does mut mean
+what is desoldering	error e0382
+what is qfp	how do i connect an oled
+what is membrane keypad	how do i use a servo
+what is quadrature	what is the stack?
+what is no load current	rust vec remove by value
+what is dead time	how does a capacitor work
+what is hfe	bme280 vs dht22
+what is instrumentation amplifier	why is my esp32 not connecting
+what is laplace transform	blink the led every second
+what is demultiplexer	what does mut mean
+what is clock divider	error e0382
+what is littlefs	how do i connect an oled
+what is memory barrier	how do i use a servo
+what is buffer overflow	what is the stack?
+what is power on reset	rust vec remove by value
+what is ble beacon	how does a capacitor work
+what is packet	bme280 vs dht22
+what is polling interval	why is my esp32 not connecting
+what is database	blink the led every second
+what is wake word	what does mut mean
+what is lidar	error e0382
+what is rain gauge	how do i connect an oled
+what is g force	how do i use a servo
+what is waypoint	what is the stack?
+what is drone	rust vec remove by value
+what is an aht20	how does a capacitor work
+what is a mq135	bme280 vs dht22
+what is a 28byj 48	why is my esp32 not connecting
+what is a led display	blink the led every second
+what is a voltage stabilizer	what does mut mean
+what is a blue pill	error e0382
+what is a can bus	how do i connect an oled
+what is an icm20948	how do i use a servo
+what is a 74hc4051	what is the stack?
+what is a lm317	rust vec remove by value
+what is an esp32 c5	how does a capacitor work
+what is a coap	bme280 vs dht22
+what is an earth	why is my esp32 not connecting
+what is a b10k	blink the led every second
+what is a non inverting	what does mut mean
+what is a continuous servo	error e0382
+what is an aliasing	how do i connect an oled
+what is an edge computing	how do i use a servo
+what is a wire gauge	what is the stack?
+what is a logic level mosfet	rust vec remove by value
+what is a clock divider	how does a capacitor work
+what is an altimeter	bme280 vs dht22
+what is signal in rust	why is my esp32 not connecting
+what is unwrap in rust	blink the led every second
+what is use in rust	what does mut mean
+what is analogread in rust	error e0382
+what is variable in rust	how do i connect an oled
+the plotter shows flat line why	how do i use a servo
+why the board keeps restarting	what is the stack?
+why code say no main	rust vec remove by value
+what pins for i2c	how does a capacitor work
+my board not found in the list	bme280 vs dht22
+how do i read the chip id	why is my esp32 not connecting
+How do i test logic without the board	blink the led every second
+why does it say value moved	what does mut mean
+why do i need a critical section	error e0382
+help with flash failed	how do i connect an oled
+cannot find crate	how do i use a servo
+Which pin is analog	what is the stack?
+my screen is blank	rust vec remove by value
+why my light dim	how does a capacitor work
+What is the stack?	bme280 vs dht22
+Why is the code red	why is my esp32 not connecting
+RTIC vs Embassy	blink the led every second
+How to make buzzer sound	what does mut mean
+help i have pin conflict	error e0382
+how to share data between tasks	how do i connect an oled
+how to set breakpoint	how do i use a servo
+No serial port	what is the stack?
+pin not work	rust vec remove by value
+led is too bright	how does a capacitor work
+How to save settings so they stay after restart	bme280 vs dht22
+watchdog timer issue	why is my esp32 not connecting
+is my usb cable broken	blink the led every second
+why does it say header missing	what does mut mean
+Is atomics better than mutex here	error e0382
+pico port not found	how do i connect an oled
+Save as csv	how do i use a servo
+why do I need a target	what is the stack?
+pico reset when motor turn on	rust vec remove by value
+is heap bad	how does a capacitor work
+Is this cable for data or power only.	bme280 vs dht22
+what is defmt and why is it better than print	why is my esp32 not connecting
+help me find manifest	blink the led every second
+Scan I2C bus	what does mut mean
+help why serial monitor print nothing	error e0382
+clock speed setting	how do i connect an oled
+probe-rs what it is	how do i use a servo
+how to see the graph	what is the stack?
+is there a missing driver for the pico on windows	rust vec remove by value
+no port appear	how does a capacitor work
+embedded hal traits	bme280 vs dht22
+fix the build error	why is my esp32 not connecting
+how many tasks can i run at once	blink the led every second
+How to upload	what does mut mean
+where is the cargo file	error e0382
+what resistor value	how do i connect an oled
+What priority does	how do i use a servo
+fix the strange symbols	what is the stack?
+how to save the log to a file	rust vec remove by value
+flyback diode needed	how does a capacitor work
+can I still use my board with Arduino after I used Liyab	bme280 vs dht22
+how much space does Liyab need	why is my esp32 not connecting
+how do I make Lia quiet	blink the led every second
+how do I choose my board	what does mut mean
+where are the examples	error e0382
+does Liyab save my work by itself	how do i connect an oled
+is Lia an AI	how do i use a servo
+why does my program start with no_std	what is the stack?
+is liyab a replacement for arduino	rust vec remove by value
+why are you offline	how does a capacitor work
+what is the yellow triangle next to the line	bme280 vs dht22
+how do i know which pin is which on my board	why is my esp32 not connecting
+can i move the panels around	blink the led every second
+what is the bar with the numbers over the lessons	what does mut mean
+where do i see the errors	error e0382
+how do i contact the developer	how do i connect an oled
+how do i get your code into my editor	how do i use a servo
+how do i get the uf2	what is the stack?
+what is liyab good at	rust vec remove by value
+what if i have no esp32	how does a capacitor work
+the serial text is too fast	bme280 vs dht22
+how can i make the left side bigger	why is my esp32 not connecting
+what can i build with liyab	blink the led every second
+how do i get my program from this computer to my school computer	what does mut mean
+how do i find out what ctrl d does	error e0382
+which lesson is about saving power	how do i connect an oled
+how do i install liyab without admin rights	how do i use a servo

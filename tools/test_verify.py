@@ -24,6 +24,7 @@ import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
 import lia_pieces as pieces
+import behind_another as behind
 import run_words as words
 import verify as v
 
@@ -1308,6 +1309,27 @@ class WordsTest(unittest.TestCase):
         self.assertFalse(words.is_kept('Err(4)', ['Ok(2)', 'Err(3)']))
         # The same values in another order are another answer.
         self.assertFalse(words.is_kept('0, 1, 2', ['2', '1', '0']))
+
+
+class BehindAnotherTest(unittest.TestCase):
+    def test_an_answer_that_changes_behind_another_question_is_found(self):
+        def said(title, voice='ask/term-igbt', text='It switches large currents.', rows=()):
+            return dict(title=title, voice=voice, text=text, rows=list(rows))
+
+        self.assertTrue(behind.is_the_same(said('IGBT'), said('IGBT')))
+        self.assertFalse(behind.is_the_same(said('IGBT'), said('Servo, in short')))
+        self.assertFalse(behind.is_the_same(said('IGBT'), said('IGBT', rows=[['Supply', '15 V']])))
+        # Which notes she offers when she asks back is another matter, and whether she asks at all is this one.
+        which = said('Which of these do you mean?', voice='ask/which-one')
+        self.assertTrue(behind.is_the_same(which, dict(which, text='Press the one that comes nearest.')))
+        self.assertFalse(behind.is_the_same(said('IGBT'), which))
+        self.assertEqual(behind.kind(said('I have no note on that yet', voice='ask/nothing-near')), 'stops')
+
+    def test_the_questions_are_there_and_none_is_asked_behind_itself(self):
+        asked = behind.questions()
+        self.assertGreaterEqual(len(asked), behind.FEWEST)
+        self.assertEqual(len({question for question, _ in asked}), len(asked))
+        self.assertFalse([question for question, before in asked if question == before or not before])
 
 
 if __name__ == '__main__':

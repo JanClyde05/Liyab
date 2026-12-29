@@ -303,9 +303,10 @@ const ASKS: &str = "what whats meaning mean means define definition explain expl
 /// The thing a question is about, when it names one and asks for nothing more: "what is an IGBT", "varistor", "what is a contactor used for",
 /// "what is a RefCell".
 fn one_thing(question: &str) -> Option<&'static Thing> {
-    const ROUND_ONE_THING: &str = "is are was a an the this that it its does do for in of to on i you we one can when should would use used uses using usage take why need me \
+    // Not "it" and "that": they point at the question before.
+    const ROUND_ONE_THING: &str = "is are was a an the does do for in of to on i you we one can when should would use used uses using usage take why need me \
         tell about point where electronics electronic circuit circuits technology exactly really simple simply word words short basic basics arduino esp32 rust programming \
-        microcontroller microcontrollers robotics iot embedded system systems sensor sensors module modules chip chips ic device component part parts";
+        microcontroller microcontrollers iot embedded system systems sensor sensors module modules chip chips ic device component part parts";
     let words = words_of_it(question);
     if words.len() > 10 || sides(&words).is_some() {
         return None;
@@ -320,7 +321,7 @@ fn one_thing(question: &str) -> Option<&'static Thing> {
             // "Box" and "match" are everyday words, and somebody who types one of them alone may mean anything.
             let is_meant = !of_code || says_rust || asks || !name.iter().all(|word| is_english(word));
             // And "what is the use of it" does not ask for the word `use`.
-            let is_a_word_between = !says_rust && name.iter().all(|word| is_in(word, ROUND_ONE_THING));
+            let is_a_word_between = !says_rust && name.len() == 1 && is_in(&name[0], ROUND_ONE_THING);
             (is_alone && is_meant && !is_a_word_between).then(|| &things()[*at])
         })
     };
@@ -329,6 +330,19 @@ fn one_thing(question: &str) -> Option<&'static Thing> {
     } else {
         named(false).or_else(|| named(true))
     }
+}
+
+/// Whether a question asks what one thing is, by its name and with nothing else in it: "what is an actuator". "The actuator" is one that
+/// was spoken of.
+pub(super) fn asks_what_it_is(question: &str) -> bool {
+    let words = words_of_it(question);
+    let asks = words.iter().any(|word| is_in(word, ASKS)) && !words.iter().any(|word| word == "the");
+    asks && one_thing(question).is_some_and(|thing| !thing.take.is_empty())
+}
+
+/// "What is the accuracy", "what is the torque": a word of the trade that every part has a value for, and it is asked for with "the".
+pub(super) fn is_a_property(question: &str) -> bool {
+    words_of_it(question).iter().any(|word| word == "the") && one_thing(question).is_some_and(|thing| thing.take.is_empty())
 }
 
 /// One thing and nothing beside it. What it is and when to take it is an answer. This is asked where no note is sure and there is no card
@@ -574,6 +588,8 @@ mod tests {
             ("what is a program counter", "Program counter"),
             ("aliasing meaning", "Aliasing"),
             ("what is torque", "Torque"),
+            ("what is a system on chip", "System on a chip"),
+            ("what is robotics", "Robotics"),
             ("what is a dip switch", "DIP switch"),
             ("what is an ina3221 module", "INA3221"),
             ("what is an rc circuit", "RC circuit"),
@@ -582,7 +598,7 @@ mod tests {
             assert_eq!(alone(question).unwrap_or_else(|| panic!("{question}")).title, wanted, "{question}");
         }
         assert_ne!(alone("what is a cell").unwrap().rows[0].value, alone("what is a cell in rust").unwrap().rows[0].value);
-        for question in ["box", "rotary encoder and display", "max7219 display code", "what is the use of it", "what is it used for", "igbt price", "best igbt", "how does an igbt work", "igbt vs mosfet", "what is the match today", "what is wrong with my relay", "connect an igbt to pin 5"] {
+        for question in ["box", "what resistors for it", "what is that relay for", "rotary encoder and display", "max7219 display code", "what is the use of it", "what is it used for", "igbt price", "best igbt", "how does an igbt work", "igbt vs mosfet", "what is the match today", "what is wrong with my relay", "connect an igbt to pin 5"] {
             assert!(alone(question).is_none(), "{question}");
         }
     }

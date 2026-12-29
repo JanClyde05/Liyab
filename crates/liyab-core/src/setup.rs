@@ -1212,15 +1212,18 @@ mod tests {
         // in Windows Sandbox, 22 December 2026): every attempt after the first says why it
         // failed on the line its bar was drawn on. The whole line was taken for a bar, and
         // Get ready gave as its reason the line before it: "Warning: Problem : timeout. Will
-        // retry in 2 seconds. 1 retry left."
-        let pad = " ".repeat(66);
+        // retry in 2 seconds. 1 retry left." The line is filled with blanks up to column 79 (counted on 30 December).
+        let filled = |bar: &str| format!("{bar:79}");
         let error = "curl: (6) Could not resolve host: static.rust-lang.org";
         let warning = |left: &str| format!("Warning: Problem : timeout. Will retry in 2 seconds. {left} left.\r\n");
         let said = format!(
-            "{error}\r\n{}\r#=#=#{pad}{error}\r\n{}\r##O#-#{pad}{error}\r\n{}\r##O=#  #{pad}{error}\r\n\r\n",
+            "{error}\r\n{}\r{}{error}\r\n{}\r{}{error}\r\n{}\r{}{error}\r\n\r\n",
             warning("3 retries"),
+            filled("#=#=#"),
             warning("2 retries"),
+            filled("##O#-#"),
             warning("1 retry"),
+            filled("##O=#  #"),
         );
         let mut kept = (String::new(), String::new());
         let mut shown = Vec::new();

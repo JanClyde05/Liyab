@@ -1882,7 +1882,7 @@ hours of packaging, certifying and verifying it.
 - **A copy built for one look shows another computer for the price of a build.** One line in the hook of raw input,
   read from a variable, made this computer a Windows set to light for the program. The 31 scenes of the verification
   ran on it before and after the mend in twenty minutes each, and set against the night's pictures they gave a number
-  for the fault (205 of 225 pictures) and for the mend (5, all of builds). It is never committed, as the copy for the
+  for the fault (205 of 225 pictures) and for the mend (5, three of them of builds). It is never committed, as the copy for the
   scale of a screen was not. *Rule: where a test cannot set what a computer is, a copy that pretends it can, and the
   pictures of the verification are what it is held against.*
 - **A mend that hides something can hide what stood beside it.** The deep check took curl's bar out of the reason Get
@@ -2265,3 +2265,7 @@ hours of packaging, certifying and verifying it.
 - **One sum in two files.** An answer was read again and moved from "asks back" to "program", and the self-test of the verifier still had the old sum. *Rule: `tools/test_verify.py` is run after every change of a tool or of what a tool counts. It takes six seconds.*
 - **The longest name was looked for in one list only.** A "buck boost converter" was found as a boost converter, because the parts with a card were asked before those without one. *Rule: where a name may stand in two lists, the longer name wins, and not the first list.*
 - **What lives only in a running session is gone with it.** The program that runs the helpers was started anew at noon, and seventeen of them had never been written into a file. *Rule: what is used twice is saved the first time.*
+- **A question is asked in a talk, and not alone.** The check that an answer names what was asked stood where a first question comes in. In the window every question but the first has one before it, and the eleventh question of a new scene, "what is a MAX31865", got the light matrix again. All night the checker had been asked single questions. *Rule: a change of how she reads a question is tried behind another question as well, and a scene of the window comes before anything is called done.*
+- **The same question twice needs nobody who grades.** 2,210 questions that say all of it themselves were asked alone, and behind another one that has nothing to do with them. The two answers have to be the same. 56 were not, and about twenty of those were worse: "is board broken", after a word on an LED, was a question about the LED. *Rule: where two ways have to come to the same answer, hold them against each other. It finds faults that no list of right answers has in it.*
+- **A scene can be asked of the checker first.** The 146 questions of the 18 scenes in which something is asked went through the checker, each behind the ones before it, in a quarter of an hour and before the window was built. Two would have failed. *Rule: what can be found without the window is found before it is built.*
+- **A number that nobody counted.** "66 spaces, seen byte for byte" stood in the record of the tests for eight days. Counted, they are 74, 73 and 71. *Rule: "byte for byte" is written after a comparison and never from looking.*

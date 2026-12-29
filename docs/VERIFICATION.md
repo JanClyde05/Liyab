@@ -281,6 +281,15 @@ installed. The prompts are project fixtures, not the learner's conversations.
 - The measurement of the round, 2,528 questions an assistant wrote, is not part of a verification. Its record is
   [the ledger](research/round19/ledger.json).
 
+### Round 27: lines that run, and the same question behind another one
+
+- **The lines of the words of Rust run on this computer** (`tools/run_words.py`, `words.log`). The matrix of the boards shows
+  that they build. This shows that a comment which promises a value says what is printed.
+- **201 questions are asked twice** (`tools/behind_another.py`, `behind-another.log`): alone, and behind another one that has
+  nothing to do with them. Each says all of it itself, so its two answers have to be the same, and nobody needs to know which
+  answer is right to see that they are not. At most six may differ, and each that does is printed. Read both when one does:
+  "is 5V enough", after a word on a display, is rightly asked of the display.
+
 ### Rounds 20 and 21: a third reply, a second reader, and one program for all questions
 
 - **She has three replies since Round 20:** she says a note, asks which of up to three is meant, or stops. A guard of

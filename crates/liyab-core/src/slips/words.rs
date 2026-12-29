@@ -1145,7 +1145,7 @@ pub(super) const TEXT_FOR_GOOD: Help = help(
 
 pub(super) const OTHER_WORD: Help = help(
     "Rust has another word for this",
-    "It can do what you want, under a name of its own. The editor offers the words when you type the dot.",
+    "It can do what you want, under a name of its own.",
     &["For the length of a text or a list: `word.len()`."],
     Some("text-on-a-chip"),
 );

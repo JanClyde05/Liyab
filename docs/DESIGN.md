@@ -1096,6 +1096,10 @@ and not the question. ([Study 37](research/37-a-question-goes-on.md); `tutor/con
   the part in them.
 - **Something new is asked of the same thing.** The question is read by itself and behind the one before it, and the surer reading is taken. What names
   nothing counts little by itself. A question that stands by itself is never dragged along.
+- **A question that names its own thing stands, whatever was spoken of** (Round 27). "Is the board broken", after a word on an LED, comes near to
+  "is it broken" in the table of the LED. Where a note is surer than 0.95 of the question alone, and the row says nothing of a thing that is named, the
+  note is said. "This software", "this step" and "this wire" point at the window and at the table. What is held to that is a check with no list of right
+  answers: 201 questions are asked alone and behind another one, and the two answers have to be the same (`tools/behind_another.py`).
 - **What a thing is asked next is nearly always the same,** so the usual questions stand in `answers/next.toml` under their thing, with "it" in the
   place of the name, and are compared only with each other. The nearest of a dozen is right from 0.72 on. A question that names the thing is read the same
   way, from 0.8 on, where no note is surer. The cards of the parts offer the first two as rows.

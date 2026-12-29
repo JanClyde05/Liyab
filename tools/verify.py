@@ -328,6 +328,12 @@ def host(run: Path, release: Path, env: dict) -> dict:
     said = re.search(r'(\d+) words run on this computer\. (\d+) promises', words_log)
     check(code == 0 and said, 'the lines of a word of Rust print something else than their comment says; see words.log')
     counts['words_run'], counts['promises_kept'] = int(said[1]), int(said[2])
+    # The same question alone and behind another one: where it says all of it itself, the two answers are the same (Round 27).
+    code, twice_log = execute([sys.executable, TOOLS / 'behind_another.py', '--checker', release / 'liyab-check.exe'],
+                              ROOT, env, run / 'behind-another.log', 900)
+    said = re.search(r'(\d+) questions asked twice\. (\d+) were answered otherwise', twice_log)
+    check(code == 0 and said, 'too many questions are answered otherwise behind another one; see behind-another.log')
+    counts['asked_twice'], counts['answered_otherwise'] = int(said[1]), int(said[2])
     for item in ('liyab.exe', 'liyab-check.exe'):
         counts[item] = sha(release / item)
     corpus = hashlib.sha256()

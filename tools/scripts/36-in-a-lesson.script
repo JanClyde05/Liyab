@@ -9,7 +9,7 @@ rail none
 think 0
 side ask
 # No note says it, and a lesson does.
-ask touch screen display
+ask how does a color sensor filter light
 wait 0.6
 expect ask A lesson speaks of that
 shot scratch\shots\36-in-a-lesson.png

@@ -128,7 +128,28 @@ The second row held the surprise. Of the 577 answers 116 spoke of another thing.
 
 These are lists that were worked off and no measure, and none of it is in the numbers above.
 
-## 9. What is left
+## 9. The same question behind another one
+
+One of the new answers was wrong in the window and right in every list. "What is a MAX31865" was the eleventh question of a new scene, and it got the light matrix again. The rule that an answer has to name what was asked stood on the road of a first question. In a talk every question but the first has one before it, and the lists had asked single questions only.
+
+So 2,210 questions were asked twice: alone, and behind another one that has nothing to do with them. Each says all of it itself: 346 are pairs, 968 ask what a thing is, and 896 are the plain questions of the guard set, such as a class types. **Where a question needs no other, its two answers have to be the same, and nobody has to know which answer is right to see that they are not.** Elsewhere this is called an invariance test ([CheckList](https://aclanthology.org/2020.acl-main.442/), Ribeiro and others, 2020). It costs no grading, and it finds what a list of right answers does not have in it.
+
+| 2,210 questions, alone and behind another one | Answered otherwise |
+|---|---:|
+| before | 56 |
+| now | 33 |
+
+What had gone wrong, and stands now:
+
+- **A row that comes near.** After a word on an LED, "is board broken" came near to "is it broken", and "why the lamp flickers" to "it goes on by itself". A note was surer of each, and the row says nothing of a board or a lamp. Where that is so the note is said.
+- **A word with two meanings.** "Fix the short" was taken for a wish to be told in short, and "how do I repeat a lesson" for a wish to hear the last answer again.
+- **"This" does not always point back.** "What is this software about", "I don't know what to do in this step" and "this wire is hot" point at the window and at the table, and not at the servo that was spoken of. And the "that" in "how do I know that my upload worked" points at nothing.
+- **"A lesson speaks of that"** is what she says where no note is sure, and it was counted as surer than a note.
+- **Two boards side by side** stayed in the question: "pinout of my board" behind them got the two boards again.
+
+What is still answered otherwise is mostly right to be: "is 5V enough", after a word on a display, is asked of the display. Every eleventh of the questions, 201 in all, is asked twice in every verification now (`tools/behind_another.py`).
+
+## 10. What is left
 
 - One in five is still wrong or has no note. Most of these want something that is in no table: a part she has never heard of, a project that joins three things, a board that Liyab does not know.
 - "One of the two I do not know" is honest and counts as wrong. The list of things has to grow with the shops.

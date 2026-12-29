@@ -2092,16 +2092,9 @@ fn offered(found: &[decide::Weighed], most: usize) -> Vec<(String, String)> {
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     // Round 25: "make it sweep" after a servo, and "give me the full code", go on from the question before.
-    let without_manners = small_talk::without_manners(question);
-    let asked = taglish::in_english(&without_manners);
-    let mut answer = conversation::goes_on(question, &cx, previous).unwrap_or_else(|| {
-        let answer = answered(question, cx, previous);
-        // Round 27: "what is a MAX31865" is not answered by what a MAX7219 is. "What resistors for it" goes on from the question before,
-        // and has been answered above.
-        beside::in_place_of(&answer, &asked).unwrap_or(answer)
-    });
+    let mut answer = conversation::goes_on(question, &cx, previous).unwrap_or_else(|| answered(question, cx, previous));
     // Round 22: "what is SPI" gets its note, and what the letters stand for below it.
-    letters::below(&mut answer, &asked);
+    letters::below(&mut answer, &taglish::in_english(&small_talk::without_manners(question)));
     with_the_sensor_that_is_named(&mut answer, question);
     conversation::remember(&mut answer, question, previous);
     answer
@@ -2127,7 +2120,15 @@ fn with_the_sensor_that_is_named(answer: &mut Answer, question: &str) {
     }
 }
 
+/// Round 27: what is found for a question, unless it speaks of another thing than the one that was asked for: "what is a MAX31865" came to
+/// the light matrix with a MAX7219. A talk asks here as well, for a question that stands by itself.
 fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
+    let answer = found(question, cx, previous);
+    let without_manners = small_talk::without_manners(question);
+    beside::in_place_of(&answer, &taglish::in_english(&without_manners)).unwrap_or(answer)
+}
+
+fn found(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     // Round 20: a hello, a thank you and a sigh are answered in kind, unless she has just asked for a
     // detail and waits for it. And a question is read without the manners round it.
     let awaits_a_detail = previous.is_some_and(|answer| answer.clarification_hint().is_some());
@@ -2162,9 +2163,10 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
     if let Some(answer) = small_talk::reply(&read, previous).filter(|_| !awaits_a_detail && read != question) {
         return answer;
     }
-    // Round 22: "explain this" and "not working" name nothing, and stand for a whole question.
+    // Round 22: "explain this" and "not working" name nothing, and stand for a whole question. "Explain my code" does so after a
+    // note as well.
     let question: &str = match bare::in_full(&read) {
-        Some(full) if !after_a_note && !awaits_a_detail => full,
+        Some(full) if (!after_a_note || conversation::is_of_the_sketch(&read)) && !awaits_a_detail => full,
         _ => &read,
     };
     // Round 27: "how do I clone hemp in Rust" is asked of the game, and "can rust be removed" of iron.

@@ -21,7 +21,8 @@ rests on the program was done again with the mended one:
 - the Store package is made from the very program that run worked, as version 1.1.0.0, and on a clean Windows it
   passed the certification kit, was installed, started and used for two boards, and with no network said why Get ready
   stopped in curl's own words (Gates 1 and 2);
-- the nine pictures of the listing were taken again by that program, and each was looked at (Gate 3).
+- the nine pictures of the listing were taken again by that program. Two were looked at at full size, and seven were
+  held against the pictures before by their points (Gate 3). Before anything is sent, each of the nine is looked at.
 
 ![The File menu on a Windows set to light, before and after the mend](pictures/deep-check-light.png)
 
@@ -245,7 +246,7 @@ installed, started and used there, with a network and with none. Left: the ident
 submission in a block of its own: the description with the dependencies and their sizes first, the features, the
 search terms, the licence terms, the notes for certification and the reason for `runFullTrust`, and nine pictures
 of 1366 x 768 with their captions, taken by the program the full verification worked (`docs/pictures/store`, taken
-again on 22 December by the program of run `20261222-081852`, and each looked at).
+again on 22 December by the program of run `20261222-081852`; two of the nine were looked at then, and seven compared).
 [STORE-SUBMISSION.md](STORE-SUBMISSION.md) is the owner's list of what to click, in order, from opening the account
 to pressing Submit. `docs/PRIVACY.md` says that Liyab collects nothing. The Report button under every answer of Lia
 opens a GitHub issue with the question and answer filled in, and sends nothing by itself. Left for the owner: the

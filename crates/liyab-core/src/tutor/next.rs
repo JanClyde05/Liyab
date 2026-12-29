@@ -458,6 +458,11 @@ impl Next {
         self.note().map_or(self.title.as_str(), |note| note.title.as_str())
     }
 
+    /// The things it is asked of, its title and every way it is asked.
+    pub(super) fn in_words(&self) -> String {
+        format!("{} {} {}", self.of, self.heading(), self.ask)
+    }
+
     /// The name it is remembered by, so that she does not say it twice.
     pub(super) fn name(&self) -> &str {
         if self.id.is_empty() { &self.note } else { &self.id }
