@@ -1249,6 +1249,8 @@ pub(super) struct ByItself {
     note: Option<(&'static str, f32)>,
     /// Whether a rule answers it: a sum, a table, a program.
     is_by_rule: bool,
+    /// Whether that is the table of the subjects or that of the words of Rust.
+    is_in_a_table: bool,
     /// How sure that answer is. What she would say she is sure of.
     sure: f32,
     /// How many words name something.
@@ -1287,7 +1289,9 @@ impl ByItself {
         let says_no_deed = words.len() <= 3 && !words.iter().any(|word| is_in(word, DOING) || is_in(word, "my or vs versus between difference"));
         let answer = answered(question, *cx, None);
         let note = decide::weighed(&Asked::of(question, cx.board)).first().map(|one| (one.note.id.as_str(), one.helps));
-        let is_a_note = answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).is_some_and(|name| answers::find(name).is_some());
+        // Round 26: "esp32 spi interface" and "rust struct example" name what they are about, and a table leads to the note.
+        let is_in_a_table = subjects::answer(question, cx.board).or_else(|| syntax::answer(question, cx.board)).is_some_and(|told| told.voice == answer.voice);
+        let is_a_note = !is_in_a_table && answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).is_some_and(|name| answers::find(name).is_some());
         // "A lesson speaks of that" is said where no note is sure.
         let points_at_it = words.iter().any(|word| is_in(word, POINTING));
         // "How do I clear it", after a word on a display, is not asked about the Serial tab.
@@ -1313,10 +1317,11 @@ impl ByItself {
             note,
             is_weak,
             is_by_rule,
+            is_in_a_table,
             sure,
             telling,
             points: points_at_it,
-            is_a_piece: goes_on_in_the_middle || says_no_deed,
+            is_a_piece: goes_on_in_the_middle || says_no_deed && !is_in_a_table,
             goes_on_in_the_middle,
             is_a_wish: !words.first().is_some_and(|word| is_in(word, ASKING)),
             is_of_the_sketch: answer.voice.as_deref().is_some_and(|voice| matches!(voice, "ask/the-timing" | "ask/no-timing")),
@@ -1342,7 +1347,7 @@ impl ByItself {
 
     /// Whether it needs no question before it. "Show the temperature" may want it on the display that was spoken of.
     fn stands(&self) -> bool {
-        let may_want_more = self.is_by_rule && self.is_a_wish && self.telling <= 1;
+        let may_want_more = self.is_by_rule && !self.is_in_a_table && self.is_a_wish && self.telling <= 1;
         self.telling > 0 && self.handicap() == 0.0 && !self.is_weak && !may_want_more
     }
 }
@@ -1899,6 +1904,24 @@ mod tests {
         assert!(telling("I don't get it, what does that mean?").is_empty());
         assert_eq!(telling("why does the servo shake"), ["servo", "shake"]);
         assert!(is_a_name("servo") && is_a_name("wifi") && !is_a_name("code") && !is_a_name("nanginginig"));
+    }
+
+    /// Round 26: whoever types "esp32 http request" after a word on the stack asks for that, and not for more of the stack.
+    #[test]
+    fn a_subject_that_is_named_stands_by_itself() {
+        if sense::goes_on().is_none() {
+            return;
+        }
+        for (first, then, wanted) in [
+            ("What is the stack?", "esp32 http request", "Getting data from a website"),
+            ("what does the port mean", "esp32 spi interface", "SPI"),
+            ("this resistor is burning", "esp32 serial example", "Saying hello to the computer"),
+            ("pico reset when motor turn on", "rust struct example", "Structs: values that belong together"),
+        ] {
+            assert_eq!(after(&[first, then]).title, wanted, "{first} / {then}");
+        }
+        // And what leans on the one before still does.
+        assert_ne!(after(&["how do i use a servo", "with wifi"]).title, "Joining Wi-Fi");
     }
 
     #[test]

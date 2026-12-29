@@ -284,8 +284,8 @@ second, and Upload reads Sent.
 
 ### Her voice
 
-Every step of every lesson is recorded, and so are her greeting and the lines above: 119
-recordings, 19 minutes, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
+Every step of every lesson is recorded, and so are her greeting, the lines above and all she says in Ask: 5,365
+recordings, 17 hours, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
 `af_heart` raised in pitch to sound younger, by `tools/make_lia.py`. Nothing is sent anywhere
 and the internet is not needed.
 
@@ -295,7 +295,10 @@ play button in her panel reads the step again or stops her.
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 
-**The recordings do not go through the compiler** (since 26 December). They are one file of some 350 MB inside the program, so that
+**They go into the pack as lighter copies** (since 29 December). Each recording is kept as it was made, and pressed harder for the pack (`tools/make_lia.py --lighter`): 301 MB in the place of 483. Every copy is measured against its
+recording: the two waves are at least 0.955 alike, and the loudness of 24 bands differs by no more than 2.5 decibels on average. What the recognizer heard in a recording holds for its copy, and 90 copies were heard once more.
+
+**The recordings do not go through the compiler** (since 26 December). They are one file of some 300 MB inside the program, so that
 Liyab is one file to start. With `include_bytes!` rustc held several copies of it, and a build ended with "out of memory" on a
 computer that had 13 GB to give. Now `build.rs` writes an object file: a head of sixty bytes, the bank as it is, and one name for its
 first byte. The linker puts it into the program, and the most any rustc takes is 1.6 GB. Where there is no such linker,

@@ -143,10 +143,13 @@ def lighter(file):
     if light.is_file():
         return light.read_bytes()
     samples, hz = sf.read(file)
-    for quieter in (1.0, 0.9, 0.8):
+    # Pressing lifts single peaks: one recording of 5,365 went over the top until it was made a third quieter.
+    for quieter in (1.0, 0.9, 0.8, 0.7, 0.6):
         data, back = pressed(samples * quieter, hz, LIGHT)
         if np.isfinite(back).all() and abs(back).max() < 0.98:
             break
+    else:
+        raise ValueError(f'{file.name}: its lighter copy goes over the top')
     alike, decibels = apart(samples * quieter, back)
     if len(back) != len(samples) or alike < WAVES_ALIKE or decibels > BANDS_APART:
         raise ValueError(f'{file.name}: the lighter copy is {alike:.3f} alike and {decibels:.2f} dB apart')

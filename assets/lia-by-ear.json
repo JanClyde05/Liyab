@@ -1,6 +1,12 @@
 {
  "pwm/2": {
-  "mark": "d40a46659447c16b7ec6",
-  "why": "Every word was heard. The recogniser wrote the numbers as figures (5%, 10,000, 500, 9,500) where the caption spells them out, and the comparison counts figures as other words. Judged by reading what the recogniser wrote, not by listening."
+  "mark": "3fa42ae140fc222b69bb",
+  "why": "Every word was heard. The recogniser wrote the numbers as figures (5%, 10,000, 500, 9,500) where the caption spells them out, and the comparison counts figures as other words. Judged by reading what the recogniser wrote, not by listening.",
+  "heard_in": "d40a46659447c16b7ec6"
+ },
+ "ask/term-argument-parameter": {
+  "mark": "6525ef06597700d92084",
+  "why": "Both sentences are in the recording. Heard from its beginning, the recogniser stops after the first; heard from the third second on, it writes the second one whole, word for word. Judged by what the recogniser wrote of the two parts, not by listening.",
+  "heard_in": "2024c1c2e8cd6877d15f"
  }
 }

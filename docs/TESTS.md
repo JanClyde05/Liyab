@@ -37,7 +37,11 @@ An AI assistant wrote the script and the program, and graded the replies. No per
 - **The contracts of Rounds 2 to 13 pass.** Seven field answers had changed and were graded again by reading: six are helpful where there was a stop, and one is a stop. Four others had become worse, and are mended: "How do I use RFID-RC522 with
   an Arduino?" had got the row on using it without one.
 - **Every list of lines builds** for each of the ten boards, with 0 warnings: 2,209 of the notes, the cards, the words, the wishes and the table (`liyab-check recipes`).
-- **Tests:** 657 of the core, 9 of `liyab-sense`, 153 of the window, 76 of the verifier. All pass.
+- **Tests:** 658 of the core, 9 of `liyab-sense`, 153 of the window, 76 of the verifier. All pass.
+- **A new question behind an old one.** 370 questions that stand by themselves were put behind an unrelated first one: 13 were answered differently than alone, most of them because the thing of the first question had won. A question that a
+  table of subjects or of the words of Rust answers is read as standing by itself now, and 6 of 309 differ. Of 301 that she has no answer to, two were answered out of the note before.
+- **Her voice:** the lines of Rounds 25 and 26 are recorded, 5,365 clips and 17 hours in all. The recognizer heard every one: 0.996 alike on average, two looked at one by one (`assets/lia-by-ear.json`), none left. They are packed as lighter copies,
+  301 MB in the place of 483, and 90 of the copies were heard once more: 0.994. One copy had gone over the top and is a third quieter now. The program is 448 MB, and was 555.
 - **A new scene,** `44-what-people-type`. It and the thirteen others with Ask in them pass at 1366 by 705, and their pictures were looked at. They found two things. "What can I use instead of a DHT11" got a best guess in the place of what she
   knows outright: a guess waits for that now. And "how do I stop the buzzer with a button" got the note on a buzzer that does not stop: it has its own row now, an alarm that beeps until you press.
 

@@ -33,7 +33,7 @@ says where each gate stands and what was not run.
 [Course, research and improvement procedure](docs/COURSE-AND-LIA.md). The course now
 covers 405 topics. A workshop is a short worked case, quiz and exercise,
 not a claim that an unsupported chip can be flashed. The voice icon means a recording
-is present. Read means the step is available as text. The local training preview now has all 3,725
+is present. Read means the step is available as text. The local training preview now has all 5,365
 recordings. The bank is not committed to Git.
 
 **Ask Lia, then start a separate sketch.** Try “Read the knob at 20 Hz, smooth it using a
@@ -774,8 +774,8 @@ route to the chair. It reuses one nearest-neighbor room texture. Scene time adva
 a save and a copy need different signals, not a new video for every menu entry.
 
 The original steps and coaching clips are recorded locally with Kokoro. The 936 new
-workshop captions have been rendered. A full pack contains 3,725 clips,
-including 1,223 Ask lines and 44 short reactions. Text remains readable even where a
+workshop captions have been rendered. A full pack contains 5,365 clips,
+including 2,844 Ask lines and 44 short reactions, 17 hours in all. Text remains readable even where a
 recording is not yet available. `tools/make_lia.py` produces the bank and
 `tools/check_voice.py` checks recording-specific evidence. No speaker playback is
 required for the automated checks.
@@ -830,9 +830,9 @@ too few and too easy ([study 25](docs/research/25-lia-note-checker.md)). The scr
 
 Whether she sounds right has to be judged by a person. The agent that built this cannot hear.
 `tools/check_voice.py` listens to every recording with a speech recognizer and compares what
-it hears with what was to be said: of 3,724 recordings the likeness is 0.996
-on average, from nothing to one, and the least is 0.79. That one is a sentence of numbers, which
-the recognizer wrote as figures where the text spells them out: every word of it was heard. Set
+it hears with what was to be said: of 5,364 recordings the likeness is 0.996
+on average, from nothing to one. Two were too unlike their text and were looked at one by one (`assets/lia-by-ear.json`): a sentence of numbers, which
+the recognizer wrote as figures where the text spells them out, and one of two sentences, of which it wrote the second only when it was given that part alone. Every word of both was heard. Set
 to Tagalog, the recognizer wrote her two names as Leah and Leab. The 194 recordings of the
 ninth build, the 45 of the tenth, the 550 of the eleventh and the 20 of the twelfth were
 heard by the model for English alone, because the one for all languages was not found on
@@ -950,7 +950,7 @@ rules for anything that touches a board.
 | The lines of the 34 Liyab libraries, for the ten boards | 0 that did not build, 0 warnings, each board in a folder of its own. For the six ESP32 boards the nine crates as well. Built for all ten with the eleventh build, which has two libraries more |
 | Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the five new lessons for all ten boards. With the eleventh: the three new lessons for all ten boards, 30 programs, and every program of every lesson again for the two boards that are here, 145 and 26 for the ESP32-C3 Super Mini, 33 and 2 for the RP2040-Zero. With the thirteenth: the six programs of the new lessons on the window, for all ten boards |
 | The examples | With the eleventh build: all 134 for the ESP32-C3 Super Mini and all 50 for the RP2040-Zero, the two new ones for all ten boards, and the eight that join a network, with their placeholders, for the six ESP32 boards. For the eight boards that are not here the others were last built for the eighth and ninth builds. What changed since in how they are built went through the lines of the libraries, for all ten. With the thirteenth build: the frame a new sketch begins as, for all ten |
-| Voice pack | 3,725 clips checked for decoding, matching captions and stored recognition evidence. No speaker playback in automated checks. |
+| Voice pack | 5,365 clips checked for decoding, matching captions and stored recognition evidence. No speaker playback in automated checks. |
 | The lines Lia offers to put into a sketch | Round 26: the lines of 127 notes, of what is asked next about a part, of the words of Rust, and of the programs she puts together from the wishes that are written down, 2,209 in all, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). All 153 small programs without parts ran on a computer and print what they should (`tools/lia_pieces.py`) |
 | Older sketches | A sketch mixing earlier names, including `micsec`, `per_thousand`, `as_decimal`, `milliamps` and `millivolts`, with the current names builds for all ten profiles with 0 warnings |
 | The Recycle Bin of Windows | A file was put in it as deleting a sketch does, found there, and taken back out, by `tools\recycle-bin.ps1` |
