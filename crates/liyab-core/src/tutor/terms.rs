@@ -13,6 +13,28 @@ use super::*;
 
 /// The ways to write it, with a bar between them and the one that is shown first, what she says, and the note that goes on.
 const TERMS: &[(&str, &str, &str)] = &[
+    // Round 27: what people type into a search box and no note was about.
+    ("Clock speed|clock rate|clock frequency|processor speed|cpu speed", "The clock speed is how many ticks a second a processor lives by. An Arduino Uno has 16 million of them, and an ESP32-C3 160 million. Each tick does one small step, so more ticks mean more work in the same time, and more current and heat as well.", "clock-speed"),
+    ("Oscillator|crystal|crystal oscillator|quartz|quartz crystal|xtal", "An oscillator gives the chip its beat. It is a crystal that swings millions of times a second, or a small circuit inside the chip. With a crystal the time is right to a second or two a day, and a radio or USB needs that. Without one a chip still runs, only less exactly.", "clock"),
+    ("Series circuit|series connection|resistors in series|resistors work in series|resistors work in a series circuit|in series", "In series the parts share one way, so the same current flows through each of them. Resistors add up: 100 and 220 ohms make 320. LEDs in series each keep their 2 volts for themselves, so three red ones want more than 6 volts.", "ohms-law"),
+    ("Parallel circuit|parallel connection|resistors in parallel|resistors work in parallel|resistors work in a parallel circuit|in parallel", "In parallel each part has a way of its own, so all have the full voltage and the currents add up. Two equal resistors side by side are half of one: two of 220 ohms make 110. Parts on a board are mostly wired so, each between plus and ground.", "ohms-law"),
+    ("FPU|floating point unit|hardware floating point", "An FPU is the part of a processor that reckons with fractions. Without one a library does it, many times slower. The first ESP32, the S3 and the STM32F411 have one for f32. The C3, the C6, the RP2040 and the Blue Pill have none, so whole numbers are quicker there.", "floats"),
+    ("ALU|arithmetic logic unit", "The ALU is the part of a processor that reckons. It adds, subtracts, compares and puts bits together, mostly two numbers at a time, which the registers hand to it. Everything else that a program does is built out of such steps.", "registers"),
+    ("touch screen|touchscreen|resistive touch screen|capacitive touch screen|touch display|touch screen display|tft touch screen|xpt2046", "A touch screen is a display with a part on top that feels a finger. On the cheap ones that is a chip named XPT2046: it shares the SPI wires of the display, has a CS of its own, and gives two raw numbers that you bring to the size of the picture.", "draw-target"),
+    ("capacitor code|capacitor codes|104 capacitor|capacitor code 104|capacitor 104|103 capacitor|capacitor code 103|capacitor marking|capacitor markings", "Three digits on a small capacitor are its size in picofarads: two digits and then the number of zeros. So 104 is 100,000 picofarads, which is 100 nanofarads, the usual one beside a chip. 103 is 10 nanofarads, and 22 alone is 22 picofarads.", "decoupling"),
+    ("sensor wire colors|sensor cable color code|3 wire sensor color code|sensor color code|sensor wire color code|sensor wire color|3 wire sensor wiring colors", "On small modules red is plus, black is ground, and the third one is the signal. A servo has brown for ground and orange for its signal. Industrial sensors on a cable are another matter: brown is plus, blue is minus and black is the signal. Read the label first.", "wire-a-sensor"),
+    ("STM32Cube|stm32cubemx|stm32 cube mx|cubemx|stm32cubeide|stm32 cube ide|stm32 cube|stm32cubeprogrammer|stm32 cube programmer|cube ide", "STM32Cube is the set of free programs of ST. CubeMX shows the chip, lets you choose what each pin does, and writes the beginning of a program in C. CubeIDE is where you write and debug it, and CubeProgrammer puts a finished file on the chip. For Rust you need none of the three.", "st-link"),
+    ("Modbus|modbus rtu|modbus tcp|modbus protocol|modbus rs485", "Modbus is an old and simple language of machines: one asks for the numbers in another one's table, and that one answers. It mostly runs over two wires of RS485, and as Modbus TCP over a network. Meters for power, pumps and heaters speak it. In Rust the crate rmodbus knows it.", "how-serial-module"),
+    ("RS485|rs 485|max485|rs485 communication|rs485 protocol", "RS485 is a serial port made for long wires: what counts is the voltage between two of them, so it reaches a kilometer and bears noise. A small module such as the MAX485 stands between the board and the wires, and one pin says whether it speaks or listens. Take one for 3.3 volts.", "how-serial-module"),
+    ("RS232|rs 232|max3232|max232|db9", "RS232 is the serial port of old computers and of many machines, with 3 to 15 volts both ways, and turned round. It destroys a pin of a board, so a module such as the MAX3232 has to stand between them. After that it is an ordinary serial port.", "how-serial-module"),
+    ("Ethernet module|ethernet|ethernet shield|w5500|enc28j60|lan8720|wired network|wired ethernet", "An Ethernet module joins a board to the network with a cable, which is steadier than Wi-Fi. The W5500 speaks SPI and does most of the work itself, and in Rust the crate embassy-net-wiznet drives it. After that it is a network like the one over Wi-Fi.", "tcp-udp"),
+    ("Sensor fusion|fusion of sensors", "Sensor fusion puts two sensors together so that each covers the weakness of the other. A gyroscope is quick and drifts, an accelerometer is steady and shakes: mixed, they give a good angle. The simplest way takes 98 parts of the one and 2 of the other in each round.", "how-average"),
+    ("WLED", "WLED is a finished program for the ESP32 that lights LED strips and is steered from a phone. You put it on the board from a web page and write no line. What you write here would take its place on the board, and it can be put back the same way.", "neopixel"),
+    ("Nucleo board|nucleo|stm32 nucleo|nucleo stm32", "A Nucleo is a board of ST with an STM32 on it and the programmer built in, so it needs only a USB cable. There are dozens, one for nearly each chip. Liyab knows the Blue Pill and the Black Pill, and no Nucleo by its name yet.", "st-link"),
+    ("Arduino Cloud|arduino iot cloud|arduino cloud iot", "Arduino Cloud is a service of Arduino: a board sends its values there, and you see them on a page or your phone. It is made for sketches in C++. From a sketch in here, MQTT or a page of its own does the same.", "mqtt-or-http"),
+    ("Optiboot|optiboot bootloader", "Optiboot is the bootloader of the Arduino Uno: half a kilobyte that waits a moment after each start for a new sketch over the serial port. When nobody sends one, it starts yours.", "bootloader"),
+    ("Monitor mode|promiscuous mode|wifi monitor mode|monitor mode wifi|wifi sniffer|packet sniffer|wifi sniffing", "In monitor mode a radio hears everything that is sent on its channel, and not only what is meant for it. It shows who talks, and not what, for that is encrypted. Use it on your own network only: listening to others is forbidden in most countries.", "wifi-scan"),
+    ("Klipper", "Klipper is a program for 3D printers. It runs on a Raspberry Pi with Linux and works out all movements there, and a small board such as a Pico only makes the steps. So the Pico gets the part of Klipper for chips, and no sketch.", "raspberry-computer"),
     ("amplitude", "Amplitude is how far a signal swings from its middle. A loud tone has a large one, and a quiet tone a small one.", "see-signals"),
     ("period", "The period is how long one turn of something that repeats takes. It is one divided by the frequency: at 50 hertz a period lasts 20 milliseconds.", "duty-cycle"),
     ("frequency", "Frequency is how often something repeats in a second, and it is counted in hertz. A light that blinks at 2 hertz goes on twice every second.", "duty-cycle"),
@@ -88,7 +110,7 @@ const TERMS: &[(&str, &str, &str)] = &[
     ("call stack", "The call stack is the list of functions that have begun and not yet ended, the newest on top. After a crash it tells how the program got to that place.", "backtrace"),
     ("telemetry", "Telemetry is measuring in one place and reading it in another, often over the air.", "mqtt"),
     ("timestamp|time stamp", "A timestamp is the moment at which something happened, kept beside it: a date with a time, or the milliseconds since the board started.", "data-logger"),
-    ("calibration", "Calibration means that you compare a sensor with something you trust, and put its readings right by that much.", "soil-calibrate"),
+    ("calibration|sensor calibration|calibrate", "Calibration means that you compare a sensor with something you trust, and put its readings right by that much.", "soil-calibrate"),
     ("client", "A client is the side that asks, and a server the side that answers. A browser is a client, and so is a board that sends its readings away.", "http"),
     ("server", "A server is the side that waits and answers, and the client the side that asks. A board can be one: it serves a page to every browser in the house.", "web-server"),
     ("gateway", "A gateway joins two networks and passes on what goes from one to the other. The router at home is one, and a LoRa gateway hands what it hears to the internet.", "espnow-internet"),
@@ -101,10 +123,14 @@ const TERMS: &[(&str, &str, &str)] = &[
 /// Two things that are asked about together: both, what tells them apart, and the note that goes on.
 const PAIRS: &[(&str, &str, &str, &str)] = &[
     ("sensor|sensors|input device|input devices", "actuator|actuators|output device|output devices", "A sensor tells the program something about the world: warmth, light, a press. An actuator does something in the world: it turns, shines, sounds or switches. The first is an input of the board, and the second an output.", "sensor-code"),
+    ("Arduino Uno|uno|arduino uno board", "Arduino Uno R3|uno r3|r3|arduino r3", "They are the same board. R3 is its third version, of 2011, and nearly every Uno you meet is one. The R4 of 2023 is another board: its chip is faster and has 32 bits.", "beginner-board"),
+    ("Arduino|arduino board", "Arduino Uno|uno", "Arduino is a company, its boards, and the program they are written in. The Uno is one of these boards, the best known one. So who says an Arduino mostly means the Uno.", "beginner-board"),
+    ("sensor|sensors|senser", "censor|censors|sencor", "With an s it is a part that measures: a sensor tells a program how warm, how bright or how near something is. With a c, a censor is a person who strikes out what others may not read. The two only sound alike.", "first-sensors"),
     ("LCD|LCD display", "OLED|OLED display", "An LCD has a lamp behind it and wants 5 volts, and its letters are large and stand in two lines. An OLED has no lamp: each of its points shines by itself, so it is smaller and sharper, draws pictures as well, and runs from 3.3 volts.", "which-screen"),
     ("18650|18650 battery", "LiPo|lipo battery", "Both are lithium cells of 3.7 volts. An 18650 is a round can of steel, sturdy and easy to change in a holder. A LiPo is a flat bag, light and of any shape, and it must not be bent or pierced.", "battery"),
     ("function|functions", "variable|variables", "A variable holds a value, such as a number, under a name. A function holds lines of code under a name, and does them each time you call it.", "functions"),
     ("NPN", "PNP", "An NPN transistor sits between the part and ground, and a high pin switches it on. A PNP sits between the supply and the part, and a low pin switches it on. For a board, take the NPN.", "transistor"),
+    ("NPN sensor|npn|npn type sensor|npn proximity sensor|npn output", "PNP sensor|pnp|pnp type sensor|pnp proximity sensor|pnp output", "An NPN sensor joins its signal wire to ground when it sees something, so an input with a pull-up reads it. A PNP sensor puts its supply on that wire, often 12 or 24 volts, and that would destroy a pin: two resistors or an optocoupler have to stand between. For a board take the NPN.", "levels"),
     ("series", "parallel", "In series, parts stand one after the other: the same current flows through all of them, and they share the voltage. In parallel they stand side by side: each has the full voltage, and the currents add up.", "ohms-law"),
     ("AC", "DC", "DC flows in one direction, as from a battery or a USB socket, and boards run on it. AC changes its direction 50 or 60 times a second, as in the wall, and a power supply makes DC out of it.", "safe-to-touch"),
     ("serial|serial communication", "parallel|parallel communication", "Serial sends one bit after another over one wire. Parallel sends eight or more at once, over as many wires. Nearly everything is serial today, because it saves pins.", "uart"),
@@ -179,14 +205,14 @@ const PAIRS: &[(&str, &str, &str, &str)] = &[
 /// Words that are asked for only when the question says so: alone they mean something else, or the wish for a part.
 const PLAIN_WORDS: &[&str] = &[
     "power", "energy", "address", "cycle", "coil", "choke", "pot", "potentiometer", "process", "operator", "period", "frequency", "sensor", "token", "cloud",
-    "real time", "timestamp",
+    "real time", "timestamp", "clock speed", "clock rate", "clock frequency", "processor speed", "cpu speed",
 ];
 
 /// What a question begins with that asks for a word.
 const BEFORE: &[&str] = &[
     "what is the meaning of", "what is meant by", "what do you mean by", "what do we mean by", "what exactly is", "what exactly are", "what is", "what are",
     "whats", "what does", "what do", "how does", "how do", "meaning of", "definition of", "define", "explain what is", "explain", "describe",
-    "tell me about", "tell me what is", "can you explain", "can you tell me what is", "do you know what is", "i want to know what is", "what",
+    "what is the function of", "what is the purpose of", "what is the role of", "what is the use of", "what is the job of", "tell me about", "tell me what is", "can you explain", "can you tell me what is", "do you know what is", "i want to know what is", "what",
 ];
 /// What stands between that and the word.
 const BESIDE: &[&str] = &["a", "an", "the", "word", "term", "this", "that"];
@@ -195,7 +221,13 @@ const AFTER: &[&str] = &[
     "mean", "means", "meaning", "definition", "exactly", "actually", "really", "do", "does", "work", "works", "used for", "use for", "for", "good for",
     "in electronics", "in electrical", "in programming", "in coding", "in embedded", "in arduino", "in simple words", "in simple terms", "simply",
     "please", "again", "and what does it do", "and how does it work", "and what is it for", "and why do i need it", "and why do we need it",
+    // Round 27: "what is bus in microcontroller", "what is a potentiometer used for in electric circuits".
+    "in microcontroller", "in microcontrollers", "in a microcontroller", "in microprocessor", "in microprocessors", "in processor", "in processors", "in a processor",
+    "in computer", "in computers", "in a computer", "in esp32", "in stm32", "in iot", "in robotics", "in physics", "in embedded systems", "in embedded system",
+    "in electrical circuit", "in electrical circuits", "in electric circuit", "in electric circuits", "in an electric circuit", "in circuit", "in circuits", "in a circuit",
 ];
+/// A board that stands before or behind a word and says only where it is met: "esp32 monitor mode", "what is stm32 nucleo board".
+const A_BOARD: &[&str] = &["esp32", "esp8266", "arduino", "arduino uno", "stm32", "raspberry pi pico", "pico", "rp2040", "microcontroller"];
 
 /// A question in its plain form: small letters, and nothing but words. `C++` keeps its marks.
 fn plain(question: &str) -> String {
@@ -252,7 +284,7 @@ fn two_things(said: &str) -> Option<usize> {
     const ASKING: &[&str] = &[
         "what is the difference between", "what is the difference of", "what is difference between", "what are the differences between", "whats the difference between",
         "whats difference between", "the difference between", "difference between", "differences between", "different between", "difference of",
-        "explain the difference between", "explain difference between", "what is", "what are", "whats", "how is", "how are", "is", "are", "compare", "comparison of",
+        "explain the difference between", "explain difference between", "what is", "what are", "whats", "how is", "how are", "is it", "is", "are", "compare", "comparison of",
         "which is better", "what is better", "whats better", "explain", "tell me the difference between", "do you know the difference between",
     ];
     const BETWEEN: &[&str] = &[
@@ -294,7 +326,10 @@ fn one_thing(said: &str) -> Option<usize> {
     if !asks && bare(middle).iter().any(|name| PLAIN_WORDS.contains(&name.as_str())) {
         return None;
     }
-    single(middle)
+    // A part of that name has its wires, and somebody with a board on the table wants those.
+    let beside_a_board = || without_front(middle, A_BOARD).or_else(|| without_end(middle, &["board"]));
+    let is_no_part = |name: &&str| asks || !bare(name).iter().any(|name| PLAIN_WORDS.contains(&name.as_str()) || wires::parts().find(name).is_some());
+    single(middle).or_else(|| beside_a_board().filter(is_no_part).and_then(single))
 }
 
 /// The name of a recording: "term-npn-pnp".
@@ -322,6 +357,10 @@ pub(super) fn reply(question: &str) -> Option<Answer> {
         Some(at) => (vec![PAIRS[at].0, PAIRS[at].1], PAIRS[at].2, PAIRS[at].3),
         None => one_thing(&said).map(|at| (vec![TERMS[at].0], TERMS[at].1, TERMS[at].2))?,
     };
+    // "What is the function of the resistor" has a note that was written for it.
+    if said.starts_with("what is the ") && syntax::belongs_to_another(question, note, &[]) {
+        return None;
+    }
     let note = answers::find(note);
     Some(Answer {
         lesson: note.and_then(|note| note.lesson.as_deref()),
@@ -376,6 +415,14 @@ mod tests {
             ("actuator", "actuator"),
             ("what is power", "power"),
             ("what is a capacitor used for", "capacitor"),
+            // Round 27: where the word is met says nothing of what it means.
+            ("esp32 monitor mode", "monitor-mode"),
+            ("what is stm32 nucleo board", "nucleo-board"),
+            ("what is a bus in a microcontroller", "bus"),
+            ("what is floating point unit in microcontroller", "fpu"),
+            ("what is a potentiometer used for in electric circuits", "potentiometer"),
+            ("what is clock speed in processor", "clock-speed"),
+            ("what is the function of the alu in a microcontroller", "alu"),
         ] {
             assert_eq!(voice(question).as_deref(), Some(wanted), "{question}");
         }
@@ -385,6 +432,7 @@ mod tests {
     fn two_things_side_by_side_are_told_apart() {
         for (question, wanted) in [
             ("NPN vs PNP", "npn-pnp"),
+            ("npn vs pnp sensor", "npn-sensor-pnp-sensor"),
             ("What is the difference between an NPN and a PNP?", "npn-pnp"),
             ("pnp or npn", "npn-pnp"),
             ("series and parallel difference", "series-parallel"),

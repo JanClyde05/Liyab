@@ -171,3 +171,15 @@ dev	electronics	44912	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb7
 # stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
 # not evidence.
 final	arduino	26289	13d19823c8763c89288bf7594b8cc0a4317d58ff63fdea4505afaf6b22686fe1	helpful	helpful	Connection refused, or no answer
+# Round 27 (29 December 2026): answers that changed when kinds of questions got tables (two things side by side, debouncing by its
+# subject, a best guess in the place of a question back). Graded again by the AI assistant that develops Liyab, with the Round 11
+# rubric, on the title of each question. Regression cases, not evidence.
+dev	arduino	77574	476a28680a66308d01b4884858faeb2bbbf4668d3f9024dd97b4ec8564f2ca9f	stop	off-target	WebSocket
+dev	electronics	566205	476a28680a66308d01b4884858faeb2bbbf4668d3f9024dd97b4ec8564f2ca9f	stop	off-target	WebSocket
+dev	electronics	370885	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	off-target	off-target	Debouncing
+final	electronics	429595	16e54a239c4e64b6a008dcdc3b4274e91477d3e88b0282a226049acebcb99d58	off-target	off-target	Readings that jump about
+dev	arduino	93519	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	off-target	helpful	Smoothing a reading by its average
+final	electronics	146670	2d169b13d1094f68cccc1e925fa96d4041d990a1b667777683a41a5aed7c5f93	off-target	off-target	Reading temperature and humidity
+dev	arduino	17940	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	arduino	816	7fdfc1dbea0296abf872257b0d25c9fa1380a75b19474ef63e7c3f9c73487a4a	off-target	helpful	C++ or Arduino?
+final	electronics	1092	cbda501935bbb87b4cb5415348f773a921547bbf602d51846d7578a93b5e1095	helpful	helpful	What a microcontroller is

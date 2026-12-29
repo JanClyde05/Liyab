@@ -16,7 +16,10 @@
 //! voice is recorded from them, so what is on the screen is what is heard.
 
 mod about_parts;
+mod another_rust;
 mod bare;
+mod beside;
+mod boards_asked;
 mod coach;
 mod conversation;
 mod decide;
@@ -230,6 +233,14 @@ pub const SAID: &[(&str, &str)] = &[
     ("part-facts", "This is what its sheet says, in short. Makers differ a little, so look at the label of yours as well."),
     ("another-part", "These can stand in its place. Each has its own wires and its own lines: press one, and I show them."),
     ("no-other-part", "I know no other part that does the same. What it needs stands below."),
+    ("another-rust", "That sounds like the game Rust, or like the rust on iron. I only know Rust, the language. Ask me how something is written in it, or what a part on your board needs."),
+    ("another-ide", "That is asked of the Arduino IDE, which is another program, and I know little of its insides. What mostly helps there: start it again, close a second window of it, and take out the library or the board package that came last. Here the sketch is written in Rust, and with that I can help you."),
+    ("side-by-side", "Here they stand side by side. Under each you read when to take it."),
+    ("board-and-chip", "It is a board, and the small computer is the black chip on it: a microcontroller, with its memory and its pins inside, that runs one program. A microprocessor is only the part that computes, as in a PC."),
+    ("stm32-family", "STM32 is a family of chips of STMicroelectronics: small computers with 32 bits and an ARM core, some slow and thrifty, some very fast. They sit in printers, drones and machines. Students mostly buy one of two boards with such a chip, and Liyab builds for both."),
+    ("parts-of-a-board", "Every board has the same parts: the chip in the middle, a regulator that makes its voltage, a crystal for the beat, a plug for USB, often with a second small chip behind it, one or two buttons, a light, and the pins at the edges."),
+    ("one-and-the-same", "Those are two names of one thing, or two of one family. This is what there is to know."),
+    ("one-of-the-two", "I know only one of the two, so I cannot choose for you. This is what I know of it."),
     ("two-parts", "I have no program ready for these two together, but one for each. Set both up above the loop, give every signal a pin of its own, and then do in one loop what each of them does."),
     ("measured-by-another", "That takes a part that I have no card for. What it is called, and what to look out for, stands below."),
     ("wish-moment", "Here is a program for that. Each time round the loop it asks whether it has just happened, and then does the thing once. What I took for granted stands beside it."),
@@ -2149,12 +2160,16 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         Some(full) if !after_a_note && !awaits_a_detail => full,
         _ => &read,
     };
+    // Round 27: "how do I clone hemp in Rust" is asked of the game, and "can rust be removed" of iron.
+    if let Some(answer) = another_rust::reply(question).filter(|_| !awaits_a_detail) {
+        return answer;
+    }
     // Round 22: what the letters of a short form stand for is known, or it is not.
     if let Some(answer) = letters::reply(question).filter(|_| !awaits_a_detail) {
         return answer;
     }
-    // Round 22: and so is a word of a first course that has no note of its own.
-    if let Some(answer) = terms::reply(question).filter(|_| !awaits_a_detail) {
+    // Round 22: and so is a word of a first course that has no note of its own. How a part works is told by the book of the parts.
+    if let Some(answer) = about_parts::how_it_works(question).or_else(|| terms::reply(question)).filter(|_| !awaits_a_detail) {
         return answer;
     }
     // Round 22: what resistor, how long a battery lasts: the number is worked out, where all of it is given.
@@ -2262,6 +2277,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
     let known = || {
         facts::answer(question, cx.board)
             .filter(|_| pins::answer(question, cx.board).is_none())
+            .or_else(|| boards_asked::of_the_board(question, cx.board))
             .or_else(|| standing::answer(question, cx.board))
             .or_else(|| wires::answer(question, cx.board))
             .or_else(|| projects::answer(question, cx.board))
@@ -2307,6 +2323,14 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
     }
     // Round 25: and "which pins for the RFID" has more wires than the board has a word for.
     if let Some(answer) = wires::legs_of(question, cx.board).or_else(|| wires::library_for(question, cx.board)) {
+        return answer;
+    }
+    // Round 27: "can an Arduino Uno handle 12 V", "what is a Raspberry Pi Pico", "how do I program an STM32".
+    if let Some(answer) = boards_asked::answer(question, cx.board).filter(|_| !awaits_a_detail && !has_a_plan) {
+        return answer;
+    }
+    // Round 27: "BME280 vs DHT22" sets two things against each other, and each has a line of what it is and when to take it.
+    if let Some(answer) = beside::answer(question).filter(|_| !awaits_a_detail && !has_a_plan) {
         return answer;
     }
     // Round 26: and a subject that is named and nothing more, as people type it into a search box: "esp32 uart code".
@@ -2671,6 +2695,29 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 return answer;
             }
             if let Some(answer) = measures::how_to(question, cx.board).or_else(|| about_parts::more(question)).filter(|_| is_unsure) {
+                return answer;
+            }
+            // Round 27: "relay module not working" has nothing more to go by, and where no note comes near, the test of that part is
+            // where to begin.
+            let is_near = weighed.first().is_some_and(|first| first.helps >= PROBABLE);
+            if let Some(mut answer) = Some(()).filter(|()| is_unsure && !is_near).and_then(|()| about_parts::at_a_fault(question)) {
+                if let decide::Reply::AskBack(near) | decide::Reply::Stop(near) = &decided {
+                    answer.related.splice(0..0, titles(near)).for_each(drop);
+                    answer.related.truncate(4);
+                }
+                return answer;
+            }
+            // And a part with a word beside it that she has nothing on: what she knows of the part is a guess.
+            // Where she has notes to ask about, a subject that is named beside something unknown is a weaker sign than these.
+            let of_a_subject = || matches!(decided, decide::Reply::Stop(_)).then(|| subjects::near_by(question, cx.board)).flatten();
+            let near_by = || about_parts::near_by(question).or_else(|| wires::near_by(question, cx.board)).or_else(of_a_subject);
+            if let Some(mut answer) = Some(()).filter(|()| is_unsure && !is_near && !names_lessons).and_then(|()| near_by()) {
+                if let decide::Reply::AskBack(near) | decide::Reply::Stop(near) = &decided {
+                    let mut shown = BTreeSet::from([answer.title.clone()]);
+                    answer.related.extend(titles(near));
+                    answer.related.retain(|(title, _)| shown.insert(title.clone()));
+                    answer.related.truncate(4);
+                }
                 return answer;
             }
             if let Some(answer) = Some(()).filter(|()| is_unsure && !names_lessons).and_then(|()| window::about(question, cx.board)) {
@@ -4318,7 +4365,7 @@ mod tests {
             let named = reply.lessons.first().map(|one| one.lesson.id.as_str());
             assert!(named == Some(id) || note_for(asked_as) != format!("({})", reply.title), "{asked_as}: {reply:?}");
         }
-        let told = question("touch screen display");
+        let told = question("rotary encoder and display");
         assert_eq!((told.voice.as_deref(), told.manner), (Some("ask/in-a-lesson"), Manner::Idea), "{told:?}");
         // Round 22: less sure of it, she says that she has no note, and the lesson stands below.
         let less = question("what does tapping on the shoulder mean");

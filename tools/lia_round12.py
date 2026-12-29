@@ -272,4 +272,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '4a9a38fa5c05b62dff2f44e1d01bf2fd318cf662ac4e2af80cdca3f0bfbc2273'
-REGRADES_SHA = '6dea1b2ddd3bd9463fbdd8960d3b6a4c06c0dc98937a0921a3d66af5bb8e1734'
+REGRADES_SHA = 'd0ebad50ec89f78ddbdb74c874291ba02e7f72706838fd3c432b263f9721807c'

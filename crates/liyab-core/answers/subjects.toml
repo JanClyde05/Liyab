@@ -120,9 +120,13 @@ names = "mdns|mdns name"
 is = "mdns"
 
 [[subject]]
-names = "tcp|udp|tcp ip|tcp and udp|tcp vs udp"
+names = "tcp|tcp ip"
 is = "tcp-udp"
 use = "tcp-connection"
+
+[[subject]]
+names = "udp|tcp and udp|tcp vs udp|udp broadcast"
+is = "tcp-udp"
 
 [[subject]]
 names = "tcp server|tcp client|tcp socket|socket"
@@ -165,7 +169,7 @@ is = "iot"
 # ---------------------------------------------------------------- what is in the chip
 
 [[subject]]
-names = "deep sleep|deepsleep|deep sleep mode|sleep mode|sleep modes|sleep|hibernation"
+names = "deep sleep|deepsleep|deep sleep mode|sleep mode|sleep modes|sleep|hibernation|standby mode|standby|power down"
 is = "sleep"
 power = "sleep-current"
 
@@ -280,8 +284,13 @@ is = "eeprom"
 use = "how-keep-number"
 
 [[subject]]
-names = "flash memory|spiffs|littlefs|file system|filesystem|data folder|flash storage"
+names = "spiffs|littlefs|file system|filesystem|data folder|flash storage"
 is = "flash-files"
+
+[[subject]]
+names = "flash memory|flash and ram"
+is = "flash-ram"
+use = "flash-files"
 
 [[subject]]
 names = "partition|partitions|partition table|partition scheme|flash partition"
@@ -707,3 +716,330 @@ is = "rust-jobs"
 [[subject]]
 names = "fingerprint lock|fingerprint door lock|fingerprint sensor lock|fingerprint sensor door lock"
 is = "fingerprint"
+
+# ---------------------------------------------------------------- Round 27: out of the second search box
+# "term:" before a name leads to a word of tutor/terms.rs.
+
+[[subject]]
+names = "udp client|udp server|udp client server|udp packet|udp message|udp communication|udp send receive"
+is = "tcp-udp"
+
+[[subject]]
+names = "tcp server client|tcp client server|socket server|socket client|tcp communication"
+is = "tcp-connection"
+
+[[subject]]
+names = "boot loop|bootloop|reboot loop|random reset|random restart|reboot|rebooting"
+is = "reset"
+fails = "reset"
+
+[[subject]]
+names = "restart button|reset button wiring|reset button circuit|reset button schematic|reset switch|external reset button|reset pin high"
+is = "en-pin"
+
+[[subject]]
+names = "weather forecast|weather api|openweathermap|weather data|weather clock|weather display|weather map|weather app"
+is = "fetch-data"
+
+[[subject]]
+names = "partition editor|partition calculator|partition tool|custom partition|partition csv"
+is = "partitions"
+
+[[subject]]
+names = "serial print float|print float|print decimals|float to string 2 decimals|print two decimals|serial print decimal|serial printf|serial print format"
+is = "format"
+
+[[subject]]
+names = "serial print int|serial print string|serial print variable|serial print value|serial print text and variable|print variable"
+is = "how-print-value"
+
+[[subject]]
+names = "switch case|switch case string|switch case range|switch case multiple values|switch case default|switch statement|switch case button"
+is = "match"
+fails = "match"
+
+[[subject]]
+names = "if then else|if else if|if and|if or|if statement|if else|if condition|if else statement"
+is = "if"
+
+[[subject]]
+names = "break while loop|exit loop|stop loop|break for loop|break loop|exit while loop|exit for loop|leave loop"
+is = "break"
+
+[[subject]]
+names = "loop once|run once|run code once|do once"
+is = "how-once"
+
+[[subject]]
+names = "random number float|random float|random range|random seed|randomseed|random function|random number between 1 and 10|random number without repeat"
+is = "random"
+
+[[subject]]
+names = "map function|map float|map function source code|map values|map range|map function float|constrain function"
+is = "how-scale"
+
+[[subject]]
+names = "string substring|substring|string to char|string to char array|string length|string concatenation|string compare|string functions|string class|string array|string format|string split|string replace|string indexof|string contains"
+is = "strings"
+
+[[subject]]
+names = "string to float|float to char|float to string|int to string|string to int|convert string to int|convert int to string|float to int|int to float|string to integer"
+is = "number-to-text"
+
+[[subject]]
+names = "typedef struct|struct|struct array|struct example|array of structs|struct in function"
+is = "structs"
+
+[[subject]]
+names = "array|arrays|array size|array length|array example|array of strings|array loop|2d array|multidimensional array|byte array|array index|array declaration|int array"
+is = "arrays"
+
+[[subject]]
+names = "for loop|while loop|do while loop|do while|nested for loop|infinite loop|loop function|for loop led|for loop array|while true|void loop|void setup"
+is = "which-loop"
+
+[[subject]]
+names = "loop frequency|loop speed|loop time|loop delay|loop duration|execution time"
+is = "how-measure-time"
+
+[[subject]]
+names = "function|functions|function example|function with parameters|function return|return value|function call|function return array|user defined function"
+is = "how-function"
+
+[[subject]]
+names = "boolean|bool|boolean variable|boolean array|true false|flag variable|toggle boolean"
+is = "bool"
+
+[[subject]]
+names = "float|float precision|float vs double|double|float variable|float decimal places"
+is = "floats"
+
+[[subject]]
+names = "global variable|global variables|static variable|volatile variable|local variable|variable scope|extern variable"
+is = "globals"
+
+[[subject]]
+names = "bitwise|bitwise operators|bitwise and|bitwise or|bit shift|bit shifting|bitshift|bitmask|bit manipulation|bitwise not|bitwise xor|bitread|bitwrite"
+is = "bits"
+
+[[subject]]
+names = "gnd|gnd pin|gnd pins|ground pin|ground pins|gnd connection|gnd rail|ground"
+is = "common-ground"
+
+[[subject]]
+names = "3 3v pin|3 3v output|3 3v pin current|3v3 pin|3 3v output current|3 3 v pin|3 3v power|3 3v regulator"
+is = "regulator"
+
+[[subject]]
+names = "analog output 0 10v|analog output 5v|analog output 0 5v|analog output module|analog output pins|analog output pin|pwm to 0 10v|0 10v output|4 20ma output|4 20ma"
+is = "dac"
+
+[[subject]]
+names = "analog output frequency|pwm frequency|pwm resolution|change pwm frequency|analogwrite frequency|high frequency pwm"
+is = "pwm-wrap"
+
+[[subject]]
+names = "analog pin as digital|analog pin as digital output|analog pin as output|analog pins as digital|analog pin as digital input"
+is = "digital-or-analog"
+
+[[subject]]
+names = "bluetooth serial monitor|bluetooth serial terminal|bluetooth serial bridge|serial over bluetooth|serial bluetooth terminal|bluetooth serial example|bluetooth serial communication|bluetooth terminal|bluetooth app"
+is = "bluetooth-start"
+fails = "ble-nothing"
+
+[[subject]]
+names = "ethernet static ip|ethernet w5500|ethernet lan8720|ethernet board|ethernet mqtt|poe|poe ethernet"
+is = "term:Ethernet module"
+
+[[subject]]
+names = "modbus|modbus rtu example|modbus slave|modbus master|modbus gateway|modbus library|modbus tcp server|modbus tcp client|modbus rtu master|modbus rtu slave|modbus communication"
+is = "term:Modbus"
+
+[[subject]]
+names = "rs485|rs485 module|rs485 to ttl|rs485 example|rs485 communication|max485|rs485 converter|rs485 shield"
+is = "term:RS485"
+
+[[subject]]
+names = "rs232|rs232 to ttl|rs232 module|rs232 example|max3232"
+is = "term:RS232"
+
+[[subject]]
+names = "dual core example|dual core programming|dual core freertos|dual core task|xtaskcreatepinnedtocore|core 0|pin task to core|run on core 0"
+is = "second-core"
+use = "second-core-start"
+
+[[subject]]
+names = "dma i2c|dma spi|dma uart|dma adc|dma i2s|dma buffer|dma transfer|spi dma|adc dma"
+is = "dma"
+use = "dma-use"
+
+[[subject]]
+names = "psram pins|psram size|psram check|psram test|external psram|psram enable|psram allocation|enable psram"
+is = "chip-memory"
+
+[[subject]]
+names = "flash memory size|flash memory write|flash memory read|flash memory storage|write to flash memory|read flash memory|save to flash|external flash|save data to flash"
+is = "flash-files"
+use = "how-keep-number"
+
+[[subject]]
+names = "i2s microphone|i2s dac|i2s amplifier|i2s pins|i2s example|i2s speaker|i2s library|i2s output|i2s input"
+is = "i2s-sound"
+
+[[subject]]
+names = "touch pin wake up|touch pin sensitivity|touch pin library|touch sensor pins|touch pins example|touch pin interrupt"
+is = "touch-pins"
+
+[[subject]]
+names = "static ip address wifi|wifi static ip|dhcp static ip|set static ip|static ip configuration|reserve ip address"
+is = "fixed-address"
+
+[[subject]]
+names = "usb serial driver windows|usb serial not detected|driver windows 11|driver windows 10|cp2102 usb driver|driver install|driver installation|usb serial converter"
+is = "usb-driver"
+fails = "ports"
+
+[[subject]]
+names = "soldering pins|solder pins|solder header pins|solder headers|soldering header pins|soldering tips|soldering guide"
+is = "soldering"
+
+[[subject]]
+names = "external interrupt pins|external interrupt button|interrupt button|interrupt example|interrupt priority|interrupt rising|interrupt falling|interrupt debounce"
+is = "interrupts"
+use = "interrupt-write"
+fails = "interrupt-silent"
+
+[[subject]]
+names = "sleep wake up|wake up button|wake up from deep sleep|deep sleep wake up|wake up pin|wake up timer|power down mode"
+is = "sleep"
+power = "sleep-current"
+
+[[subject]]
+names = "pid|pid controller|pid control|pid library|pid temperature control|pid motor control|pid controller library|pid tuning"
+is = "pid"
+
+[[subject]]
+names = "camera pins|camera web server|camera example|camera resolution|camera stream|camera streaming|camera board|take a picture|camera face detection"
+is = "camera"
+
+[[subject]]
+names = "face recognition|face detection|object detection|person detection|image recognition|object recognition|qr code scanner"
+is = "ai-on-a-chip"
+
+[[subject]]
+names = "clock speed change|change clock speed|clock speed mhz|cpu clock speed|240mhz|clock speed test"
+is = "clock-speed"
+
+[[subject]]
+names = "project for beginners|projects for beginners|project ideas|projects ideas|project with code|projects with code|beginner projects|easy projects|cool projects|projects for students|school project|projects for engineering students|projects for kids|simple iot project|iot projects|iot project ideas|based projects|based project"
+is = "project-ideas"
+
+[[subject]]
+names = "burning bootloader|burn the bootloader|bootloader burning|bootloader address|bootloader flash|bootloader update|install bootloader|no bootloader"
+is = "bootloader"
+
+[[subject]]
+names = "heap memory|heap size|free heap|free heap size|memory leak|out of memory|heap fragmentation"
+is = "heap"
+
+[[subject]]
+names = "web server sensor readings|web server display sensor readings|web server led control|web server example|web server button|web server control led|web server with css|web dashboard|web server graph"
+is = "web-server"
+use = "page-in-program"
+
+[[subject]]
+names = "mqtt server|mqtt broker server|mqtt example|mqtt publish|mqtt subscribe|mqtt sensor|mqtt over websocket|mosquitto"
+is = "mqtt"
+use = "mqtt-start"
+fails = "mqtt-fails"
+
+[[subject]]
+names = "google sheet app script|google apps script|google sheets logging|rfid google sheets|log data to google sheets|send data to google sheets"
+is = "google-sheet"
+
+[[subject]]
+names = "json file|json link|json example|json array|json string|json library|json parse|json serialize|json format|json decode|json encode|board manager url|board url|additional board manager url"
+is = "json"
+
+[[subject]]
+names = "access point static ip|access point example|access point web server|access point with internet|access point ip address|access point password|create access point"
+is = "access-point"
+
+[[subject]]
+names = "ntp time sync|ntp clock|ntp example|sync time|time sync|get time from internet"
+is = "set-the-clock"
+
+[[subject]]
+names = "ntp time zone|ntp server list|time zone|network time protocol"
+is = "ntp"
+use = "set-the-clock"
+
+[[subject]]
+names = "freertos task|freertos task priority|freertos create task|freertos queue|freertos semaphore|freertos mutex|freertos tasks|freertos example|freertos tutorial|freertos delay|freertos timer|freertos notify"
+is = "freertos"
+
+[[subject]]
+names = "watchdog max time|watchdog reset|watchdog example|watchdog timeout|feed watchdog|watchdog timer reset"
+is = "watchdog"
+use = "watchdog-feed"
+
+[[subject]]
+names = "interrupt speed|interrupt latency|interrupt time"
+is = "interrupt-latency"
+
+[[subject]]
+names = "digital pin voltage|digital output pin|digital output voltage|pin output voltage|output high voltage|digital pin output"
+is = "levels"
+
+[[subject]]
+names = "rgb led strip controller|rgb led strip 12v|12v rgb led strip|rgb led controller|rgb led driver|12v led strip controller|led strip controller|led controller|led driver|led strip pwm|led dimmer"
+is = "how-switch-on"
+
+[[subject]]
+names = "voltage sensing|voltage measurement|measure voltage|measure battery voltage|voltage monitor|measure 12v|12v voltage sensor|voltage reading|high voltage sensor"
+is = "voltage-divider"
+use = "which-divider"
+
+# Round 27, second reading of the search box.
+
+[[subject]]
+names = "modbus rs485|rs485 modbus|modbus rtu|modbus tcp|modbus tcp example|modbus shield|modbus sensor|modbus meter|modbus rtu rs485|modbus example"
+is = "term:Modbus"
+
+[[subject]]
+names = "traffic light|traffic lights|traffic light module|traffic light controller|traffic light system|traffic light project|traffic signal|stop light|stoplight"
+is = "how-traffic-light"
+
+[[subject]]
+names = "capacitor|capacitors|electrolytic capacitor|ceramic capacitor|bypass capacitor|decoupling capacitor|filter capacitor|smoothing capacitor"
+is = "decoupling"
+wires = "decoupling"
+use = "decoupling"
+
+[[subject]]
+names = "counter|counter code|counter variable|up counter"
+is = "how-counter"
+
+[[subject]]
+names = "counter with button|counter with push button|button press counter"
+is = "how-count-presses"
+
+[[subject]]
+names = "timer function|timer library|digital timer|timer code"
+is = "timers"
+
+[[subject]]
+names = "pico h|pico wh|raspberry pi pico h|raspberry pi pico wh|pico with headers"
+is = "pico-w"
+
+[[subject]]
+names = "touch screen|touchscreen|touch display|resistive touch screen|capacitive touch screen|tft touch screen|xpt2046"
+is = "term:touch screen"
+
+[[subject]]
+names = "monitor speed|serial monitor speed|serial monitor baud rate|monitor baud rate|serial speed"
+is = "baud-rates"
+
+[[subject]]
+names = "wifi disconnects|wifi keeps disconnecting|wifi disconnecting|wifi disconnect|wifi drops|wifi reconnect"
+is = "connection-drops"

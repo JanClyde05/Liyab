@@ -177,3 +177,9 @@ final	arduino	736	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd0
 final	arduino	14638	79dce6297778b5f651ead3edc1be00dacd387e388bc11b58ed002cf1e59e5be9	outside	helpful	ACS712: wires and code
 final	electronics	23591	c3372f04e46faa4b3a280c6fa487c110364bc0b93a8a7dc0a4a0a05962aad727	outside	helpful	SCT-013: wires and code
 final	stackoverflow	73052221	9ea8b6545212f9b3d4e453b0a4b9d910a57022599629927ac6d236da5eac22ae	outside	helpful	Starting work on the second core
+# Round 27 (29 December 2026): answers that changed when kinds of questions got tables (two things side by side, debouncing by its
+# subject, a best guess in the place of a question back). Graded again by the AI assistant that develops Liyab, with the Round 11
+# rubric, on the title of each question. Regression cases, not evidence.
+final	arduino	17453	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	key	helpful	Debouncing
+final	electronics	429485	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	key	off-target	Smoothing a reading by its average
+final	arduino	45927	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?

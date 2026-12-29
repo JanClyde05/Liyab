@@ -1,0 +1,660 @@
+rust string to int
+rust string to float
+rust string to vec
+rust string to bytes
+rust string to char array
+rust string from bytes
+rust string from u8 array
+rust string length
+rust string slice
+rust string substring
+rust string contains
+rust string starts with
+rust string ends with
+rust string find
+rust string replace
+rust string remove character
+rust string remove last character
+rust string insert
+rust string push
+rust string pop
+rust string clear
+rust string is empty
+rust string trim
+rust string split by comma
+rust string split by space
+rust string split into lines
+rust string join
+rust string repeat
+rust string reverse
+rust string to lowercase
+rust string to uppercase
+rust string capitalize
+rust string compare
+rust string compare ignore case
+rust string count characters
+rust string iterate characters
+rust string get first character
+rust string get nth character
+rust string index
+rust string concatenate
+rust string append
+rust string format
+rust string with capacity
+rust string multiline
+rust string raw
+rust string escape quotes
+rust string pad left
+rust string pad with zeros
+rust string to number
+rust string is numeric
+rust string check if digit
+rust string parse
+rust string parse hex
+rust string from char
+rust string from int
+rust string from float
+rust string clone
+rust string to str
+rust string vs str
+rust string null terminated
+rust string remove whitespace
+rust string remove newline
+rust vector push
+rust vector pop
+rust vector insert
+rust vector remove
+rust vector remove by value
+rust vector length
+rust vector capacity
+rust vector is empty
+rust vector clear
+rust vector sort
+rust vector sort descending
+rust vector contains
+rust vector find index
+rust vector first
+rust vector last
+rust vector get
+rust vector index
+rust vector slice
+rust vector iterate
+rust vector iterate with index
+rust vector iterate mutable
+rust vector reverse
+rust vector swap
+rust vector sum
+rust vector max
+rust vector min
+rust vector average
+rust vector average of floats
+rust vector deduplicate
+rust vector extend
+rust vector join two
+rust vector concat
+rust vector from array
+rust vector to array
+rust vector clone
+rust vector compare
+rust vector equal
+rust vector fill
+rust vector resize
+rust vector drain
+rust vector retain
+rust vector filter
+rust vector map
+rust vector chunks
+rust vector windows
+rust vector split
+rust vector rotate
+rust vector binary search
+rust vector of structs
+rust vector of strings
+rust vector of vectors
+rust vector macro
+rust vector print
+rust vector 2d
+rust vector return from function
+rust vector pass to function
+rust vector median
+rust vector remove first
+rust vector push front
+rust vector take first n
+rust vector skip
+rust vector zip
+rust array length
+rust array of zeros
+rust array initialize
+rust array 2d
+rust array copy
+rust array clone
+rust array compare
+rust array contains
+rust array sum
+rust array max
+rust array min
+rust array sort
+rust array reverse
+rust array slice
+rust array iterate
+rust array index
+rust array out of bounds
+rust array of structs
+rust array of strings
+rust array of functions
+rust array constant
+rust array return from function
+rust array pass to function
+rust array mutable
+rust array last element
+rust array to vec
+rust array from slice
+rust array fill
+rust array concat
+rust array rotate
+rust array shift left
+rust array find
+rust array print
+rust array average
+rust array bytes to int
+rust array int to bytes
+rust array static
+rust option unwrap
+rust option unwrap or
+rust option unwrap or default
+rust option map
+rust option and then
+rust option ok or
+rust option is some
+rust option is none
+rust option take
+rust option replace
+rust option match
+rust option if let
+rust option as ref
+rust option as mut
+rust option expect
+rust option question mark
+rust option to result
+rust option default
+rust option filter
+rust option or else
+rust option copied
+rust option cloned
+rust option print
+rust option compare
+rust option none
+rust option zip
+rust option get or insert
+rust result unwrap
+rust result map err
+rust result match
+rust result if let
+rust result question mark
+rust result ok
+rust result is ok
+rust result is err
+rust result and then
+rust result unwrap or
+rust result ignore
+rust result return from main
+rust result custom error
+rust result multiple errors
+rust result to option
+rust result expect
+rust result error handling
+rust result propagate error
+rust result box dyn error
+rust result early return
+rust match multiple values
+rust match range
+rust match guard
+rust match default
+rust match tuple
+rust match struct
+rust match enum
+rust match string
+rust match option
+rust match binding
+rust match return value
+rust match or pattern
+rust match nested
+rust match array
+rust match exhaustive
+rust match bool
+rust match two values
+rust match char
+rust match ignore value
+rust match reference
+rust match expression vs statement
+rust enum with values
+rust enum to string
+rust enum to int
+rust enum from int
+rust enum methods
+rust enum impl
+rust enum iterate
+rust enum compare
+rust enum default
+rust enum derive
+rust enum size
+rust enum match
+rust enum match all
+rust enum copy
+rust enum print
+rust enum with data
+rust enum with struct
+rust enum repr u8
+rust enum count variants
+rust enum in struct
+rust enum static
+rust enum array index
+rust enum state machine
+rust enum nested
+rust enum get value
+rust struct new
+rust struct default
+rust struct update syntax
+rust struct nested
+rust struct lifetime
+rust struct generic
+rust struct print
+rust struct clone
+rust struct copy
+rust struct compare
+rust struct tuple
+rust struct methods
+rust struct private fields
+rust struct public fields
+rust struct array
+rust struct constant
+rust struct mutable field
+rust struct size
+rust struct to bytes
+rust struct from bytes
+rust struct packed
+rust struct unit
+rust struct destructure
+rust struct return
+rust struct pass to function
+rust struct optional field
+rust struct with array
+rust struct with closure
+rust struct with string
+rust struct static
+rust struct trait
+rust struct builder
+rust struct inheritance
+rust struct partial move
+rust for loop range
+rust for loop inclusive
+rust for loop step
+rust for loop reverse
+rust for loop backwards
+rust for loop over array
+rust for loop with index
+rust while loop
+rust while let
+rust loop break
+rust loop label
+rust loop return value
+rust infinite loop
+rust continue
+rust break outer loop
+rust if else
+rust if let
+rust if let else
+rust let else
+rust ternary
+rust if else one line
+rust else if
+rust if not
+rust if and
+rust if or
+rust if let and condition
+rust is between
+rust in range check
+rust variable
+rust let
+rust mut
+rust shadowing
+rust constant
+rust static
+rust static mut
+rust global variable
+rust uninitialized variable
+rust variable types
+rust type inference
+rust unused variable
+rust multiple variables
+rust swap two variables
+rust variable scope
+rust u8 to char
+rust char to u8
+rust char to digit
+rust digit to char
+rust u8 to string
+rust u16 to u8
+rust i32 to u8
+rust u32 to u8 array
+rust u8 array to u32
+rust f32 to i32
+rust i32 to f32
+rust f32 to string
+rust usize to u32
+rust u8 to i8
+rust bool to int
+rust int to bool
+rust hex to int
+rust int to hex
+rust int to binary
+rust binary literal
+rust hex literal
+rust integer overflow
+rust wrapping add
+rust saturating sub
+rust checked add
+rust integer division
+rust round up division
+rust modulo
+rust modulo negative
+rust absolute value
+rust absolute difference
+rust power
+rust square root
+rust min max
+rust clamp
+rust round to two decimals
+rust floor
+rust ceil
+rust sin cos
+rust pi
+rust random number
+rust is even
+rust sign
+rust nan
+rust compare floats
+rust float precision
+rust average of two numbers
+rust percentage
+rust map range
+rust set bit
+rust clear bit
+rust toggle bit
+rust check bit
+rust bit shift
+rust bit mask
+rust bitwise and
+rust bitwise not
+rust count ones
+rust leading zeros
+rust reverse bits
+rust swap bytes
+rust big endian
+rust combine two bytes
+rust high byte low byte
+rust rotate left
+rust bitfield
+rust bitflags
+rust xor
+rust function
+rust function return
+rust function multiple return values
+rust function optional argument
+rust function default argument
+rust function pointer
+rust function as parameter
+rust function mutable argument
+rust function reference argument
+rust function generic
+rust function overloading
+rust recursive function
+rust early return
+rust never return
+rust inline function
+rust const function
+rust function in struct
+rust nested function
+rust function documentation
+rust closure
+rust closure as argument
+rust closure return
+rust closure capture
+rust move closure
+rust store closure in struct
+rust fn vs fnmut
+rust closure type
+rust trait
+rust trait example
+rust trait default implementation
+rust trait bound
+rust trait object
+rust trait inheritance
+rust trait generic
+rust trait associated type
+rust trait constant
+rust trait static method
+rust impl trait
+rust dyn trait
+rust multiple traits
+rust derive trait
+rust copy vs clone
+rust from trait
+rust into
+rust tryfrom
+rust display trait
+rust iterator trait
+rust drop trait
+rust default trait
+rust ord trait
+rust partialeq
+rust hash trait
+rust deref
+rust operator overloading
+rust index trait
+rust generics
+rust generic struct
+rust generic function
+rust generic constraints
+rust const generics
+rust phantomdata
+rust turbofish
+rust borrow
+rust borrow mutable twice
+rust borrow checker
+rust ownership
+rust lifetime
+rust lifetime in struct
+rust static lifetime
+rust move
+rust clone
+rust copy
+rust reference
+rust mutable reference
+rust dereference
+rust box
+rust rc
+rust refcell
+rust cell
+rust arc
+rust mutex
+rust smart pointers
+rust raw pointer
+rust null pointer
+rust unsafe
+rust module
+rust modules in separate files
+rust use
+rust use crate
+rust use self
+rust pub
+rust pub crate
+rust main function
+rust crate
+rust add dependency
+rust cargo toml
+rust features
+rust cfg
+rust conditional compilation
+rust debug build only
+rust include file
+rust include bytes
+rust comment
+rust doc comment
+rust attribute
+rust allow unused
+rust allow dead code
+rust macro
+rust macro with arguments
+rust macro repeat
+rust println
+rust print without newline
+rust print variable
+rust print debug
+rust print struct
+rust print array
+rust print hex
+rust print binary
+rust print float two decimals
+rust print padded
+rust print multiple variables
+rust print curly braces
+rust dbg
+rust format
+rust write to string
+rust assert
+rust assert eq
+rust panic
+rust todo
+rust unreachable
+rust unimplemented
+rust iterator
+rust iterator map
+rust iterator filter
+rust iterator sum
+rust iterator count
+rust iterator max
+rust iterator enumerate
+rust iterator zip
+rust iterator chain
+rust iterator take
+rust iterator skip
+rust iterator fold
+rust iterator any
+rust iterator all
+rust iterator find
+rust iterator position
+rust iterator rev
+rust iterator collect
+rust iterator windows
+rust iterator chunks
+rust iter vs into_iter
+rust custom iterator
+rust range
+rust range step by
+rust iterator last
+rust iterator nth
+rust iterator peekable
+rust iterator cycle
+rust iterator flat map
+rust iterator inspect
+rust iterator min by
+rust async
+rust async await
+rust async function
+rust async main
+rust async sleep
+rust async join
+rust async select
+rust async timeout
+rust future
+rust async trait
+rust spawn task
+rust channel
+rust signal
+rust executor
+rust async vs thread
+rust test
+rust unit test
+rust test panic
+rust ignore test
+rust benchmark
+rust debug
+rust logging
+rust error e0382
+rust error e0499
+rust error e0502
+rust error e0308
+rust error e0106
+rust error e0277
+rust error e0433
+rust error e0425
+rust error e0599
+rust unwrap on none
+rust index out of bounds
+rust expected struct found reference
+rust missing lifetime specifier
+rust type annotations needed
+rust cannot find value in this scope
+rust use of moved value
+rust unused must use
+rust mismatched types
+rust recursion limit
+rust hashmap
+rust hashmap insert
+rust hashmap get
+rust hashmap iterate
+rust hashmap contains key
+rust hashmap entry
+rust hashset
+rust btreemap
+rust linked list
+rust queue
+rust stack
+rust ring buffer
+rust priority queue
+rust tuple
+rust tuple access
+rust tuple destructuring
+rust slice
+rust slice to array
+rust slice length
+rust slice split
+rust slice pattern
+rust bytes
+rust byte string
+rust ascii
+rust char is alphabetic
+rust char uppercase
+rust json
+rust serde
+rust crc
+rust checksum
+rust time duration
+rust measure time
+rust sleep
+rust timer
+rust date
+rust no std
+rust no std vec
+rust no std string
+rust no main
+rust embedded hal
+rust bare metal
+rust interrupt
+rust volatile
+rust linker script
+rust inline assembly
+rust panic handler
+rust static array
+rust memory layout
+rust size of struct
+rust repr c
+rust union
+rust transmute
+rust ffi
+rust call c function
+rust stack overflow
+rust heap
+rust alloc
+rust global allocator

@@ -165,7 +165,7 @@ see = ["debounce", "edge-or-level"]
 
 [[part]]
 name = "reed switch"
-also = "reed sensor|magnetic switch|door sensor|door switch|mc 38|tilt switch|tilt sensor|ball switch"
+also = "reed sensor|magnetic switch|door sensor|door switch|mc 38|magnetic reed switch|magnetic door switch|magnetic limit switch|float switch|water float switch|float sensor|reed contact"
 legs = [
     "one leg: PIN_A",
     "other leg: GND",
@@ -225,7 +225,7 @@ see = ["touch-pins"]
 
 [[part]]
 name = "limit switch"
-also = "microswitch|micro switch|end stop|endstop|bumper switch"
+also = "microswitch|end switch|rotary limit switch|micro switch|end stop|endstop|bumper switch"
 legs = [
     "COM: GND",
     "NO: PIN_A",
@@ -246,7 +246,7 @@ see = ["pull-up", "stepper"]
 [[part]]
 name = "DHT22"
 also = "dht11|dht 11|dht 22|dht|am2302|temperature and humidity sensor|temperature humidity sensor|humidity sensor|dht11 temperature sensor|dht11 temperature and humidity sensor|dht11 humidity sensor|dht11 sensor|dht22 sensor|dht22 temperature sensor"
-gives = "temperature temp humidity heat air room weather"
+gives = "temperature temp humidity heat air room weather thermometer"
 legs = [
     "+: 3V3",
     "DATA: PIN_A",
@@ -269,8 +269,8 @@ see = ["dht-reads", "how-temperature"]
 
 [[part]]
 name = "DS18B20"
-also = "ds18b20 probe|waterproof temperature sensor|temperature probe|dallas sensor|ds1820|18b20|ds18b20 temperature sensor|ds18b20 sensor|waterproof ds18b20"
-gives = "temperature temp water liquid"
+also = "ds18b20 probe|thermometer probe|waterproof temperature sensor|temperature probe|dallas sensor|ds1820|18b20|ds18b20 temperature sensor|ds18b20 sensor|waterproof ds18b20"
+gives = "temperature temp water liquid thermometer"
 legs = [
     "VDD (red): 3V3",
     "DQ (yellow): PIN_A",
@@ -294,7 +294,8 @@ see = ["one-wire", "liquid-temperature"]
 
 [[part]]
 name = "LM35"
-also = "lm35dz"
+also = "lm35dz|lm35 temperature sensor|lm35 sensor|lm35 module"
+gives = "temperature temp heat thermometer"
 legs = [
     "VS: 5V",
     "OUT: ANALOG",
@@ -336,6 +337,7 @@ see = ["raw-to-volts", "analog-sensors"]
 [[part]]
 name = "thermistor"
 also = "ntc thermistor|ntc|ntc 10k|10k thermistor"
+gives = "temperature temp heat thermometer"
 legs = [
     "one leg: ANALOG",
     "other leg: GND",
@@ -399,8 +401,8 @@ see = ["spi", "use-spi"]
 
 [[part]]
 name = "BME280"
-also = "bmp280|bme 280|bmp 280|bme680|pressure sensor|barometer|bmp180"
-gives = "temperature temp humidity pressure weather altitude air"
+also = "bmp280|bme bmp280|bme280 bmp280|bme 280|bmp 280|bme680|pressure sensor|barometer|bmp180"
+gives = "temperature temp humidity pressure weather altitude air thermometer"
 legs = [
     "VIN: 3V3",
     "GND: GND",
@@ -481,7 +483,7 @@ see = ["i2c-scan"]
 
 [[part]]
 name = "MLX90614"
-also = "gy 906|infrared thermometer|ir thermometer|contactless thermometer|ir temperature sensor"
+also = "gy 906|infrared thermometer|ir thermometer|contactless thermometer|ir temperature sensor|laser temperature sensor|laser thermometer|infrared temperature sensor|non contact temperature sensor|contactless temperature sensor"
 gives = "temperature temp distance body"
 legs = [
     "VIN: 3V3",
@@ -536,7 +538,7 @@ see = ["i2c-scan"]
 
 [[part]]
 name = "LDR"
-also = "photoresistor|light dependent resistor|light sensor|photocell"
+also = "photoresistor|light dependent resistor|light sensor|photocell|photo resistor|photo cell"
 legs = [
     "one leg: 3V3",
     "other leg: ANALOG",
@@ -583,7 +585,7 @@ see = ["air-quality", "smoke"]
 
 [[part]]
 name = "SCD40"
-also = "scd41|co2 sensor|carbon dioxide sensor"
+also = "co2 detector|co2 probe|co2 monitor|scd41|co2 sensor|carbon dioxide sensor"
 gives = "co2 air quality"
 legs = [
     "VDD: 3V3",
@@ -666,7 +668,7 @@ see = ["dust-sensor", "how-serial-module"]
 
 [[part]]
 name = "soil moisture sensor"
-also = "moisture sensor|soil sensor|capacitive soil moisture sensor|yl 69|fc 28"
+also = "moisture sensor|soil sensor|ground humidity sensor|soil humidity sensor|ground moisture sensor|capacitive soil moisture sensor|yl 69|fc 28"
 legs = [
     "VCC: 3V3",
     "AOUT: ANALOG",
@@ -756,7 +758,7 @@ see = ["how-many-pulses"]
 
 [[part]]
 name = "turbidity sensor"
-also = "sen0189"
+also = "sen0189|turbidity meter|turbidity module|turbidity probe"
 gives = "water clear dirty"
 legs = [
     "VCC: 5V",
@@ -777,7 +779,7 @@ see = ["analog-sensors", "voltage-divider"]
 
 [[part]]
 name = "pH sensor"
-also = "ph 4502c|ph probe|ph meter|ph module"
+also = "ph 4502c|ph probe|ph meter|ph module|ph electrode"
 gives = "acid water"
 legs = [
     "V+: 5V",
@@ -802,7 +804,7 @@ see = ["ph-sensor"]
 
 [[part]]
 name = "TDS sensor"
-also = "sen0244|tds meter|water quality sensor"
+also = "sen0244|tds meter|tds tester|tds probe|water quality sensor"
 gives = "water quality ppm"
 legs = [
     "+: 3V3",
@@ -1189,7 +1191,7 @@ see = ["load-cell", "scale-wrong"]
 
 [[part]]
 name = "MAX30102"
-also = "max30100|heart rate sensor|heartbeat sensor|oximeter|pulse oximeter|spo2 sensor"
+also = "max30100|heart rate sensor|heartbeat sensor|heart beat sensor|heart rate module|oximeter|pulse oximeter|spo2 sensor|heart rate monitor"
 gives = "heart rate pulse beat beats bpm oxygen"
 legs = [
     "VIN: 3V3",
@@ -1340,7 +1342,7 @@ see = ["how-read-knob"]
 
 [[part]]
 name = "rotary encoder"
-also = "ky 040|encoder|encoder knob"
+also = "ky 040|optical rotary encoder|optical encoder|incremental rotary encoder|incremental encoder|ec11 rotary encoder|ec11|encoder|encoder knob"
 gives = "position count counts direction turns clicks steps"
 legs = [
     "CLK: PIN_A",
@@ -1415,7 +1417,7 @@ see = ["ir-remote"]
 
 [[part]]
 name = "LED"
-also = "external led|led with resistor|5mm led|single led|led light"
+also = "external led|led with resistor|5mm led|single led|led light|led diode"
 legs = [
     "long leg: PIN_A, through 220 to 1,000 ohms",
     "short leg: GND",
@@ -1434,7 +1436,7 @@ see = ["how-own-led", "led-why-resistor", "which-pin"]
 
 [[part]]
 name = "RGB LED"
-also = "rgb light|common cathode led|common anode led"
+also = "rgb light|rgb diode|rgb led diode|common cathode led|common anode led"
 legs = [
     "red leg: PIN_A, through 220 ohms",
     "green leg: PIN_B, through 220 ohms",
@@ -1461,7 +1463,7 @@ see = ["how-color", "led-why-resistor"]
 
 [[part]]
 name = "WS2812 strip"
-also = "ws2812|ws2812b|neopixel|neopixels|neopixel strip|neopixel ring|led strip|addressable led strip|sk6812|rgb led strip|ws2811|led strip lights|rgb led strip lights|led strip light|strip lights|rgb strip|led strips|ws2812b led strip|ws2812 led strip|ws2812b rgb led|ws2812b rgb leds|ws2812 rgb led|ws2812b led|ws2812 led|ws2812b leds|addressable led|addressable leds|neopixel led"
+also = "ws2812|ws2812b|neopixel|neopixels|neopixel strip|neopixel ring|led strip|addressable led strip|sk6812|rgb led strip|ws2811|led strip lights|rgb led strip lights|led strip light|strip lights|rgb strip|led strips|ws2812b led strip|ws2812 led strip|ws2812b rgb led|ws2812b rgb leds|ws2812 rgb led|ws2812b led|ws2812 led|ws2812b leds|addressable led|addressable leds|neopixel led|ws2811 led|ws2811 rgb led|ws2811 rgb leds|ws2811 led strip"
 legs = [
     "DIN: PIN_A, through 330 ohms",
     "5V: 5V, for up to ten lights",
@@ -1548,7 +1550,7 @@ see = ["i2s-sound"]
 
 [[part]]
 name = "INMP441"
-also = "i2s microphone|digital microphone"
+also = "i2s microphone|digital microphone|mems microphone|i2s mems microphone|i2s mic"
 legs = [
     "VDD: 3V3",
     "GND: GND",
@@ -1589,7 +1591,8 @@ see = ["microphone", "adc-speed"]
 
 [[part]]
 name = "DFPlayer Mini"
-also = "dfplayer|df player|mp3 module|mp3 player"
+also = "dfplayer|df player|mp3 module|mp3 player|mp3 player module|dfplayer mini mp3|dfplayer mini mp3 player|dfplayer mp3"
+gives = "mp3 sound sounds music audio song songs voice"
 legs = [
     "VCC: 5V",
     "GND: GND",
@@ -1663,7 +1666,7 @@ see = ["oled-nothing", "how-screen"]
 
 [[part]]
 name = "LCD 1602"
-also = "lcd|lcd1602|lcd 1602 i2c|1602 lcd|16x2 lcd|lcd 16x2|20x4 lcd|i2c lcd|lcd i2c|character lcd|lcd display|lcd screen|hd44780"
+also = "i2c lcd display|lcd display i2c|lcd|lcd1602|lcd 1602 i2c|1602 lcd|16x2 lcd|lcd 16x2|20x4 lcd|lcd 20x4|lcd 20x4 i2c|20x4 i2c lcd|lcd 16x2 i2c|i2c lcd 16x2|i2c lcd|lcd i2c|character lcd|lcd display|lcd screen|hd44780|liquid crystal|liquid crystal display"
 legs = [
     "VCC: 5V",
     "GND: GND",
@@ -1731,7 +1734,7 @@ see = ["which-screen"]
 
 [[part]]
 name = "TM1637"
-also = "tm 1637|4 digit display|four digit display|4 digit 7 segment|7 segment module|4 digit 7 segment display|4 digit seven segment display|7 segment display 4 digit|3 digit 7 segment display"
+also = "tm 1637|4 digit display|four digit display|4 digit 7 segment|7 segment module|4 digit 7 segment display|4 digit seven segment display|7 segment display 4 digit|3 digit 7 segment display|4 digit 7 segment led display|4 digit seven segment led display"
 legs = [
     "CLK: PIN_A",
     "DIO: PIN_B",
@@ -2059,8 +2062,36 @@ lesson = "a-relay"
 see = ["pump", "pump-silent", "how-water-when-dry", "how-switch-on"]
 
 [[part]]
+name = "vibration motor"
+also = "linear resonant actuator|linear resonant actuators|vibrating motor|coin motor|coin vibration motor|haptic motor|pager motor|mini vibration motor|vibrator motor|vibration motor module"
+gives = "vibrate vibrates vibrating vibration shake shakes haptic"
+legs = [
+    "one wire of the motor: 3V3",
+    "other wire: to the collector of an NPN transistor",
+    "base of the transistor: PIN_A, through 1,000 ohms",
+    "emitter: GND",
+    "diode across the motor: its ring to 3V3",
+]
+say = "A small one takes some 80 milliamps, more than a pin gives, so a transistor switches it, with a diode across the motor. A module with three pins has both on it already: then its signal pin goes to the board. PWM sets how strong it shakes. It works only when it is pressed firmly against its case."
+lines = """
+let mut shake = board.output(PIN_A);
+loop {
+    // Two short ones, as a phone does it.
+    for _ in 0..2 {
+        shake.high();
+        wait_ms(150);
+        shake.low();
+        wait_ms(100);
+    }
+    wait_ms(2000);
+}
+"""
+lesson = "a-dc-motor"
+see = ["switch-choice", "flyback"]
+
+[[part]]
 name = "brushless motor"
-also = "esc|bldc|bldc motor|esc and brushless motor|brushless esc|drone motor"
+also = "brushless dc motor|brushless ac motor|bldc dc motor|esc|brushless motor controller|brushless motor driver|brushless controller|bldc controller|bldc driver|bldc|bldc motor|esc and brushless motor|brushless esc|drone motor"
 legs = [
     "signal wire: PIN_A",
     "ground wire: GND",
@@ -2126,7 +2157,8 @@ see = ["switch-choice", "safe-to-touch"]
 
 [[part]]
 name = "MOSFET"
-also = "irlz44n|irf520|irf520 module|mosfet module|irf540|aod4184|logic level mosfet|n channel mosfet"
+also = "irlz44n|irf520|irf520 module|mosfet module|irf540|aod4184|logic level mosfet|n channel mosfet|mosfet driver|mosfet switch"
+gives = "switch switching pwm load 12v 24v dc"
 legs = [
     "gate or SIG: PIN_A",
     "source or GND: GND, with the minus of the supply",
@@ -2170,7 +2202,7 @@ see = ["transistor", "flyback"]
 
 [[part]]
 name = "optocoupler"
-also = "pc817|pc817 optocoupler|opto isolator|optoisolator|4n35"
+also = "pc817|pc817 optocoupler|opto isolator|optoisolator|4n35|opto coupler"
 legs = [
     "leg 1, with the dot: PIN_A, through 330 ohms",
     "leg 2: GND",
@@ -2217,7 +2249,7 @@ see = ["solenoid-lock", "flyback", "door-code"]
 
 [[part]]
 name = "heating pad"
-also = "heater|heat pad|heating element|peltier|tec1 12706|peltier module|peltier cooler"
+also = "heater|heat pad|heating element|heating mat|heating film"
 legs = [
     "one wire: to the plus of its own supply",
     "other wire: to the drain of a MOSFET",
@@ -2770,7 +2802,7 @@ see = ["battery-where", "battery"]
 
 [[part]]
 name = "18650 battery"
-also = "18650|lipo battery|lipo|lithium battery|li ion battery|lithium cell"
+also = "18650|lithium polymer battery|lipo batteries|li po battery|lipo cell|lipo battery|lipo|lithium battery|li ion battery|lithium cell"
 legs = [
     "plus: to a boost converter that makes 5 volts, and from there to 5V",
     "minus: GND",
@@ -2791,7 +2823,7 @@ see = ["battery-where"]
 
 [[part]]
 name = "LM2596"
-also = "buck converter|step down converter|step down module|mp1584|xl4015|dc dc converter|buck module"
+also = "buck converter|step down buck converter|synchronous buck converter|buck regulator|dc to dc converter|step down converter|step down module|mp1584|xl4015|dc dc converter|buck module"
 legs = [
     "IN+: to the plus of your supply, 7 volts or more",
     "IN-: to the minus of your supply",
@@ -2919,3 +2951,145 @@ loop {
 '''
 lesson = "measuring-a-voltage"
 see = ["safe-to-touch", "voltage-divider"]
+
+# ---------------------------------------------------------------- Round 27: what people ask for and had no card
+
+[[part]]
+name = "flex sensor"
+also = "bend sensor|flexible sensor|flex sensors"
+gives = "bend bending bent"
+legs = ["one leg: 3V3", "other leg: ANALOG", "47k resistor: GND, its other end to ANALOG"]
+say = "It has no right way round. With the resistor it makes a divider, and the pin between the two reads the bend. Note the number when it lies flat and the one when it is bent all the way, for no two of them are alike."
+lines = """
+let mut flex = board.analog(ANALOG);
+loop {
+    // Note what it shows when it lies flat, and when it is bent.
+    println!("bend={}", flex.kilo());
+    wait_ms(100);
+}
+"""
+lesson = "measuring-a-voltage"
+see = ["which-divider", "how-scale"]
+
+[[part]]
+name = "force sensor"
+also = "fsr|force sensitive resistor|force sensing resistor|fsr402|fsr 402|fsr sensor|pressure pad|pressure mat"
+gives = "force press pressing squeeze"
+legs = ["one leg: 3V3", "other leg: ANALOG", "10k resistor: GND, its other end to ANALOG"]
+say = "It has no right way round. With the resistor it makes a divider, and the pin between the two reads how hard it is pressed: near 0 with nothing on it, and more the harder you press. It tells more or less and no grams, so take a load cell for a scale."
+lines = """
+let mut pad = board.analog(ANALOG);
+loop {
+    let force = pad.kilo();
+    println!("force={} {}", force, if force > 300 { "pressed" } else { "" });
+    wait_ms(100);
+}
+"""
+lesson = "measuring-a-voltage"
+see = ["which-divider", "how-threshold"]
+
+[[part]]
+name = "EMG sensor"
+also = "emg|muscle sensor|myoware|emg module|myoware muscle sensor|electromyography sensor"
+gives = "muscle muscles flex arm"
+legs = ["+: 3V3", "-: GND", "SIG or ENV: ANALOG"]
+say = "Two pads go along the muscle and the third over a bone nearby. While they are on the skin, run the board from a battery, or from a laptop that is not on its charger. The number climbs when the muscle is tightened. It is for learning, and no medical device."
+lines = """
+let mut muscle = board.analog(ANALOG);
+loop {
+    // Watch it in the plotter, tighten the arm, and take a limit between the two.
+    println!("muscle={}", muscle.kilo());
+    wait_ms(20);
+}
+"""
+lesson = "measuring-a-voltage"
+see = ["health-gadget", "how-threshold"]
+
+[[part]]
+name = "wind vane"
+also = "wind direction sensor|weather vane"
+gives = "wind direction"
+legs = ["one wire: 3V3", "other wire: ANALOG", "10k resistor: GND, its other end to ANALOG"]
+say = "Each direction has a resistor of its own inside, so each gives another number. Turn it to north, east, south and west, note the four numbers, and let a match with ranges turn a number into its name."
+lines = """
+let mut vane = board.analog(ANALOG);
+loop {
+    // Turn it once round, and note the number of each direction.
+    println!("vane={}", vane.kilo());
+    wait_ms(500);
+}
+"""
+lesson = "measuring-a-voltage"
+see = ["which-divider"]
+
+[[part]]
+name = "CAN module"
+gives = "can bus"
+also = "mcp2515|mcp 2515|mcp2515 module|can bus module|can transceiver|sn65hvd230|tja1050|mcp2551|can module mcp2515|twai transceiver"
+legs = ["3V3: 3V3", "GND: GND", "CTX or D: PIN_A", "CRX or R: PIN_B", "CANH: to the H of the other one", "CANL: to the L of the other one"]
+say = "These are the wires of an SN65HVD230, which is all an ESP32 needs, for its chip has CAN inside. H goes to H and L to L, with 120 ohms between them at both ends. An MCP2515 is for boards without CAN: it takes SPI and 5 volts, so its SO pin needs a divider."
+elsewhere = "mcp2515"
+lesson = "lab-can-bench"
+see = ["can-bus", "can-off"]
+
+[[part]]
+name = "linear actuator"
+also = "electric actuator|electric linear actuator|linear motor|12v linear actuator"
+gives = "push pull lift"
+legs = ["one wire: to OUT1 of a motor driver", "other wire: to OUT2", "IN1 of the driver: PIN_A", "IN2 of the driver: PIN_B", "GND: GND, with the minus of the 12 volts"]
+say = "It is a motor with a screw, so it wants a motor driver that bears its amps, such as a BTS7960. One pin high moves it out, the other one moves it in, and both low stop it. It stops by itself at both ends."
+kit = "Motor"
+lines = """
+let mut rod = Motor::new(PIN_A, PIN_B);
+loop {
+    rod.speed(100); // out
+    wait_ms(8000);
+    rod.stop();
+    wait_ms(1000);
+    rod.speed(-100); // in
+    wait_ms(8000);
+    rod.stop();
+    wait_ms(1000);
+}
+"""
+lesson = "a-dc-motor"
+see = ["motor"]
+
+[[part]]
+name = "Peltier module"
+also = "peltier|thermoelectric peltier|thermoelectric module|peltier effect|peltier dehumidifier|peltier fridge|tec1 12706|tec1|peltier cooler|thermoelectric cooler|peltier plate|peltier element|peltier device"
+gives = "cool cooling cold"
+legs = ["red: to the plus of 12 volts", "black: to the drain of a MOSFET", "gate of the MOSFET: PIN_A, with 10,000 ohms to GND", "source: GND, with the minus of the 12 volts"]
+say = "It takes up to 6 amps, so it has a supply of its own and a logic level MOSFET. First fix a large heat sink with a fan to its hot side, with paste between them: without it the plate is broken in less than a minute. If the wrong side gets cold, change the two wires."
+lines = """
+let mut cooler = board.output(PIN_A);
+loop {
+    // Let a thermometer decide in the end. Do not leave it alone.
+    cooler.high();
+    wait_ms(60_000);
+    cooler.low();
+    wait_ms(30_000);
+}
+"""
+lesson = "a-dc-motor"
+see = ["hold-temperature", "switch-choice"]
+
+[[part]]
+name = "tilt switch"
+also = "tilt sensor|ball switch|sw 520d|sw520d|tilt ball switch|mercury switch|tilt detector|tilt switch sensor|inclination sensor"
+gives = "tilt tilts tilted fallen fell"
+legs = ["one leg: PIN_A", "other leg: GND"]
+say = "There is no right way round. The pin holds itself high, and the ball inside pulls it low while it lies on the two contacts. It rattles on the way, so believe it only when it stays the same for a moment. For an angle take an MPU6050."
+lines = """
+let ball = board.input_pullup(PIN_A);
+loop {
+    let first = ball.is_low();
+    wait_ms(50);
+    if ball.is_low() == first {
+        println!("{}", if first { "upright" } else { "tilted" });
+    }
+    wait_ms(200);
+}
+"""
+lesson = "switches-of-other-kinds"
+see = ["reed-tilt"]

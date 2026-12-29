@@ -227,3 +227,12 @@ dev	stackoverflow	76535572	e2ee11a53b950934d15441e29f24fd2ccec02ab529024b0522133
 # stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
 # not evidence.
 final	arduino	25010	ebd310695ec642a44b1ab07801385b818b8542a6b7f370610a2a54526671293e	outside	helpful	nyyyy	Sum, highest and mean of a list
+# Round 27 (29 December 2026): answers that changed when kinds of questions got tables (two things side by side, debouncing by its
+# subject, a best guess in the place of a question back). Graded again by the AI assistant that develops Liyab, with the Round 11
+# rubric, on the title of each question. Regression cases, not evidence.
+final	electronics	43561	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	key	off-target	nyyny	Debouncing
+final	arduino	35103	ada52485e4806c33df48c57a7fa0cddf26becf2c7236842bcaae07b073470b37	outside	off-target	nyyny	MOSFET: wires and code
+dev	electronics	10092	3f6906f716b5ab49289c549bfd3dc5239a5dcf2b801ffb0420d058c72a07b3fd	outside	helpful	nyyyy	Relay or transistor?
+final	arduino	32017	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	179431	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	84500	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	key	off-target	nyyny	Smoothing a reading by its average

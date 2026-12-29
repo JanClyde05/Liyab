@@ -275,6 +275,11 @@ pub(super) fn goes_on(question: &str, cx: &Context<'_>, previous: Option<&Answer
         goes_on_from(&mut answer, about, &read, false);
         return Some(answer);
     }
+    // Round 27: "does it have Wi-Fi", after a word on a board, and "how do I connect the first one", after two things side by side.
+    if let Some(mut answer) = of_the_same_board(about, &read, cx).or_else(|| of_one_of_two(about, &read, cx)) {
+        goes_on_from(&mut answer, about, &read, true);
+        return Some(answer);
+    }
     // "How does it work", "is it digital or analog", asked of the part that was spoken of. What it needs, and what can stand
     // in its place, is said where the table of the usual questions has nothing nearer.
     let of_the_part = |tells: fn(&str) -> Option<Answer>| {
@@ -885,6 +890,51 @@ fn compares(about: &Answer) -> bool {
 const BOARDS: &str = "pico w pi raspberry esp32 esp32c3 esp32s3 esp32s2 esp32c6 s3 s2 c3 c6 arduino uno nano mega stm32 bluepill blackpill blue black pill rp2040 \
     zero esp8266 nodemcu wemos attiny85 attiny atmega microbit nrf52 super mini supermini devkit teensy pic 2";
 
+/// "Does it have Wi-Fi", "how much memory has it", after a word on a board that was named: the table of the chips says it of that board.
+fn of_the_same_board(about: &Answer, question: &str, cx: &Context<'_>) -> Option<Answer> {
+    const OF_A_BOARD: [&str; 5] = ["chip-facts", "board-standing", "board-and-chip", "parts-of-a-board", "which-chip"];
+    let was_a_board = about.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).is_some_and(|voice| OF_A_BOARD.contains(&voice));
+    let chosen = boards::find(cx.board.id)?;
+    let (named, loosely, _) = facts::boards_in(&about.asked, chosen);
+    let points = said_words(question).iter().any(|word| POINTING.split_ascii_whitespace().any(|known| known == word));
+    let [board] = named.as_slice() else { return None };
+    if !was_a_board || loosely || !points || !facts::boards_in(question, chosen).0.is_empty() {
+        return None;
+    }
+    let whole = with_the_subject(question, &facts::called(board).to_lowercase());
+    let mut answer = facts::answer(&whole, cx.board).or_else(|| boards_asked::answer(&whole, cx.board))?;
+    answer.asked = whole;
+    Some(answer)
+}
+
+/// "How do I connect the first one", after two things that stood side by side: the name in the place of its number.
+fn of_one_of_two(about: &Answer, question: &str, cx: &Context<'_>) -> Option<Answer> {
+    if about.voice.as_deref() != Some("ask/side-by-side") {
+        return None;
+    }
+    let names: Vec<&str> = about.rows.iter().step_by(2).map(|row| row.name.as_str()).collect();
+    let words: Vec<&str> = question.split_whitespace().collect();
+    let plain = |word: &str| word.trim_matches(|letter: char| !letter.is_alphanumeric()).to_lowercase();
+    let (at, name) = words.iter().enumerate().find_map(|(at, word)| {
+        let place = match plain(word).as_str() {
+            "first" | "former" => 0,
+            "second" | "latter" => 1,
+            "third" => 2,
+            _ => return None,
+        };
+        Some((at, *names.get(place)?))
+    })?;
+    let from = if at > 0 && plain(words[at - 1]) == "the" { at - 1 } else { at };
+    let to = if words.get(at + 1).is_some_and(|word| plain(word) == "one") { at + 2 } else { at + 1 };
+    let whole = [&words[..from], &[name], &words[to..]].concat().join(" ");
+    let mut answer = answered(&whole, *cx, None);
+    if answer.found_nothing() || answer.is_unsure() {
+        return None;
+    }
+    answer.asked = whole;
+    Some(answer)
+}
+
 /// "Can I do that on the Pico": whether that board does it, and which pins it has for it.
 fn on_another_board(about: &Answer, question: &str, cx: &Context<'_>) -> Option<Answer> {
     let is_a_board = |word: &String| BOARDS.split_ascii_whitespace().any(|known| known == word);
@@ -1290,7 +1340,11 @@ impl ByItself {
         let answer = answered(question, *cx, None);
         let note = decide::weighed(&Asked::of(question, cx.board)).first().map(|one| (one.note.id.as_str(), one.helps));
         // Round 26: "esp32 spi interface" and "rust struct example" name what they are about, and a table leads to the note.
-        let is_in_a_table = subjects::answer(question, cx.board).or_else(|| syntax::answer(question, cx.board)).is_some_and(|told| told.voice == answer.voice);
+        let is_in_a_table = subjects::answer(question, cx.board)
+            .or_else(|| syntax::answer(question, cx.board))
+            .or_else(|| beside::answer(question))
+            .or_else(|| boards_asked::answer(question, cx.board))
+            .is_some_and(|told| told.voice == answer.voice);
         let is_a_note = !is_in_a_table && answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).is_some_and(|name| answers::find(name).is_some());
         // "A lesson speaks of that" is said where no note is sure.
         let points_at_it = words.iter().any(|word| is_in(word, POINTING));
@@ -1727,6 +1781,7 @@ fn when_it_happens(question: &str, alone: &ByItself, about: &Answer, cx: &Contex
         ("button", "the button is pressed"),
         ("touch sensor", "i touch it"),
         ("reed switch", "the door opens"),
+        ("tilt switch", "it is tilted"),
         ("soil moisture sensor", "the soil is dry"),
         ("rain sensor", "it rains"),
         ("flame sensor", "there is fire"),
@@ -2036,6 +2091,7 @@ mod tests {
             (&["what is a struct", "how do i print it"], "Printing a struct or an enum"),
             (&["paano gumamit ng lcd", "walang lumalabas"], "An LCD with blocks or no letters"),
             (&["how do i use a servo", "what can i build with it"], "What people build with it"),
+            (&["bme280 vs dht22", "how do i connect the first one"], "BME280: wires and code"),
         ] {
             let answer = after(turns);
             assert_eq!(answer.title, title, "{turns:?}");

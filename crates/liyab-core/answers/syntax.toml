@@ -86,7 +86,7 @@ see = ["how-read-knob", "adc", "arduino-words"]
 
 [[word]]
 name = "delay"
-also = "delay function|time sleep|time sleep_ms|utime sleep|utime sleep_ms|sleep_ms|sleep function|python sleep|sleep for a second|HAL_Delay|vTaskDelay|thread sleep|delay_ms|_delay_ms|delay ms|ms delay|delay milliseconds|delay in milliseconds|delay 1000|delay in ms|delay one second"
+also = "delay function|time sleep|time sleep_ms|utime sleep|utime sleep_ms|sleep_ms|sleep function|python sleep|sleep for a second|HAL_Delay|vTaskDelay|thread sleep|delay_ms|_delay_ms|delay ms|ms delay|delay milliseconds|delay in milliseconds|delay 1000|delay in ms|delay one second|sleep ms|sleep duration|sleep 1 second|sleep one second|std thread sleep|sleep until|sleep tokio|sleep async|sleep command|sleep console|sleep milliseconds|sleep seconds"
 arduino = true
 say = "The word is wait_ms, with the time in milliseconds. While it waits, the program does nothing else, as with delay. For two things at once, ask a timer instead."
 lines = '''
@@ -162,7 +162,7 @@ see = ["how-print-value", "format", "arduino-words"]
 
 [[word]]
 name = "Serial.read"
-also = "Serial.available|Serial.readString|Serial.readStringUntil|Serial.parseInt|scanf|cin|std cin|getchar|gets|fgets|input function|python input|user input|read user input|keyboard input|read from the keyboard|read input from the user|console input|readline|serial readline|serial event"
+also = "Serial.available|Serial.readString|Serial.readStringUntil|Serial.parseInt|scanf|cin|std cin|getchar|gets|fgets|input function|python input|user input|read user input|keyboard input|read from the keyboard|read input from the user|console input|readline|serial readline|serial event|input|read input|get input|take input|input from user|get input from user|read input line|read input from console|read input from terminal|get keyboard input|get terminal input|take integer input|read line|stdin|take user input|user input from terminal"
 arduino = true
 say = "Ask with heard. It gives a whole line once somebody has sent one, and nothing before that, so you need not gather single letters. The line can be compared with a word, or read as a number."
 lines = '''
@@ -222,7 +222,7 @@ see = ["how-limit"]
 
 [[word]]
 name = "abs"
-also = "absolute value"
+also = "absolute value|absolute difference|abs_diff|abs diff|difference between two numbers|distance between two numbers"
 arduino = true
 say = "Ask the number itself with a dot. For how far two numbers lie apart there is abs_diff, and it works for numbers without a sign as well."
 lines = '''
@@ -235,7 +235,7 @@ see = ["how-arithmetic"]
 
 [[word]]
 name = "pow"
-also = "power of a number|square a number|exponent|power|squared|cubed|raise to a power|exponentiation|double star"
+also = "power of a number|square a number|exponent|squared|cubed|raise to a power|exponentiation|double star|power function|to the power of|power operator"
 arduino = true
 say = "A whole number has the word pow, with how often it is taken times itself. Ten to the power of three is a thousand."
 lines = '''
@@ -247,7 +247,7 @@ see = ["how-arithmetic"]
 
 [[word]]
 name = "sqrt"
-also = "square root|sin|cos|tan|atan2|trigonometry|math sqrt|math library|math functions|cmath|import math|math"
+also = "square root|atan2|math sqrt|math library|math functions|cmath|import math|math|libm|natural logarithm|rust logarithm|rust exp|log2|log10|micromath|float sqrt|float math|hypot"
 arduino = true
 say = "A chip without an operating system does not bring roots and angles with it. A small library, micromath, does: one line brings it in, and then every number with a fraction has the words sqrt, sin, cos and atan2. Angles are in radians."
 lines = '''
@@ -327,7 +327,7 @@ see = ["bits"]
 
 [[word]]
 name = "sizeof"
-also = "size of|sizeof array"
+also = "size of|sizeof array|struct size|size of struct|enum size|size of enum|memory size of a struct|size_of|mem size_of|size_of_val|size of array in bytes"
 arduino = true
 say = "For how many places an array has, ask it for its length. For how many bytes a type takes there is size_of, with the type between two angle brackets."
 lines = '''
@@ -337,6 +337,17 @@ println!("{} places", values.len());
 println!("{} bytes", core::mem::size_of::<u16>());
 '''
 see = ["array-length", "integers"]
+
+[[word]]
+name = "Size of a number type"
+also = "size of int|int size|size of integer|size of float|float size|size of double|double size|size of long|long size|size of char|size of bool|size of a type|size of types|size of data types|data type sizes|how many bytes is an int|how many bits is an int|range of int|int range|range of a type|max value of int|maximum value of int|min value of int|size of u32|size of i32|size of u8|u32 max|i32 max|u8 max|float max|float min|float max value|u16 max|u64 max|usize max|max value of u32|max value of i32|largest u32|maximum value of a type"
+say = "The name says it. u8 and i8 take one byte, u16 and i16 two, u32, i32, f32 and char four, and u64 and f64 eight. A bool takes one, and usize four on these chips. A u8 goes from 0 to 255, and an i32 to about two billion either way. MIN and MAX give the ends of each type."
+lines = '''
+println!("{} bytes", core::mem::size_of::<f32>()); // 4
+println!("{} to {}", u8::MIN, u8::MAX); // 0 to 255
+println!("{} to {}", i32::MIN, i32::MAX);
+'''
+see = ["integers", "types"]
 
 [[word]]
 name = "typedef"
@@ -353,7 +364,7 @@ see = ["types"]
 
 [[word]]
 name = "#define"
-also = "define a constant|macro constant|macro definition"
+also = "define a constant|macro constant|macro definition|when to use #define"
 arduino = true
 say = "Write const, in capitals and with its type. The compiler knows what it is, so a wrong use of it is found while it builds and not on the table."
 lines = '''
@@ -492,7 +503,7 @@ see = ["arrays", "slices"]
 
 [[word]]
 name = "strcmp"
-also = "compare strings|compare two strings|string comparison|strings equal|string equals|compare text|compare two texts"
+also = "compare strings|compare two strings|string comparison|strings equal|string equals|compare text|compare two texts|compare strings case insensitive|compare strings lexicographically|compare string slices|compare string to str|compare string and str|compare str to string|compare str and string|check if two strings are equal|string equality|compare string with str"
 arduino = true
 say = "Two equals signs compare the letters themselves, so no word is needed. To take small and large letters for the same, there is eq_ignore_ascii_case."
 lines = '''
@@ -521,7 +532,7 @@ see = ["string-length", "strings"]
 
 [[word]]
 name = "atoi"
-also = "toInt|string to number|string to int|text to number|convert string to int|parse a number|str to int|string to float|atof|convert string to number|convert string to integer|string to integer|turn string into number|parse string to int|parse int|parse integer|python int|int function|stoi|std stoi|strtol|parsefloat|strtoul|string to long"
+also = "toInt|string to number|string to int|text to number|convert string to int|parse a number|str to int|string to float|atof|convert string to number|convert string to integer|string to integer|turn string into number|parse string to int|parse int|parse integer|python int|int function|stoi|std stoi|strtol|parsefloat|strtoul|string to long|string slice to int|string to i32|string to u32|cast string to int|string to f32|convert string slice to int|string parse|parse string|parse float|string parse int|string parse float|parse u32|parse from string"
 arduino = true
 say = "Ask the text to parse itself, and say which kind of number you want. It gives a Result, for the text may be no number at all, and that is where you decide what happens then."
 lines = '''
@@ -536,7 +547,7 @@ see = ["number-to-text", "result"]
 
 [[word]]
 name = "sprintf"
-also = "snprintf|dtostrf|number to string|number to text|int to string|float to string|convert number to string|format a string|convert int to string|convert float to string|turn number into string|str function|tostring|to_string|std to_string|python str|convert to string|number to char array|int to char array"
+also = "snprintf|dtostrf|number to string|number to text|int to string|float to string|convert number to string|format a string|convert int to string|convert float to string|turn number into string|str function|tostring|to_string|std to_string|python str|convert to string|number to char array|int to char array|string from int|string from float|string from number"
 arduino = true
 say = "To show a number, print it: a pair of curly brackets takes any value, and point one after a colon keeps one place behind the point. To keep the text, write it into a String of heapless, which has a fixed room."
 lines = '''
@@ -549,7 +560,7 @@ see = ["number-to-text", "format"]
 
 [[word]]
 name = "highByte"
-also = "high byte|lowByte|low byte|split a number into bytes|two bytes to a number|combine two bytes|bytes to int|int to bytes|join two bytes"
+also = "high byte|lowByte|low byte|split a number into bytes|two bytes to a number|combine two bytes|bytes to int|int to bytes|join two bytes|high byte low byte|high and low byte|upper and lower byte|most significant byte"
 arduino = true
 say = "A number gives its bytes with to_be_bytes, the high one first, or to_le_bytes, the low one first. And from_be_bytes makes the number again. Which one a sensor wants stands in its datasheet."
 lines = '''
@@ -606,7 +617,7 @@ see = ["interrupt-write", "interrupts"]
 
 [[word]]
 name = "match"
-also = "match statement|match expression|pattern matching|match with a value"
+also = "match statement|match expression|pattern matching|match with a value|match exhaustive|exhaustive match|non exhaustive patterns|match all cases"
 note = "match"
 
 [[word]]
@@ -633,53 +644,53 @@ note = "generics"
 
 [[word]]
 name = "lifetime"
-also = "lifetimes|lifetime annotation|lifetime annotations"
+also = "lifetimes|lifetime annotation|lifetime annotations|lifetime elision|elided lifetime|lifetime parameter|lifetime specifier|missing lifetime specifier|named lifetime"
 note = "lifetimes"
 
 [[word]]
 name = "iterator"
-also = "iterators|iter|generator|generators|python yield|loop iterator|while loop iterator|tuple into iter|iterator methods|iterator next"
+also = "iterators|iter|generator|generators|python yield|loop iterator|while loop iterator|tuple into iter|iterator next|iterator example"
 note = "iterators"
 
 [[word]]
 name = "String and &str"
-also = "str and string|string|strings|str|std string|string class|string object|string literal|string literals|text"
+also = "str and string|string|strings|str|std string|string class|string object|string literal|string literals|text|string variable|declare a string variable|text variable|string variables|make a string variable"
 note = "strings"
 
 [[word]]
 name = "Vec"
-also = "vector|vectors|Box|heap allocation|std vector|unique_ptr|unique pointer"
+also = "vector|vectors|Box|heap allocation|std vector|unique_ptr|unique pointer|alloc vec|rust box|box without std"
 note = "vec"
 
 [[word]]
 name = "Option"
-also = "option type|Some and None|none|null|nullptr|null pointer|nil|undefined|optional value|std optional"
+also = "option type|Some and None|none|null|nullptr|null pointer|nil|undefined|optional value|std optional|option match|match an option|option if let|option example|get value from option|option enum|return an option|option value"
 note = "option"
 see = ["csharp-vs-rust", "javascript-vs-rust"]
 
 [[word]]
 name = "Result"
-also = "result type|Ok and Err"
+also = "result type|Ok and Err|result match|match a result|result if let|handle a result|if let ok|if let err|result example|result enum|return a result|return an error|result return"
 note = "result"
 
 [[word]]
 name = "unwrap"
-also = "expect|unwrap and expect|unwrap_or"
+also = "expect|unwrap and expect|unwrap_or|unwrap vs expect|expect vs unwrap"
 note = "unwrap"
 
 [[word]]
 name = "question mark operator"
-also = "question mark"
+also = "question mark|option question mark|question mark on option|result question mark|propagate error|error propagation|result propagate error|pass error up|try operator"
 note = "question-mark"
 
 [[word]]
 name = "impl"
-also = "impl block|method|methods|struct method|struct methods|implement a method|self|self keyword|instance method|class method|method call"
+also = "impl block|method|methods|struct method|struct methods|implement a method|self|self keyword|instance method|class method|method call|struct function|define function for struct|function for a struct|add a method to a struct|function in struct|struct with method"
 note = "methods"
 
 [[word]]
 name = "struct"
-also = "structs|define a struct|declare a struct|struct syntax"
+also = "structs|define a struct|declare a struct|struct syntax|struct example|instantiate a struct|create a new struct"
 note = "structs"
 
 [[word]]
@@ -689,17 +700,17 @@ note = "enums"
 
 [[word]]
 name = "tuple"
-also = "tuples"
+also = "tuples|tuple access|access tuple element|tuple index|get tuple value|tuple example|iterate over tuple|array of tuples|vector of tuples|empty tuple"
 note = "tuples"
 
 [[word]]
 name = "array"
-also = "arrays|declare an array|define an array|constant array|empty array|list of numbers|square brackets|array initialization|initialize array|array index|array size"
+also = "arrays|declare an array|define an array|constant array|empty array|list of numbers|square brackets|array initialization|initialize array|array index|array size|array example|create an array|array mutable|mutable array|array assign|change array element|set array element"
 note = "arrays"
 
 [[word]]
 name = "slice"
-also = "slices|slice a list|slice an array|part of an array|array slicing|slicing|sub array|subarray|first elements of an array|split an array"
+also = "slices|slice a list|array slicing|slicing|first elements of an array|array slice"
 note = "slices"
 
 [[word]]
@@ -714,12 +725,12 @@ note = "rust-static"
 
 [[word]]
 name = "mod"
-also = "module|modules|use statement|namespace|namespaces|using namespace|using namespace std|use keyword|use declaration|import statement|python import"
+also = "module|modules|use statement|namespace|namespaces|using namespace|using namespace std|use keyword|use declaration|import statement|python import|use module|rust use|rust import|import module|glob import|use prelude|nested use"
 note = "modules"
 
 [[word]]
 name = "pub"
-also = "public|pub keyword|visibility|private|protected|friend|private field|private function|private and public|private method|pub crate"
+also = "public|pub keyword|visibility|private|protected|friend|private field|private function|private and public|private method|struct private field|struct public field|pub struct|public struct|private struct|public field|public private|pub field|pub fn|public function|private fields"
 note = "visibility"
 
 [[word]]
@@ -729,12 +740,12 @@ note = "crates"
 
 [[word]]
 name = "macro"
-also = "macros"
+also = "macros|macros by example|macro call|what is a macro call|macro example|difference between macro and function|macro vs function"
 note = "macros"
 
 [[word]]
 name = "derive"
-also = "derive macro|derive debug"
+also = "derive debug|create a derive macro|derive attribute|derive macro"
 note = "derive"
 
 [[word]]
@@ -754,7 +765,7 @@ note = "shadowing"
 
 [[word]]
 name = "range"
-also = "ranges|for loop|for|for loop with a range|loop from 0 to 10|python for|python for loop|python range"
+also = "ranges|for loop|for|for loop with a range|loop from 0 to 10|python for|python for loop|python range|for loop inclusive|inclusive range|range inclusive|for loop including last number|for loop 1 to 10|for i in range|for loop example|exclusive range"
 note = "for"
 
 [[word]]
@@ -764,27 +775,27 @@ note = "while"
 
 [[word]]
 name = "loop"
-also = "infinite loop|endless loop|loop forever|while true|while 1|forever loop|python while true"
+also = "infinite loop|endless loop|loop forever|while true|while 1|forever loop|python while true|loop types|types of loops"
 note = "loop"
 
 [[word]]
 name = "if else"
-also = "if|else if|if statement|if else statement|elif"
+also = "if|else if|if statement|if else statement|elif|if statements|if condition|if conditions"
 note = "if"
 
 [[word]]
 name = "break"
-also = "continue|break and continue"
+also = "continue|break and continue|while loop break|for loop break|loop break|break out of loop|break out of a while loop|exit a loop|leave a loop"
 note = "break"
 
 [[word]]
 name = "return"
-also = "return value|function that returns a value|return from a function|function return type|return type|function return value"
+also = "return value|function that returns a value|return from a function|function return type|return type|define function return type|define return type|function return value"
 note = "how-function-returns"
 
 [[word]]
 name = "function"
-also = "functions|define a function|declare a function|def|fn|func|void function|function definition|function declaration|write a function|create a function|make a function"
+also = "functions|define a function|declare a function|def|fn|func|void function|function definition|function declaration|write a function|create a function|make a function|function example"
 note = "functions"
 
 [[word]]
@@ -799,7 +810,7 @@ note = "ownership"
 
 [[word]]
 name = "clone"
-also = "copy|copy and clone|copy trait"
+also = "copy|copy and clone|copy trait|clone trait|clone struct|clone vec|clone string|clone box|clone vs copy|copy vs clone|implement clone|implement copy trait|difference between copy and clone"
 note = "copy-clone"
 
 [[word]]
@@ -809,7 +820,7 @@ note = "unsafe"
 
 [[word]]
 name = "no_std"
-also = "no std"
+also = "no std|bare metal rust|rust bare metal programming|rust without operating system"
 note = "no-std"
 
 [[word]]
@@ -829,7 +840,7 @@ note = "attributes"
 
 [[word]]
 name = "feature flag"
-also = "features|feature|feature flags"
+also = "features|feature|feature flags|default features|cargo features|disable default features"
 note = "features"
 
 [[word]]
@@ -848,17 +859,17 @@ note = "clippy"
 
 [[word]]
 name = "test"
-also = "tests|unit test|unit tests"
+also = "tests|unit test|unit tests|test example|test result|write a unit test|create test|run tests|test code|integration test|cargo test|write a test|test function|unit testing|mock|mocking"
 note = "host-tests"
 
 [[word]]
 name = "comment"
-also = "comments|doc comment|doc comments|write a comment|multi line comment|multiline comment|block comment|docstring|docstrings"
+also = "comments|write a comment|multi line comment|multiline comment|block comment|docstring|docstrings|comment multiple lines|comment block|comment convention|comment style|comment format|comment syntax|function comments|function documentation|document a function|rustdoc|document code"
 note = "comments"
 
 [[word]]
 name = "todo macro"
-also = "todo"
+also = "todo|unimplemented|unimplemented macro|not implemented|not yet implemented"
 note = "todo-macro"
 
 [[word]]
@@ -868,17 +879,17 @@ note = "assert"
 
 [[word]]
 name = "wrapping_add"
-also = "checked_add|saturating_add|saturating_sub|wrapping_sub|overflowing_add|integer overflow|overflow wrap|wrapping|wrap around|wrapping arithmetic|wrapping_mul|overflow subtract|overflow error|overflow add|arithmetic overflow|overflow check|attempt to add with overflow|overflow panic"
+also = "checked_add|saturating_add|overflowing_add|integer overflow|overflow wrap|wrapping|wrap around|wrapping arithmetic|wrapping_mul|overflow error|overflow add|arithmetic overflow|overflow check|attempt to add with overflow|overflow panic|saturating add|checked add|checked mul|checked_mul|saturating arithmetic|checked arithmetic|attempt to multiply with overflow|add without overflow|rust saturating"
 note = "overflow"
 
 [[word]]
 name = "as cast"
-also = "casting|cast|type conversion|convert types|u8 to u32|u32 to u8|convert u8 to u32|try_into|From and Into|cast usize to i32|usize to i32|cast to u8|cast u32 to u8"
+also = "casting|cast|type conversion|convert types|u8 to u32|u32 to u8|convert u8 to u32|try_into|cast usize to i32|usize to i32|cast to u8|cast u32 to u8|u16 to u8|u32 to u16|i32 to u16|usize to u8|usize to u16|u8 to u16|u8 to i8|i8 to u8|u8 to i32|u16 to u32|u16 to i32|i16 to u16|u16 to i16|i32 to i64|i64 to i32|u32 to u64|u64 to u32|i32 to u32|u32 to i32|i32 to i16|signed to unsigned|unsigned to signed|integer conversion|convert integer types"
 note = "casting"
 
 [[word]]
 name = "bit shift"
-also = "bitwise and|bitwise or|bitwise operators|bit mask|bit operations|shift left|shift right|xor|bitmask|bitmasks|left shift|right shift|bitwise not|bitwise"
+also = "bitwise and|bitwise or|bitwise operators|bit mask|bit operations|shift left|shift right|xor|bitmask|bitmasks|left shift|right shift|bitwise not|bitwise|bitwise invert|invert bits|invert a bit|tilde|flip a bit|bitwise xor"
 note = "bits"
 
 [[word]]
@@ -938,12 +949,12 @@ note = "volatile"
 
 [[word]]
 name = "println"
-also = "println formatting|format|formatting|print a variable|print a value|print|cout|std cout|ESP_LOGI|ESP_LOGE|console log|f string|f strings|fstring|fstrings|string formatting|string interpolation|print function|puts|putchar|system out println|print string|variable in string|print text|print to stderr|print number"
+also = "println formatting|format|formatting|print a variable|print a value|print|cout|std cout|ESP_LOGI|ESP_LOGE|console log|f string|f strings|fstring|fstrings|string formatting|string interpolation|print function|puts|putchar|system out println|print string|variable in string|print text|print to stderr|print number|print something|print hello|print variables|print next line|print on next line|print new line|serial print next line|print multiple variables|print multiple values|print two variables|print an integer|print to stdout|eprintln|eprint|stdout|stderr|print text and variable"
 note = "format"
 
 [[word]]
 name = "modulo"
-also = "remainder|percent operator|division|integer division|divmod|quotient|quotient and remainder|floor division"
+also = "remainder|percent operator|division|integer division|divmod|quotient|quotient and remainder|floor division|float division|divide floats|divide two numbers|divide two integers|division by zero"
 note = "division"
 
 [[word]]
@@ -963,7 +974,7 @@ note = "inline-assembly"
 
 [[word]]
 name = "recursion"
-also = "recursive function"
+also = "recursive function|recursion limit|infinite recursion|recursion depth|tail recursion"
 note = "recursion"
 
 [[word]]
@@ -977,7 +988,7 @@ note = "arduino-types"
 
 [[word]]
 name = "class"
-also = "classes|inheritance|object oriented programming|objects|polymorphism"
+also = "classes|inheritance|object oriented programming|objects|polymorphism|struct inheritance|inherit|inherit from struct|extend a struct|subclass|base class|object oriented|rust oop|rust object"
 note = "trait-or-class"
 
 [[word]]
@@ -1039,7 +1050,7 @@ see = ["if-let", "option"]
 
 [[word]]
 name = "HashMap"
-also = "hash map|hashmaps|dictionary|dict|map of keys and values|btreemap|lookup table with names|hashset|hash set|python set|set of values|python dictionary|key value pairs|std map|hashmap get or default|hashmap entry|hashmap from|hashmap macro|hashmap get|hashmap insert|hashmap iter|hashmap remove|hashmap contains key|hashmap new|hashmap vs btreemap|hashmap update value|iterate over a hashmap|hashmap get or insert|hashmap or insert|or_insert|or_insert_with|entry api|hashmap with capacity|hashmap collect|hashmap sort"
+also = "hash map|hashmaps|dictionary|dict|map of keys and values|btreemap|lookup table with names|hashset|hash set|python set|set of values|python dictionary|key value pairs|std map|hashmap get or default|hashmap entry|hashmap from|hashmap macro|hashmap get|hashmap insert|hashmap iter|hashmap remove|hashmap contains key|hashmap new|hashmap vs btreemap|hashmap update value|iterate over a hashmap|hashmap get or insert|hashmap or insert|or_insert|or_insert_with|entry api|hashmap with capacity|hashmap collect|hashmap sort|import hashmap|heapless indexmap|indexmap|std collections hashmap|no std hashmap|no_std hashmap|static hashmap"
 say = "The one of the standard library needs a heap, and a chip has none. For a few pairs, a list of them is as quick: go through it and take the one whose name fits. For more there is the library heapless with a FnvIndexMap of a fixed size."
 lines = '''
 const PITCHES: [(&str, u32); 3] = [("do", 262), ("re", 294), ("mi", 330)];
@@ -1094,7 +1105,7 @@ see = ["traits", "generics"]
 
 [[word]]
 name = "where clause"
-also = "where|trait bound|trait bounds"
+also = "where|trait bound|trait bounds|multiple traits|multiple trait bounds|generic constraints|generic trait bound|generic with multiple traits|constrain a generic type|trait bound syntax|trait bounds multiple"
 say = "It says what a type must be able to do, and it stands behind the function instead of between the angle brackets. It means the same, and it is easier to read when there is much to say."
 lines = '''
 fn show_twice<T>(value: T)
@@ -1141,7 +1152,7 @@ see = ["features", "attributes"]
 
 [[word]]
 name = "2D array"
-also = "two dimensional array|matrix|array of arrays|grid|multidimensional array|create 2d array|two dimensional arrays|2d arrays"
+also = "two dimensional array|matrix|array of arrays|grid|multidimensional array|create 2d array|two dimensional arrays|2d arrays|iterate over 2d array|loop over 2d array|loop through 2d array|initialize 2d array|vector of vectors|vec of vec|2d vector|vector 2d|nested vector|nested array|two dimensional vector|3d array|vec vec"
 say = "It is an array whose places hold arrays. The type reads from the inside out: first how many in a row, then how many rows. The first number in the brackets takes the row, and the second the place in it."
 lines = '''
 let mut grid = [[0u8; 4]; 2];  // two rows of four
@@ -1157,7 +1168,7 @@ see = ["arrays", "for"]
 
 [[word]]
 name = "Array of structs"
-also = "list of structs|structs in an array|array of objects"
+also = "list of structs|structs in an array|array of objects|vector of structs|vec of struct|store structs in a vector|struct in vector"
 say = "Define the struct once, and then write a row of them. A loop gives you one after the other, and each field has its name."
 lines = '''
 struct Step {
@@ -1176,7 +1187,7 @@ see = ["structs", "arrays"]
 
 [[word]]
 name = "String concatenation"
-also = "concatenate strings|join strings|append a string|add strings|combine strings|concat|plus two strings|join two strings|strcat|strncat|join|python join|append strings|concatenate a string and a number|add text together"
+also = "concatenate strings|join strings|append a string|add strings|combine strings|concat|plus two strings|join two strings|strcat|strncat|join|python join|append strings|concatenate a string and a number|add text together|concatenate string slices|concat strings with separator|join strings with separator|add strings together"
 say = "When you only print, put both into one line: two pairs of curly brackets. To build a text and keep it, take a String of heapless with a fixed room, and push the pieces to its end."
 lines = '''
 let (first, second) = ("temp", "erature");
@@ -1188,7 +1199,7 @@ see = ["strings", "number-to-text"]
 
 [[word]]
 name = "Split a string"
-also = "split|split text|split by comma|separate a string|parse csv|split at a comma|split a line|split string by comma|split string at comma|split string into parts|strtok|python split"
+also = "split|split text|split by comma|separate a string|parse csv|split at a comma|split a line|split string by comma|split string at comma|split string into parts|strtok|python split|split string by newline|split string by whitespace|split string by character|split string by delimiter|split string into chunks|split string every n characters|split string in half|split string at index|split string into tuple|split_whitespace|split_once|split_at|split a string at a character|string split into lines|split string into lines|string lines|lines of a string|iterate over lines|loop over lines"
 say = "Say at which letter to cut, and you get the pieces one after the other. split_once cuts only at the first one and gives the part before it and the part behind it, which is right for a name and its value."
 lines = '''
 let line = "speed=40,lamp=1";
@@ -1202,7 +1213,7 @@ see = ["strings", "number-to-text"]
 
 [[word]]
 name = "Uppercase and lowercase"
-also = "uppercase|to uppercase|lowercase|to lowercase|upper case|lower case|change to uppercase|convert to uppercase|string to uppercase|convert string to uppercase|make string uppercase|string to lowercase|convert string to lowercase|toupper|tolower|upper|lower|python upper|python lower"
+also = "uppercase|to uppercase|lowercase|to lowercase|upper case|lower case|change to uppercase|convert to uppercase|string to uppercase|convert string to uppercase|make string uppercase|string to lowercase|convert string to lowercase|toupper|tolower|upper|lower|python upper|python lower|char uppercase|char to uppercase|char lowercase|char to lowercase|to_ascii_uppercase|to_ascii_lowercase"
 say = "Single letters change with to_ascii_uppercase and to_ascii_lowercase. To compare two texts without looking at large and small, eq_ignore_ascii_case is shorter."
 lines = '''
 for letter in "Liyab".chars() {
@@ -1228,7 +1239,7 @@ see = ["char", "casting", "ascii"]
 
 [[word]]
 name = "Reverse an array"
-also = "reverse|reverse a list|backwards through an array|loop backwards|count down in a loop|count backwards|rev|reverse for loop|for loop backwards|for loop in reverse|decrement in for loop"
+also = "reverse|reverse a list|backwards through an array|loop backwards|count down in a loop|count backwards|rev|reverse for loop|for loop backwards|for loop in reverse|decrement in for loop|iterator rev|reverse iterator|iterate backwards|iterate in reverse|reverse a vector|vector reverse"
 say = "reverse turns the row itself round. To go through it backwards and leave it as it is, put rev behind iter, and it works for a range as well."
 lines = '''
 let mut row = [1, 2, 3];
@@ -1242,7 +1253,7 @@ see = ["arrays", "for"]
 
 [[word]]
 name = "Maximum of an array"
-also = "max of an array|largest in an array|largest number in an array|highest value|find the maximum|find the largest|minimum of an array|min of an array|find the minimum|smallest number in an array|max value of an array|biggest number"
+also = "max of an array|largest in an array|largest number in an array|highest value|find the maximum|find the largest|minimum of an array|min of an array|find the minimum|smallest number in an array|max value of an array|biggest number|vector max|vector min|max of a vector|min of a vector|largest value in array|max value in array"
 say = "Go through the row with iter and ask for max or min. The answer is an Option, for an empty row has none. Numbers with a fraction have no such order in Rust, so for them fold with the word max of the number."
 lines = '''
 let readings = [12, 40, 7];
@@ -1256,18 +1267,20 @@ see = ["iterators", "arrays"]
 
 [[word]]
 name = "Sum of an array"
-also = "add up an array|sum an array|sum|average of an array|mean of an array|average an array|total of an array|add all numbers in an array"
+also = "add up an array|sum an array|sum|average of an array|mean of an array|average an array|total of an array|add all numbers in an array|average of floats|vector average of floats|vector average|array average|average of a vector|rust mean|rust average|sum of floats|sum of a vector|vector sum"
 say = "Go through the row with iter and ask for the sum, and say of which type it should be. Divided by the length it is the average."
 lines = '''
 let readings = [12, 40, 7];
 let sum: i32 = readings.iter().sum();
-println!("{} {}", sum, sum / readings.len() as i32);
+println!("{} {}", sum, sum / readings.len() as i32);  // 59 19
+let volts = [3.2_f32, 3.4];
+println!("{:.2}", volts.iter().sum::<f32>() / volts.len() as f32);  // 3.30
 '''
 see = ["how-average", "iterators"]
 
 [[word]]
 name = "Finding a value in an array"
-also = "contains|check if a value is in an array|is a value in an array|find in an array|search an array|find a value in an array|array contains|includes|position in an array|index of a value|check if array contains value|std find|index of an element|search a list|linear search|find an element|python index"
+also = "contains|check if a value is in an array|is a value in an array|find in an array|search an array|find a value in an array|array contains|includes|position in an array|index of a value|check if array contains value|std find|index of an element|search a list|linear search|find an element|python index|vector contains|vector find|find in vector|find element in vector|index of element in vector|find index of element|vector position|check if value is in list|python in operator"
 say = "contains says whether a value is in the row, and position at which place it is first found. A text has contains as well."
 lines = '''
 let pins = [4, 5, 10];
@@ -1280,7 +1293,7 @@ see = ["arrays", "iterators"]
 
 [[word]]
 name = "Loop with an index"
-also = "enumerate|for loop with index|index in a for loop|loop over an array with index|for each with index|iterate over an array|loop through an array|loop over an array|go through an array|step by|for loop with step|step_by|iterate through array|iterate over list|loop over list|for each|foreach"
+also = "enumerate|for loop with index|index in a for loop|loop over an array with index|for each with index|iterate over an array|loop through an array|loop over an array|go through an array|step by|for loop with step|step_by|iterate through array|iterate over list|loop over list|for each|foreach|loop through array with index|loop over vec with index|for loop with index and value|iterate with index and value|iterate over array slice|loop over vector with index|iterator enumerate|enumerate starting at 1|loop with counter|vector enumerate"
 say = "Go through the row itself, and you need no index and cannot run over its end. When you want the place as well, enumerate gives both. And step_by takes every second, third or tenth number of a range."
 lines = '''
 let names = ["red", "green", "blue"];
@@ -1295,7 +1308,7 @@ see = ["for", "how-list"]
 
 [[word]]
 name = "Swap two variables"
-also = "swap|swap variables|swap values|exchange two values|swap two numbers"
+also = "swap|swap variables|swap values|exchange two values|swap two numbers|vector swap|array swap|swap elements|swap two elements|swap array elements"
 say = "A pair does it without a third name: write both on the left, and both in the other order on the right. In an array the word is swap, with the two places."
 lines = '''
 let (mut a, mut b) = (1, 2);
@@ -1344,7 +1357,7 @@ see = ["match", "how-match-number"]
 
 [[word]]
 name = "Nested loops"
-also = "nested for loop|nested for loops|loop inside a loop|loop in a loop|loop label|loop labels|break out of two loops|break outer loop|label a loop"
+also = "nested for loop|nested for loops|loop inside a loop|loop in a loop|loop label|loop labels|break out of two loops|break outer loop|label a loop|break out of nested loop|break out of outer loop|labeled break|labeled loop|exit nested loop|continue outer loop|break nested loop|break from nested loop"
 say = "A loop may stand in another: for each round of the outer one, the inner one runs from its beginning to its end. Give the outer one a name with a tick before it, and break or continue can speak of it."
 lines = '''
 'rows: for row in 0..3 {
@@ -1391,7 +1404,7 @@ see = ["loop", "break"]
 
 [[word]]
 name = "Type annotation"
-also = "type annotations|specify a type|declare the type|give a variable a type|turbofish|type of a variable|type hint|type hints"
+also = "type annotations|specify a type|declare the type|give a variable a type|turbofish|type of a variable|type hint|type hints|type annotations needed|cannot infer type|type must be known at this point"
 say = "Write a colon and the type behind the name. Mostly you need not, for the compiler sees it from the value. Where it cannot, as with parse, it asks you to: then write the type at the name, or between two angle brackets behind the word."
 lines = '''
 let count: u8 = 5;
@@ -1404,7 +1417,7 @@ see = ["type-inference", "types"]
 
 [[word]]
 name = "Round a number"
-also = "round|round a float|rounding|round to two decimals|floor|ceil|round up|round down|truncate|round float to two decimals|print two decimals|print float with two decimals|two decimal places|math floor|math ceil"
+also = "round|round a float|rounding|round to two decimals|floor|ceil|round up|round down|truncate|round float to two decimals|print two decimals|print float with two decimals|two decimal places|math floor|math ceil|round up float|round float to 2 decimal places|round float to decimal places|round half up"
 say = "To show fewer places, say so where you print: a point and how many. A whole number divided is always cut off, so add half of the divisor first to round it. For the word round itself, bring in micromath."
 lines = '''
 let volts = 3.14159_f32;
@@ -1459,7 +1472,7 @@ see = ["traits", "structs"]
 
 [[word]]
 name = "Multiple return values"
-also = "return two values|return multiple values|return more than one value|return several values|function that returns two values|return a tuple|return two values from function|return multiple values from function"
+also = "return two values|return multiple values|return more than one value|return several values|function that returns two values|return a tuple|return two values from function|return multiple values from function|return multiple"
 say = "Give back a tuple, and unpack it where you call the function. From three values on, a small struct is kinder, for its fields have names."
 lines = '''
 fn halves(value: i32) -> (i32, i32) {
@@ -1472,7 +1485,7 @@ see = ["tuples", "how-function-returns"]
 
 [[word]]
 name = "Pass an array to a function"
-also = "array as a parameter|array as an argument|function with an array|array to a function|pass an array|slice as a parameter|give an array to a function"
+also = "array as a parameter|array as an argument|function with an array|array to a function|pass an array|slice as a parameter|give an array to a function|vector pass to function|pass vector to function|vector as parameter|function with vector parameter|pass slice to function"
 say = "Take a slice: a borrow of a row of any length. So one function serves three readings and thirty. Put the and sign before the array when you call it, and mut behind it when the function should change it."
 lines = '''
 fn sum_of(readings: &[i32]) -> i32 {
@@ -1495,7 +1508,7 @@ note = "async-mutex"
 
 [[word]]
 name = "PROGMEM"
-also = "f macro|flash string|store in flash|pgmspace"
+also = "f macro|flash string|store in flash|pgmspace|flash memory based strings|strings in flash|store strings in flash|string in flash|constants in flash"
 arduino = true
 say = "You need no word for it. What is const or static and never changes stays in the flash by itself, and is read from there like anything else. Only what the program changes takes room in the RAM."
 lines = '''
@@ -1524,17 +1537,17 @@ note = "interrupts-held-off"
 
 [[word]]
 name = "logical operators"
-also = "and or not|logical and|logical or|logical not|and operator|or operator|not operator|boolean operators|python not|not keyword"
+also = "and or not|logical and|logical or|and operator|or operator|boolean operators"
 note = "logic"
 
 [[word]]
 name = "include a library"
-also = "add a library|import a library|install a library|use a library|import a crate|add a crate|import a module|pip install|pip|npm|package manager|library manager|install a package"
+also = "add a library|import a library|install a library|use a library|import a crate|add a crate|pip install|pip|npm|package manager|library manager|install a package"
 note = "add-library"
 
 [[word]]
 name = "error handling"
-also = "handle an error|handle errors|catch an error|errno|return an error"
+also = "handle an error|handle errors|catch an error|errno|error handling example|handle error result|catch errors|check errors"
 note = "result"
 
 [[word]]
@@ -1544,7 +1557,7 @@ note = "whole-to-fraction"
 
 [[word]]
 name = "Constructor"
-also = "constructors|new function|make a new object|create an object|create a struct with a function|fn new|python init|__init__|init method|init function|python __init__|struct initialization|initialize a struct|struct constructor|struct literal|create a struct|struct new|new struct"
+also = "constructors|new function|make a new object|create an object|create a struct with a function|fn new|python init|__init__|init method|init function|python __init__|struct initialization|initialize a struct|struct constructor|struct literal|create a struct|struct new|new struct|create struct instance|create an instance of a struct|struct instance|create struct object"
 say = "There is no special word for it. By custom a type gets a function called new, which gives back a finished value of itself. Self stands for the type, so its name need not be written again."
 lines = '''
 struct Blinker {
@@ -1605,7 +1618,7 @@ see = ["strings", "heapless", "arduino-types"]
 
 [[word]]
 name = "Growing list"
-also = "append|append to a list|append to an array|list append|push|push to a list|push to an array|push back|push_back|add to a list|add to an array|add an element to an array|pop|pop back|remove from a list|remove from an array|delete from an array|insert|insert into a list|extend a list|dynamic array|dynamic list|resizable array|growable array|growing array|arraylist|python list|list|empty list|python remove|python insert|python extend|array of unknown size|variable length array|linked list|std list|vec extend|extend a vec|vec push|vec append|vec insert|vec remove|vec pop|add to a vec|vec with capacity|vec new"
+also = "append|append to a list|append to an array|list append|push|push to a list|push to an array|push back|push_back|add to a list|add to an array|add an element to an array|pop|pop back|insert|insert into a list|extend a list|dynamic array|dynamic list|resizable array|growable array|growing array|arraylist|python list|list|empty list|python insert|python extend|array of unknown size|variable length array|std list|vec extend|extend a vec|vec push|vec append|vec insert|vec pop|add to a vec|vec with capacity|vec new|add to vector|append to vector|push to vector|add element to vector|add string to vector|insert into vector|vec push back|add to vector while iterating|vector example|empty vector|create empty vector|initialize empty vector"
 say = "A Vec of the library heapless is a list with a fixed room, which you write in its type. push puts a value at the end and says so when the list is full, pop takes the last one away, and remove takes the one at a place."
 lines = '''
 let mut readings: heapless::Vec<u16, 8> = heapless::Vec::new();
@@ -1623,7 +1636,7 @@ see = ["heapless", "vec", "array-length"]
 
 [[word]]
 name = "Length of an array"
-also = "array length|len|length|length of a list|size of an array|size of a list|number of elements|number of elements in an array|count elements|get the length of an array|how many elements in an array"
+also = "array length|len|length|length of a list|size of an array|size of a list|number of elements|number of elements in an array|count elements|get the length of an array|how many elements in an array|slice length|length of slice|vector length|vector size|length of a vector"
 say = "Ask the array with len. It gives a usize, the kind of number that counts places. The length belongs to the type of an array and never changes. To go through all of it you need no length: loop over the array itself."
 lines = '''
 let readings = [21, 23, 22];
@@ -1636,7 +1649,7 @@ see = ["arrays", "array-length"]
 
 [[word]]
 name = "Print in hex"
-also = "printf hex|print hex|print binary|print as hex|print as binary|python hex|python bin|print in hexadecimal|print in binary|print a number in hex|print a number in binary|print hexadecimal|serial print hex|hex format|convert to hex|convert to binary|decimal to hex|decimal to binary|number to hex|number to binary|int to hex|int to binary|convert int to hex|convert decimal to binary|octal|leading zeros|print leading zeros|print with leading zeros|u8 to hex|to hex string|hex string|bytes to hex|u8 to hex string"
+also = "printf hex|print hex|print binary|print as hex|print as binary|python hex|python bin|print in hexadecimal|print in binary|print a number in hex|print a number in binary|print hexadecimal|serial print hex|hex format|convert to hex|convert to binary|decimal to hex|decimal to binary|number to hex|number to binary|int to hex|int to binary|convert int to hex|convert decimal to binary|octal|leading zeros|print leading zeros|print with leading zeros|u8 to hex|to hex string|hex string|bytes to hex|u8 to hex string|print hex string|print hex bytes|print hex array|print hex value|print hex with 0x|print hex with leading zeros|print hex format|format string hex|print hex number"
 say = "A letter after the colon says how: a large X for hexadecimal, b for binary, o for octal. A number before it is the room it gets, a zero fills that room up, and a hash sign writes the beginning, such as zero x, in front."
 lines = '''
 let value = 202;
@@ -1648,7 +1661,7 @@ see = ["format", "numbers-written"]
 
 [[word]]
 name = "Substring"
-also = "substr|part of a string|piece of a string|first letters of a string|first character of a string|first letter of a string|last character of a string|slice a string|string slice|string index|index a string|charAt|character at an index|nth character"
+also = "substr|part of a string|piece of a string|first letters of a string|first character of a string|first letter of a string|last character of a string|slice a string|string slice|string index|index a string|charAt|character at an index|nth character|nth character of string|string nth character|string get nth|character at position"
 say = "A piece of a text is a range in square brackets with the and sign in front. It counts bytes, so it must not cut a letter of two bytes in half. With get in the place of the brackets, a wrong range gives nothing and no crash."
 lines = '''
 let word = "temperature";
@@ -1661,7 +1674,7 @@ see = ["strings", "slices", "string-length"]
 
 [[word]]
 name = "starts_with"
-also = "starts with|startswith|ends with|ends_with|endswith|string contains|text contains|contains a word|check if a string contains|check if a string starts with|check if a text contains|find in a string|find a word in a string|find a character in a string|search in a string|index of|indexof|strstr|strchr|python find|python startswith"
+also = "starts with|startswith|ends with|ends_with|endswith|string contains|text contains|contains a word|check if a string contains|check if a string starts with|check if a text contains|find in a string|find a word in a string|find a character in a string|search in a string|index of|indexof|strstr|strchr|python find|python startswith|string ends with|string starts with"
 say = "starts_with, ends_with and contains ask a text about a part of it and give true or false. strip_prefix takes the beginning away and gives you the rest. And find gives the place where a part begins, or nothing."
 lines = '''
 let line = "speed 40";
@@ -1677,7 +1690,7 @@ see = ["strings", "typed-lines"]
 
 [[word]]
 name = "trim"
-also = "strip|trim a string|strip a string|remove spaces|remove whitespace|strip whitespace|trim whitespace|remove newline|strip newline|remove line break|rstrip|lstrip|chomp"
+also = "strip|trim a string|strip a string|remove spaces|remove whitespace|strip whitespace|trim whitespace|remove newline|strip newline|remove line break|rstrip|lstrip|chomp|string remove whitespace|string remove newline|string remove spaces|string trim newline|string trim whitespace|remove trailing newline|remove carriage return"
 say = "trim gives the text without the spaces and line ends around it. It copies nothing: it is a view of the same letters. What comes over a serial line mostly has such an end, and a number with one cannot be read."
 lines = '''
 let line = "  40 \r\n";
@@ -1702,7 +1715,7 @@ see = ["strings", "heapless"]
 
 [[word]]
 name = "isdigit"
-also = "is digit|isalpha|is a letter|isnumeric|isspace|isalnum|isupper|islower|check if a character is a digit|check if a letter is a number|check if a character is a letter|is_ascii_digit|is_alphabetic|is_numeric"
+also = "is digit|isalpha|is a letter|isnumeric|isspace|isalnum|isupper|islower|check if a character is a digit|check if a letter is a number|check if a character is a letter|is_ascii_digit|is_alphabetic|is_numeric|char is alphabetic|char is digit|char is numeric|check if char is letter|char is whitespace|char is alphanumeric|is_alphanumeric|is_whitespace|is_ascii"
 arduino = true
 say = "Ask the letter itself: is_ascii_digit, is_alphabetic, is_whitespace, is_uppercase. Each gives true or false. To get the number that a figure stands for, there is to_digit."
 lines = '''
@@ -1734,7 +1747,7 @@ see = ["safe-get", "arrays"]
 
 [[word]]
 name = "Map over an array"
-also = "list comprehension|list comprehensions|python map|map an array|map a list|array map|map over a list|apply a function to an array|apply a function to every element|apply a function to a list|change every value of an array|change every element of an array|change each element of an array|multiply every element of an array|multiply an array by a number|double every value|transform an array|modify an array in a loop|change an array in a loop|change values in an array"
+also = "list comprehension|list comprehensions|python map|map an array|map a list|array map|map over a list|apply a function to an array|apply a function to every element|apply a function to a list|change every value of an array|change every element of an array|change each element of an array|multiply every element of an array|multiply an array by a number|double every value|transform an array|modify an array in a loop|change an array in a loop|change values in an array|vector map|map a vector"
 say = "An array can map itself: you give a closure that says what becomes of one value, and get an array of the same length back. To change the values where they are, go through them with iter_mut, and put a star before the name."
 lines = '''
 let celsius = [21, 25, 30];
@@ -1750,7 +1763,7 @@ see = ["iterators", "closures", "arrays"]
 
 [[word]]
 name = "zip"
-also = "loop over two arrays|loop over two lists|loop through two arrays|two arrays at once|two lists at once|parallel arrays|iterate over two arrays"
+also = "loop over two arrays|loop over two lists|loop through two arrays|two arrays at once|two lists at once|parallel arrays|iterate over two arrays|vector zip|zip two vectors|iterator zip|zip two arrays|iterate over two vectors"
 say = "zip goes through two rows at once and hands you a pair each time, one value from each. It ends with the shorter one."
 lines = '''
 let names = ["left", "right"];
@@ -1791,7 +1804,7 @@ see = ["iterators", "closures"]
 
 [[word]]
 name = "Array of strings"
-also = "array of string|array of text|array of texts|list of strings|string array|string arrays|list of words|array of words|array of names|string list|array of char arrays"
+also = "array of string|array of text|array of texts|list of strings|string array|string arrays|list of words|array of words|array of names|string list|array of char arrays|vector of strings|vec of string|vec string"
 say = "Put the texts between square brackets. Each one is a str that lies in the flash, so the row costs hardly any memory. To take the next one each time, count on and let the remainder bring you back to the start."
 lines = '''
 let colors = ["red", "green", "blue"];
@@ -1806,7 +1819,7 @@ see = ["arrays", "strings"]
 
 [[word]]
 name = "Byte array"
-also = "bytes|bytearray|byte arrays|byte buffer|byte string|byte strings|string to bytes|bytes to string|text to bytes|bytes to text|buffer of bytes|as_bytes|from_utf8|convert string to bytes|convert bytes to string|vec u8 to string|u8 array to string|u8 slice to string|u8 to str|bytes to str|u8 to string|vec u8 to str|string to u8 array"
+also = "bytes|bytearray|byte arrays|byte buffer|byte string|byte strings|string to bytes|bytes to string|text to bytes|bytes to text|buffer of bytes|as_bytes|from_utf8|convert string to bytes|convert bytes to string|vec u8 to string|u8 array to string|u8 slice to string|u8 to str|bytes to str|u8 to string|vec u8 to str|string to u8 array|string from bytes|string from u8 array|string from utf8|string from byte array"
 say = "A row of bytes is an array of u8. A b before the quotes makes one out of a text, and as_bytes looks at any text that way. For the way back there is from_utf8. It gives a Result, because not every row of bytes is a text."
 lines = '''
 let packet: [u8; 4] = [0x01, 0x03, 0x00, 0x10];
@@ -1821,7 +1834,7 @@ see = ["arrays", "strings", "char"]
 
 [[word]]
 name = "Pass by reference"
-also = "pass by value|reference parameter|reference parameters|call by reference|out parameter|change a variable in a function|modify a variable in a function|change a variable inside a function|modify an argument|mutable reference|mutable references"
+also = "pass by value|reference parameter|reference parameters|call by reference|out parameter|change a variable in a function|modify a variable in a function|change a variable inside a function|modify an argument|mutable reference|mutable references|pass string by reference|pass struct by reference|pass array by reference|pass by reference or value|pass a mutable reference|does rust pass by reference|pass vector by reference|function mutable argument|mutable parameter|function reference argument|pass reference to function|function that changes a variable|function with reference|mut argument|pass by reference vs value|pass by reference vs pass by value|reference vs value"
 say = "The and sign in front lends a value to a function, which may look at it. With mut behind the sign the function may change it, and that stands on both sides: where it is made and where it is called. Without it a number is copied, and most other things move in."
 lines = '''
 fn count_up(presses: &mut u32) {
@@ -1881,7 +1894,7 @@ see = ["brackets", "todo-macro", "match"]
 
 [[word]]
 name = "typeof"
-also = "type of|get the type of a variable|find the type of a variable|print the type|print the type of a variable|check the type of a variable|type name|what type is my variable|type_name|type_name_of_val|isinstance|python type"
+also = "type of|get the type of a variable|find the type of a variable|print the type|print the type of a variable|check the type of a variable|type name|what type is my variable|type_name|type_name_of_val|isinstance|python type|check type|check data type|check type of generic|check type of enum|check type of trait object|check error type|check if type implements trait|downcast"
 say = "Rust knows every type before the program runs, so you seldom need to ask. To see one, there is type_name_of_val, which gives the name as text. Or give the variable a wrong type on purpose: the error then names the right one."
 lines = '''
 let volts = 3.3_f32 * 2.0;
@@ -1904,7 +1917,7 @@ see = ["integers", "arrays", "casting"]
 
 [[word]]
 name = "Escape characters"
-also = "escape character|escape sequence|escape sequences|newline character|new line character|backslash n|tab character|quotes inside a string|quote in a string|quotes in a string|string with quotes|raw string|raw strings|multiline string|multi line string|degree symbol|special characters in a string|curly braces in println|print curly braces|print a curly brace|print quotes"
+also = "escape character|escape sequence|escape sequences|newline character|new line character|backslash n|tab character|quotes inside a string|quote in a string|quotes in a string|string with quotes|raw string|raw strings|multiline string|multi line string|degree symbol|special characters in a string|curly braces in println|print curly braces|print a curly brace|print quotes|string escape quotes|escape quotes|quotation marks in a string"
 say = "A backslash inside a text gives the letter behind it a meaning: n begins a new line, t is a tab, and a quote stays a quote. A raw text, with an r in front, takes every letter as it is. To print a curly bracket, write it twice."
 lines = '''
 println!("two\nlines, a\ttab and a \"quote\"");
@@ -1921,12 +1934,12 @@ note = "comparison"
 
 [[word]]
 name = "inline"
-also = "inline function|inline keyword"
+also = "inline function|inline keyword|define inline function"
 note = "inline"
 
 [[word]]
 name = "callback"
-also = "callbacks|callback function|callback functions|function pointer|function pointers|pass a function|pass a function as an argument|pass a function to a function|function as a parameter|function as an argument|function in a variable|array of functions|fn pointer|function type|function types"
+also = "callbacks|callback function|callback functions|function pointer|function pointers|pass a function|pass a function as an argument|pass a function to a function|function as a parameter|function as an argument|function in a variable|array of functions|fn pointer|function type|function types|define function type|define function pointer|declare function type"
 note = "function-argument"
 
 [[word]]
@@ -1946,7 +1959,7 @@ note = "brackets"
 
 [[word]]
 name = "ASCII"
-also = "ascii code|ord|chr|ascii code of a letter|char to ascii|ascii to char|letter to ascii|char to number code|u8 to ascii|u8 to char|byte to char|char to u8"
+also = "ascii code|ord|chr|ascii code of a letter|letter to ascii|u8 to ascii"
 note = "ascii"
 
 [[word]]
@@ -1956,7 +1969,7 @@ note = "atomic-use"
 
 [[word]]
 name = "thread"
-also = "threads|threading|pthread|multithreading|std thread|xTaskCreate|xTaskCreatePinnedToCore|freertos task|rtos task|_thread|start_new_thread"
+also = "threads|threading|pthread|multithreading|std thread|xTaskCreate|xTaskCreatePinnedToCore|freertos task|rtos task|_thread|start_new_thread|pass data between threads|share data between threads|share variable between threads|pass reference to thread|data between threads|share read only data between threads|share read only data|share data between tasks|share data between two threads|arc between threads|send data between threads"
 note = "threads"
 
 [[word]]
@@ -1996,12 +2009,12 @@ note = "access-point"
 
 [[word]]
 name = "WebServer"
-also = "web server library|server handleclient|ESPAsyncWebServer|AsyncWebServer|WiFiServer|webserver library|httpd_start|flask|ESP8266WebServer|server on|micropython socket|tcp server|socket server"
+also = "web server library|server handleclient|ESPAsyncWebServer|AsyncWebServer|WiFiServer|webserver library|httpd_start|flask|ESP8266WebServer|server on|micropython socket|tcp server|socket server|rust web server|rust http server|simple web server"
 note = "web-server"
 
 [[word]]
 name = "HTTPClient"
-also = "http get|http client|requests get|urequests|python requests|curl|esp_http_client"
+also = "http get|http client|requests get|urequests|python requests|curl|esp_http_client|rust http request|rust http client|http post|rust reqwest|rust fetch url|rust rest api|rust call api"
 note = "fetch-data"
 
 [[word]]
@@ -2016,7 +2029,7 @@ note = "json"
 
 [[word]]
 name = "SPIFFS"
-also = "LittleFS|open a file in rust|read a file in rust|write a file in rust|write to a file in rust|read from a file in rust|save to a file in rust|file handling|file handling in rust|fopen|spiffs begin|littlefs begin|python open a file|python read a file|python write a file"
+also = "LittleFS|open a file in rust|read a file in rust|write a file in rust|write to a file in rust|read from a file in rust|save to a file in rust|file handling|file handling in rust|fopen|spiffs begin|littlefs begin|python open a file|python read a file|python write a file|read input from file|write a string to a file|write to file|read file|append to a file|create a file|read file line by line|read file to string|file exists|std fs"
 note = "flash-files"
 
 [[word]]
@@ -2181,7 +2194,7 @@ part = "DFPlayer Mini"
 
 [[word]]
 name = "Float to int"
-also = "f32 to i32|f32 to u32|f32 to u8|convert f32 to i32|convert float to int|float to integer|convert a float to an integer|decimal to int|cut off the decimals|remove the decimals|drop the decimals|to integer"
+also = "f32 to i32|f32 to u32|f32 to u8|convert f32 to i32|convert float to int|float to integer|convert a float to an integer|decimal to int|cut off the decimals|remove the decimals|drop the decimals|to integer|round float to int|round float to nearest int|float to nearest int"
 say = "Write as i32 behind it. What comes after the point is cut off and not rounded, so 2.9 becomes 2. To round a number above zero, add a half before that. One that is too large for the type stops at its highest value."
 lines = '''
 let volts = 2.9_f32;
@@ -2213,7 +2226,7 @@ note = "comment-lines"
 
 [[word]]
 name = "iter_mut"
-also = "into_iter|iter and into_iter|iter and iter_mut"
+also = "into_iter|iter and into_iter|iter and iter_mut|vector iterate mutable|iterate mutable|mutable iterator|for loop mutable|mutate while iterating|for each mutable"
 note = "iter-kinds"
 
 [[word]]
@@ -2285,7 +2298,7 @@ see = ["ownership", "scope", "memory-leak", "csharp-vs-rust"]
 
 [[word]]
 name = "Option methods"
-also = "and_then|ok_or|option and_then|option map|option map or|map_or|option ok_or|option to result|option to error|option or else|or_else|unwrap_or_default|unwrap_or_else|option take|option filter|method of option"
+also = "and_then|ok_or|option and_then|option map|option map or|map_or|option ok_or|option to result|option to error|option or else|or_else|unwrap_or_default|unwrap_or_else|option take|option filter|method of option|option take method|option take_if|take_if|option is_some|option and then|option ok or|option expect|option default|option zip|option unwrap or|option or default|option with default|option xor|option flatten"
 say = "An Option can be worked on without opening it. map changes the value inside. and_then does so where the next step may give nothing as well. or puts another in the place of nothing, and ok_or makes a Result of it, with the error you name. At the end unwrap_or takes the value out, with one to fall back on."
 lines = '''
 let reading: Option<u32> = Some(21);
@@ -2311,7 +2324,7 @@ see = ["macros", "macro-expand"]
 
 [[word]]
 name = "Array from a function"
-also = "array from iterator|iterator to array|collect into an array|collect to array|array from fn|from_fn|array::from_fn|fill an array with a formula|initialize array with function|array init with function"
+also = "array from iterator|iterator to array|collect into an array|collect to array|array from fn|from_fn|array::from_fn|fill an array with a formula|initialize array with function|array init with function|array from closure"
 say = "An array has to know its length beforehand, and an iterator does not say how much it holds, so collect makes no array. Where a formula gives the values, from_fn does it: it is handed the place and gives the value. Where they come from elsewhere, make the array first and fill it in a loop. A row that grows is the Vec of heapless."
 lines = '''
 let squares: [u32; 5] = core::array::from_fn(|place| (place * place) as u32);
@@ -2326,7 +2339,7 @@ see = ["arrays", "iterators", "heapless"]
 
 [[word]]
 name = "Taking a tuple apart"
-also = "tuple destructuring|destructuring|destructure|destructure a tuple|destructure a struct|struct destructuring|destructuring assignment|tuple destructuring assignment|unpack a tuple|tuple unpacking|unpacking"
+also = "tuple destructuring|destructuring|destructure|destructure a tuple|destructure a struct|struct destructuring|destructuring assignment|tuple destructuring assignment|unpack a tuple|tuple unpacking|unpacking|multiple variables|declare multiple variables|multiple assignment|assign multiple variables|let multiple variables|let tuple"
 say = "Write the names in brackets on the left, one for each value. An underscore leaves one out, and two dots leave out the rest. A struct comes apart the same way, by the names of its fields. Without let the values go to names that are there already, and so two of them change places in one line."
 lines = '''
 let (mut low, mut high) = (9, 4);
@@ -2355,11 +2368,6 @@ println!("{:?} {:?}", pressed(800), checked(3));
 see = ["option", "result", "result-or-panic"]
 
 [[word]]
-name = "own error type"
-also = "error type|custom error|custom error type|error enum|own error|std error|error trait|thiserror|anyhow|error handling best practices|error struct|map_err"
-note = "driver-errors"
-
-[[word]]
 name = "panic abort"
 also = "panic unwind|abort or unwind|panic abort vs unwind|panic unwind vs abort|panic immediate abort|unwinding|catch_unwind"
 note = "panic-abort"
@@ -2376,7 +2384,7 @@ note = "stream"
 
 [[word]]
 name = "date and time"
-also = "chrono crate|crate chrono|naivedatetime|time crate|datetime|date time|parse a date|duration since"
+also = "chrono crate|crate chrono|naivedatetime|time crate|datetime|date time|parse a date|duration since|rust date|rust chrono|rust current time|rust current date|rust timestamp|rust unix timestamp|rust system time|systemtime|rust time now|rust format date|rust get current time"
 note = "dates"
 
 [[word]]
@@ -2391,7 +2399,7 @@ note = "modules"
 
 [[word]]
 name = "Number to enum"
-also = "u8 to enum|enum from u8|int to enum|enum from integer|enum to u8|enum to number|enum repr|enum as u8|enum discriminant|convert a number to an enum|enum to int|enum to integer|enum to i32|enum to usize|enum value"
+also = "u8 to enum|enum from u8|int to enum|enum from integer|enum to u8|enum to number|enum repr|enum as u8|enum discriminant|convert a number to an enum|enum to int|enum to integer|enum to i32|enum to usize|enum value|enum repr u8|repr u8|enum with numbers|enum explicit values|enum to byte|enum from byte|enum from number|enum from int"
 say = "From an enum to its number it is short: write as and the type of the number behind it. The way back is yours to write, for a number may fit none of its names. Give the enum a function that matches the number and returns an Option, with nothing for all the rest. So a wrong byte from a sensor cannot turn into a state that does not exist."
 lines = '''
 #[derive(Debug, Clone, Copy)]
@@ -2428,7 +2436,7 @@ see = ["bool", "casting"]
 
 [[word]]
 name = "Tuple struct"
-also = "tuple structs|newtype|new type pattern|newtype pattern|struct without names|unit struct"
+also = "tuple structs|newtype|new type pattern|newtype pattern|struct without names|unit struct|empty struct|struct without fields|create struct without fields|unit like struct|wrapper struct|new type"
 say = "It is a struct whose fields have no names, only a place, and most often there is one. That gives a plain number a kind of its own: a function that wants millivolts then takes no milliseconds by mistake, and the compiler says so. It takes no more room than the number alone. The value is reached with a dot and a zero."
 lines = '''
 struct Millivolts(u32);
@@ -2459,7 +2467,7 @@ see = ["match", "enums"]
 
 [[word]]
 name = "Windows and chunks"
-also = "windows|chunks|slice windows|slice chunks|chunks_exact|neighbors in an array|difference between neighbors|compare each value with the next|split an array into pieces"
+also = "windows|chunks|slice windows|slice chunks|chunks_exact|neighbors in an array|difference between neighbors|compare each value with the next|split an array into pieces|vector chunks|vector windows|split vector into chunks|split array into chunks|iterator chunks|iterator windows"
 say = "Both walk along a row and show you several values at once. windows moves on by one, so each piece shares values with the one before: that suits differences between neighbors. chunks cuts the row into pieces side by side, and the last may be shorter: that suits bytes that come in packets."
 lines = '''
 let readings = [20, 22, 21, 25];
@@ -2486,7 +2494,7 @@ see = ["generics", "array-or-slice"]
 
 [[word]]
 name = "Default method"
-also = "trait default implementation|trait default method|default implementation|default method in a trait|trait with a default|associated type|trait associated type|supertrait"
+also = "trait default implementation|trait default method|default implementation|default method in a trait|trait with a default|trait default function|trait method with body"
 say = "A trait may bring a method that is written already, and builds on those it asks for. A type that takes the trait gets it for nothing, and may put one of its own in its place. An associated type is a name in the trait that each type fills in, such as the kind of its error. embedded-hal is built out of both."
 lines = '''
 trait Sensor {
@@ -2507,7 +2515,7 @@ see = ["traits", "embedded-hal"]
 
 [[word]]
 name = "Fn, FnMut and FnOnce"
-also = "closure traits|closure trait|fnmut|fnonce|fn trait|fn fnmut fnonce|closure as a parameter|closure return type|return a closure|impl fn|closure type"
+also = "closure traits|closure trait|fnmut|fnonce|fn trait|fn fnmut fnonce|closure as a parameter|closure return type|return a closure|impl fn|closure type|take closure as argument|pass a closure|closure as argument|function that takes a closure|fn vs fnmut|fnonce vs fn|fnonce vs fnmut|difference between fn and fnmut|closure trait bound"
 say = "They say what a closure does with what it caught. Fn only looks at it and may be called again and again. FnMut changes it, so it wants a mut name. FnOnce gives it away and runs a single time. A function that takes a closure asks for the mildest that will do, and one that returns a closure writes impl Fn as its type."
 lines = '''
 fn repeat(times: u32, mut job: impl FnMut(u32)) {
@@ -2546,12 +2554,12 @@ note = "which-mutex"
 
 [[word]]
 name = "no_std allocator"
-also = "global allocator|global_allocator|heap allocator|embedded alloc|alloc in no_std"
+also = "global allocator|global_allocator|heap allocator|embedded alloc|alloc in no_std|rust alloc|alloc crate|enable alloc|custom allocator|set global allocator|esp-alloc|linked_list_allocator|rust allocator|rust memory allocation|dynamic memory allocation|allocate memory"
 note = "heap"
 
 [[word]]
 name = "docs.rs"
-also = "crate docs|documentation of a crate|crate documentation|rust doc|rustdoc"
+also = "crate docs|documentation of a crate|crate documentation|rust doc"
 note = "docs"
 
 [[word]]
@@ -2665,3 +2673,2065 @@ drop(reading);
 println!("{}", sensor.0);
 '''
 see = ["async", "traits", "blocking-or-async"]
+
+# ---------------------------------------------------------------- Round 27
+
+[[word]]
+name = "Sorting by a field"
+also = "sort by field|sort by key|sort structs|sort vector of structs|sort vector of structs by field|sort vector by field|sort vector descending|sort in reverse|sort vector reverse|sort floats|sort vector of floats|sort strings|sort vector of strings|sort vector alphabetically|sort tuples|sort vector of tuples|sort vector|sort_by|sort_by_key|sort_unstable|sort an array of structs|sort from largest to smallest|sort unstable by"
+say = "sort_unstable sorts numbers and text from small to large. With sort_unstable_by_key you name the field that counts, and with sort_unstable_by you compare two of them yourself: swap the two for the largest first, and take total_cmp for floats, which cannot be sorted otherwise. They need no memory of their own, so they work on a chip."
+lines = """
+let mut numbers = [5, 2, 9];
+numbers.sort_unstable();
+numbers.sort_unstable_by(|a, b| b.cmp(a)); // the largest first
+let mut volts = [3.3_f32, 1.1, 5.0];
+volts.sort_unstable_by(|a, b| a.total_cmp(b));
+let mut people = [("Ana", 21), ("Ben", 19)];
+people.sort_unstable_by_key(|one| one.1); // by age
+println!("{:?} {:?} {:?}", numbers, volts, people);
+"""
+see = ["sorting"]
+
+[[word]]
+name = "Width and padding"
+also = "format width|format string width|format string padding|format padding|padding|format string leading zeros|format with leading zeros|right align|left align|align text|align columns|format string syntax|format syntax|escape braces|format string escape braces|print braces|format macro|format spec|pad with zeros|pad with spaces|print with fixed width|setw|string pad|string pad left|pad a string|string pad with zeros|pad string with spaces|pad left|pad right|rust zero pad|print padded|rust print table|rust print columns|print aligned|print in columns|add leading zeros|number with leading zeros"
+say = "Behind the colon stands how wide it shall be. A number gives the width, a small sign before it the side, and a 0 fills up with zeros. A point and a number give the digits after the point. Two braces side by side print one brace."
+lines = """
+let number = 42;
+println!("[{:5}]", number);  // [   42]
+println!("[{:<5}]", number); // [42   ]
+println!("[{:^5}]", number); // [ 42  ]
+println!("[{:05}]", number); // [00042]
+println!("[{:.1}]", 3.14159); // [3.1]
+println!("[{:#06x}]", number); // [0x002a]
+println!("{{}} prints a pair of braces");
+"""
+see = ["format"]
+
+[[word]]
+name = "Trait for a type of your own"
+also = "implement trait for struct|implement trait for enum|implement trait for generic type|implement trait for multiple structs|implement trait for reference|implement trait for external type|implement trait for another type|implement trait for type|implement trait for function|implement trait for enum variant|implement trait for all types|orphan rule|blanket implementation|struct trait|trait for struct|struct with trait|trait on struct"
+say = "Write impl, the trait, for, and the type: struct or enum, it is the same. Either the trait or the type has to be yours, or two crates could both do it and nobody would know which counts. For a type of others put it into a small struct of your own. A single variant of an enum is no type, so match on it inside."
+lines = """
+trait Describe {
+    fn describe(&self) -> &'static str;
+}
+enum Lamp {
+    On,
+    Off,
+}
+impl Describe for Lamp {
+    fn describe(&self) -> &'static str {
+        match self {
+            Lamp::On => "it shines",
+            Lamp::Off => "it is dark",
+        }
+    }
+}
+println!("{} {}", Lamp::On.describe(), Lamp::Off.describe());
+"""
+see = ["traits", "generics"]
+
+[[word]]
+name = "Debug and Display"
+also = "debug trait|display trait|implement debug|implement display|implement debug trait|implement display trait|fmt display|fmt debug|derive debug trait|print struct|print vec|print vector|print array|debug pretty print|debug attribute|to_string trait|print object|print list|format debug|format string debug|debug format string"
+say = "Debug is the form for you, with a colon and a question mark in the braces, and the compiler writes it when you put derive over the type. Display is the form for everybody, with empty braces, and you write it yourself. With a hash sign before the question mark each field gets its own line. Arrays have Debug already."
+lines = """
+use core::fmt;
+#[derive(Debug)]
+struct Point {
+    x: i32,
+    y: i32,
+}
+impl fmt::Display for Point {
+    fn fmt(&self, out: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(out, "{} / {}", self.x, self.y)
+    }
+}
+let point = Point { x: 3, y: 4 };
+println!("{:?}", point);
+println!("{:#?}", point);
+println!("{}", point);
+println!("{:?}", [1, 2, 3]);
+"""
+see = ["format", "derive"]
+
+[[word]]
+name = "Send and Sync"
+also = "send trait|sync trait|send|sync|send and sync traits|is not send|cannot be sent between threads safely|cannot be shared between threads safely|future is not send"
+say = "They are two promises about a type. Send: it may be handed to another task or interrupt. Sync: several may look at it at the same time. The compiler gives them by itself where all the fields have them. A Cell or a raw pointer has no Sync, and then it wants a Mutex round it before it can be static."
+lines = """
+use core::cell::Cell;
+use critical_section::Mutex;
+// static COUNT: Cell<u32> = Cell::new(0);  // error: a Cell is not Sync
+static COUNT: Mutex<Cell<u32>> = Mutex::new(Cell::new(0));
+critical_section::with(|cs| COUNT.borrow(cs).set(COUNT.borrow(cs).get() + 1));
+println!("{}", critical_section::with(|cs| COUNT.borrow(cs).get()));
+"""
+see = ["which-mutex", "static-mut"]
+
+[[word]]
+name = "Static lifetime"
+also = "static lifetime in rust|what is static lifetime|lifetime static|static str lifetime|lifetime bound"
+note = "static-lifetime"
+
+[[word]]
+name = "Constant string"
+also = "const string|const str|constant text|declare constant string|define constant string|declare const string|const array|declare const array|constant list|array constant|const array of strings|static text|concat string constants|concatenate string literals|concatenate strings at compile time|concat macro|join string literals"
+say = "A text that never changes is a const of the type &str, and a list one with its length in the type. They stand in the flash and take no memory while the program runs. The macro concat puts written texts together while you build."
+lines = """
+const GREETING: &str = "hello";
+const PINS: [u8; 3] = [2, 3, 4];
+const NAMES: [&str; 2] = ["red", "green"];
+const LABEL: &str = concat!("version ", 1, ".", 0);
+println!("{} {:?} {} {}", GREETING, PINS, NAMES[0], LABEL);
+"""
+see = ["constants", "strings"]
+
+[[word]]
+name = "Hex string to int"
+also = "convert hex string to int|parse hex|hex to int|hex to decimal|hex to number|convert hex to decimal|from_str_radix|parse binary|binary string to int|binary to decimal|hex string to number|hex string to bytes|parse a hex number|string parse hex|parse hex string|string to hex number"
+say = "from_str_radix reads a number that is written in another base: 16 for hexadecimal, 2 for binary. The text must hold only the digits, so take a 0x at its beginning off first. It gives a Result, for a text need not be a number."
+lines = """
+let text = "0x2A";
+let digits = text.trim_start_matches("0x");
+match u32::from_str_radix(digits, 16) {
+    Ok(number) => println!("{}", number), // 42
+    Err(_) => println!("no hex number: {}", text),
+}
+println!("{:?}", u8::from_str_radix("1010", 2)); // Ok(10)
+"""
+see = ["number-to-text", "hex-binary"]
+
+[[word]]
+name = "Slice to array"
+also = "array from slice|initialize array from slice|slice into array|convert slice to array|vec to array|convert vec to array|bytes to u32|from_be_bytes|from_le_bytes|u8 array to u32|convert bytes to int"
+say = "A slice has a length that is only known while the program runs, and an array one that is in its type. try_into makes the one from the other, and says so when the lengths differ. So four bytes of a message become an array, and from_be_bytes makes a number of them."
+lines = """
+let message = [0x00, 0x01, 0x02, 0x03, 0xFF];
+if let Ok(four) = <[u8; 4]>::try_from(&message[0..4]) {
+    println!("{}", u32::from_be_bytes(four)); // 66051
+}
+"""
+see = ["array-or-slice", "endianness"]
+
+[[word]]
+name = "const fn"
+also = "const function|constant function|const fn vs fn|what is a const function|function at compile time|compile time function"
+say = "A const fn can also be worked out while you build, so its result may stand in a const or in the length of an array. Called while the program runs it is a function like any other. It may not do what only a running chip can do, such as reading a pin."
+lines = """
+const fn ticks(milliseconds: u32) -> u32 {
+    milliseconds * 80
+}
+const LONG: u32 = ticks(500); // worked out while you build
+println!("{} {}", LONG, ticks(2));
+"""
+see = ["constants", "how-function"]
+
+[[word]]
+name = "Rename an import"
+also = "import alias|use as|alias an import|rename a type|import with another name|use with alias|as keyword in use|name an import"
+say = "With as you give a thing another name where you bring it in, which helps when two crates have the same word. A long type gets a short name with type."
+lines = """
+use core::fmt::Write as FmtWrite;
+type Celsius = i32;
+struct Counter(usize);
+impl FmtWrite for Counter {
+    fn write_str(&mut self, text: &str) -> core::fmt::Result {
+        self.0 += text.len();
+        Ok(())
+    }
+}
+let mut counter = Counter(0);
+let room: Celsius = 21;
+write!(counter, "{} degrees", room).ok();
+println!("{} letters", counter.0); // 10
+"""
+see = ["modules"]
+
+[[word]]
+name = "super and self"
+also = "super|parent module|use parent module|use module from parent directory|use sibling module|sibling module|use crate|crate keyword in a path|use crate in rust|import from parent module|import from another file|use module from another file|use module from another directory|use module in same directory|use internal module|self in a path|import modules|how do modules work|rust modules explained|modules explained|module tree|module example|import file|import files|import another file|import from file|use code from another file|include another file|include a file|multiple files|several files|split code into files|call function from another file|use function from another file|modules in separate files|module in separate file|module in another file|split code into multiple files|rust project structure|organize rust code|split main rs|function in another file|import struct from another file|import function from another file|use struct from another file|import from other file"
+say = "Each file is a module, and mod with its name in main.rs brings it in, once. From then on crate stands for the top of your program, super for the module above and self for this one. So a file beside yours is crate, its name, and the thing, which has to be pub."
+lines = """
+mod robot {
+    pub const HALF: u32 = 2;
+    pub mod lamp {
+        const FULL: u32 = 100;
+        pub fn brightness() -> u32 {
+            self::FULL / super::HALF  // its own, and one of the module above
+        }
+    }
+}
+println!("{}", robot::lamp::brightness());  // 50
+"""
+see = ["modules", "second-rust-file"]
+
+[[word]]
+name = "debug_assert"
+also = "debug assert|debug_assert_eq|debug macro|dbg in rust|only in debug builds|debug_assertions"
+say = "debug_assert checks something only while you build without release, and is gone from the finished program. dbg prints a value and where it stands, and gives it back, but it needs a computer: on a chip print it with println and the name in the braces."
+lines = """
+let level = 40;
+debug_assert!(level <= 100, "no level over 100");
+println!("{level} {}", level * 2); // the name stands in the braces
+"""
+see = ["see-a-value", "how-hello"]
+
+[[word]]
+name = "Generic array of values"
+also = "initialize array to 0|initialize array with zeros|initialize array with values|initialize array with default values|array with default values|array of zeros|initialise array|array fill|set all elements of an array|array of vectors"
+say = "Write the value, a semicolon and how many, all in square brackets: that fills the whole array. from_fn asks a closure for each place, and fill sets every place of an array that is there already. The length belongs to the type, so it has to be known when you build."
+lines = """
+let zeros = [0_u16; 8];
+let squares: [u32; 5] = core::array::from_fn(|place| (place * place) as u32);
+let mut row = [1, 2, 3];
+row.fill(7);
+let grid = [[0_u8; 3]; 2]; // 2 rows of 3
+println!("{:?} {:?} {:?} {}", zeros, squares, row, grid.len());
+"""
+see = ["arrays"]
+
+[[word]]
+name = "Random number in a range"
+also = "random number between|get random number in range|generate random number in range|generate random number between 0 and 1|random float|random bool|random string|generate a random string|array of random numbers|generate array of random numbers|rand gen_range|gen_range|random integer|generate a random number|create random number|get a random number|roll a dice|dice"
+say = "random gives a number from 0 up to one below what you name, so add where it shall begin. For a share between 0 and 1 divide by the whole. The crate rand is for computers and wants more: here the chip makes the numbers."
+lines = """
+let dice = random(6) + 1; // 1 to 6
+let share = random(1001) as f32 / 1000.0; // 0.0 to 1.0
+let heads = random(2) == 0;
+let mut row = [0; 4];
+for place in row.iter_mut() {
+    *place = random(100);
+}
+println!("{} {} {} {:?}", dice, share, heads, row);
+"""
+see = ["random"]
+
+[[word]]
+name = "Macro for others"
+also = "macro_export|macro export|make macro public|export a macro|public macro|use a macro from another file|import macro|macro in another file|macro_use"
+say = "A macro of your own is seen only below the place where it stands, in the same file. With macro_export over it, it belongs to the top of the crate and others bring it in with use. Inside your own program there is a shorter way: a line with use and its name, right behind the macro."
+lines = """
+mod tools {
+    macro_rules! twice {
+        ($value:expr) => {
+            $value * 2
+        };
+    }
+    pub(crate) use twice;
+}
+use tools::twice;
+println!("{}", twice!(21));
+"""
+see = ["macros"]
+
+[[word]]
+name = "Moved in a loop"
+also = "use of moved value in loop|value moved in previous iteration of loop|moved value in a loop|borrow of moved value|borrow of moved value in a loop|value used after move|value borrowed here after move|use of moved value"
+say = "The first round takes the value, and the second one finds it gone. Let the function borrow it with an ampersand, or hand in a clone, or make the thing anew inside the loop. With a match or an if let on a field put ref or an ampersand there, or only that field moves out."
+lines = """
+struct Name([u8; 4]);
+fn show(name: &Name) {
+    println!("{:?}", name.0);
+}
+let name = Name(*b"lamp");
+for _ in 0..2 {
+    show(&name); // lent, and still here in the next round
+}
+"""
+see = ["ownership", "borrowing", "borrow-error"]
+
+[[word]]
+name = "Cannot move out of"
+also = "cannot move out of borrowed content|cannot move out of a shared reference|cannot move out of which is behind a shared reference|cannot move out of which is behind a mutable reference|cannot move out of index|cannot move out of an array|cannot move out of because it is borrowed|cannot move out of a raw pointer|cannot move out of an arc|cannot move out of a static|cannot move out of self|cannot move out of type which implements the drop trait|cannot move out of dereference|e0507|e0505|e0509|cannot move out of a mutable reference|cannot move out of a reference|cannot move out of vec|cannot move out of box|cannot move out of a struct field"
+say = "You hold only a loan, and a loan cannot be given away. Look at the value with an ampersand, copy it with clone, or put something else in its place: take leaves a None in an Option, and replace leaves what you hand in. From a row take the reference, or a copy when it is a number."
+lines = """
+struct Motor {
+    name: Option<&'static str>,
+    log: [u32; 3],
+}
+fn first_name(motor: &mut Motor) -> Option<&'static str> {
+    motor.name.take() // a None stays behind
+}
+let mut motor = Motor { name: Some("left"), log: [1, 2, 3] };
+println!("{:?} {:?}", first_name(&mut motor), motor.name);
+let old = core::mem::replace(&mut motor.log, [0; 3]);
+println!("{:?} {:?}", old, motor.log);
+"""
+see = ["borrow-error", "ownership"]
+
+[[word]]
+name = "log crate"
+also = "logging|debug logging|log levels|env_logger|log info|info macro|logger|esp-println|tracing crate|log to serial"
+say = "The crate log gives words with a weight: error, warn, info, debug and trace. Something else has to show them: on an ESP32 that is esp-println, and with a probe it is defmt. In a sketch of the Liyab libraries println does it, and a const switches the small talk off."
+lines = """
+const TALKS: bool = true;
+macro_rules! detail {
+    ($($word:tt)*) => {
+        if TALKS {
+            println!($($word)*);
+        }
+    };
+}
+detail!("read {} times", 3);
+println!("started");
+"""
+see = ["rtt-defmt", "how-hello"]
+
+[[word]]
+name = "link.exe not found"
+also = "linker link exe not found|link.exe error|linker cc not found|error linker cc not found|linker clang not found|linking with cc failed|linking with link.exe failed|error link exe not found|linker not found|cc not found|linker error|link error|linker errors|undefined symbol|rust-lld error|rust lld"
+say = "The linker puts the finished pieces together. For a program of the PC it is link.exe, which comes with the C++ tools of Visual Studio, or cc on Linux. A sketch for a chip needs neither: Rust brings its own linker for that, and Liyab uses it. So something is being built for the PC here, or a crate is missing."
+lines = """
+// In a terminal: which processors are ready, and add the one of your chip
+// rustup target list --installed
+// rustup target add riscv32imc-unknown-none-elf
+println!("built for the chip, and not for the PC");
+"""
+see = ["linker", "missing-library", "for-which-processor"]
+
+[[word]]
+name = "cortex-m crate"
+also = "cortex m|cortex-m-rt|cortex m quickstart|embedded cortex m quickstart|cortex m0|cortex m4|cortex m7|cortex m mutex|compiler for cortex m|cortex m target|thumbv7em|thumbv6m|thumbv7m"
+say = "An RP2040 and an STM32 have an ARM processor called Cortex-M. The crate cortex-m knows its inside: waiting for an interrupt, the small timer, sections that nothing may break into. cortex-m-rt starts the program and holds the table of interrupts. An M0 is the smallest, an M4 counts with floats. An ESP32 has other processors."
+lines = """
+// cortex_m::asm::wfi();                    // sleep until something happens
+// let core = cortex_m::Peripherals::take();
+// cortex_m::interrupt::free(|_| { /* undisturbed */ });
+critical_section::with(|_| {
+    // The same for every chip: nothing breaks in here.
+});
+println!("done");
+"""
+see = ["own-reset", "riscv-or-arm", "critical-or-atomic"]
+
+[[word]]
+name = "Embassy crates"
+also = "embassy executor|embassy time|embassy sync|embassy net|embassy usb|embassy stm32|embassy rp|embassy rp2350|embassy nrf|embassy esp32|embassy esp32 wifi|embassy uart|embassy i2c|embassy spi|embassy pwm|embassy adc|embassy gpio|embassy defmt|embassy crate"
+say = "Embassy is a family. embassy-executor runs the tasks, embassy-time waits, embassy-sync has channels and signals, embassy-net does the network and embassy-usb the USB. The pins, buses and PWM come from the crate of the chip: embassy-rp, embassy-stm32 or embassy-nrf. On an ESP32 esp-hal has them, and esp-rtos joins the two."
+lines = """
+// #[embassy_executor::task]
+// async fn blink(mut led: Output<'static>) {
+//     loop {
+//         led.toggle();
+//         Timer::after_millis(500).await;   // others go on meanwhile
+//     }
+// }
+let mut blink = Every::ms(500); // without async, the same rhythm
+if blink.is_due() {
+    board.led.toggle();
+}
+"""
+see = ["embassy-or-hal", "embassy-start", "channels"]
+
+[[word]]
+name = "embedded-hal crates"
+also = "embedded hal i2c|embedded hal spi|embedded hal uart|embedded hal adc|embedded hal async|embedded hal bus|embedded hal example|embedded hal examples|embedded hal linux|embedded hal digital|embedded hal delay|embedded io"
+say = "embedded-hal holds only words that every chip can fill: OutputPin, I2c, SpiDevice, SetDutyCycle, DelayNs. embedded-io has the ones for a serial port, and for the ADC there are none since version 1. embedded-hal-async is the same with await, embedded-hal-bus shares a bus, and embedded-hal-mock tests a driver on the PC."
+lines = """
+// A driver that works on every chip:
+// fn is_there<B: embedded_hal::i2c::I2c>(bus: &mut B, address: u8) -> bool {
+//     bus.write(address, &[]).is_ok()
+// }
+let bus = board.i2c(SDA, SCL);
+println!("{}", if bus.write(0x3C, &[0x00]).is_ok() { "there" } else { "nobody" });
+"""
+see = ["embedded-hal", "own-driver", "bus-for-two"]
+
+[[word]]
+name = "Rust on a Raspberry Pi"
+also = "raspberry pi gpio|gpio raspberry pi|i2c raspberry pi|linux gpio|linux spi|linux i2c|i2c linux|spi linux|gpio cdev|rppal|pi gpio|gpiod|running rust on raspberry pi|run rust on raspberry pi|linux embedded hal|raspberry pi 4 rust|raspberry pi 5 rust|raspberry pi zero rust"
+say = "A Raspberry Pi with Linux is a computer, so a program for it is an ordinary Rust program with files and threads. The crate rppal switches its pins and speaks I2C and SPI, and gpio-cdev does it the way of Linux. Liyab writes programs for chips without Linux. The small Pico is one of those."
+lines = """
+// On the Raspberry Pi, with the crate rppal:
+// let mut led = Gpio::new()?.get(17)?.into_output();
+// led.set_high();
+// Here, on a chip:
+board.led.on();
+"""
+see = ["raspberry-computer", "pico-first"]
+
+[[word]]
+name = "Debugging in VS Code"
+also = "debug vscode|debug rust in vscode|debug rust in vs code|debug rust with gdb|gdb|debug with gdb|lldb|debug rust code|debug rust|debug in rust|codelldb|debug rust in zed|probe rs debugger|rust debugger|debugger for rust|visual studio code debug|debug in neovim|debug in vim|debug in nvim|debug in clion|debug in intellij|debugger|debug neovim|debug nvim"
+say = "On a chip the program can be stopped through a probe or the USB of an ESP32-C3. The tool is probe-rs, and its extension for VS Code shows the lines and the variables. gdb does it in a terminal. In here, Debug plays your sketch line by line without any board, and println tells what a value is on a real one."
+lines = """
+let level = 42;
+println!("here: level = {}", level); // the oldest debugger, and a good one
+"""
+see = ["debug-on-board", "debugging", "simulator"]
+
+[[word]]
+name = "rust-analyzer does not work"
+also = "rust analyzer not working|rust analyzer not working vscode|rust analyzer not working nvim|rust analyzer not working neovim|rust analyzer not showing errors|rust analyzer not showing suggestions|rust analyzer not found|rust analyzer not found in path|rust analyzer not formatting|rust analyzer not loading|install rust analyzer|rust analyzer vscode|rust analyzer not running|rust analyzer not starting|rust analyzer stopped"
+say = "Open the folder that has Cargo.toml in it, and not one above. Then see whether it is there: rustup component add rust-analyzer. For a chip its settings need the target, and all targets off, or it looks for tests and underlines everything. It formats only when rustfmt is there too. In here nothing of that is needed."
+lines = """
+// In a terminal:
+// rustup component add rust-analyzer rustfmt rust-src
+// In .vscode/settings.json:
+// "rust-analyzer.cargo.target": "riscv32imc-unknown-none-elf",
+// "rust-analyzer.check.allTargets": false
+println!("ready");
+"""
+see = ["rust-analyzer"]
+
+[[word]]
+name = "Unused imports"
+also = "remove unused imports|unused import|unused variable|unused variables|unused import warning|warning unused variable|cargo fix|allow unused|allow dead code|dead code|dead_code|function is never used|variable is never read|unused must use"
+say = "It is a warning and no error: something was brought in or made and nobody uses it. Take the line out, or put a low line before the name of a variable that is to stay. cargo fix takes the unused imports out by itself. Over a function that waits for later you may write allow dead_code."
+lines = """
+let _spare = 5; // the low line says: I know
+#[allow(dead_code)]
+fn for_later() {}
+println!("no warning");
+"""
+see = ["warnings"]
+
+[[word]]
+name = "Traits a type should have"
+also = "implement copy|derive traits|derivable traits|partialeq|partialeq trait|eq trait|ord trait|partialord|hash trait|default trait and derive|clone and copy traits|enum derive|enum copy|enum clone|struct copy|struct compare|compare structs|enum equal|compare enums|struct equal|struct derive|derive copy|derive clone|struct hash|enum partialeq|struct partialeq|derive eq"
+say = "Put derive over the type and name them: Clone gives it a copy when you ask, Copy makes a copy by itself and is only for small plain values, PartialEq lets two be compared, and Debug prints it. Each field has to have them too. A type that holds a pin or a String cannot be Copy."
+lines = """
+#[derive(Clone, Copy, PartialEq, Debug)]
+struct Color {
+    red: u8,
+    green: u8,
+}
+let first = Color { red: 9, green: 0 };
+let mut second = first; // a copy, and first is still there
+second.green = 5;
+println!("{} {:?} {:?}", first == second, first, second);
+"""
+see = ["copy-clone", "derive"]
+
+[[word]]
+name = "Adding at the front"
+also = "add to front of vector|add to beginning of vector|insert at the front|insert at the beginning|add to front of a list|push front|push_front|prepend|insert at index|insert at a position|insert into the middle"
+say = "insert takes the place and the value, and everything behind moves on by one, so 0 is the front. That moving costs time in a long list. When you often add at one end and take from the other, a Deque of heapless is made for it: push_front and pop_back."
+lines = """
+// With heapless: let mut list: Vec<u8, 8> = Vec::from_slice(&[2, 3]).unwrap_or_default();
+// list.insert(0, 1).ok();
+let mut list = [2, 3, 4, 0];
+list.rotate_right(1); // the last place comes to the front
+list[0] = 1;
+println!("{:?}", list); // [1, 2, 3, 4]
+"""
+see = ["heapless", "lock-free"]
+
+[[word]]
+name = "String methods"
+also = "str methods|text methods|methods of a string|string functions|string manipulation|what can i do with a string|string slice methods"
+say = "A text can tell its length, find a piece, cut its edges, split itself, and be read as a number. These give a look at the text and copy nothing, so they work on every chip. What makes a new text, such as replace or to_uppercase, needs memory that grows."
+lines = """
+let line = "  led on 40  ";
+let text = line.trim();
+println!("{} {}", text.len(), text.is_empty());
+println!("{} {}", text.contains("on"), text.starts_with("led"));
+println!("{:?} {:?}", text.find("on"), text.strip_prefix("led "));
+for word in text.split_whitespace() {
+    println!("[{}]", word);
+}
+if let Some(number) = text.split(' ').last().and_then(|word| word.parse::<u32>().ok()) {
+    println!("{}", number);
+}
+"""
+see = ["strings"]
+
+[[word]]
+name = "Array methods"
+also = "slice methods|vector methods|vec methods|list methods|methods of an array|array functions|what can i do with an array"
+say = "An array and a list know their length, their first and last value, and whether something is in them. They sort and turn round in place, and iter goes through them, with sum, max, min and position at its end. All of that works on a chip without any memory that grows."
+lines = """
+let mut row = [5, 2, 9, 2];
+println!("{} {:?} {:?}", row.len(), row.first(), row.last());
+println!("{} {:?}", row.contains(&9), row.iter().position(|value| *value == 9));
+println!("{} {:?} {:?}", row.iter().sum::<i32>(), row.iter().max(), row.iter().min());
+row.sort_unstable();
+row.reverse();
+row.swap(0, 3);
+println!("{:?} {:?}", row, &row[1..3]);
+"""
+see = ["arrays", "iterators"]
+
+[[word]]
+name = "heapless"
+also = "heapless vec|heapless string|heapless map|heapless queue|heapless box|heapless pool|heapless format|heapless deque|heapless spsc|heapless example|no_std vec|vec without alloc|string without alloc|fixed capacity vec|no std vec|no std string|vec without std|vec in no_std|vector without heap|static vec|arrayvec|smallvec|tinyvec|fixed size vec|vec on the stack"
+say = "heapless has lists, texts, maps and queues whose room is written in their type, so they need no memory that grows. Vec and String are the ones you use most, FnvIndexMap finds by a name, and spsc hands values from an interrupt to the main loop. When one is full, push gives the value back as an error."
+lines = """
+// In Cargo.toml: heapless = "0.9"
+// use heapless::{String, Vec};
+// let mut list: Vec<u32, 16> = Vec::new();
+// if list.push(5).is_err() { println!("full"); }
+// let mut text: String<32> = String::new();
+// write!(text, "{} C", 21).ok();
+println!("the number behind the comma is the room");
+"""
+see = ["heapless"]
+
+[[word]]
+name = "defmt"
+also = "defmt rtt|defmt log|defmt serial|defmt test|defmt format|defmt print|defmt info|defmt println|defmt example|derive format defmt|defmt embassy"
+say = "defmt prints with very little work for the chip: the text stays on the PC, and only a number and the values go over. defmt-rtt sends them through the probe, and esp-println through the serial port. A type of your own needs derive with defmt Format over it. Without a probe, println is simpler."
+lines = """
+// In Cargo.toml: defmt = "1", defmt-rtt = "1"
+// use defmt_rtt as _;
+// #[derive(defmt::Format)] struct Reading { volts: u32 }
+// defmt::info!("read {}", reading);
+println!("volts {}", 3300);
+"""
+see = ["rtt-defmt", "defmt-start"]
+
+[[word]]
+name = "probe-rs"
+also = "probe-rs run|probe rs install|install probe rs|probe rs flash|probe rs download|probe rs esp32|probe rs stm32|cargo embed|cargo flash|probe run|probe rs attach|probe rs not finding probe|probe rs no probe found"
+say = "probe-rs writes a program into a chip through a debug probe, starts it, and shows what it prints. An ST-Link, a J-Link or a Pico as a probe works, and the USB plug of an ESP32-C3, C6 or S3. On Windows an ST-Link or a J-Link may need another driver first. The chip is named with chip, and the list of them is long."
+lines = """
+// In a terminal:
+// cargo install probe-rs-tools --locked
+// probe-rs list                      // which probe is there
+// probe-rs run --chip STM32F411CEUx target/thumbv7em-none-eabihf/release/sketch
+println!("hello over the probe");
+"""
+see = ["debug-probe", "rtt-defmt"]
+
+[[word]]
+name = "esp-hal"
+also = "esp hal crate|esp hal docs|esp hal examples|esp hal example|esp hal i2c|esp hal wifi|esp hal gpio|esp hal spi|esp hal uart|esp hal pwm|esp hal adc|esp hal timer|rust esp hal|esp radio|esp-wifi crate"
+say = "esp-hal is the library of Espressif for its chips in plain Rust, and the Liyab libraries stand on it. It has the pins, I2C, SPI, serial, PWM and the timers. Wi-Fi and Bluetooth are in esp-radio, which needs memory that grows and a small scheduler. The examples of this list with Wi-Fi in their name are written with them."
+lines = """
+// let peripherals = esp_hal::init(esp_hal::Config::default());
+// let mut led = Output::new(peripherals.GPIO8, Level::Low, OutputConfig::default());
+// led.toggle();
+board.led.toggle(); // the same, with the Liyab libraries
+wait_ms(500);
+"""
+see = ["hal-or-idf", "wifi-lines"]
+
+[[word]]
+name = "RTIC"
+also = "rtic example|rtic async|rtic stm32|rtic rtos|rtic embedded|rtic framework|rtic tasks|rtic resources|rtic monotonic|real time interrupt driven concurrency"
+say = "RTIC lets the interrupts of the chip do the ordering: each task has a priority, and the hardware starts the most important one. What two tasks share is locked, and the compiler proves that they cannot block each other. It is for ARM chips such as the STM32 and the RP2040, and partly for the ESP32-C3."
+lines = """
+// #[rtic::app(device = stm32f1xx_hal::pac, dispatchers = [SPI1])]
+// mod app {
+//     #[shared] struct Shared { count: u32 }
+//     #[local] struct Local {}
+//     #[task(shared = [count], priority = 1)]
+//     async fn tick(mut cx: tick::Context) { cx.shared.count.lock(|count| *count += 1); }
+// }
+println!("without a framework: a loop and Every");
+"""
+see = ["rtic", "both-frameworks"]
+
+[[word]]
+name = "Version of Rust"
+also = "check version|check rust version|rust version|rustc version|which version of rust|rustup update|update rust|latest rust version|rust edition|cargo version|change rust version|install rust|rustup"
+say = "In a terminal, rustc with version behind two dashes tells it, and rustup update brings the newest. A file named rust-toolchain.toml in a project says which one it wants, and rustup fetches that by itself. Liyab brings its own Rust and keeps it apart, so nothing you have is changed."
+lines = """
+// In a terminal:
+// rustc --version
+// rustup update
+// rustup toolchain list
+println!("in here Get ready takes care of it");
+"""
+see = ["rustup-cargo", "same-build"]
+
+[[word]]
+name = "Expected this, found that"
+also = "expected struct found|expected trait found struct|expected value found struct|expected type parameter found struct|expected type found|expected enum found|expected found|expected function found|expected struct found enum|expected type parameter|mismatched types expected found|expected reference found|expected value found|expected unit found|expected unit found integer"
+say = "The first word is what the place wants, and the second what you gave. Value and struct: a name of a type stands where a thing is needed, so make one with braces or with new. Trait and struct: after impl and before for only a trait may stand. A type parameter: the caller chooses that type, so you cannot give one of your own back."
+lines = """
+struct Lamp {
+    pin: u8,
+}
+// let lamp = Lamp;        // error: expected value, found struct
+let lamp = Lamp { pin: 5 };
+// let volts: u32 = "3";   // error: expected u32, found &str
+let volts: u32 = "3".parse().unwrap_or(0);
+println!("{} {}", lamp.pin, volts);
+"""
+see = ["mismatched-types"]
+
+[[word]]
+name = "What Rust is used for"
+also = "web development|web developer|game development|game engine|gui|desktop app|desktop apps|mobile apps|app development|machine learning|data science|websites|website|backend|frontend|web assembly|webassembly|wasm|cli tools|command line tools"
+say = "Rust can do nearly everything. Servers on the web are written with axum or actix, and pages with WebAssembly. Programs with a window use egui, Slint or Tauri, and games Bevy. Tools for the terminal, parts of Linux and Windows, and chips are written in it as well. Liyab itself is, and here you learn the part for chips."
+lines = """
+// axum          a server on the web
+// bevy          games
+// egui, slint   programs with a window
+// clap          tools for the terminal
+println!("and here: a board");
+"""
+see = ["why-rust", "begin-rust"]
+
+[[word]]
+name = "Constant in a type"
+also = "associated constant|associated const|associated constants|const in struct|constant in struct|constant in impl|const in impl|const in trait|constant in trait|enum constant|struct constant|define constant in struct|const inside impl"
+say = "A struct has fields and no constants, but its impl block may have them: write const with a name in capital letters there, and reach it with the name of the type and two colons. All values of that type share it, and it takes no memory in them. A trait may ask for one as well."
+lines = """
+struct Heater;
+impl Heater {
+    const LIMIT: u32 = 60;
+}
+println!("{} degrees at most", Heater::LIMIT);
+"""
+see = ["constants", "methods"]
+
+# Round 27, 29 December 2026: the words that the matrix of Rust found missing. "rust TYPE DEED", 660 phrases written by the
+# table and not by what people had asked: she said 67 of 100 of them, guessed at 25, and had nothing on the rest.
+# "rust " before a name: it is meant only where Rust is named, for by itself it means something else.
+
+[[word]]
+name = "Changing a String"
+also = "string pop|string clear|string truncate|string remove last|remove last character from string|remove last letter|string with capacity|string capacity|mutable string|change a string|modify a string|edit a string|shorten a string|string remove first|remove first character from string|insert a character into a string at an index"
+say = "A text between quotes never changes, but a String of heapless does. push puts a letter at its end and push_str a text, pop takes the last letter away, truncate cuts it to a length, and clear empties it. Its room is fixed, so what adds to it says whether it fitted."
+lines = '''
+let mut line: heapless::String<16> = heapless::String::new();
+let _ = line.push_str("21.5 C");
+line.pop();          // the C is gone
+line.truncate(4);    // 21.5
+line.remove(0);      // 1.5
+println!("{} {}", line, line.capacity());  // 1.5 16
+line.clear();
+println!("{}", line.is_empty());           // true
+'''
+see = ["strings", "heapless"]
+
+[[word]]
+name = "Repeating a text"
+also = "string repeat|repeat a string|repeat string n times|repeat a character|repeat character n times|multiply a string|string multiplication|print a line of dashes|line of dashes|print a character n times|print a string n times"
+say = "To print it, no new text is needed: a loop without a line end does it. A line of dashes is shorter still: behind the colon stand the sign to fill with, the side, and how many. The word repeat makes a new text, and that needs memory that grows."
+lines = '''
+for _ in 0..3 {
+    print!("ab");
+}
+println!();               // ababab
+println!("{:-<20}", "");  // a line of 20 dashes
+'''
+see = ["strings", "format"]
+
+[[word]]
+name = "Ignoring upper and lower case"
+also = "string compare ignore case|compare strings ignoring case|case insensitive|case insensitive comparison|case insensitive string comparison|case insensitive search|eq_ignore_ascii_case|equalsIgnoreCase|strcasecmp|ignore case"
+say = "eq_ignore_ascii_case compares two texts as if all their letters were small. It makes no new text, so it needs no memory. For what comes over a serial line take trim first, or the line end makes them different."
+lines = '''
+let typed = "LED On\r\n";
+if typed.trim().eq_ignore_ascii_case("led on") {
+    println!("switched on");
+}
+'''
+see = ["strings", "typed-lines"]
+
+[[word]]
+name = "A number in a text"
+also = "string is numeric|string is number|check if string is a number|check if string is numeric|is string a number|is a string numeric|string is digit|string contains only digits|check if a string is an integer|validate number input|check if input is a number|check if text is a number|string check if digit|string check digit"
+say = "Try to read it: parse gives Ok with the number or an Err, and is_ok makes true or false of that. This way a minus sign and a limit count as well, so minus one is no u8 and neither is 300. To allow figures only, ask every letter."
+lines = '''
+let typed = "300";
+println!("{}", typed.parse::<u8>().is_ok());   // false: too big for a u8
+println!("{}", typed.parse::<u32>().is_ok());  // true
+let only_figures = !typed.is_empty() && typed.bytes().all(|letter| letter.is_ascii_digit());
+println!("{}", only_figures);                  // true
+'''
+see = ["number-to-text", "typed-lines"]
+
+[[word]]
+name = "Text to a list of letters"
+also = "string to vec|string to array|string to list|string to char array|string to array of chars|string to vec char|string to vec of chars|string to letters|convert string to char array|collect chars"
+say = "collect puts the letters that chars hands out into a Vec of heapless, whose room stands in its type. More letters than that stop the program. Mostly no list is needed: a loop goes through chars, and as_bytes looks at the same text as a row of bytes without a copy."
+lines = '''
+let word = "hello";
+let letters: heapless::Vec<char, 16> = word.chars().collect();
+println!("{:?} {}", letters, letters[1]);  // ['h', 'e', 'l', 'l', 'o'] e
+let bytes = word.as_bytes();               // the same letters, nothing copied
+println!("{:?}", bytes);                   // [104, 101, 108, 108, 111]
+'''
+see = ["strings", "heapless", "char"]
+
+[[word]]
+name = "Removing from a list"
+also = "vector clear|clear a vector|clear a list|vector remove by value|remove item by value|remove from array by value|retain|vector retain|vec drain|vec truncate|vector remove first|vector remove last|remove first element|remove last element|remove element from vector|delete element from vector|vec delete|swap_remove|vec swap_remove|remove all elements|remove while iterating|remove from a list|remove from an array|delete from an array|python remove|vec remove|remove from vector"
+say = "retain keeps only the values for which you say true, so it also removes a value that you name. remove takes out the one at a place and moves the rest up, swap_remove puts the last one there instead, which is quicker. truncate cuts the end off, and clear takes everything out. The room stays the same."
+lines = '''
+let mut row: heapless::Vec<u8, 8> = heapless::Vec::from_array([5, 7, 5, 9, 2]);
+row.retain(|value| *value != 5);  // every 5 is gone: [7, 9, 2]
+let first = row.remove(0);        // 7, and the others move up
+row.truncate(1);
+println!("{} {:?}", first, row);  // 7 [9]
+row.clear();
+println!("{}", row.is_empty());   // true
+'''
+see = ["heapless", "vec"]
+
+[[word]]
+name = "Removing duplicates"
+also = "vector deduplicate|vector dedup|dedup|remove duplicates|remove duplicates from vector|remove duplicates from array|remove duplicate values|unique values|unique values of a list|distinct values|vector unique"
+say = "Put each value into a second list only when it is not in there yet. That keeps the order and needs no sorting. On a computer a Vec has the word dedup, which drops equal neighbors only, so the row is sorted before."
+lines = '''
+let readings = [21, 22, 21, 25, 22];
+let mut unique: heapless::Vec<i32, 8> = heapless::Vec::new();
+for reading in readings {
+    if !unique.contains(&reading) {
+        let _ = unique.push(reading);
+    }
+}
+println!("{:?}", unique);  // [21, 22, 25]
+'''
+see = ["heapless", "arrays"]
+
+[[word]]
+name = "Part of a list"
+also = "vector slice|slice a vector|slice an array|slice of an array|first n elements|get first n elements|take first n elements|vector take first n|first n elements of a vector|last n elements|get last n elements|vector skip|vector take|skip first element|skip first n elements|part of an array|sublist|subarray|sub array|split array|split a slice|split array in two|split vector|split a list in two"
+say = "A range in square brackets cuts a piece out: the first number belongs to it and the second does not. Left open, it goes from the beginning or to the end. It is a view, so nothing is copied. split_at gives you both halves, and get in place of the brackets gives None when the row is too short."
+lines = '''
+let row = [10, 20, 30, 40, 50];
+println!("{:?} {:?}", &row[..2], &row[2..]);  // [10, 20] [30, 40, 50]
+println!("{:?}", &row[row.len() - 2..]);       // the last two: [40, 50]
+let (left, right) = row.split_at(3);
+println!("{:?} {:?}", left, right);            // [10, 20, 30] [40, 50]
+println!("{:?}", row.get(3..9));               // None: too short
+'''
+see = ["slices", "arrays"]
+
+[[word]]
+name = "Joining two lists"
+also = "join vectors|join two vectors|append vector to vector|append a vector to another|join arrays|join two arrays|extend_from_slice|join slices|join two slices|join lists|join two lists"
+say = "Two arrays do not grow into one by themselves. Take a Vec of heapless with room for both, and put one after the other into it with extend_from_slice. It says so when they do not fit. To go through both without a new list, chain one behind the other."
+lines = '''
+let (first, second) = ([1, 2, 3], [4, 5]);
+let mut both: heapless::Vec<i32, 8> = heapless::Vec::new();
+let fits = both.extend_from_slice(&first).is_ok() && both.extend_from_slice(&second).is_ok();
+println!("{} {:?}", fits, both);  // true [1, 2, 3, 4, 5]
+for value in first.iter().chain(&second) {
+    print!("{} ", value);
+}
+println!();                       // 1 2 3 4 5
+'''
+see = ["heapless", "iterators"]
+
+[[word]]
+name = "Comparing two lists"
+also = "array compare|compare arrays|compare two arrays|are two arrays equal|vector compare|compare vectors|compare two vectors|array equal|vector equal|compare slices|memcmp|array equals|check if two arrays are equal|compare byte arrays|compare two lists"
+say = "Two equal signs compare every place, and the lengths as well. To find where they differ, go through both at once with zip. An array, a slice and a Vec can be compared with one another, as long as the values are of one type."
+lines = '''
+let wanted = [1, 2, 3];
+let typed = [1, 5, 3];
+println!("{}", wanted == typed);  // false
+let wrong = wanted.iter().zip(&typed).filter(|(a, b)| a != b).count();
+println!("{} of {} is wrong", wrong, wanted.len());  // 1 of 3 is wrong
+'''
+see = ["comparison", "arrays"]
+
+[[word]]
+name = "Vec with values"
+also = "vec macro|vector macro|vector resize|vector fill|initialize vector with values|vector with values|vector initialize|vec of zeros|vector with zeros|vector with size|vector from slice|vector from array|array to vector|slice to vector|convert array to vec"
+say = "The macro vec makes a Vec with values in it, and such a Vec needs a heap. The one of heapless does without: from_array fills it from a row, and resize makes it longer or shorter, with the value for the new places. When the number of values never changes, an array is simpler."
+lines = '''
+// let row = vec![1, 2, 3];  // only with a heap
+let mut row: heapless::Vec<u8, 8> = heapless::Vec::from_array([1, 2, 3]);
+let _ = row.resize(5, 0);
+println!("{:?}", row);    // [1, 2, 3, 0, 0]
+let zeros = [0_u8; 5];
+println!("{:?}", zeros);  // [0, 0, 0, 0, 0]
+'''
+see = ["heapless", "vec", "arrays"]
+
+[[word]]
+name = "Rotating a row"
+also = "array rotate|rotate array|rotate a list|vector rotate|rotate_left|rotate_right|rotate array left|rotate array right|array shift|array shift left|array shift right|shift elements in array|move elements in an array|rotate slice"
+say = "rotate_left moves every value to the front by as many places as you say, and what falls out comes in again at the end. rotate_right goes the other way. That makes a running light out of a row of colors. To let the values fall out instead, rotate and then write over the end."
+lines = '''
+let mut colors = ["red", "green", "blue"];
+colors.rotate_left(1);
+println!("{:?}", colors);  // ["green", "blue", "red"]
+let mut last = [21, 22, 25];
+last.rotate_left(1);
+last[2] = 24;              // the newest reading at the end
+println!("{:?}", last);    // [22, 25, 24]
+'''
+see = ["arrays"]
+
+[[word]]
+name = "Binary search"
+also = "binary_search|binarysearch|vector binary search|array binary search|search a sorted array|search in a sorted list|partition_point|binary search algorithm|bisect"
+say = "In a row that is sorted, binary_search finds a value by halving: a thousand places take ten looks. It gives Ok with the place, or Err with the place where the value would belong. In a row that is not sorted the answer is worthless. For a short row position is as quick."
+lines = '''
+let levels = [10, 20, 40, 80];
+println!("{:?}", levels.binary_search(&40));  // Ok(2)
+println!("{:?}", levels.binary_search(&50));  // Err(3): it would stand there
+'''
+see = ["sorting", "arrays"]
+
+[[word]]
+name = "Returning an array"
+also = "return an array|array return from function|function that returns an array|return a vector|vector return from function|function that returns a vector|return slice from function|return a list|return a list from a function"
+say = "An array is a value like any other: write its type behind the arrow and give it back. The length belongs to the type. When it is only known while the program runs, give back a Vec of heapless. A reference to an array that was made inside the function is refused, for it is gone at the end."
+lines = '''
+fn three_times(value: u32) -> [u32; 3] {
+    [value, value * 2, value * 3]
+}
+fn up_to(last: u8) -> heapless::Vec<u8, 16> {
+    (1..=last).take(16).collect()
+}
+println!("{:?} {:?}", three_times(5), up_to(4));  // [5, 10, 15] [1, 2, 3, 4]
+'''
+see = ["how-function-returns", "arrays"]
+
+[[word]]
+name = "Number to bytes"
+also = "u32 to bytes|u16 to bytes|u32 to u8 array|u16 to u8 array|u32 to byte array|number to byte array|array int to bytes|array bytes to int|to_be_bytes|to_le_bytes|to_ne_bytes|float to bytes|float to byte array|i32 to bytes|split u32 into bytes|convert u32 to bytes|bytes to float|bytes to f32|bytes to u16|u8 array to u16|u8 array to int"
+say = "to_be_bytes makes an array of the bytes of a number, the highest first, and to_le_bytes the lowest first. A u32 gives four, a u16 two, and a fraction does it as well. from_be_bytes and from_le_bytes are the way back. Both ends have to agree on the order."
+lines = '''
+let number = 1_000_000_u32;
+println!("{:02X?}", number.to_be_bytes());         // [00, 0F, 42, 40]
+println!("{:02X?}", number.to_le_bytes());         // [40, 42, 0F, 00]
+let volts = 3.3_f32.to_le_bytes();
+println!("{}", f32::from_le_bytes(volts));         // 3.3
+println!("{}", u16::from_be_bytes([0x01, 0x02]));  // 258
+'''
+see = ["endianness"]
+
+[[word]]
+name = "Looking into an Option"
+also = "option as_ref|option as ref|as_ref|option as_mut|option as mut|as_mut|option as_deref|as_deref|option reference|borrow an option|option borrow|option copied|option cloned|cannot move out of option|unwrap a reference to an option|modify option value|change value inside option|option get mut"
+say = "unwrap and match take the value out, and then the Option is used up. as_ref lends you what is inside and leaves it there, and as_mut lends it to be changed. if let with the and sign before the name does the same. copied makes a value of its own again, for numbers and other small things."
+lines = '''
+let mut name: Option<heapless::String<8>> = heapless::String::try_from("Lia").ok();
+if let Some(word) = name.as_mut() {
+    let _ = word.push('!');
+}
+println!("{:?}", name.as_ref().map(|word| word.len()));  // Some(4)
+println!("{:?}", name);                                  // Some("Lia!"), still there
+let highest: Option<i32> = [3, 9, 4].iter().max().copied();
+println!("{:?}", highest);                               // Some(9)
+'''
+see = ["option", "if-let"]
+
+[[word]]
+name = "Comparing an Option"
+also = "option compare|compare options|compare two options|option equal|compare option with value|is_some_and|option is some and|option contains|option print|print an option|check option value|check if option is some|check if option is none|option is some|option is none|is_some|is_none|option has value"
+say = "Two equal signs compare it with Some of a value, or with None, as long as what is inside can be compared. is_some and is_none ask only whether there is something, and is_some_and asks about the value as well. To print an Option, put a colon and a question mark between the braces."
+lines = '''
+let reading: Option<u32> = Some(21);
+if reading == Some(21) {
+    println!("just that");
+}
+println!("{} {}", reading.is_some(), reading.is_some_and(|degrees| degrees > 30));  // true false
+println!("{:?}", reading);                                                          // Some(21)
+'''
+see = ["option"]
+
+[[word]]
+name = "Taking out of an Option"
+also = "take value out of option|take out of an option|option replace|option insert|option get or insert|option get_or_insert|get_or_insert_with|get_or_insert|mem replace|mem take|mem swap|std mem replace|std mem take|std mem swap|replace a value and get the old one|move out of a field|move out of mutable reference|take ownership of a field"
+say = "take hands you what is inside and leaves None in its place, so an owner can give away a part of itself. replace puts a new value in and gives you the old one, and get_or_insert fills an empty one first. For a value that is no Option, core has mem replace and mem take, which do the same."
+lines = '''
+let mut waiting = Some(7);
+let job = waiting.take();
+println!("{:?} {:?}", job, waiting);     // Some(7) None
+let count = waiting.get_or_insert(0);
+*count += 1;
+let before = waiting.replace(5);
+println!("{:?} {:?}", before, waiting);  // Some(1) Some(5)
+let mut speed = 40;
+let old = core::mem::replace(&mut speed, 60);
+println!("{} {}", old, speed);           // 40 60
+'''
+see = ["option", "ownership"]
+
+[[word]]
+name = "Result methods"
+also = "map_err|map err|result map err|result map|result and then|result and_then|result expect|result unwrap or|result unwrap or else|result or else|result is ok|result is err|is_ok|is_err|result ignore|ignore a result|ignore an error|discard a result|let underscore|convert error type|method of result|result unwrap or default"
+say = "map changes the value and map_err the error, and each leaves the other alone. and_then goes on with a step that can fail as well. unwrap_or takes the value, with one to fall back on. is_ok asks only whether it went well, ok makes an Option of it, and let with an underscore throws it away on purpose."
+lines = '''
+let typed: Result<u32, &str> = "40".parse::<u32>().map_err(|_| "no number");
+let doubled = typed.map(|speed| speed * 2);
+let allowed = doubled.and_then(|speed| if speed <= 50 { Ok(speed) } else { Err("too fast") });
+println!("{:?} {} {}", allowed, allowed.is_ok(), allowed.unwrap_or(0));  // Err("too fast") false 0
+let _ = allowed;  // on purpose: nobody looks at it
+'''
+see = ["result", "question-mark"]
+
+[[word]]
+name = "Result from main"
+also = "return result from main|main return result|main with result|question mark in main|use question mark in main|fn main result|return error from main|box dyn error|result box dyn error|box dyn std error error|dyn error"
+say = "On a computer main may hand back a Result, and the system prints the error. On a chip main never ends, so nobody would get it. Put the work into a function that returns a Result, use the question mark in there, and let main decide what happens when it fails: a light, a line, another try."
+lines = '''
+fn read_speed(typed: &str) -> Result<u32, core::num::ParseIntError> {
+    let speed: u32 = typed.trim().parse()?;
+    Ok(speed * 2)
+}
+match read_speed("4x") {
+    Ok(speed) => println!("{}", speed),
+    Err(error) => println!("that was no number: {:?}", error),
+}
+'''
+see = ["never", "question-mark", "driver-errors"]
+
+[[word]]
+name = "Error type of your own"
+also = "own error type|error type|custom error|custom error type|error enum|own error|std error|error trait|implement error trait|thiserror|anyhow|error handling best practices|error struct|error handling library|error handling crates|error handling anyhow|error handling thiserror|anyhow vs thiserror|eyre|result custom error|result multiple errors|multiple error types|several error types|convert between errors|implement from for error"
+say = "Write an enum with one line for each thing that can go wrong, derive Debug, and return it in the Err. With From written once for each error below it, the question mark turns them into yours by itself. Whoever calls can tell the cases apart with match. The crate thiserror writes the same for you."
+lines = '''
+#[derive(Debug)]
+enum Trouble {
+    NoNumber(core::num::ParseIntError),
+    TooFast(u32),
+}
+impl From<core::num::ParseIntError> for Trouble {
+    fn from(error: core::num::ParseIntError) -> Self {
+        Trouble::NoNumber(error)
+    }
+}
+fn speed_of(typed: &str) -> Result<u32, Trouble> {
+    let speed: u32 = typed.parse()?;  // its error becomes a Trouble by itself
+    if speed > 100 {
+        return Err(Trouble::TooFast(speed));
+    }
+    Ok(speed)
+}
+match speed_of("400") {
+    Ok(speed) => println!("{}", speed),
+    Err(Trouble::TooFast(speed)) => println!("{} is too fast", speed),  // 400 is too fast
+    Err(Trouble::NoNumber(error)) => println!("no number: {:?}", error),
+}
+'''
+see = ["driver-errors", "result", "question-mark"]
+
+[[word]]
+name = "Early return"
+also = "return early|return from the middle of a function|exit a function|exit from a function|leave a function|leave a function early|guard clause|guard clauses|return without a value|return nothing|return void|result early return|option early return|return if none|return on error|unit type|return unit|stop a function"
+say = "return leaves the function at once, also from the middle of a loop, and gives back what stands behind it. In a function that gives nothing it stands alone. Asked at the beginning, what is wrong is out of the way, and the rest needs no deep nesting. let with else does the same for an Option."
+lines = '''
+fn show_speed(typed: Option<&str>) {
+    let Some(word) = typed else {
+        println!("nothing typed");
+        return;
+    };
+    if word.is_empty() {
+        return;
+    }
+    println!("speed {}", word);
+}
+show_speed(None);        // nothing typed
+show_speed(Some("40"));  // speed 40
+'''
+see = ["how-function-returns"]
+
+[[word]]
+name = "Patterns in match"
+also = "match patterns|rust patterns|pattern syntax|match default|match default case|default arm|match underscore|match wildcard|rust wildcard|match catch all|match tuple|match on tuple|match binding|at binding|at operator|match nested|nested match|match ignore value|match or|match or pattern|match struct|match struct fields|match several patterns|match char|match bool|match with variable"
+say = "A pattern can do more than name one value. A bar means or, two dots with an equals sign a range, and an underscore anything at all. A name catches the value, and with the at sign it catches one that also fits. Brackets look into a pair or a struct, and two dots in there skip the rest."
+lines = '''
+for (key, held_ms) in [('a', 20), ('7', 40), ('b', 900), ('x', 5)] {
+    match (key, held_ms) {
+        ('a' | 'e', _) => println!("a vowel"),
+        (digit @ '0'..='9', _) => println!("the figure {}", digit),
+        (_, 500..) => println!("a long press"),
+        _ => println!("anything else"),
+    }
+}
+'''
+see = ["match"]
+
+[[word]]
+name = "Slice pattern"
+also = "slice patterns|match array|match on array|match slice|match on slice|array pattern|destructure array|destructure slice|destructuring array|first and rest of a slice|head and tail|split_first|split_last|match list"
+say = "A row can be taken apart by its shape. Square brackets in the pattern stand for the row, a name for one value, and two dots for as many as there are between. A name with the at sign before the two dots keeps them as a slice. That reads a message by its first byte and its length at once."
+lines = '''
+let messages: [&[u8]; 3] = [&[0x01, 40], &[0x02, 7, 8, 9], &[]];
+for message in messages {
+    match message {
+        [] => println!("empty"),
+        [0x01, speed] => println!("speed {}", speed),                        // speed 40
+        [kind, rest @ ..] => println!("kind {} with {} more", kind, rest.len()),  // kind 2 with 3 more
+    }
+}
+'''
+see = ["match", "slices"]
+
+[[word]]
+name = "Value of a match"
+also = "match return value|return value from match|value from match|assign match to variable|match to variable|match as expression|let match|let if|assign if to variable|if as expression|block expression|rust expression|rust expressions|statement vs expression|expression vs statement|match expression vs statement|match assign"
+say = "match and if have a value themselves. Put let, a name and an equals sign before it, a value at the end of each arm, and a semicolon only behind the last brace. Every arm has to give the same type. An arm that leaves with return, break or continue gives none and is allowed."
+lines = '''
+let level = 42;
+let word = match level {
+    0 => "off",
+    1..=50 => "dim",
+    _ => "bright",
+};
+let pause = if level > 50 { 100 } else { 500 };
+println!("{} {}", word, pause);  // dim 500
+'''
+see = ["match", "if"]
+
+[[word]]
+name = "Methods on an enum"
+also = "enum methods|enum impl|enum function|enum with methods|function on enum|next enum value|next value of an enum|enum next variant|cycle through enum"
+say = "An enum gets methods as a struct does: an impl block with its name, and functions that take self. Inside, match looks which one it is. So the rule for the next state stands in one place, and the main loop only asks for it."
+lines = '''
+#[derive(Clone, Copy, PartialEq, Debug)]
+enum Light {
+    Red,
+    Green,
+    Yellow,
+}
+impl Light {
+    fn next(self) -> Self {
+        match self {
+            Light::Red => Light::Green,
+            Light::Green => Light::Yellow,
+            Light::Yellow => Light::Red,
+        }
+    }
+    fn may_go(self) -> bool {
+        self == Light::Green
+    }
+}
+let mut light = Light::Red;
+for _ in 0..3 {
+    light = light.next();
+    println!("{:?} {}", light, light.may_go());  // Green true, Yellow false, Red false
+}
+'''
+see = ["enums", "methods"]
+
+[[word]]
+name = "All values of an enum"
+also = "enum iterate|iterate over enum|loop through enum|enum all values|enum all variants|list all enum values|enum count|enum count variants|number of enum variants|enum length|enum array index|enum as index|use enum as index|index array with enum|array indexed by enum|strum|enum iterator|enum to array|enum to list"
+say = "An enum does not list its values by itself. Write a const with all of them in its impl block: then a loop goes through it, and its length is how many there are. With as usize a value is its number from zero on, so it can stand in the square brackets of an array. The crate strum writes such a list for you."
+lines = '''
+#[derive(Clone, Copy, Debug)]
+enum Color {
+    Red,
+    Green,
+    Blue,
+}
+impl Color {
+    const ALL: [Color; 3] = [Color::Red, Color::Green, Color::Blue];
+}
+let presses = [4, 0, 7];
+for color in Color::ALL {
+    println!("{:?}: {}", color, presses[color as usize]);  // Red: 4, Green: 0, Blue: 7
+}
+println!("{} colors", Color::ALL.len());                   // 3 colors
+'''
+see = ["enums"]
+
+[[word]]
+name = "Struct in a struct"
+also = "struct nested|nested struct|struct inside struct|struct within struct|struct of structs|enum nested|nested enum|enum in enum|enum inside enum|enum in struct|struct with enum|struct with enum field|composition|composition over inheritance"
+say = "A field can be a struct or an enum itself: its type stands behind the colon as any other. Each one is made with its own name, and dots lead down to a field inside. That is how big things are built of small ones, where other languages would inherit."
+lines = '''
+struct Motor {
+    speed: u32,
+}
+enum Mode {
+    Stopped,
+    Driving,
+}
+struct Robot {
+    left: Motor,
+    right: Motor,
+    mode: Mode,
+}
+let mut robot = Robot { left: Motor { speed: 0 }, right: Motor { speed: 0 }, mode: Mode::Stopped };
+robot.left.speed = 40;
+robot.mode = Mode::Driving;
+if let Mode::Driving = robot.mode {
+    println!("{} {}", robot.left.speed, robot.right.speed);  // 40 0
+}
+'''
+see = ["structs", "enums"]
+
+[[word]]
+name = "Struct with a reference"
+also = "struct lifetime|struct with lifetime parameter|reference in struct|struct holding a reference|struct with str|struct with string slice|struct with borrowed data|struct that borrows|struct with slice|mutable reference in struct|struct with mutable reference|missing lifetime specifier in struct"
+say = "A struct that only borrows something must not live longer than it. So its name gets a lifetime in angle brackets, and the reference inside carries the same one. It is a mark for the compiler and costs nothing. When the struct should live on by itself, let it own the value, or take a static text."
+lines = '''
+struct Sensor<'a> {
+    name: &'a str,
+    readings: &'a [u32],
+}
+impl Sensor<'_> {
+    fn highest(&self) -> Option<&u32> {
+        self.readings.iter().max()
+    }
+}
+let readings = [21, 25, 22];
+let sensor = Sensor { name: "garden", readings: &readings };
+println!("{} {:?}", sensor.name, sensor.highest());  // garden Some(25)
+'''
+see = ["lifetimes", "structs"]
+
+[[word]]
+name = "Generic struct"
+also = "struct generic|struct with generic type|generic type in struct|struct with type parameter|impl generic struct|generic impl|struct with generic field|struct with trait bound|driver with generic pin|struct holding a pin"
+say = "Behind the name of the struct stands a letter for a type that is chosen later, and a field uses it. The impl block names the letter twice: once to bring it in, once as part of the struct. What the type must be able to do stands behind a colon. That is how a driver takes a pin of any chip."
+lines = '''
+struct Highest<T> {
+    value: T,
+}
+impl<T: PartialOrd + Copy> Highest<T> {
+    fn new(first: T) -> Self {
+        Highest { value: first }
+    }
+    fn see(&mut self, reading: T) {
+        if reading > self.value {
+            self.value = reading;
+        }
+    }
+}
+let mut volts = Highest::new(1.5_f32);
+volts.see(3.25);
+let mut count = Highest::new(7_u8);
+count.see(2);
+println!("{} {}", volts.value, count.value);  // 3.25 7
+'''
+see = ["generics", "structs"]
+
+[[word]]
+name = "Getter and setter"
+also = "getter|getters|setter|setters|getters and setters|struct getter|struct setter|getter method|read a private field|access private field|change a private field|encapsulation"
+say = "Keep the field private and write two methods: one that gives the value, named as the field itself, and one that sets it, with a set in its name. The second may refuse what makes no sense. Where every value is fine, just put pub before the field and save both."
+lines = '''
+struct Lamp {
+    percent: u8,
+}
+impl Lamp {
+    fn percent(&self) -> u8 {
+        self.percent
+    }
+    fn set_percent(&mut self, percent: u8) {
+        self.percent = percent.min(100);
+    }
+}
+let mut lamp = Lamp { percent: 0 };
+lamp.set_percent(140);
+println!("{}", lamp.percent());  // 100
+'''
+see = ["methods", "visibility"]
+
+[[word]]
+name = "Pass a struct to a function"
+also = "struct pass to function|struct as parameter|function that takes a struct|struct to function|pass a mutable struct|change struct in function|modify struct in function|give a struct to a function"
+say = "With the and sign before it the function only looks at the struct, and you keep it. With mut behind the sign it may change the fields. With neither, the struct moves in and is gone for the caller. When a function works on one struct only, write it as a method in its impl block."
+lines = '''
+struct Motor {
+    speed: u32,
+}
+fn show(motor: &Motor) {
+    println!("speed {}", motor.speed);
+}
+fn faster(motor: &mut Motor) {
+    motor.speed += 10;
+}
+let mut motor = Motor { speed: 30 };
+faster(&mut motor);
+show(&motor);  // speed 40
+'''
+see = ["borrowing", "methods"]
+
+[[word]]
+name = "Optional field"
+also = "struct optional field|optional fields|option in struct|struct with option|struct option field|nullable field|field that may be missing"
+say = "Give the field the type Option of what it holds. Then None stands for not there, and you cannot use it without asking first. A sensor that was not found at the start is such a field: the rest of the program runs on without it."
+lines = '''
+struct Station {
+    degrees: i32,
+    humidity: Option<u32>,
+}
+let station = Station { degrees: 21, humidity: None };
+print!("{} degrees", station.degrees);
+match station.humidity {
+    Some(percent) => println!(", {} percent", percent),
+    None => println!(", no humidity sensor"),
+}
+'''
+see = ["option", "structs"]
+
+[[word]]
+name = "Closure in a struct"
+also = "struct with closure|store closure in struct|store a closure|store function in struct|function pointer in struct|callback in struct|struct with callback|struct with function|closure field|callback field|call a closure stored in a struct"
+say = "A plain function, or a closure that catches nothing, fits into a field of the type fn. One that catches something has a type of its own, so the struct takes a letter for it and says what it can do. To call it, put the field in round brackets, or Rust looks for a method of that name."
+lines = '''
+struct Button {
+    name: &'static str,
+    on_press: fn(u32) -> u32,
+}
+struct Filter<F: Fn(u32) -> bool> {
+    keep: F,
+}
+let button = Button { name: "up", on_press: |level| level + 10 };
+println!("{} {}", button.name, (button.on_press)(40));  // up 50
+let limit = 50;
+let filter = Filter { keep: move |value| value < limit };
+println!("{}", (filter.keep)(60));                      // false
+'''
+see = ["closures", "function-argument"]
+
+[[word]]
+name = "static struct"
+also = "struct static|const struct|global struct|struct as constant|static instance|struct in flash|global settings struct|rust singleton|singleton pattern"
+say = "A struct whose values are all known beforehand can be a const or a static, and lies in the flash. Its new function must be a const fn, or you name the fields yourself. A global one that changes needs a Mutex with a Cell in it, or atomics for the fields that are plain numbers."
+lines = '''
+struct Settings {
+    name: &'static str,
+    limit: u32,
+}
+static SETTINGS: Settings = Settings { name: "pump", limit: 40 };
+println!("{} {}", SETTINGS.name, SETTINGS.limit);
+
+use core::sync::atomic::{AtomicU32, Ordering};
+struct Counters {
+    presses: AtomicU32,
+}
+static COUNTERS: Counters = Counters { presses: AtomicU32::new(0) };
+COUNTERS.presses.store(5, Ordering::Relaxed);
+println!("{}", COUNTERS.presses.load(Ordering::Relaxed));  // 5
+'''
+see = ["rust-static", "globals"]
+
+[[word]]
+name = "Builder pattern"
+also = "struct builder|rust builder|method chaining|chained methods|chain methods|return self|fluent interface|function that returns self"
+say = "Each method takes self, changes one thing and gives self back, so the calls hang together by dots. new sets what is usual, and you only name what differs. Many crates set up a bus or a screen this way. For a few fields, Default with two dots does it without any method."
+lines = '''
+struct Blink {
+    times: u32,
+    pause_ms: u32,
+}
+impl Blink {
+    fn new() -> Self {
+        Blink { times: 3, pause_ms: 500 }
+    }
+    fn times(mut self, times: u32) -> Self {
+        self.times = times;
+        self
+    }
+    fn pause_ms(mut self, pause_ms: u32) -> Self {
+        self.pause_ms = pause_ms;
+        self
+    }
+}
+let fast = Blink::new().times(10).pause_ms(80);
+println!("{} times, {} ms", fast.times, fast.pause_ms);  // 10 times, 80 ms
+'''
+see = ["methods", "struct-default"]
+
+[[word]]
+name = "Supertrait"
+also = "trait inheritance|super trait|trait extends trait|trait requires another trait|trait depends on another trait|inherit trait|trait extending another trait"
+say = "Put a colon and another trait behind the name of yours: whoever takes it on has to have the other one too, and your default methods may use it. Nothing is inherited, it is only asked for. So a trait that wants to print asks for Display."
+lines = '''
+use core::fmt::Display;
+trait Report: Display {
+    fn report(&self) {
+        println!("now: {}", self);
+    }
+}
+impl Report for i32 {}
+impl Report for &str {}
+21_i32.report();        // now: 21
+"all is well".report(); // now: all is well
+'''
+see = ["traits"]
+
+[[word]]
+name = "Partial move"
+also = "struct partial move|partially moved|partially moved value|use of partially moved value|borrow of partially moved value|move out of a struct|move field out of struct|take a field out of a struct"
+say = "When you take one field out of a struct, the struct is no longer whole: the other fields are still yours, but the struct as such cannot be used. Lend the field with the and sign, clone it, or take it last. With let and the names of the fields you take it apart into all its parts at once."
+lines = '''
+struct Packet {
+    name: heapless::String<8>,
+    size: u32,
+}
+let packet = Packet { name: heapless::String::try_from("ping").unwrap_or_default(), size: 4 };
+let name = packet.name;       // moved out
+println!("{}", name);
+println!("{}", packet.size);  // still there
+// println!("{}", packet.name);  // error: this field is gone
+'''
+see = ["ownership", "structs"]
+
+[[word]]
+name = "not"
+also = "if not|not equal to|not operator|negation|if not equal|boolean not|invert a bool|negate a bool|exclamation mark operator|python not|not keyword|logical not"
+say = "An exclamation mark before a condition turns it round: true becomes false. Before a longer condition it needs brackets around it. For two values that should differ there is the exclamation mark with an equals sign. On a whole number it turns every single bit round."
+lines = '''
+let is_open = false;
+if !is_open {
+    println!("closed");
+}
+let (speed, limit) = (40, 50);
+if speed != limit && !(speed > limit) {
+    println!("below the limit");
+}
+println!("{:08b}", !0b0000_1111_u8);  // 11110000
+'''
+see = ["logic", "comparison"]
+
+[[word]]
+name = "Number in a range"
+also = "rust between|is between|number is between|check if number is in range|rust in range|rust in range check|rust check range|check if a number is between two numbers|range contains|value in range|if between"
+say = "Two comparisons with a double and sign in between say it: from the lower end on, and up to the upper one. A range says it in one piece: put it in round brackets and ask whether it contains the value. With an equals sign the upper end belongs to it. To force a value into a range there is clamp."
+lines = '''
+let degrees = 21;
+if degrees >= 18 && degrees <= 24 {
+    println!("comfortable");
+}
+println!("{}", (18..=24).contains(&degrees));  // true
+println!("{}", 140_i32.clamp(0, 100));         // 100
+'''
+see = ["comparison", "how-limit"]
+
+[[word]]
+name = "Variable without a value yet"
+also = "uninitialized variable|rust uninitialized|declare variable without value|declare without value|variable without a value|declare a variable without assigning|late initialization|initialize later|assign later|maybeuninit|empty variable|declare now assign later|uninitialized memory|lazy initialization|null variable"
+say = "let with a name and no value is allowed, as long as every way through the program gives it one before it is read. The compiler checks that, so there is never rubbish in it, and no mut is needed. When it may really stay empty, make it an Option that begins with None."
+lines = '''
+let level = 42;
+let word;
+if level > 50 {
+    word = "bright";
+} else {
+    word = "dim";
+}
+println!("{}", word);      // dim
+let mut newest: Option<u32> = None;
+println!("{:?}", newest);  // None: nothing there yet
+newest = Some(21);
+println!("{:?}", newest);  // Some(21)
+'''
+see = ["variables", "option"]
+
+[[word]]
+name = "Subtracting below zero"
+also = "saturating_sub|saturating sub|checked_sub|checked sub|wrapping_sub|wrapping sub|subtract with overflow|attempt to subtract with overflow|overflow subtract|unsigned subtraction|subtract unsigned|u32 below zero|u8 below zero|usize below zero|integer underflow|rust underflow|safe subtraction|negative u32|usize underflow"
+say = "A number without a sign cannot go below zero: 3 minus 5 stops the program in a build for testing and wraps round to a huge number in a fast one. saturating_sub stops at zero, checked_sub gives None, and abs_diff says how far the two are apart. When a result may be negative, turn both into an i32 first."
+lines = '''
+let (now, limit) = (3_u32, 5_u32);
+println!("{}", now.saturating_sub(limit));  // 0
+println!("{:?}", now.checked_sub(limit));   // None
+println!("{}", now.abs_diff(limit));        // 2
+println!("{}", now as i32 - limit as i32);  // -2
+'''
+see = ["overflow", "integers"]
+
+[[word]]
+name = "Division rounded up"
+also = "round up division|div_ceil|ceiling division|divide and round up|integer division round up|integer division ceil|round up integer division|ceil division|round up to multiple|round up to nearest multiple|next_multiple_of|integer division with rounding"
+say = "A division of whole numbers drops the rest. div_ceil rounds up instead: 10 things in boxes of 4 need 3 boxes. To round to the nearest, add half of the divisor first. next_multiple_of goes up to the next number that can be divided. These are for numbers without a sign."
+lines = '''
+let things = 10_u32;
+println!("{} {}", things / 4, things.div_ceil(4));  // 2 3
+println!("{}", (things + 2) / 4);                   // 3: to the nearest
+println!("{}", things.next_multiple_of(4));         // 12
+'''
+see = ["division"]
+
+[[word]]
+name = "Modulo of a negative number"
+also = "modulo negative|modulo negative number|rem_euclid|euclidean modulo|euclidean division|div_euclid|remainder of a negative number|mod negative|modulo like python|wrap around index|wrap index"
+say = "The remainder of a negative number is negative in Rust: minus 1 divided by 8 leaves minus 1. For a place in a ring of 8 you want 7. rem_euclid gives that: its answer is never below zero. The index of an array is a usize, so turn it into one only after that."
+lines = '''
+let step = -1_i32;
+println!("{} {}", step % 8, step.rem_euclid(8));      // -1 7
+let colors = ["red", "green", "blue"];
+println!("{}", colors[step.rem_euclid(3) as usize]);  // blue
+'''
+see = ["division"]
+
+[[word]]
+name = "Sine, cosine and pi"
+also = "sin|cos|tan|sin cos|sine|cosine|sine and cosine|trigonometry|degrees to radians|radians to degrees|to_radians|to_degrees|pi constant|math pi|consts pi|f32 consts pi|std f64 consts pi|core f32 consts pi|math constants|sin function|calculate sine|trig functions|sin in degrees"
+say = "Angles are in radians: to_radians turns degrees into them, and the number pi stands in core, under f32 and consts. sin and cos themselves come from a small library, micromath, because a chip has no system that brings them. They are a little less exact than on a computer, which no servo notices."
+lines = '''
+use core::f32::consts::PI;
+use micromath::F32Ext;
+let degrees = 30.0_f32;
+println!("{:.2}", degrees.to_radians().sin());  // close to 0.50
+for step in 0..8 {
+    let angle = step as f32 * PI / 4.0;
+    println!("{:.2}", angle.sin());             // one turn of a wave
+}
+'''
+see = ["floats"]
+
+[[word]]
+name = "Sign of a number"
+also = "rust sign|signum|sign function|is_negative|is_positive|rust is negative|rust is positive|check if number is negative|check if a number is positive|rust negative number|negate a number|make a number negative|opposite of a number|copysign|change the sign"
+say = "signum gives 1, 0 or minus 1, and is_negative gives true or false. A minus before the name turns the sign round. All of this is for types with a sign, such as i32 and f32: a u32 is never below zero, so Rust does not even offer it there."
+lines = '''
+let turn = -35_i32;
+println!("{} {}", turn.signum(), turn.is_negative());  // -1 true
+println!("{} {}", -turn, turn.abs());                  // 35 35
+let side = if turn < 0 { "left" } else { "right" };
+println!("{}", side);                                  // left
+'''
+see = ["integers"]
+
+[[word]]
+name = "NaN and infinity"
+also = "rust nan|is_nan|isnan|is nan|float nan|float infinity|rust infinity|is_infinite|is_finite|check for nan|nan check|nan comparison|float division by zero|float divide by zero"
+say = "Zero divided by zero is not a number, NaN for short, and 1 divided by zero is infinity. Both belong to f32, and the program runs on with them. NaN is equal to nothing, not even to itself, so ask with is_nan. For a reading that is missing an Option is better: nobody can reckon on with it by mistake."
+lines = '''
+let zero = 0.0_f32;
+let nothing = zero / zero;
+println!("{} {}", nothing.is_nan(), (1.0 / zero).is_infinite());  // true true
+let readings = [21.5, f32::NAN, 22.0];
+for degrees in readings.iter().filter(|degrees| degrees.is_finite()) {
+    println!("{}", degrees);                                      // 21.5, then 22
+}
+'''
+see = ["floats"]
+
+[[word]]
+name = "Comparing floats"
+also = "compare floats|compare two floats|float equal|are two floats equal|compare float with epsilon|rust epsilon|float epsilon|max of floats|max of array of floats|largest float|total_cmp|partial_cmp|float ord|ord is not implemented for f32|min of floats|sort floats error"
+say = "Two results that should be equal mostly differ in the last digit, so ask whether they lie close together. And because of NaN a fraction has no full order: max on a row of them does not build, and total_cmp does it. For two alone, each number has the words min and max itself."
+lines = '''
+let sum = 0.1_f32 + 0.6;
+println!("{} {}", sum == 0.7, (-0.001..0.001).contains(&(sum - 0.7)));  // false true
+let volts = [3.1_f32, 3.4, 3.3];
+let highest = volts.iter().copied().max_by(|a, b| a.total_cmp(b));
+println!("{:?} {}", highest, volts[0].max(volts[1]));                   // Some(3.4) 3.4
+'''
+see = ["floats", "sorting"]
+
+[[word]]
+name = "Counting bits"
+also = "count_ones|count ones|count_zeros|popcount|count bits|count set bits|number of set bits|trailing_zeros|count leading zeros|hamming weight|rust parity|parity of a number|highest set bit|lowest set bit|is_power_of_two|power of two check"
+say = "count_ones says how many bits of a number are set: eight switches in one byte, and you know how many are on. trailing_zeros gives the place of the lowest bit that is set. When the count is even, the parity is even, and that is how a serial line finds a byte that was broken on its way."
+lines = '''
+let switches = 0b0010_1100_u8;
+println!("{} are on", switches.count_ones());                    // 3 are on
+println!("the lowest is number {}", switches.trailing_zeros());  // the lowest is number 2
+println!("even: {}", switches.count_ones() % 2 == 0);            // even: false
+for place in 0..8 {
+    if switches & (1 << place) != 0 {
+        println!("number {} is on", place);                      // 2, 3 and 5
+    }
+}
+'''
+see = ["bits"]
+
+[[word]]
+name = "Rotating and reversing bits"
+also = "reverse bits|reverse_bits|bit reverse|bit reversal|reverse bit order|rotate bits|bit rotation|circular shift|swap bytes|swap_bytes|swap byte order|rust rotate left|rust rotate right|lsb to msb"
+say = "reverse_bits turns the order round, so that the last bit becomes the first: that helps when a part wants the lowest bit first. rotate_left pushes the bits along, and what falls out comes in at the other end. swap_bytes changes the two bytes of a u16. A row has a rotate_left as well."
+lines = '''
+println!("{:08b}", 0b1000_0001_u8.rotate_left(1));  // 00000011
+println!("{:08b}", 0b1100_0000_u8.reverse_bits());  // 00000011
+println!("{:04X}", 0x1234_u16.swap_bytes());        // 3412
+let mut row = [1, 2, 3];
+row.rotate_left(1);
+println!("{:?}", row);                              // [2, 3, 1]
+'''
+see = ["bits", "endianness"]
+
+[[word]]
+name = "bitflags"
+also = "bitflags crate|bit flags|rust flags|flags enum|enum flags|enum as flags|set of flags|combine flags|flags in a byte|bit mask constants"
+say = "Several yes or no values fit into one byte, each with a bit of its own. Name the bits as constants, put them together with a bar, and ask with the and sign whether one is set. The crate bitflags makes a type of them, so that nobody mixes them up with a plain number. It works on a chip too."
+lines = '''
+const DOOR_OPEN: u8 = 1 << 0;
+const LAMP_ON: u8 = 1 << 1;
+const ALARM: u8 = 1 << 2;
+let mut state = DOOR_OPEN | LAMP_ON;
+state &= !LAMP_ON;  // off again
+state |= ALARM;
+println!("{:03b} {}", state, state & ALARM != 0);  // 101 true
+'''
+see = ["bits", "bit-fields"]
+
+[[word]]
+name = "What a closure catches"
+also = "closure capture|capture variables in closure|closure capture by value|closure capture by reference|move closure|closure with move|move keyword in closure|closure mutable|closure that changes a variable|closure modify variable|closure borrow|closure environment|capture by move"
+say = "A closure may use the names around it. It borrows them only as far as it has to: to look, or to change, and then it wants mut before its own name. With move it takes them over, and it must when it lives longer than they do, as in a task or an interrupt. A number is copied then, so the old name stays."
+lines = '''
+let limit = 30;
+let is_hot = |degrees: i32| degrees > limit;  // looks at limit
+let mut alarms = 0;
+let mut count = |degrees| {
+    if is_hot(degrees) {
+        alarms += 1;                          // changes alarms
+    }
+};
+count(35);
+count(21);
+println!("{} over {}", alarms, limit);        // 1 over 30
+let later = move || limit * 2;                // has a limit of its own
+println!("{}", later());                      // 60
+'''
+see = ["closures"]
+
+[[word]]
+name = "Associated type"
+also = "trait associated type|type in trait|trait with associated type|generic vs associated type|associated type vs generic|trait generic|trait with type parameter|trait with generic method|iterator item type"
+say = "A trait can leave a type open in two ways. With a letter in angle brackets a type may take the trait on several times, as From does for many sources. With an associated type it does so once and names the type inside: the Item of an iterator, or the Error of a bus. Take that when only one answer is right."
+lines = '''
+trait Sensor {
+    type Reading;
+    fn read(&mut self) -> Self::Reading;
+}
+struct Door;
+struct Room;
+impl Sensor for Door {
+    type Reading = bool;
+    fn read(&mut self) -> bool {
+        true
+    }
+}
+impl Sensor for Room {
+    type Reading = i32;
+    fn read(&mut self) -> i32 {
+        21
+    }
+}
+println!("{} {}", Door.read(), Room.read());  // true 21
+'''
+see = ["traits", "generics"]
+
+[[word]]
+name = "Function without self"
+also = "static method|associated function|trait static method|rust static function|method without self|static method in trait|associated function vs method|call a static method|struct static method"
+say = "A function in an impl block that does not take self belongs to the type and not to one value. Call it with the name of the type and two colons. new is the best known of them. A trait can ask for one as well, and then each type answers for itself."
+lines = '''
+trait Named {
+    fn name() -> &'static str;
+}
+struct Lamp {
+    percent: u8,
+}
+impl Lamp {
+    fn full() -> Self {
+        Lamp { percent: 100 }
+    }
+}
+impl Named for Lamp {
+    fn name() -> &'static str {
+        "lamp"
+    }
+}
+let lamp = Lamp::full();
+println!("{} {}", Lamp::name(), lamp.percent);  // lamp 100
+'''
+see = ["methods", "traits"]
+
+[[word]]
+name = "From and Into"
+also = "rust into|rust from|into trait|from trait|into method|from vs into|impl from|impl into|into vs from|conversion trait|convert own types|convert struct to struct|convert struct|into string|asref"
+say = "Write From once, and you can turn the one type into the other in two ways: with the name of the target and from, or with into behind the value. A function whose argument is impl Into takes both. When a conversion can fail, write TryFrom instead: it gives a Result."
+lines = '''
+struct Percent(u8);
+impl From<bool> for Percent {
+    fn from(is_on: bool) -> Self {
+        Percent(if is_on { 100 } else { 0 })
+    }
+}
+fn show(level: impl Into<Percent>) {
+    println!("{} percent", level.into().0);
+}
+show(true);                   // 100 percent
+show(Percent::from(false));   // 0 percent
+let wide: u32 = 7_u8.into();  // numbers have it already
+println!("{}", wide);
+'''
+see = ["casting", "traits"]
+
+[[word]]
+name = "TryFrom"
+also = "try_from|tryfrom trait|implement tryfrom|try from|tryinto|try into|try_from vs from|try_from enum|enum try_from|convert with check|checked conversion"
+say = "It is From for what can go wrong: it gives a Result, with your type or with an error that you choose. Numbers have it, so 300 into a u8 is an Err and no wrong number. Write it for a type of your own, and a number from outside becomes that type only when it fits."
+lines = '''
+#[derive(Debug)]
+struct Percent(u8);
+impl TryFrom<u32> for Percent {
+    type Error = &'static str;
+    fn try_from(number: u32) -> Result<Self, Self::Error> {
+        if number > 100 {
+            return Err("over 100");
+        }
+        Ok(Percent(number as u8))
+    }
+}
+println!("{:?} {:?}", Percent::try_from(40), Percent::try_from(140));  // Ok(Percent(40)) Err("over 100")
+println!("{:?}", u8::try_from(300_u32).is_err());                      // true
+'''
+see = ["casting", "result"]
+
+[[word]]
+name = "Iterator of your own"
+also = "implement iterator|iterator trait|custom iterator|own iterator|write an iterator|iterator for struct|return an iterator|function returning an iterator|impl iterator return type|intoiterator|implement intoiterator"
+say = "One function is enough: next gives Some with the following value, or None at the end. Write it in an impl of Iterator with the type of its items, and for, map, take and all the rest work on it. A function can also hand out an iterator: its return type is impl Iterator with the item in angle brackets."
+lines = '''
+struct Countdown(u32);
+impl Iterator for Countdown {
+    type Item = u32;
+    fn next(&mut self) -> Option<u32> {
+        self.0 = self.0.checked_sub(1)?;
+        Some(self.0)
+    }
+}
+fn even_ones(last: u32) -> impl Iterator<Item = u32> {
+    (0..=last).step_by(2)
+}
+for second in Countdown(3) {
+    println!("{}", second);              // 2, 1, 0
+}
+println!("{}", even_ones(10).sum::<u32>());  // 30
+'''
+see = ["iterators", "traits"]
+
+[[word]]
+name = "Deref"
+also = "deref trait|derefmut|deref coercion|auto deref|implement deref|automatic dereferencing"
+say = "Deref lets a type behave like a reference to what is inside it: that is why a String can be handed to a function that wants a str, and why the dot finds the methods of a slice on a Vec. Write it for a wrapper of your own only when it is little more than what it holds."
+lines = '''
+use core::ops::Deref;
+struct Readings([u32; 3]);
+impl Deref for Readings {
+    type Target = [u32];
+    fn deref(&self) -> &[u32] {
+        &self.0
+    }
+}
+let readings = Readings([21, 25, 22]);
+println!("{} {:?}", readings.len(), readings.iter().max());  // 3 Some(25)
+'''
+see = ["reference-or-pointer", "traits"]
+
+[[word]]
+name = "Index trait"
+also = "implement index trait|indexmut|index operator|overload square brackets|overload index operator|square brackets for own type|index for struct|custom index"
+say = "Write Index for the type, and square brackets work on it. IndexMut lets them change what stands there too. What goes between the brackets is yours to choose: with an enum as the place, nobody can ask for one that is not there."
+lines = '''
+use core::ops::Index;
+enum Side {
+    Left,
+    Right,
+}
+struct Speeds {
+    left: u32,
+    right: u32,
+}
+impl Index<Side> for Speeds {
+    type Output = u32;
+    fn index(&self, side: Side) -> &u32 {
+        match side {
+            Side::Left => &self.left,
+            Side::Right => &self.right,
+        }
+    }
+}
+let speeds = Speeds { left: 40, right: 60 };
+println!("{} {}", speeds[Side::Left], speeds[Side::Right]);  // 40 60
+'''
+see = ["traits", "arrays"]
+
+[[word]]
+name = "Two mutable references"
+also = "borrow mutable twice|multiple mutable references|two mutable borrows|second mutable borrow|split_at_mut|two mutable references to an array|mutable references to two elements|borrow two elements mutably|borrow twice|get two mutable references"
+say = "Only one name at a time may change a value, so two of them never disagree. Mostly it helps to finish with the first before you make the second, or to put the first into a block of its own. For two places of one array split_at_mut gives two halves that do not overlap, and swap changes two places at once."
+lines = '''
+let mut levels = [10, 20, 30, 40];
+let (left, right) = levels.split_at_mut(2);
+left[0] = right[1];
+right[0] += 1;
+println!("{:?}", levels);  // [40, 20, 31, 40]
+let first = &mut levels[0];
+*first += 5;               // the last use of first
+let second = &mut levels[1];
+*second += 5;
+println!("{:?}", levels);  // [45, 25, 31, 40]
+'''
+see = ["borrowing"]
+
+[[word]]
+name = "unreachable"
+also = "unreachable macro|unreachable in match|mark code as unreachable|unreachable_unchecked|this should never happen|case that cannot happen"
+say = "The macro unreachable stands where the program can never get to, by your own reckoning: in an arm of a match, for one. Should it get there all the same, it stops with a panic and the text you gave it. Better still is a type that does not allow the case, and then no such arm is needed."
+lines = '''
+for turn in 0..3_u32 {
+    let color = match turn % 3 {
+        0 => "red",
+        1 => "green",
+        2 => "blue",
+        _ => unreachable!("a remainder of 3 is below 3"),
+    };
+    println!("{}", color);
+}
+'''
+see = ["panic", "match"]
+
+[[word]]
+name = "Asking an iterator"
+also = "iterator count|iterator max|iterator min|iterator last|iterator nth|iterator position|iterator find|iterator inspect|iterator product|find in iterator|product of an array|multiply all elements|for_each|iterator length|iterator methods|iterator get first"
+say = "Something at the end of the chain asks for the values, and that gives the answer: count, sum, product, min and max, last and nth, any and all. find gives the first value that fits, and position its place. Where the row may be empty, you get an Option."
+lines = '''
+let readings = [21, 25, 19, 30];
+println!("{} {:?}", readings.iter().count(), readings.iter().max());        // 4 Some(30)
+println!("{:?} {:?}", readings.iter().last(), readings.iter().nth(1));      // Some(30) Some(25)
+println!("{:?}", readings.iter().find(|degrees| **degrees > 22));           // Some(25)
+println!("{:?}", readings.iter().position(|degrees| *degrees > 22));        // Some(1)
+println!("{}", (1..=5).product::<u32>());                                   // 120
+'''
+see = ["iterators"]
+
+[[word]]
+name = "take and skip"
+also = "rust take|rust skip|iterator take|iterator skip|take while|take_while|skip while|skip_while|first n of an iterator|limit an iterator|loop over first n elements|start loop at second element|skip the first element in a loop|map_while"
+say = "take lets through as many values as you say and then ends, and skip leaves out the first ones. take_while goes on as long as a condition holds and stops for good at the first value that fails. Together they cut a piece out of any row, even one that never ends."
+lines = '''
+let readings = [21, 22, 35, 20, 23];
+for degrees in readings.iter().skip(1).take(2) {
+    println!("{}", degrees);              // 22, 35
+}
+let calm = readings.iter().take_while(|degrees| **degrees < 30).count();
+println!("{} before it got hot", calm);  // 2 before it got hot
+'''
+see = ["iterators"]
+
+[[word]]
+name = "fold"
+also = "iterator fold|rust reduce|iterator reduce|fold vs reduce|rust accumulate|accumulator|running total|cumulative sum|prefix sum|rust scan|iterator scan|foldl|python reduce"
+say = "fold carries a value along: you say what it begins with, and a closure makes the next one of it and each item. A checksum is such a thing. reduce begins with the first item itself, so it gives None for an empty row. scan gives every step in between, such as a running total."
+lines = '''
+let message = [0x10_u8, 0x22, 0x03];
+let checksum = message.iter().fold(0_u8, |sum, byte| sum ^ byte);
+println!("{:02X}", checksum);  // 31
+let totals = [3, 4, 5].iter().scan(0, |sum, value| {
+    *sum += value;
+    Some(*sum)
+});
+for sum in totals {
+    println!("{}", sum);       // 3, 7, 12
+}
+'''
+see = ["iterators"]
+
+[[word]]
+name = "chain and cycle"
+also = "rust chain|iterator chain|chain iterators|chain two iterators|join two iterators|rust cycle|iterator cycle|repeat an iterator|endless iterator|infinite iterator|loop over two lists one after another"
+say = "chain puts one row behind another, and you go through both as if they were one. cycle begins again at the front each time it comes to the end, so it never stops by itself: put take behind it, or ask it for the next value once in each turn of your loop."
+lines = '''
+let up = [0, 50, 100];
+let down = [50, 0];
+for level in up.iter().chain(&down) {
+    print!("{} ", level);
+}
+println!();                         // 0 50 100 50 0
+let mut colors = ["red", "green"].iter().cycle();
+for _ in 0..3 {
+    println!("{:?}", colors.next());  // Some("red"), Some("green"), Some("red")
+}
+'''
+see = ["iterators"]
+
+[[word]]
+name = "collect"
+also = "rust collect|iterator collect|collect into vec|iterator to vec|convert iterator to vec|collect to string|chars to string|collect chars to string|char array to string|vec char to string|collect results|collect into result|range to vec|range to array|vec from range"
+say = "collect puts what an iterator gives into a list, and the type you write says which. On a chip take the Vec or the String of heapless, with room enough: too many values stop the program, so put take before it. Often it is not needed at all, because a for loop or a sum can take the values directly."
+lines = '''
+let even: heapless::Vec<u32, 8> = (0..20).filter(|number| number % 2 == 0).take(8).collect();
+println!("{:?}", even);   // [0, 2, 4, 6, 8, 10, 12, 14]
+let shout: heapless::String<16> = "hello".chars().map(|letter| letter.to_ascii_uppercase()).collect();
+println!("{}", shout);    // HELLO
+'''
+see = ["iterators", "heapless"]
+
+[[word]]
+name = "peekable"
+also = "rust peek|iterator peek|iterator peekable|peek next value|look ahead in iterator|next_if|is last element in loop|last iteration of a loop|detect last iteration"
+say = "peekable lets you look at the next value without taking it. That is how a text is read piece by piece, where one letter decides who goes on. It also tells you inside a loop whether this was the last one, so that no comma stands behind it."
+lines = '''
+let mut readings = [21, 22, 25].iter().peekable();
+while let Some(degrees) = readings.next() {
+    print!("{}", degrees);
+    if readings.peek().is_some() {
+        print!(", ");
+    }
+}
+println!();  // 21, 22, 25
+'''
+see = ["iterators"]
+
+[[word]]
+name = "flatten and filter_map"
+also = "rust flatten|iterator flatten|flatten a vec|flatten vec of vec|flatten 2d array|flatten array|flatten nested list|flat_map|flat map|iterator flat map|filter_map|filter map|iterator filter map|filter out none|remove none|skip errors in iterator|ignore errors in iterator"
+say = "flatten goes through the rows inside a row one after the other, and it also drops every None and opens every Some. filter_map does two steps in one: your closure gives Some for what shall go on, and None for what shall not. So a line of numbers is read, and what is no number is left out."
+lines = '''
+let grid = [[1, 2], [3, 4]];
+println!("{}", grid.iter().flatten().sum::<i32>());  // 10
+for number in "7,x,12".split(',').filter_map(|word| word.parse::<u32>().ok()) {
+    println!("{}", number);                          // 7, then 12
+}
+'''
+see = ["iterators", "option"]
+
+[[word]]
+name = "Largest by a field"
+also = "max_by|max by|max_by_key|min_by|min by|min_by_key|iterator max by|iterator min by|max of struct field|index of max|index of maximum|index of the largest value|argmax|argmin|index of max value in array|position of maximum|max with index|find max by field"
+say = "max_by_key asks a closure for the number that counts, and gives you the whole thing with the largest. For the place of the largest value number the row first, with enumerate, and let the value count. min_by_key does the same for the smallest. Of two equal ones max takes the last and min the first."
+lines = '''
+let rooms = [("kitchen", 24), ("cellar", 14), ("attic", 31)];
+if let Some((name, degrees)) = rooms.iter().max_by_key(|room| room.1) {
+    println!("{} with {}", name, degrees);  // attic with 31
+}
+let readings = [21, 35, 20];
+let place = readings.iter().enumerate().max_by_key(|(_, value)| **value).map(|(place, _)| place);
+println!("{:?}", place);                    // Some(1)
+'''
+see = ["iterators", "sorting"]
+
+[[word]]
+name = "Starting with async"
+also = "async main|main async|embassy main|embassy_executor main|start an async program|async in main|call async function from main|call async from sync|block_on|run async function|embassy start|await in main|call async function"
+say = "Embassy brings a macro for it: write it over an async main that gets a spawner, and the executor starts by itself. Every task is given to the spawner, and main may go on awaiting. An async function called without await does nothing at all. From a plain function block_on runs one to its end and holds up the rest."
+lines = '''
+// #[embassy_executor::main]
+// async fn main(spawner: Spawner) {
+//     spawner.spawn(blink()).unwrap();
+//     loop {
+//         Timer::after_secs(1).await;
+//         println!("a second has passed");
+//     }
+// }
+println!("a sketch of Liyab has a plain main, and needs no executor");
+'''
+see = ["async", "executor", "need-async"]
+
+[[word]]
+name = "Attributes of a test"
+also = "test panic|should_panic|ignore test|skip a test|cfg test|test module|test attributes|run one test|run a single test|run only one test|run ignored tests|test returns result|expected panic"
+say = "Put should_panic under the word test when stopping is what the function ought to do, with the words you expect in its message. ignore leaves a slow test out until you ask for it. cargo test with a part of a name runs only the tests whose names have it. All of this runs on the computer, not on the chip."
+lines = '''
+#[cfg(test)]
+mod tests {
+    #[test]
+    #[should_panic(expected = "too fast")]
+    fn refuses_more_than_100() {
+        assert!(140 <= 100, "too fast");
+    }
+
+    #[test]
+    #[ignore = "takes a minute"]
+    fn long_run() {}
+}
+println!("cargo test refuses runs the first one only");
+'''
+see = ["host-tests", "assert"]
+
+[[word]]
+name = "Duration"
+also = "time duration|duration from millis|core time duration|std time duration|duration as_millis|as_millis|as_secs|duration to seconds|duration as secs|rust instant|std time instant|instant now|instant elapsed|rust elapsed|duration vs instant|milliseconds to duration"
+say = "A Duration is a length of time: make it from seconds or milliseconds and read it in either, so nobody mixes up the units. core has it on every chip. Instant, the present moment, belongs to the computer: on the board milsec tells you how long it has been running, and embassy-time brings an Instant of its own."
+lines = '''
+use core::time::Duration;
+let pause = Duration::from_millis(1500);
+println!("{} s, {} ms", pause.as_secs(), pause.as_millis());  // 1 s, 1500 ms
+println!("{:?}", pause * 2);                                  // 3s
+let began = milsec();
+wait_ms(20);
+println!("{} ms have passed", milsec() - began);
+'''
+see = ["how-measure-time", "timers"]
+
+[[word]]
+name = "Linked list and tree"
+also = "linked list|recursive type|recursive enum|recursive struct|recursive type has infinite size|rust tree|binary tree|tree structure|struct containing itself|struct that contains itself|infinite size|node struct|arena"
+say = "A struct cannot hold itself: it would have no end. On a computer a Box goes in between. On a chip put all the nodes into one array, and let each name the place of the next one as a number. Such a list or tree needs no heap and cannot leak. Mostly a plain array is quicker still."
+lines = '''
+#[derive(Clone, Copy)]
+struct Node {
+    value: i32,
+    next: Option<usize>,  // the place of the following node
+}
+let nodes = [
+    Node { value: 5, next: Some(2) },
+    Node { value: 9, next: None },
+    Node { value: 7, next: Some(1) },
+];
+let mut here = Some(0);
+while let Some(place) = here {
+    let node = nodes[place];
+    println!("{}", node.value);  // 5, 7, 9
+    here = node.next;
+}
+'''
+see = ["heap", "structs"]
+
+[[word]]
+name = "Priority queue"
+also = "binary heap|binaryheap|max heap|min heap|heap data structure|heap queue|heapq|std binaryheap|heapless binaryheap|sorted queue|queue with priority"
+say = "A BinaryHeap always hands you the largest value first, however they came in, or the smallest, if you say Min in its type. push and pop are quick even when it is full. The one of heapless has a fixed room. Put a pair in it, with the priority first and the job behind."
+lines = '''
+use heapless::binary_heap::{BinaryHeap, Max};
+let mut jobs: BinaryHeap<(u8, &str), Max, 8> = BinaryHeap::new();
+let _ = jobs.push((1, "blink"));
+let _ = jobs.push((9, "stop the motor"));
+let _ = jobs.push((5, "read the sensor"));
+while let Some((priority, job)) = jobs.pop() {
+    println!("{} {}", priority, job);  // 9, then 5, then 1
+}
+'''
+see = ["heapless"]
+
+[[word]]
+name = "transmute"
+also = "mem transmute|std mem transmute|core mem transmute|reinterpret cast|reinterpret_cast|reinterpret bytes|type punning|float to bits|to_bits|from_bits|bits of a float|reinterpret float as int|cast bytes to struct|bytes to struct|bytemuck|zerocopy"
+say = "transmute takes the bits of one type for another and trusts you with everything, so it is unsafe and rarely the right word. For a float there are to_bits and from_bits, for bytes from_le_bytes, and for a number as. For a struct out of bytes the crates zerocopy and bytemuck check that it can be done."
+lines = '''
+let volts = 3.3_f32;
+let bits = volts.to_bits();                           // no unsafe
+println!("{:08X} {}", bits, f32::from_bits(bits));    // 40533333 3.3
+println!("{}", i16::from_le_bytes([0x38, 0xFF]));     // -200
+'''
+see = ["unsafe", "casting"]
+
+[[word]]
+name = "Command line arguments"
+also = "std env args|env args|rust command line|cli arguments|rust clap|clap crate|argparse|parse arguments|get command line arguments"
+say = "Nobody starts a program on a chip with words behind its name, so there are none. What you would give it there stands as a constant at the top, or you send it over the serial monitor and read the line. On a computer it is std env args, or the crate clap."
+lines = '''
+const TIMES: u32 = 3;  // change it here, and upload again
+for turn in 1..=TIMES {
+    println!("{} of {}", turn, TIMES);
+}
+'''
+see = ["typed-lines", "constants"]
+
+[[word]]
+name = "Environment variable"
+also = "env var|env macro|std env var|option_env|read environment variable|get environment variable|set environment variable|dotenv|env file|environment variables at compile time"
+say = "It exists only while you build. The macro option_env reads it there and puts its text into the program, or gives None when it was not set. So a password need not stand in the code, but whoever reads the flash of the chip can still find it."
+lines = '''
+const PLACE: Option<&str> = option_env!("SENSOR_PLACE");
+println!("{}", PLACE.unwrap_or("no place was set when this was built"));
+'''
+see = ["constants", "settings-file"]
+
+[[word]]
+name = "join and select"
+also = "async join|join futures|join two futures|async select|select macro|tokio select|join_all|embassy join|embassy select|await two things|await multiple futures|run two async functions|embassy_futures|select futures|concurrent futures"
+note = "wait-for-two"
+
+[[word]]
+name = "channel"
+also = "mpsc|mpsc channel|embassy channel|async channel|send between tasks|message passing|embassy signal|rust signal|embassy_sync|pubsubchannel|watch channel|send data between tasks|channel between tasks|sync channel|sender and receiver"
+note = "channels"
+
+[[word]]
+name = "include_bytes"
+also = "include bytes|include_str|include str|include_bytes macro|include_str macro|embed a file|embed file in binary|include file at compile time|include text file|include image|read file at compile time"
+note = "data-files"
+
+[[word]]
+name = "Measuring time"
+also = "rust measure time|measure execution time|measure elapsed time|rust benchmark|benchmarking|criterion|execution time|rust measure performance|how long a function takes|rust timing"
+note = "how-measure-time"
+
+[[word]]
+name = "Never type"
+also = "never return|function that never returns|diverging function|return type exclamation mark|main never returns"
+note = "never"
+
+[[word]]
+name = "Getting a value out of a list"
+also = "vector get|array get|get element from vector|get element of array|get value at index|access array element|access vector element|array access|vector index|nth element of vector|index out of range|check if index exists|get_mut|vector get or default|safe index"
+note = "safe-get"
+
+[[word]]
+name = "Percentage"
+also = "rust percent|percent of a number|calculate percentage|percentage of total|percentage of two numbers"
+say = "Multiply by 100 first and divide after. Whole numbers drop the rest of a division, so the other way round a small part gives 0. For large values take a u64, or the product does not fit. To take 15 percent of something, multiply by 15 and divide by 100."
+lines = '''
+let (used, total) = (37_u32, 120_u32);
+println!("{} %", used * 100 / total);                      // 30 %
+println!("{:.1} %", used as f32 * 100.0 / total as f32);   // 30.8 %
+println!("{}", 250 * 15 / 100);                            // 37: 15 percent of 250
+'''
+see = ["division"]
+
+[[word]]
+name = "Number to letter"
+also = "u8 to char|convert u8 to char|char from u8|number to char|ascii to char|char as u8|char to u8|char to ascii|char to number code|u32 to char|char from u32|byte to char|char::from|from_u32"
+say = "A u8 becomes a letter with as char, and a letter gives its number with as u32, or as u8 when it is plain English. From a u32 there is from_u32, and it gives an Option, because not every number is a letter. For a figure between 0 and 9 there are from_digit and to_digit."
+lines = '''
+println!("{} {}", 65_u8 as char, 'A' as u32);          // A 65
+println!("{:?}", char::from_u32(0x41));                // Some('A')
+println!("{:?} {:?}", char::from_digit(7, 10), '7'.to_digit(10));  // Some('7') Some(7)
+for number in b'a'..=b'e' {
+    print!("{}", number as char);
+}
+println!();                                            // abcde
+'''
+see = ["ascii", "char"]
+
+[[word]]
+name = "pub(crate)"
+also = "pub in crate|public in crate|pub super|crate visible|visible in crate only|public only inside the crate"
+say = "It lies between private and public: your whole program may use the thing, and nobody who takes your crate as a library. A plain pub opens it to everybody. With super in the brackets only the module above may see it. In a sketch of one file you hardly need it."
+lines = '''
+mod motor {
+    pub(crate) const FASTEST: u32 = 100;    // for this whole program
+    const STEP: u32 = 10;                   // for this module only
+    pub fn faster(speed: u32) -> u32 {      // for everybody
+        (speed + STEP).min(FASTEST)
+    }
+}
+println!("{} {}", motor::FASTEST, motor::faster(95));  // 100 100
+'''
+see = ["visibility", "modules"]
+
+[[word]]
+name = "Doc comments"
+also = "doc comment|doc comments in rust|documentation comment|comment with exclamation mark|comment with three slashes|triple slash comment|inner doc comment|module documentation|document a module|document a struct"
+say = "Three slashes explain what stands below them: a function, a struct, a field. Two slashes with an exclamation mark explain the file or the module that they stand in, and belong at its top. cargo doc makes pages out of both, and the editor shows them when you point at the name."
+lines = '''
+mod pump {
+    //! Everything about the pump. This line explains the module.
+
+    /// How long it runs for so many liters, in seconds.
+    pub fn seconds_for(liters: u32) -> u32 {
+        liters * 30  // an ordinary remark, for whoever reads the code
+    }
+}
+println!("{}", pump::seconds_for(2));  // 60
+'''
+see = ["comments", "docs"]
+
+[[word]]
+name = "Procedural macro"
+also = "proc macro|proc macros|write a proc macro|procedural macros|custom derive|write a derive macro|attribute macro|proc macro crate|rust syn crate|rust quote crate|macro_rules vs proc macro"
+say = "It is a small program that the compiler runs: it gets your code and gives back more code, as derive and entry do. It has to live in a crate of its own that is marked as a proc-macro, and mostly uses the crates syn and quote. For lines that repeat, macro_rules is enough and far quicker to write."
+lines = '''
+// In the Cargo.toml of a crate of its own:  [lib]  proc-macro = true
+// #[proc_macro_derive(Describe)]
+// pub fn describe(input: TokenStream) -> TokenStream { ... }
+macro_rules! show {
+    ($($name:ident),*) => {
+        $(println!("{} = {}", stringify!($name), $name);)*
+    };
+}
+let (speed, limit) = (40, 100);
+show!(speed, limit);  // speed = 40, then limit = 100
+'''
+see = ["macros", "derive"]
+
+[[word]]
+name = "Borrow or reference"
+also = "borrow vs reference|reference vs borrow|borrowing vs reference|difference between borrow and reference|borrow and reference"
+say = "They are two sides of one thing. The and sign makes a reference, which is a value that points at another one. As long as that reference is in use, the other value is borrowed: it may be read, and it may not be moved or changed. With mut the borrow is for one name alone."
+lines = '''
+let mut level = 40;
+let seen = &level;     // seen is a reference, and level is borrowed
+println!("{}", seen);  // 40: the last use of seen
+level += 5;            // the borrow is over
+println!("{}", level); // 45
+'''
+see = ["borrowing", "reference-or-pointer"]

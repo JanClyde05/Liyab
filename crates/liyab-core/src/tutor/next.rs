@@ -120,7 +120,7 @@ fn book() -> &'static Book {
 
 /// The things that are named in some words: which one, and where its name stands.
 fn named_in(words: &[String]) -> Vec<(usize, usize, usize)> {
-    let is_it = |said: &str, name: &str| said == name || said.strip_suffix('s') == Some(name);
+    let is_it = wires::is_it;
     let mut found: Vec<(usize, usize, usize)> = Vec::new();
     for (name, thing) in &book().names {
         for (from, window) in words.windows(name.len()).enumerate() {

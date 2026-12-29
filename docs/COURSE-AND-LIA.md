@@ -623,6 +623,24 @@ board that is chosen. 14 notes are new, 1,012 in all, and 70 rows on what is ask
 
 The assistant that develops Liyab graded all of them. See the [round 26 study](research/39-what-people-type.md).
 
+## Round 27: a harder search box
+
+**The same box, asked with other beginnings.** 1,166 of them gave 5,334 questions that were not in the first pool. Of these Lia said one answer to 49 of 100, and the round before had ended at 69 on its own pool. So most of what had been learned were those questions, and little of what is behind them.
+
+**Kinds that no note can hold got tables.** Two things against each other, 282 of them, each with when to take it. How to find out whether a part is broken, for 136 parts. What a board can be fed with, how long it lasts on a battery, whether Linux runs on it. 418 words of Rust instead of 289, and a question about Rust is read in its plainest form, so that "rust add item to vector" and "how to append to a vector in rust" are one question.
+
+**Measured on four lists that stayed sealed until the program was frozen,** 371 questions that are about her subjects:
+
+| Of 100 | Round 26 | Round 27 |
+|---|---|---|
+| right at once | 54 | **75** |
+| asked back, with the right one among the rows | 15 | 6 |
+| wrong or nothing | 31 | 20 |
+
+**What the examples promise is run.** The lines of 216 words of Rust run on a computer in each verification, and what the comments beside them say is compared with what is printed.
+
+The assistant that develops Liyab graded all of them. See the [round 27 study](research/40-a-harder-search-box.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

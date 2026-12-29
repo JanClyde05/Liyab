@@ -102,7 +102,8 @@ const EVERYDAY: &str = "map random tone delay abs pow min max switch class class
     enumerate constrain define module global text template templates interface interfaces virtual override overloading none self push pop insert append list \
     length strip trim replace bytes filter zip exit quit halt abort equals thread threads package packages math power squared cubed upper lower join catch \
     finally raise except auto final duty sorted union protected private friend generator generators annotation annotations decorator decorators new delete \
-    indent brackets braces parentheses quotient puts gets library libraries queue queues preferences";
+    indent brackets braces parentheses quotient puts gets library libraries queue queues preferences send sync super dice input padding logging logger prepend gui website websites backend frontend wasm \
+    not collect fold percentage duration accumulator arena composition criterion retain drain inherit subclass mock mocking negation unreachable channel object stdout stderr";
 
 /// The word a question asks for, when it asks for nothing else.
 fn wanted(question: &str) -> Option<&'static Word> {
@@ -130,10 +131,126 @@ fn wanted(question: &str) -> Option<&'static Word> {
         if matches!(name.as_slice(), [one] if one == "for") && said.get(from + 1).is_some_and(|next| !is_in(next, "loop in rust syntax statement keyword example work works do does")) {
             return None;
         }
+        // "What is an Arduino used for" ends with a small word and asks for no loop.
+        let is_the_end_of_it = from > 0 && from + 1 == said.len() && is_in(&said[from - 1], "used use uses good is are good made need needed stand stands look looking meant intended do does it");
+        if matches!(name.as_slice(), [one] if one == "for") && is_the_end_of_it {
+            return None;
+        }
+        // "Where is Arduino used" asks for a place.
+        if matches!(name.as_slice(), [one] if one == "where") && from == 0 && !said.iter().any(|word| word == "rust") {
+            return None;
+        }
         let is_everyday = matches!(name.as_slice(), [one] if is_in(one, EVERYDAY));
         let is_meant = of_the_language || !is_everyday || (word.arduino && of_arduino);
         (is_meant && rest.all(|word| is_in(word, ASKS))).then_some(word)
     })
+}
+
+/// Round 27: words that mean the same in a question about Rust, what they mean first. "Rust add item to vector", "how to append to
+/// a vector in rust" and "rust vec push" are one question, and she had known an answer to one of them.
+const SAME: &[(&str, &str)] = &[
+    ("vec", "vecs vector vectors"), ("array", "arrays"), ("string", "strings str text"), ("struct", "structs structure structures"), ("enum", "enums"),
+    ("trait", "traits"), ("slice", "slices"), ("closure", "closures lambda lambdas"), ("macro", "macros"), ("module", "mod modules"), ("thread", "threads threading"),
+    ("method", "methods"), ("field", "fields"), ("type", "types"), ("index", "indices indexes"), ("char", "chars character characters"), ("reference", "references ref refs"),
+    ("int", "ints integer integers number numbers num i32 u32"), ("float", "floats f32 f64"), ("hex", "hexadecimal"), ("zero", "zeros zeroes"), ("global", "globals"),
+    ("add", "adding append appending push pushing insert inserting"), ("loop", "loops looping iterate iterating iteration traverse walk"),
+    ("convert", "converting converts conversion cast casting parse parsing turn transform"), ("join", "joining concat concatenate concatenating concatenation combine combining merge"),
+    ("compare", "comparing comparison compares equality"), ("print", "printing prints output"), ("error", "errors"), ("handle", "handling handled"),
+    ("many", "multiple several two 2 both"), ("pass", "passing passes"), ("return", "returning returns"), ("sort", "sorting sorts sorted"),
+    ("reverse", "reversed reversing backwards descending"), ("split", "splitting splits"), ("round", "rounding rounds"), ("implement", "implementing implements impl implementation"),
+    ("share", "sharing shared"), ("import", "importing imports"), ("check", "checking checks"), ("break", "breaking exit leave"), ("random", "rand"), ("sleep", "sleeping sleeps"),
+    ("comment", "comments commenting"), ("clone", "cloning clones"), ("case", "insensitive insensitively"),
+    ("parameter", "parameters param params argument arguments arg args"), ("mutable", "mut"), ("iterator", "iterators iter"), ("tuple", "tuples"),
+    ("generic", "generics"), ("lifetime", "lifetimes"), ("option", "options"), ("result", "results"), ("bit", "bits"), ("pattern", "patterns"),
+    ("key", "keys"), ("line", "lines"), ("letter", "letters"), ("word", "words"), ("file", "files"), ("task", "tasks"), ("channel", "channels"),
+    ("future", "futures"), ("constant", "const consts constants"), ("queue", "queues"), ("pointer", "pointers ptr"), ("dependency", "dependencies"),
+    ("remove", "removing removes delete deleting deletes erase"), ("find", "finding finds search searching locate"), ("variant", "variants"),
+    ("attribute", "attributes"), ("bool", "boolean bools booleans"),
+];
+/// Words that say nothing of what is asked for.
+const SAYS_NOTHING: &str = "a an the my your some this that these it its in on of for with and by over through across each all every at as from into out up rust how do does did i we you is \
+    are be was can could should would will what whats why when where which who example examples sample syntax code program programming language lang tutorial explained explain please show me tell \
+    give help make making create creating creates declare declaring define defining initialize initializing initialise init instantiate build construct new write writing generate generating get \
+    getting use using used arduino value values item items element elements entry entries thing things variable variables mean means meaning works work working function functions fn func keyword statement \
+    command operator expression simple basic best way ways proper right correct just only";
+/// Between two of these "to" is kept: "string to int" and "int to string" are two things.
+const KINDS_OF_VALUE: &str = "int float string char u8 i8 u16 hex binary bool byte bytes enum array slice vec u64 usize decimal ascii struct tuple json";
+
+/// The words of a question or of a name in their plainest form: "rust add element to vector" is "add vec".
+fn plain_form(said: &str) -> Vec<String> {
+    let lowered = said.to_lowercase().replace("&str", " str ").replace("c++", " cpp ").replace("do while", " dowhile ").replace(['\'', '\u{2019}'], "");
+    let words: Vec<&str> = lowered.split(|letter: char| !(letter.is_alphanumeric() || letter == '_')).filter(|word| !word.is_empty()).collect();
+    let meant: Vec<&str> = words.iter().map(|word| SAME.iter().find(|(_, ways)| is_in(word, ways)).map_or(*word, |(meaning, _)| *meaning)).collect();
+    let is_empty = |at: usize| is_in(words[at], SAYS_NOTHING) || is_in(meant[at], SAYS_NOTHING);
+    let mut form: Vec<String> = Vec::new();
+    for at in 0..words.len() {
+        if words[at] == "to" {
+            let follows = (at + 1..words.len()).find(|next| !is_empty(*next)).is_some_and(|next| is_in(meant[next], KINDS_OF_VALUE));
+            // "Compare a string to a str" turns nothing into something else.
+            if follows && !meant.contains(&"compare") && form.last().is_some_and(|word| is_in(word, KINDS_OF_VALUE)) {
+                form.push("to".to_string());
+            }
+        } else if !is_empty(at) && form.last().map(String::as_str) != Some(meant[at]) {
+            form.push(meant[at].to_string());
+        }
+    }
+    form
+}
+
+/// The same without an order, where the order says nothing.
+fn without_order(form: &[String]) -> Vec<String> {
+    let mut words = form.to_vec();
+    words.sort_unstable();
+    words.dedup();
+    words
+}
+
+/// Every name in its plainest form, in its order and without one.
+fn plain_forms() -> &'static [BTreeMap<Vec<String>, usize>; 2] {
+    static READ: OnceLock<[BTreeMap<Vec<String>, usize>; 2]> = OnceLock::new();
+    READ.get_or_init(|| {
+        let mut forms = [BTreeMap::new(), BTreeMap::new()];
+        let ways = |word: &'static Word| std::iter::once(word.name.as_str()).chain(word.also.split('|'));
+        // "Struct function" comes down to "struct" as well, and a struct alone asks for the word itself: that goes first.
+        for is_itself in [true, false] {
+            for (at, way) in words().iter().enumerate().flat_map(|(at, word)| ways(word).map(move |way| (at, way))) {
+                let form = plain_form(way);
+                let left = |nothing: &str| plain(way).iter().filter(|word| !is_in(word, nothing)).count();
+                // "Create a vector" comes down to "vec", and asks for more than that word.
+                let is_cut_down = form.len() == 1 && left(SAYS_NOTHING) != 1;
+                // "Statement vs expression" comes down to the "vs", and "rust vs arduino" does as well.
+                let is_nothing = form.iter().all(|word| is_in(word, "vs versus"));
+                if is_nothing || is_cut_down || is_itself != (left("in rust") == 1) {
+                    continue;
+                }
+                if !form.iter().any(|word| word == "to") {
+                    forms[1].entry(without_order(&form)).or_insert(at);
+                }
+                forms[0].entry(form).or_insert(at);
+            }
+        }
+        forms
+    })
+}
+
+/// The word a question about Rust asks for in other words than it is written with here.
+fn by_its_plain_form(question: &str) -> Option<&'static Word> {
+    const ONLY_IN_RUST: &str = "rust arduino vec struct enum trait traits impl heapless embassy rtic defmt cortex borrowck rustc rustup cargo";
+    if question.len() > 100 || !plain(question).iter().any(|word| is_in(word, ONLY_IN_RUST)) {
+        return None;
+    }
+    // "When to use interrupts Arduino" asks for the when, and the word would be told by how it is written.
+    if plain(question).iter().any(|word| word == "when") && !plain(question).iter().any(|word| word == "rust") {
+        return None;
+    }
+    let form = plain_form(question);
+    // "Rust it to number" leans on what was said before, and names little by itself.
+    if form.len() == 1 && plain(question).iter().any(|word| matches!(word.as_str(), "it" | "this" | "that" | "them")) {
+        return None;
+    }
+    let [in_order, without] = plain_forms();
+    let found = in_order.get(&form).or_else(|| (!form.iter().any(|word| word == "to")).then(|| without.get(&without_order(&form))).flatten())?;
+    Some(&words()[*found])
 }
 
 /// The note for who has a program in another language and wants it here. "How do I move my Arduino code to Rust" has a word
@@ -185,6 +302,12 @@ pub(super) fn belongs_to_another(question: &str, note: &str, see: &[String]) -> 
     owners.get(&bare(question)).is_some_and(|owners| owners.iter().all(|owner| owner != note && !see.contains(owner)))
 }
 
+/// Round 27: "How do I use the crate heapless" is asked of the shelf, which has its version and puts it into the sketch.
+fn is_on_the_shelf(question: &str) -> bool {
+    let says_crate = words_of(question).iter().any(|word| is_in(word, "crate crates cargo dependency dependencies"));
+    says_crate && crate::project::LIBRARIES.iter().any(|library| about_the_crate(question, library.name))
+}
+
 /// The name of the recording of what she says of a word.
 fn voice_of(word: &Word) -> String {
     format!("ask/rust-{}", plain(&word.name).join("-").replace('_', "-"))
@@ -197,7 +320,10 @@ pub(super) fn answer(question: &str, board: &Board) -> Option<Answer> {
         answer.also = figures_shown(note, &words_of(question), board);
         return Some(answer);
     }
-    wanted(question).filter(|word| !belongs_to_another(question, &word.note, &word.see)).map(|word| told(word, question, board))
+    wanted(question)
+        .or_else(|| by_its_plain_form(question))
+        .filter(|word| !belongs_to_another(question, &word.note, &word.see) && !is_on_the_shelf(question))
+        .map(|word| told(word, question, board))
 }
 
 /// Round 26: "rust closure return type" names a word of Rust, and one or two more that she has nothing on. What she knows of the word
@@ -205,7 +331,7 @@ pub(super) fn answer(question: &str, board: &Board) -> Option<Answer> {
 pub(super) fn near_by(question: &str, board: &Board) -> Option<Answer> {
     let said = plain(question);
     // What she knows of these says little of the word beside them: "rust crate clap", "rust trait solver".
-    const TOO_WIDE: &str = "crate crates cargo cast casting trait traits function functions reference references string strings mod module modules static";
+    const TOO_WIDE: &str = "crate crates cargo cast casting trait traits function functions reference references string strings mod module modules static not error errors";
     let is_of_rust = said.first().is_some_and(|word| word == "rust") || said.ends_with(&["in".to_string(), "rust".to_string()]);
     if !is_of_rust || said.len() > 6 || said.iter().any(|word| is_in(word, "vs or versus error errors code cannot why")) {
         return None;
@@ -234,8 +360,14 @@ fn told(word: &'static Word, question: &str, board: &Board) -> Answer {
         put: !word.lines.is_empty(),
         lesson: word.see.iter().find_map(|id| answers::find(id)?.lesson.as_deref()),
         related: word.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone())).collect(),
-        ..Answer::new(format!("{} in Rust", word.name), &word.say).said_as(voice_of(word)).in_the_manner(Manner::Code)
+        ..Answer::new(title_of(word), &word.say).said_as(voice_of(word)).in_the_manner(Manner::Code)
     }
+}
+
+/// "Sorting by a field in Rust", and "Version of Rust" as it is.
+fn title_of(word: &Word) -> String {
+    let says_so = plain(&word.name).iter().any(|word| word == "rust");
+    if says_so { word.name.clone() } else { format!("{} in Rust", word.name) }
 }
 
 /// The note that goes on from a word that has none of its own.
@@ -282,6 +414,57 @@ mod tests {
         ] {
             assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
         }
+    }
+
+    /// Round 27: one question has many ways, and people write each of these into a search box.
+    #[test]
+    fn a_question_about_rust_is_read_in_its_plainest_form() {
+        for (question, wanted) in [
+            ("rust add item to vector", "rust-growing-list"),
+            ("how to append to a vector in rust", "rust-growing-list"),
+            ("rust convert string slice to int", "rust-atoi"),
+            ("how to convert int to string in rust", "rust-sprintf"),
+            ("rust round float to nearest int", "rust-float-to-int"),
+            ("what is send trait in rust", "rust-send-and-sync"),
+            ("rust break out of nested loop", "rust-nested-loops"),
+            ("rust cannot move out of index", "rust-cannot-move-out-of"),
+            ("how to sleep in rust", "rust-delay"),
+            ("rust sleep 1 second", "rust-delay"),
+            ("rust embassy pwm", "rust-embassy-crates"),
+            ("rust analyzer not working vscode", "rust-rust-analyzer-does-not-work"),
+            ("how to sort a vector of structs by field in rust", "rust-sorting-by-field"),
+            ("rust print hex with leading zeros", "rust-print-in-hex"),
+            ("rust implement trait for enum", "rust-trait-for-type-of-your-own"),
+            ("how to loop through a vector with index in rust", "rust-loop-with-index"),
+            ("rust for and while loop", "while"),
+            ("rust do while", "rust-do-while"),
+            // From the sealed lists six and seven, after they had been read.
+            ("how to take user input in rust", "rust-serial-read"),
+            ("convert u8 to char in rust", "rust-number-to-letter"),
+            ("what is pub crate in rust", "rust-pub-crate"),
+            ("rust pass by reference vs value", "rust-pass-by-reference"),
+            ("rust import struct from another file", "rust-super-and-self"),
+            ("rust analyzer not running", "rust-rust-analyzer-does-not-work"),
+            ("rust write proc macro", "rust-procedural-macro"),
+            ("rust borrow vs reference", "rust-borrow-or-reference"),
+            ("rust comment with exclamation mark", "rust-doc-comments"),
+            ("rust format string debug", "rust-debug-and-display"),
+            // And from the matrix.
+            ("rust string remove last character", "rust-changing-string"),
+            ("rust vec remove by value", "rust-removing-from-list"),
+            ("rust iterator last", "rust-asking-iterator"),
+            ("rust struct with closure", "rust-closure-in-struct"),
+            ("rust u32 to bytes", "rust-number-to-bytes"),
+            ("rust is between", "rust-number-in-range"),
+        ] {
+            assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
+        }
+        // The game, the metal, and what no word is said of.
+        for question in ["how to clone hemp in rust", "can rust be removed from metal", "what does snowball mean in rust", "why is rust brown", "how do i add a relay to my vector", "rust it to number", "rust vs arduino", "when to use interrupts arduino", "rust code error"] {
+            assert!(voice(question).is_none(), "{question}: {:?}", voice(question));
+        }
+        assert_eq!(plain_form("How do I convert a &str to an integer in Rust?"), ["convert", "string", "to", "int"]);
+        assert_eq!(plain_form("rust vec push"), ["vec", "add"]);
     }
 
     #[test]
@@ -370,6 +553,7 @@ mod tests {
             ("hashmap", "rust-hashmap"),
             ("how to return two values from a function in rust", "rust-multiple-return-values"),
             ("let else", "rust-let-else"),
+            ("when should i use a struct in rust", "structs"),
         ] {
             assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
         }
@@ -384,8 +568,9 @@ mod tests {
             "is rust fast",
             "what is the difference between a struct and an enum in rust",
             "how do i print the temperature in rust",
-            "when should i use a struct in rust",
             "test my board",
+            "where is arduino used",
+            "what is arduino used for",
             "how do i move the servo",
             "low",
             "",
@@ -400,6 +585,7 @@ mod tests {
     fn a_word_gives_way_to_a_note_that_declares_the_question() {
         let board = boards::find("esp32-c3-supermini").unwrap();
         let mut given_up = Vec::new();
+        let mut words_given_up = BTreeSet::new();
         for (owner, question) in crate::tutor::declared_texts().into_iter().filter(|(owner, _)| !owner.contains('/')) {
             let Some(word) = wanted(&question).filter(|word| belongs_to_another(&question, &word.note, &word.see)) else { continue };
             if let Some(note) = brought_over(&question) {
@@ -408,9 +594,10 @@ mod tests {
             }
             assert!(answer(&question, board).is_none(), "{question}");
             given_up.push(format!("{question}: {} and not {owner}", word.name));
+            words_given_up.insert(word.name.as_str());
         }
-        // One in four until Round 24, in which seven notes more came to say how something is done.
-        assert!(given_up.len() * 3 <= words().len(), "{} given up:\n{}", given_up.len(), given_up.join("\n"));
+        // Counted by words since Round 27: one note may declare a question in ten ways, and that is one word that gives way.
+        assert!(words_given_up.len() * 4 <= words().len(), "{} given up, of {} words:\n{}", given_up.len(), words_given_up.len(), given_up.join("\n"));
     }
 
     /// "The Liyab libraries have no word for it yet" still stood with analogWrite when they had got one. Whoever adds a

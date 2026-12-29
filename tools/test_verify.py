@@ -24,6 +24,7 @@ import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
 import lia_pieces as pieces
+import run_words as words
 import verify as v
 
 
@@ -330,7 +331,7 @@ class Guardrails(unittest.TestCase):
                         practice=None, target=None, put=False, voice=None, change=None, can_revise=False)
         data = numeric.evaluate(refusal)
         score = numeric.score(data)
-        self.assertEqual((score['total'], score['false_refusals']), (210, 136))
+        self.assertEqual((score['total'], score['false_refusals']), (210, 137))
         self.assertEqual(score['matches'], 13)
         for bad in (data[:-1], data[1:] + data[:1], data + data[:1]):
             with self.assertRaisesRegex(ValueError, 'numeric case'):
@@ -783,13 +784,13 @@ class Guardrails(unittest.TestCase):
         self.assertEqual(v.release_state(info)['finite_checks'], 'Unmet')
         scores = dict(answers=dict(matches=60, total=60, required=36, correct_answers=36,
                                    necessary_stops=24, correct_stops=24, unexpected_code=0),
-                      routing=dict(matches=185, total=185), compiled=167,
+                      routing=dict(matches=185, total=185), compiled=168,
                       boundary=dict(matches=40, total=40, missed=[], complete_pairs={'rust': 20}),
                       novel=dict(matches=51, total=51, missed=[]),
                       exposure=dict(total=51, minimum_failed=[], detail_missing=[]),
                       arithmetic=dict(checked=5407),
                       numeric=dict(matches=210, total=210, passed=numeric.KINDS, failed=[],
-                                   false_refusals=0, correct_answers=136, correct_stops=74, unexpected_code=0),
+                                   false_refusals=0, correct_answers=137, correct_stops=73, unexpected_code=0),
                       transfer=dict(matches=93, total=93, missed=[]),
                       contrast=dict(matches=64, total=64, missed=[], complete_pairs={'rust': 32}),
                       audit=dict(matches=62, total=62, missed=[]),
@@ -1289,6 +1290,24 @@ class LockFiles(unittest.TestCase):
                 v.lock_files(env)
             self.crate('indoc', '2.0.9')
             self.assertEqual(v.lock_files(env), dict(versions=1, dependencies=0))
+
+
+
+class WordsTest(unittest.TestCase):
+    def test_a_comment_that_promises_a_wrong_value_is_found(self):
+        lines = (
+            'println!("{:?}", levels.binary_search(&50));  // Err(3): it would stand there\n'
+            'println!("{}", second);  // 2, 1, 0\n'
+            'println!("{}", degrees);  // 21.5, then 22\n'
+            'println!("{:.2}", angle.sin());  // one turn of a wave\n'
+            '// println!("{}", packet.name);  // 7\n'
+            'let first = row.remove(0);  // 7, and the others move up\n')
+        self.assertEqual([promise for _, promise in words.promises(lines)], ['Err(3)', '2, 1, 0', '21.5, then 22'])
+        self.assertTrue(words.is_kept('Err(3)', ['Ok(2)', 'Err(3)']))
+        self.assertTrue(words.is_kept('21.5, then 22', ['true true', '21.5', '22']))
+        self.assertFalse(words.is_kept('Err(4)', ['Ok(2)', 'Err(3)']))
+        # The same values in another order are another answer.
+        self.assertFalse(words.is_kept('0, 1, 2', ['2', '1', '0']))
 
 
 if __name__ == '__main__':

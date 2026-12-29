@@ -2246,3 +2246,17 @@ hours of packaging, certifying and verifying it.
 - **Two makers of one list.** The rows are spelled out in Python for speed and in Rust for the program, and once the Python side still had the old names. The test that compares their sums said so. *Rule: where a thing is made twice, a
   test compares both.*
 - **A source was edited while it was compiled.** The test run was stopped and begun again. *Rule: look whether cargo runs before a file is saved. It cost ten minutes this time, and could have cost a wrong result.*
+
+## From the twenty-seventh round, 29 December 2026: a harder search box
+
+- **A pool that was learned from is no ruler.** At the end of Round 26 she said one answer to 69 of 100 questions of its pool. A new pool, asked for with other beginnings, brought her back to 49, one more than before that round. *Rule: a number from questions that were read
+  while mending is written down only beside one from questions that nobody has read.*
+- **Kinds are cheaper than questions.** 59 of 100 questions of the form "a vs b" had no note at all. One line for each of 282 things answers 39,621 pairs. *Rule: when a form of question fails for every thing, write down the things and not the pairs.*
+- **A list made by rule finds what nobody types.** 660 phrases, the types of Rust times their deeds, showed 215 gaps that 10,000 questions out of search boxes had not. *Rule: where a field has a grammar, walk through the grammar as well as through the questions.*
+- **A name is tried alone before it is let in.** "Ok" and "err" stood among the names of Result for an hour. The guard set had no plain "ok" beside that word, and the harm was seen by reading the list of all names of one word. *Rule: after new names, print those of a single
+  word and imagine somebody typing each of them.*
+- **A small word makes a bad name.** The word "not" became an entry, and "rust analyzer not running" was answered with an exclamation mark. *Rule: a word that stands in any sentence is a name only when nothing else is there.*
+- **A comment can promise what is not so.** Lines that build were checked on ten boards, and the value behind the two slashes by nobody. *Rule: what an example says it prints is run and compared. `tools/run_words.py` does it.*
+- **One sum in two files.** An answer was read again and moved from "asks back" to "program", and the self-test of the verifier still had the old sum. *Rule: `tools/test_verify.py` is run after every change of a tool or of what a tool counts. It takes six seconds.*
+- **The longest name was looked for in one list only.** A "buck boost converter" was found as a boost converter, because the parts with a card were asked before those without one. *Rule: where a name may stand in two lists, the longer name wins, and not the first list.*
+- **What lives only in a running session is gone with it.** The program that runs the helpers was started anew at noon, and seventeen of them had never been written into a file. *Rule: what is used twice is saved the first time.*

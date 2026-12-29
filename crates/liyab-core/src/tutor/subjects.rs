@@ -14,7 +14,7 @@ struct File {
     subject: Vec<Subject>,
 }
 
-/// Every name but `names` is the id of a note or of a row of the usual next questions.
+/// Every name but `names` is the id of a note, of a row of the usual next questions, or a word of `terms.rs` behind "term:".
 #[derive(Deserialize)]
 struct Subject {
     names: String,
@@ -71,7 +71,7 @@ const BESIDE: &str = "how do i we you can could should would shall to a an the m
     projects demo c cpp language beginner beginners feature features work works working connecting";
 /// Who writes one of these wants to do it.
 const TO_USE: &str = "how use uses used using code codes coding sketch sketches program programs programming example examples snippet lines connect connection setup \
-    tutorial tutorials guide library libraries crate crates";
+    tutorial tutorials guide library libraries crate crates circuit schematic diagram wiring";
 /// And who writes one of these wants to know what it is.
 const TO_KNOW: &str = "what whats mean means meaning definition define purpose introduction explained explain explanation basic basics about understand \
     understanding learn";
@@ -139,10 +139,42 @@ fn of_the_subject(words: &[String], from: usize, length: usize, subject: &'stati
     Some(if says(TO_USE) && !asks_what_it_is && !subject.used.is_empty() { &subject.used } else { &subject.is })
 }
 
+/// Round 27: "esp32 can bus sniffer", "arduino traffic light with timer": a subject beside a board, and a word or two that she has
+/// nothing on. The note of the subject is her best guess then.
+pub(super) fn near_by(question: &str, board: &Board) -> Option<Answer> {
+    const ANOTHER_MATTER: &str = "vs versus or not without cant doesnt dont isnt wont error errors problem problems price cost buy best why when where which who is are should does did print printed case \
+        instead difference between better kit";
+    const A_BOARD: &str = "esp32 esp8266 arduino pico rp2040 stm32 raspberry uno nano nodemcu embedded rust";
+    let words = plain(question);
+    let says = |list: &str| words.iter().any(|word| is_in(word, list));
+    if !(3..=8).contains(&words.len()) || !says(A_BOARD) || says(ANOTHER_MATTER) || question.contains(['`', '{', '(', '=', ';']) {
+        return None;
+    }
+    let place_of = |name: &[&str]| words.windows(name.len()).position(|at| at.iter().zip(name).all(|(word, part)| word == part));
+    let (from, length, subject) = names().iter().find_map(|(name, subject)| Some((place_of(name)?, name.len(), *subject)))?;
+    let beside: Vec<String> = words[..from].iter().chain(&words[from + length..]).cloned().collect();
+    let is_known = |word: &String| [BESIDE, TO_USE, TO_KNOW, PINS, SPEED, POWER].iter().any(|list| is_in(word, list));
+    let unknown = beside.iter().filter(|word| !is_known(word)).count();
+    // One word names little: "timer calculator" may be anything, and "can bus instrument cluster" is about a CAN bus.
+    if unknown == 0 || unknown > length.min(2) || wires::parts().named_in(&beside).is_some() {
+        return None;
+    }
+    let id = if subject.used.is_empty() { &subject.is } else { &subject.used };
+    let answer = match id.strip_prefix("term:") {
+        Some(term) => terms::reply(&format!("what is {term}")),
+        None => answers::find(id).map(|note| Answer { also: figures_shown(note, &words_of(question), board), ..note_answer(note) }).or_else(|| next::by_id(id)),
+    };
+    answer.map(|answer| Answer { guess: true, ..answer })
+}
+
 /// The note of a subject, for a question that names it and asks nothing more. A note that says of itself that it answers this very
 /// question goes first.
 pub(super) fn answer(question: &str, board: &Board) -> Option<Answer> {
     let id = meant(question).filter(|id| !syntax::belongs_to_another(question, id, &[]))?;
+    // Round 27: "esp32 modbus gateway" names a word that has no note and stands in the list of a first course.
+    if let Some(term) = id.strip_prefix("term:") {
+        return terms::reply(&format!("what is {term}"));
+    }
     if let Some(note) = answers::find(id) {
         let mut answer = note_answer(note);
         answer.also = figures_shown(note, &words_of(question), board);
@@ -165,11 +197,24 @@ mod tests {
                 assert!(wires::parts().find(name).is_none() || ["eeprom", "lora"].contains(&name), "{name} is a part, and has a card");
             }
             for id in [&one.is, &one.used, &one.fails, &one.pins, &one.range, &one.speed, &one.power, &one.bits, &one.library, &one.wires, &one.elsewhere] {
-                assert!(id.is_empty() || answers::find(id).is_some() || next::by_id(id).is_some(), "{}: {id}", one.names);
+                let is_a_term = |id: &str| id.strip_prefix("term:").is_some_and(|term| terms::reply(&format!("what is {term}")).is_some());
+                assert!(id.is_empty() || answers::find(id).is_some() || next::by_id(id).is_some() || is_a_term(id), "{}: {id}", one.names);
             }
             assert!(!one.is.is_empty(), "{}", one.names);
         }
         assert!(subjects().len() > 80);
+    }
+
+    #[test]
+    fn a_subject_with_a_word_that_is_not_known_is_a_guess() {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        for (question, title) in [("esp32 can bus sniffer", "CAN bus"), ("arduino traffic light with timer", "Three lights in turn"), ("esp32 modbus tcp ethernet", "Modbus")] {
+            let answer = near_by(question, board).unwrap_or_else(|| panic!("{question}"));
+            assert!(answer.guess && answer.title == title, "{question}: {}", answer.title);
+        }
+        for question in ["esp32 can bus", "can bus sniffer", "esp32 pwm vs dac", "esp32 timer for the oled display", "why does the esp32 timer drift"] {
+            assert!(near_by(question, board).is_none(), "{question}");
+        }
     }
 
     #[test]
@@ -193,6 +238,14 @@ mod tests {
             ("esp32 wifi range", "wifi-reach"),
             ("how to connect the sensor", "wire-a-sensor"),
             ("how to add a library for the display", "add-library"),
+            // Round 27: out of the second search box.
+            ("esp32 udp client example", "tcp-udp"),
+            ("esp32 modbus gateway", "term:Modbus"),
+            ("arduino switch case string", "match"),
+            ("esp32 ntp time sync", "set-the-clock"),
+            ("arduino traffic light circuit schematic diagram", "how-traffic-light"),
+            ("esp32 modbus tcp example", "term:Modbus"),
+            ("arduino udp library", "tcp-udp"),
         ] {
             assert_eq!(meant(question), Some(wanted), "{question}");
         }

@@ -12,6 +12,8 @@
 #   supply    current    used      for the small table
 #   looks     what it looks like, for who has a box of parts and no names (Round 26)
 #   instead   other parts of answers/wires.toml that can stand in its place, with a bar between them
+#   test      how somebody finds out whether it works, with a multimeter, a battery or a few lines (Round 27)
+#   names     only for what has no wires of its own in answers/wires.toml, such as a resistor: how people write it
 
 [[about]]
 of = "HC-SR04"
@@ -23,6 +25,7 @@ current = "15 mA"
 used = "distances from 2 cm to 4 m"
 looks = "two silver eyes on a small blue board, four pins"
 instead = "VL53L0X"
+test = "A multimeter cannot hear it. Give it 5 volts and let a program print the distance of your hand. Always nothing: change TRIG and ECHO, and check that it truly has 5 volts. Held to the ear it ticks faintly while it sends."
 
 [[about]]
 of = "PIR sensor"
@@ -34,6 +37,7 @@ current = "0.05 mA"
 used = "noticing people and animals that move"
 looks = "a white dome on a green board, three pins, two orange screws"
 instead = "HC-SR04"
+test = "Give it 5 volts and wait a minute, for it has to get used to the room. Then measure its middle pin: about 3 volts while you wave, and 0 some seconds after you stand still. Turn the screw for the time all the way down first."
 
 [[about]]
 of = "IR obstacle sensor"
@@ -45,6 +49,7 @@ current = "20 mA"
 used = "things some centimeters away"
 looks = "a narrow board with one clear and one black LED in front"
 instead = "HC-SR04"
+test = "Give it power: one small light is on. Hold your hand in front and the second one comes on, and its OUT pin goes to 0 volts. If not, turn the blue screw. The infrared light itself shows faintly through the camera of a phone."
 
 [[about]]
 of = "line sensor"
@@ -55,6 +60,7 @@ supply = "3.3 to 5 V"
 current = "20 mA"
 used = "a black line on a light floor"
 looks = "a small board with a black block of two eyes below"
+test = "Give it power and hold it a finger's width over white paper, then over a black line: its light changes. If it does not, turn the blue screw while it is over the edge. The infrared light shows faintly through the camera of a phone."
 
 [[about]]
 of = "VL53L0X"
@@ -66,6 +72,7 @@ current = "20 mA"
 used = "distances up to 2 m, exact to some millimeters"
 looks = "a tiny board with a black chip that has two holes"
 instead = "HC-SR04"
+test = "An I2C scan finds it at 29. Take off the thin film on its eye, then let a program print the distance of your hand. Values about 8000 only mean that nothing is in reach."
 
 [[about]]
 of = "vibration sensor"
@@ -77,6 +84,7 @@ current = "15 mA"
 used = "knocks and shaking"
 looks = "a small board with a metal can or a tube standing on it"
 instead = "MPU6050"
+test = "Give it power and tap the table: its small light blinks. If it is always on or never, turn the blue screw until it just goes out in peace. The plain tube without a board beeps on a multimeter when you shake it."
 
 [[about]]
 of = "reed switch"
@@ -88,6 +96,7 @@ current = "none"
 used = "doors, windows and wheels with a magnet"
 looks = "a thin glass tube with a wire at each end"
 instead = "hall sensor"
+test = "Set the multimeter to the beep sign and hold a magnet along the glass: it beeps, and stops when the magnet goes. No power is needed. If it always beeps, its two tongues have stuck together."
 
 [[about]]
 of = "hall sensor"
@@ -99,6 +108,7 @@ current = "5 mA"
 used = "a magnet that goes past, such as on a wheel"
 looks = "a black part with three legs, like a transistor"
 instead = "reed switch"
+test = "Give it its voltage and measure its output while a magnet comes near. A switching one jumps between 0 and plus, for one side of the magnet only. Without a board of its own it needs 10,000 ohms from the output to plus. Without power there is nothing to measure."
 
 [[about]]
 of = "touch sensor"
@@ -110,6 +120,7 @@ current = "less than 0.1 mA"
 used = "a button without moving parts, also behind plastic or glass"
 looks = "a small red or blue board with a printed circle"
 instead = "button"
+test = "Give it power without touching it, for it learns the empty air at its start. Then lay a finger on it: the light comes on and its output goes to plus."
 
 [[about]]
 of = "limit switch"
@@ -121,6 +132,7 @@ current = "none"
 used = "the end of a way: a door, a sled, a printer"
 looks = "a small black box with a metal lever and three tabs"
 instead = "reed switch"
+test = "Set the multimeter to the beep sign. Between COM and NO it beeps while you press the lever, and between COM and NC while you do not. A click without a change means that the contacts inside are burnt."
 
 [[about]]
 of = "DHT22"
@@ -132,6 +144,7 @@ current = "1.5 mA"
 used = "the temperature and humidity of a room"
 looks = "a white box with a grid, a DHT11 is smaller and blue"
 instead = "AHT20|SHT31|BME280"
+test = "A multimeter cannot read it. Give it 3.3 volts, 10,000 ohms from its data leg to plus unless it sits on a board, and let a program ask it every 2 seconds. Breathe on it: the humidity climbs at once."
 
 [[about]]
 of = "DS18B20"
@@ -143,6 +156,7 @@ current = "1.5 mA"
 used = "the temperature of water, soil and the outdoors"
 looks = "a black part with three legs, or a steel tip on a cable"
 instead = "thermistor|DHT22"
+test = "Let a program look for it: an address means that it is alive. Always 85 degrees means read too early or too little power, and nothing at all a wire or the missing resistor of 4,700 ohms. Hot to the touch means that plus and minus are changed."
 
 [[about]]
 of = "LM35"
@@ -154,6 +168,7 @@ current = "less than 0.1 mA"
 used = "the temperature above zero"
 looks = "a black part with three legs, like a transistor"
 instead = "TMP36|DS18B20"
+test = "Give it 5 volts and measure its middle leg: 0.25 volts are 25 degrees. Between two fingers it climbs. Hot to the touch means that it stands the wrong way round: pull it out at once."
 
 [[about]]
 of = "TMP36"
@@ -165,6 +180,7 @@ current = "0.05 mA"
 used = "the temperature, also below zero"
 looks = "a black part with three legs, like a transistor"
 instead = "LM35|DS18B20"
+test = "Give it 3.3 volts and measure its middle leg: 0.75 volts are 25 degrees. Between two fingers it climbs. Hot to the touch means that it stands the wrong way round: pull it out at once."
 
 [[about]]
 of = "thermistor"
@@ -176,6 +192,7 @@ current = "less than 1 mA"
 used = "the temperature, cheaply"
 looks = "a small black or glass bead on two thin wires"
 instead = "DS18B20|TMP36"
+test = "Measure its ohms with nothing joined: about 10,000 at 25 degrees for the usual kind. Between your fingers the number falls, and in cold water it climbs. It has no plus and no minus."
 
 [[about]]
 of = "thermocouple"
@@ -186,6 +203,7 @@ supply = "3 to 5.5 V"
 current = "2 mA"
 used = "very high temperatures: ovens and flames"
 looks = "a cable with a metal tip, and a small board for its plug"
+test = "A multimeter on the beep sign beeps through its two wires, for it is one wire in the end. Hold its tip into boiling water: its chip should show nearly 100 degrees. If the value falls while the tip gets hot, change the two wires."
 
 [[about]]
 of = "BME280"
@@ -197,6 +215,7 @@ current = "less than 1 mA"
 used = "the weather: temperature, humidity and pressure"
 looks = "a tiny purple board with a silver square that has a hole"
 instead = "DHT22|AHT20"
+test = "An I2C scan finds it at 76 or 77. The pressure should be about 1000 hectopascals near the sea. If its number says 58 and not 60, it is a BMP280 without humidity, which many shops send instead."
 
 [[about]]
 of = "SHT31"
@@ -208,6 +227,7 @@ current = "1 mA"
 used = "exact temperature and humidity"
 looks = "a tiny board with a black square that has an opening"
 instead = "AHT20|DHT22"
+test = "An I2C scan finds it at 44, or at 45. Breathe on it: the humidity climbs at once and is back after a minute or two. In a closed box with wet salt it should show about 75 percent after a night."
 
 [[about]]
 of = "AHT20"
@@ -219,6 +239,7 @@ current = "less than 1 mA"
 used = "the temperature and humidity of a room"
 looks = "a tiny board with a white or silver square"
 instead = "SHT31|DHT22"
+test = "An I2C scan finds it at 38. Breathe on it: the humidity climbs at once and falls again within a minute or two."
 
 [[about]]
 of = "MLX90614"
@@ -230,6 +251,7 @@ current = "2 mA"
 used = "the temperature of a thing without touching it"
 looks = "a round metal can with a small window on top"
 instead = "DS18B20"
+test = "An I2C scan finds it at 5A. Hold your palm close in front of it: about 32 to 35 degrees. A shiny metal shows far too little, and that is no fault."
 
 [[about]]
 of = "BH1750"
@@ -241,6 +263,7 @@ current = "0.2 mA"
 used = "the brightness as a number in lux"
 looks = "a small board with a clear little chip in the middle"
 instead = "LDR"
+test = "An I2C scan finds it at 23, or at 5C when its ADDR pin is at plus. Cover it with a hand: near 0 lux. A desk has some hundred, and the sun more than 50,000."
 
 [[about]]
 of = "LDR"
@@ -252,6 +275,7 @@ current = "less than 1 mA"
 used = "telling light from dark"
 looks = "a small disk with a wavy red line and two legs"
 instead = "BH1750"
+test = "Take it out of the circuit and measure its ohms: a few thousand or less in the light, and a hundred times as much under your thumb. A value that does not move means it is broken. It has no plus and no minus."
 
 [[about]]
 of = "gas sensor"
@@ -262,6 +286,7 @@ supply = "5 V, for its heater"
 current = "150 mA"
 used = "smoke, cooking gas, alcohol: a hint, and no safety device"
 looks = "a silver can with a steel mesh on a blue board"
+test = "Give it 5 volts and feel it after a minute: it should be warm. Cold means that its heater has no power. After some minutes hold a cloth with alcohol near it: the value climbs and falls again. Never let gas out for a test."
 
 [[about]]
 of = "SCD40"
@@ -273,6 +298,7 @@ current = "15 mA, for moments 200"
 used = "carbon dioxide in a room"
 looks = "a tiny board with a gold or silver box that has holes"
 instead = "MH-Z19"
+test = "An I2C scan finds it at 62. Outside or at an open window it shows about 420, and breathing on it brings some thousands. It needs a few minutes in the fresh air, and its first values come after five seconds."
 
 [[about]]
 of = "MH-Z19"
@@ -284,6 +310,7 @@ current = "60 mA, for moments 150"
 used = "carbon dioxide in a room"
 looks = "a flat golden box, about the size of a matchbox"
 instead = "SCD40"
+test = "Give it 5 volts and three minutes to warm up. At an open window it shows about 420, and breathing on it brings some thousands. Always 400 or 5000, with nothing between, means that it is still warming up or was never in fresh air."
 
 [[about]]
 of = "dust sensor"
@@ -294,6 +321,7 @@ supply = "5 V"
 current = "100 mA"
 used = "fine dust and smoke in the air"
 looks = "a flat metal box with a small fan in it"
+test = "Clap a dusty cloth near it: the value jumps and falls again within a minute. If it has a fan, you should hear it. A value that never moves means a dirty eye: blow it out gently."
 
 [[about]]
 of = "soil moisture sensor"
@@ -304,6 +332,7 @@ supply = "3.3 to 5.5 V"
 current = "5 mA"
 used = "whether a plant needs water"
 looks = "a fork or a long flat board to push into the soil"
+test = "No soil is needed. Read it in the air and in a glass of water up to its line, and note both numbers: they should be far apart, and they calibrate it too. The same number twice means no power or the wrong pin. Keep its top dry."
 
 [[about]]
 of = "rain sensor"
@@ -315,6 +344,7 @@ current = "15 mA"
 used = "that it rains"
 looks = "a flat board with many silver lines, and a small second one"
 instead = "water level sensor"
+test = "Lay a drop of water across its lines with a finger: the light of its small board comes on and the value falls. Wipe it off and it climbs again. If nothing changes, turn the blue screw and check the two wires between the plate and the board."
 
 [[about]]
 of = "water level sensor"
@@ -326,6 +356,7 @@ current = "20 mA"
 used = "how high water stands, up to 4 cm"
 looks = "a red board with ten silver lines and three pins"
 instead = "HC-SR04"
+test = "Dip it slowly into a glass of water, no farther than its parts at the top: the value climbs with the water. Give it power only while you read, or its lines are eaten away in weeks."
 
 [[about]]
 of = "water flow sensor"
@@ -336,6 +367,7 @@ supply = "5 to 18 V"
 current = "15 mA"
 used = "how much water runs through a hose"
 looks = "a black plastic pipe with a thread at each end"
+test = "Give it power and blow through it along its arrow: the wheel spins and the output jumps between 0 and plus. A multimeter shows about half the voltage while it turns. Something stuck in the wheel is the usual fault."
 
 [[about]]
 of = "turbidity sensor"
@@ -346,6 +378,7 @@ supply = "5 V"
 current = "40 mA"
 used = "whether water is clear or dirty"
 looks = "a plastic head with two prongs on a cable"
+test = "Hold it into clear water and note the value, then stir in a drop of milk: the value has to move clearly. Keep its plug and its board dry, for only the clear end may get wet."
 
 [[about]]
 of = "pH sensor"
@@ -356,6 +389,7 @@ supply = "5 V"
 current = "10 mA"
 used = "how acid a liquid is"
 looks = "a glass stick with a bulb, a cable and a small board"
+test = "Hold it into the liquid for 7 and then into the one for 4: the value has to move within a minute. With its plug pulled off and the socket shorted, the board shows the middle, 7. A probe that was stored dry may recover in its liquid for a day."
 
 [[about]]
 of = "TDS sensor"
@@ -366,6 +400,7 @@ supply = "3.3 to 5.5 V"
 current = "6 mA"
 used = "how much is dissolved in water"
 looks = "two steel pins on a cable, and a small board"
+test = "In bottled water it shows some hundred ppm at most, and with a pinch of salt much more. In the air it shows nearly nothing. Take the pH probe out of the glass while you try it, for the two disturb each other."
 
 [[about]]
 of = "flame sensor"
@@ -377,6 +412,7 @@ current = "15 mA"
 used = "a flame within about a meter"
 looks = "a small board with one black LED in front"
 instead = "gas sensor"
+test = "Give it power and hold a lighter a hand's width in front: its light comes on and DO goes to 0 volts. If it never does, turn the blue screw. The sun and lamps set it off too. The flame rod in a gas heater is another thing, and work for a technician."
 
 [[about]]
 of = "sound sensor"
@@ -388,6 +424,7 @@ current = "5 mA"
 used = "a clap or a loud noise"
 looks = "a small board with a round silver microphone"
 instead = "microphone"
+test = "Give it power and clap: its small light blinks. If it is always on or always off, turn the blue screw until it just goes out while the room is quiet, and clap again."
 
 [[about]]
 of = "MPU6050"
@@ -399,6 +436,7 @@ current = "4 mA"
 used = "tilt, turning and falling"
 looks = "a small blue board with eight pins and a black square chip"
 instead = "ADXL345"
+test = "An I2C scan finds it at 68, or at 69 with AD0 at plus. Lying flat it shows about 1 g on one axis and nearly nothing on the others. Lay it on its side and the 1 g moves to another axis."
 
 [[about]]
 of = "ADXL345"
@@ -410,6 +448,7 @@ current = "less than 1 mA"
 used = "tilt, knocks and falling"
 looks = "a small board with a black chip and eight pins"
 instead = "MPU6050"
+test = "An I2C scan finds it at 53, or at 1D. Lying flat it shows about 1 g on one axis and nearly nothing on the others. Lay it on its side and the 1 g moves to another axis."
 
 [[about]]
 of = "compass"
@@ -420,6 +459,7 @@ supply = "3.3 V, on its small board also 5"
 current = "less than 1 mA"
 used = "the direction to the north"
 looks = "a small blue board with a tiny chip and five pins"
+test = "An I2C scan tells which one you have: 1E is an HMC5883L, and 0D a QMC5883L, which wants another program. Turn it slowly in a circle: two of its values swing up and down. Keep it away from motors, speakers and screws."
 
 [[about]]
 of = "TCS34725"
@@ -431,6 +471,7 @@ current = "20 mA with its lamp"
 used = "the color of a thing right before it"
 looks = "a small board with a clear chip and a white LED"
 instead = "TCS3200"
+test = "An I2C scan finds it at 29. Its white light should be on. Hold red, green and blue paper a finger's width in front: the largest of the three numbers has to follow the color."
 
 [[about]]
 of = "TCS3200"
@@ -442,6 +483,7 @@ current = "20 mA with its lamps"
 used = "the color of a thing right before it"
 looks = "a board with four white LEDs round a dark window"
 instead = "TCS34725"
+test = "Its four white lights should be on. Hold white paper and then black paper in front: the beat on OUT is much quicker for white. If it never changes, look whether S0 and S1 have a level, and OE is at ground."
 
 [[about]]
 of = "APDS9960"
@@ -453,6 +495,7 @@ current = "less than 1 mA, more with its lamp"
 used = "a wave of the hand, light and color"
 looks = "a tiny board with a small black chip that has two windows"
 instead = "IR obstacle sensor"
+test = "An I2C scan finds it at 39. Bring a hand slowly closer: the value for near climbs. Try that before the gestures, for these need a hand that moves quickly and straight."
 
 [[about]]
 of = "INA219"
@@ -464,6 +507,7 @@ current = "1 mA"
 used = "current up to 3.2 A, voltage and power"
 looks = "a small board with six pins and a green screw terminal"
 instead = "ACS712"
+test = "An I2C scan finds it at 40. With nothing on it, it shows 0 amps and the voltage of the supply. Then let an LED with 330 ohms run through it: some milliamps. Minus means that IN+ and IN- are changed."
 
 [[about]]
 of = "ACS712"
@@ -475,6 +519,7 @@ current = "10 mA"
 used = "larger currents, also of the mains"
 looks = "a blue board with a green screw terminal and three pins"
 instead = "INA219|SCT-013"
+test = "Give it 5 volts and no current: its output has 2.5 volts. Then let a known current through, such as a lamp of 12 volts and 5 watts, which takes 0.42 amps. If its output never moves, the current goes another way."
 
 [[about]]
 of = "SCT-013"
@@ -486,6 +531,7 @@ current = "none"
 used = "the current of a house wire, without cutting it"
 looks = "a blue clamp that opens, on a long cable"
 instead = "ACS712"
+test = "Clip it round one wire of a cable, never round both, for then the two cancel out. With a kettle on that wire it shows a clear wave, and nothing when it is off. The clamp has to close with a click."
 
 [[about]]
 of = "HX711"
@@ -496,6 +542,7 @@ supply = "2.6 to 5.5 V"
 current = "2 mA"
 used = "weighing, with a load cell"
 looks = "a green board with a chip; the cell is a metal bar"
+test = "With nothing joined, red and black of the load cell have about 1,000 ohms, white and green too, and each other pair about 750. Large cells have 350. A pair that shows nothing is broken. Then join the HX711 and press with a finger: the number has to move. Always 0 means a wrong wire."
 
 [[about]]
 of = "MAX30102"
@@ -507,6 +554,7 @@ current = "1 mA, more with its lamps"
 used = "the beat of the heart in a finger"
 looks = "a small board with a dark glass window that shines red"
 instead = "pulse sensor"
+test = "An I2C scan finds it at 57, and its red light shines while it measures. Lay a finger on it without pressing: the value jumps, and a small wave rides on it with each beat."
 
 [[about]]
 of = "pulse sensor"
@@ -518,6 +566,7 @@ current = "4 mA"
 used = "the beat of the heart in a finger"
 looks = "a round board, as large as a coin, with a green light"
 instead = "MAX30102"
+test = "Its green light should be on. Lay a finger on it lightly and watch the value in the plotter: a small wave comes with each beat. Pressing hard stops the blood, and then nothing is to be seen."
 
 [[about]]
 of = "AD8232"
@@ -540,6 +589,7 @@ current = "none"
 used = "telling the program something by hand"
 looks = "a small square with a round cap and four legs"
 instead = "touch sensor"
+test = "Set the multimeter to the beep sign: it beeps while you press. On the small square ones the legs of one side are always joined, so take two that stand across. Without a multimeter a battery, an LED and a resistor in a row with it show the same."
 
 [[about]]
 of = "potentiometer"
@@ -551,6 +601,7 @@ current = "less than 1 mA"
 used = "setting a value by hand"
 looks = "a round body with an axle to turn and three legs"
 instead = "rotary encoder"
+test = "Between the outer legs is the whole value, such as 10,000 ohms, and it stays. Between the middle leg and an outer one it moves evenly from nearly nothing to the whole as you turn. Jumps on the way mean a worn track."
 
 [[about]]
 of = "joystick"
@@ -562,6 +613,7 @@ current = "1 mA"
 used = "steering in two directions"
 looks = "a small stick with a round cap on a board, five pins"
 instead = "potentiometer"
+test = "It is two knobs and a button. Give it 3.3 volts and measure VRX and VRY: about half when you let go, and 0 up to all of it when you push. When the rest wanders, that is called drift: note the middle in the program, or clean it."
 
 [[about]]
 of = "rotary encoder"
@@ -573,6 +625,7 @@ current = "less than 1 mA"
 used = "a knob without an end, for menus and values"
 looks = "like a potentiometer, but turns for ever and clicks"
 instead = "potentiometer"
+test = "Set the multimeter to the beep sign, one probe on the middle leg and one on a leg beside it. Turn slowly: it beeps on and off with the clicks. The two legs on the other side are the push button."
 
 [[about]]
 of = "keypad"
@@ -583,6 +636,7 @@ supply = "none of its own"
 current = "none"
 used = "typing numbers and codes"
 looks = "a flat sheet with 12 or 16 keys and a ribbon of wires"
+test = "Set the multimeter to the beep sign and hold one key. Exactly one pair of its wires beeps then: the row and the column of that key. Do it for one key in each row and column, and you have the order of the wires as well."
 
 [[about]]
 of = "IR receiver"
@@ -593,6 +647,7 @@ supply = "2.7 to 5.5 V"
 current = "1 mA"
 used = "the keys of a remote control"
 looks = "a small black block with a bump and three legs"
+test = "Point the remote of a television at it and press a key: the small light of its board flickers, or a multimeter on its output twitches down from 3.3 volts. Whether the remote works you see through the camera of a phone: its light glows."
 
 [[about]]
 of = "LED"
@@ -603,6 +658,7 @@ supply = "2 V for red, about 3 V for blue and white"
 current = "5 to 20 mA, set by its resistor"
 used = "showing something, and light"
 looks = "a small colored dome with one long and one short leg"
+test = "The long leg is plus. On the diode sign of a multimeter it glows a little, red probe on the long leg. With a battery put a resistor of about 330 ohms in the way, with 9 volts too. Without one it flashes once and is gone."
 
 [[about]]
 of = "RGB LED"
@@ -614,6 +670,7 @@ current = "up to 20 mA for each color"
 used = "any color from one light"
 looks = "a clear or milky dome with four legs"
 instead = "WS2812 strip"
+test = "Set the multimeter to the diode sign and hold the black probe on the longest leg. The red probe lights red, green and blue on the others. If nothing lights, change the probes: then the longest leg is the plus of all three."
 
 [[about]]
 of = "WS2812 strip"
@@ -625,6 +682,7 @@ current = "up to 60 mA for each light"
 used = "many lights, each in its own color"
 looks = "a soft strip with white squares and an arrow printed on it"
 instead = "RGB LED"
+test = "Power alone lights nothing, so a battery tells you little. Give it 5 volts, join the grounds, and send one color to the end marked DIN. If the lights go out from one place on, the first dark one or its wire is broken: each hands the colors to the next."
 
 [[about]]
 of = "buzzer"
@@ -636,6 +694,7 @@ current = "10 to 30 mA"
 used = "beeps and simple tunes"
 looks = "a black cylinder with a hole on top and two legs"
 instead = "speaker"
+test = "Hold it to 3 to 5 volts for a moment, plus on the longer leg. An active one beeps and a passive one only clicks, so a click is fine as well. To hear a passive one you need a program that plays a tone."
 
 [[about]]
 of = "speaker"
@@ -647,6 +706,7 @@ current = "far more than a pin gives"
 used = "voices and music"
 looks = "a round frame with a paper cone and two tabs"
 instead = "buzzer"
+test = "Touch its two contacts with an AA battery for a moment: it crackles. A multimeter shows about the ohms that are written on it, mostly 4 or 8. Endless ohms mean a broken wire at the cone."
 
 [[about]]
 of = "INMP441"
@@ -658,6 +718,7 @@ current = "2 mA"
 used = "recording sound cleanly"
 looks = "a tiny round board with a hole in the middle, six pins"
 instead = "microphone"
+test = "Clap near it and watch the numbers: they jump. Always 0 mostly means that L/R is not joined to ground, or that the program listens to the other side. A steady loud hiss means that SCK and WS are changed."
 
 [[about]]
 of = "microphone"
@@ -669,6 +730,7 @@ current = "3 mA"
 used = "how loud it is, and simple recording"
 looks = "a small board with a round silver capsule"
 instead = "INMP441|sound sensor"
+test = "Clap near it and watch the value in the plotter: it jumps to both sides of its middle. A flat line means no power or the wrong pin. Many have a small screw on the back that makes them louder."
 
 [[about]]
 of = "OLED display"
@@ -680,6 +742,7 @@ current = "20 mA"
 used = "text, numbers and small pictures"
 looks = "a small dark glass, about 2 cm wide, on a board, four pins"
 instead = "LCD 1602"
+test = "It shows nothing by itself, not even a light, so a dark one may be fine. Let an I2C scan look for it: an answer at 3C or 3D means that its chip is alive. Then write one word on it. No answer means a wire, the power or a dead screen."
 
 [[about]]
 of = "LCD 1602"
@@ -691,6 +754,7 @@ current = "2 mA, and 20 to 80 with its light"
 used = "two lines of 16 letters"
 looks = "a green or blue window with two lines of blocks"
 instead = "OLED display"
+test = "Give it 5 volts and turn the small screw on its back slowly. One row of dark blocks means that the screen lives and has heard nothing yet. No blocks at any turn: check plus and minus. Blocks and no letters: a wire of I2C, or the address."
 
 [[about]]
 of = "TFT display"
@@ -702,6 +766,7 @@ current = "50 to 150 mA with its light"
 used = "colored pictures and text"
 looks = "a colored screen on a red board with eight pins or more"
 instead = "OLED display"
+test = "Give it power: the light behind the glass comes on, white or gray. That only says that the light works. Then fill it with one color from a program. It stays white when an SPI wire is wrong or the program is for another chip."
 
 [[about]]
 of = "e-paper display"
@@ -713,6 +778,7 @@ current = "20 mA while it changes, and none after that"
 used = "text that stays, also without power"
 looks = "a flat pale sheet like paper, on a board"
 instead = "OLED display"
+test = "Without a program it keeps its last picture, so an old picture proves nothing. Let a program clear it: it flickers black and white for some seconds. No flicker means the BUSY wire, the wrong type in the program, or a torn ribbon."
 
 [[about]]
 of = "TM1637"
@@ -724,6 +790,7 @@ current = "up to 80 mA"
 used = "a clock, a score, a temperature"
 looks = "four red digits with a colon on a board, four pins"
 instead = "OLED display"
+test = "It has no light of its own, so let a program show 8888 on it. All bars should shine. If it stays dark, change CLK and DIO, and measure whether it has 3.3 or 5 volts between VCC and GND."
 
 [[about]]
 of = "7 segment display"
@@ -735,6 +802,7 @@ current = "5 to 20 mA for each bar"
 used = "one large digit"
 looks = "a gray block with a figure eight of seven bars"
 instead = "TM1637"
+test = "Set the multimeter to the diode sign. Put the black probe on the common leg and touch the others with the red one: each lights its bar a little. Nothing at all? Then the common leg wants the red probe. A single dark bar is broken."
 
 [[about]]
 of = "LED matrix"
@@ -746,6 +814,7 @@ current = "up to 330 mA"
 used = "running text and small pictures"
 looks = "a black square with 64 round lights"
 instead = "OLED display"
+test = "Send it the test command of its chip: every dot shines at full. If only one row or column is dark, the matrix is broken there. If all stay dark, look for 5 volts and whether DIN is on the side marked IN."
 
 [[about]]
 of = "servo"
@@ -757,6 +826,7 @@ current = "10 mA at rest, 100 to 700 while it turns"
 used = "turning something to an angle and holding it"
 looks = "a small blue box with a white arm and three wires"
 instead = "stepper motor"
+test = "Give it 5 volts from a supply that can do one amp, and send it to 0, 90 and 180 degrees. It hums and turns. A battery alone does not move it, for it waits for a signal. Trembling mostly means weak power, and a grinding sound broken teeth."
 
 [[about]]
 of = "stepper motor"
@@ -768,6 +838,7 @@ current = "200 mA and more, also while it stands still"
 used = "turning by an exact number of steps"
 looks = "a silver can, or a black cube, with four or five wires"
 instead = "servo|DC motor"
+test = "Turn it by hand, then join the two wires of one coil and turn again: now it goes harder. That finds the pairs too. On a multimeter each coil has a few ohms, and between the two coils there is nothing. A battery only makes it jump one step."
 
 [[about]]
 of = "A4988"
@@ -778,6 +849,7 @@ supply = "3.3 to 5 V, and 8 to 35 V for the motor"
 current = "up to 1 A without cooling"
 used = "stepper motors with four wires"
 looks = "a tiny red or green board with a small screw and 16 pins"
+test = "Give it power for the motor and for its logic, and join SLEEP with RESET. The motor should hold still with force, and each pulse on STEP moves it by one step. Set its current first. Never unplug the motor while there is power: that kills the driver."
 
 [[about]]
 of = "L298N"
@@ -789,6 +861,7 @@ current = "up to 2 A for each motor"
 used = "two DC motors, both ways"
 looks = "a red board with a black heat sink and blue or green screws"
 instead = "DRV8833|TB6612"
+test = "Give it 7 to 12 volts and leave the caps on ENA and 5V. Join IN1 to its 5 volts and IN2 to ground: the motor turns, and the other way when you change the two. Between OUT1 and OUT2 there are about two volts less than you gave it."
 
 [[about]]
 of = "DRV8833"
@@ -800,6 +873,7 @@ current = "up to 1.2 A for each motor"
 used = "two small DC motors, both ways"
 looks = "a tiny board with a black chip and twelve pins"
 instead = "TB6612|L298N"
+test = "Give it 3 to 9 volts for the motor and join SLP or EEP with plus. Then IN1 to plus and IN2 to ground: the motor turns, and the other way when you change the two. Without SLP it sleeps and does nothing."
 
 [[about]]
 of = "TB6612"
@@ -811,6 +885,7 @@ current = "up to 1.2 A for each motor"
 used = "two small DC motors, both ways"
 looks = "a tiny red board with a black chip and sixteen pins"
 instead = "DRV8833|L298N"
+test = "Give it its two supplies and join STBY and PWMA with plus. Then AIN1 to plus and AIN2 to ground: the motor turns, and the other way when you change the two. Without STBY nothing moves at all."
 
 [[about]]
 of = "DC motor"
@@ -822,6 +897,7 @@ current = "100 mA to 1 A, and more when it starts"
 used = "wheels, fans and pumps"
 looks = "a round metal can with an axle and two tabs"
 instead = "servo|stepper motor"
+test = "Hold its two wires to a battery of about its voltage, or to 9 volts for a moment. It turns, and the other way when you change the wires. A multimeter shows a few ohms between them. Nothing at all means a broken wire or a worn brush."
 
 [[about]]
 of = "water pump"
@@ -832,6 +908,7 @@ supply = "3 to 12 V, as its label says"
 current = "100 mA to 1 A"
 used = "watering plants, moving water"
 looks = "a small round body with an outlet for a hose, two wires"
+test = "Put it into water first, for dry it soon breaks. Then give it the voltage written on it from a supply that can do an amp. It hums and pushes water. Humming without water means air or dirt at its wheel. Silent means no power or a broken coil."
 
 [[about]]
 of = "brushless motor"
@@ -843,6 +920,7 @@ current = "5 to 30 A"
 used = "drones and fast fans"
 looks = "a flat round motor with three wires; the ESC is a flat pack"
 instead = "DC motor"
+test = "Turn it by hand: it moves in small jumps from magnet to magnet. Between each two of its three wires a multimeter shows nearly no ohms, all alike. Join any two and it turns harder. A battery does not turn it: that takes its controller."
 
 [[about]]
 of = "relay module"
@@ -854,6 +932,7 @@ current = "70 mA"
 used = "switching lamps and machines, also of the mains"
 looks = "a blue cube on a board, with three screws at one side"
 instead = "MOSFET|solid state relay"
+test = "Give it power and join its input to ground with a wire. Most modules click and light an LED, and some want the input at plus. Then measure between COM and NO: it beeps while the relay is on. No click means no power or a dead coil."
 
 [[about]]
 of = "solid state relay"
@@ -865,6 +944,7 @@ current = "10 mA"
 used = "switching the mains without a click"
 looks = "a white or black block with four screws and a small light"
 instead = "relay module"
+test = "Give its input 3 to 5 volts: the small light comes on. Then let it switch a real lamp, for with nothing on it a multimeter shows a voltage even when it is off. That is the little that always leaks through."
 
 [[about]]
 of = "MOSFET"
@@ -876,6 +956,7 @@ current = "none into its gate"
 used = "motors, pumps and LED strips of direct current"
 looks = "a black part with three legs and a metal tab"
 instead = "relay module|transistor"
+test = "Set the multimeter to the diode sign. On an N-channel type, black on the drain and red on the source shows about 0.5 volts. Touch the gate with red, and drain and source lead both ways, until you short gate and source. A beep at the gate means broken."
 
 [[about]]
 of = "transistor"
@@ -887,6 +968,7 @@ current = "1 to 5 mA into its base"
 used = "switching up to some hundred milliamps"
 looks = "a tiny black half cylinder with three legs"
 instead = "MOSFET"
+test = "Set the multimeter to the diode sign. For an NPN type, red on the base and black on each other leg shows about 0.6 or 0.7 volts. The other way round it shows nothing. A beep anywhere means it is broken. A PNP is the same with the probes changed."
 
 [[about]]
 of = "optocoupler"
@@ -898,6 +980,7 @@ current = "5 to 10 mA"
 used = "keeping two circuits apart"
 looks = "a small chip with four or six legs"
 instead = "relay module"
+test = "Give its light side 3.3 volts through 330 ohms, plus on the leg beside the dot. While it is on, a multimeter shows a way through between the two legs on the other side, and none while it is off."
 
 [[about]]
 of = "solenoid lock"
@@ -909,6 +992,7 @@ current = "about 1 A while it is open"
 used = "a door or a drawer that opens by itself"
 looks = "a metal box with a bolt that a coil pulls in"
 instead = "servo"
+test = "Hold it to its voltage, mostly 12 volts, for one second: the bolt jumps in with a clack. Not longer, or it gets hot. Only a twitch means that the supply is too weak. On a multimeter the coil has some ten ohms."
 
 [[about]]
 of = "SD card module"
@@ -920,6 +1004,7 @@ current = "up to 100 mA while it writes"
 used = "keeping many readings as files"
 looks = "a board with a metal slot for a card, six pins"
 instead = "EEPROM module"
+test = "Try the card in a PC first: it has to be FAT32, and up to 32 gigabytes is the safe size. Then let a program make one small file. If that fails, give the module 5 volts when it has a regulator, and check MISO and MOSI."
 
 [[about]]
 of = "DS3231"
@@ -930,6 +1015,7 @@ supply = "3.3 to 5.5 V, and a coin cell"
 current = "less than 1 mA"
 used = "the time of day, also without power"
 looks = "a board with a round coin cell and a black chip"
+test = "An I2C scan finds it at 68. Set the time, pull the plug for a minute and read it again: when the time went on, its battery is fine. The battery should have 3 volts."
 
 [[about]]
 of = "ADS1115"
@@ -941,6 +1027,7 @@ current = "less than 1 mA"
 used = "more analog pins, and exact ones"
 looks = "a small board with a tiny chip and ten pins"
 instead = "MCP3008"
+test = "An I2C scan finds it at 48. Join A0 with its GND: near 0. Join A0 with its 3.3 volts: that is the most it should show. An input with nothing on it shows any number, and that is no fault."
 
 [[about]]
 of = "MCP3008"
@@ -952,6 +1039,7 @@ current = "less than 1 mA"
 used = "more analog pins, and fast ones"
 looks = "a black chip with two rows of eight legs"
 instead = "ADS1115"
+test = "Join its input CH0 with ground, then with 3.3 volts: the number should be 0 and then 1023. If it is 0 or 1023 at all times, look for changed DIN and DOUT wires."
 
 [[about]]
 of = "shift register"
@@ -963,6 +1051,7 @@ current = "up to 70 mA for all pins together"
 used = "many LEDs on few pins"
 looks = "a black chip with two rows of eight legs"
 instead = "MCP23017|PCF8574"
+test = "Give it power, join OE with ground and MR with plus, and put an LED with a resistor on each output. Send 255: all light up. Lights that flicker by themselves mean that OE or MR hangs in the air."
 
 [[about]]
 of = "PCF8574"
@@ -974,6 +1063,7 @@ current = "less than 1 mA, a pin takes 25 and gives nearly none"
 used = "more pins on two wires"
 looks = "a small board with a chip and three tiny jumpers"
 instead = "MCP23017"
+test = "An I2C scan finds it between 20 and 27, and one with an A in its name between 38 and 3F. On the back of an LCD it is mostly 27 or 3F. Then switch one pin, with an LED from plus to that pin."
 
 [[about]]
 of = "MCP23017"
@@ -985,6 +1075,7 @@ current = "less than 1 mA, a pin up to 25"
 used = "more pins on two wires"
 looks = "a black chip with 28 legs, or a board with it"
 instead = "PCF8574|shift register"
+test = "An I2C scan finds it at 20 when A0, A1 and A2 are at ground. Its RESET leg has to be at plus, or it never answers. Then switch one pin with an LED on it."
 
 [[about]]
 of = "multiplexer"
@@ -1006,6 +1097,7 @@ supply = "3.3 V, and 5 to 6 V for servos"
 current = "10 mA, without the servos"
 used = "many servos or LEDs from two wires"
 looks = "a long blue board with sixteen rows of three pins"
+test = "An I2C scan finds it at 40, and mostly at 70 as well: that is the same board. Turn one channel to half with an LED on it. For servos it needs its own 5 volts at V+."
 
 [[about]]
 of = "level shifter"
@@ -1016,6 +1108,7 @@ supply = "3.3 V on one side and 5 V on the other"
 current = "less than 1 mA"
 used = "parts of 5 volts on a board of 3.3"
 looks = "a tiny red board with six pins on each side"
+test = "Give LV 3.3 volts and HV 5 volts, and join both grounds. With nothing on them, each pin of a pair has the voltage of its side. Pull one side to ground: the other has to follow to nearly 0."
 
 [[about]]
 of = "RC522"
@@ -1027,6 +1120,7 @@ current = "15 to 30 mA"
 used = "cards and tags some centimeters away"
 looks = "a blue board with a printed loop, with a white card"
 instead = "PN532"
+test = "Let a program ask for its version: 91 or 92 means that it is alive, 00 or FF that a wire is wrong. Give it 3.3 volts and never 5. Then hold the white card on it. The card of a bank is no test, for it speaks another way."
 
 [[about]]
 of = "PN532"
@@ -1038,6 +1132,7 @@ current = "up to 150 mA"
 used = "cards, tags and phones with NFC"
 looks = "a red or white board with a printed loop"
 instead = "RC522"
+test = "Set its two small switches for I2C, and a scan finds it at 24. Then hold a card on it, and a phone with NFC on. If it does not answer, unplug it once: it reads its switches only when it starts."
 
 [[about]]
 of = "fingerprint sensor"
@@ -1049,6 +1144,7 @@ current = "60 to 120 mA"
 used = "letting only some people in"
 looks = "a black block with a small glass window"
 instead = "RC522|keypad"
+test = "Give it 3.3 volts: most of them flash once. Then let a program ask whether it is there. No answer: change its TX and RX, and try 57600 baud. A picture that fails each time wants a dry, clean finger."
 
 [[about]]
 of = "GPS module"
@@ -1059,6 +1155,7 @@ supply = "3 to 5 V"
 current = "45 mA"
 used = "where it is on the earth, and the exact time"
 looks = "a small board with a brown ceramic square on it"
+test = "Take it outside and wait up to ten minutes the first time. Its small light blinks once a second as soon as it knows where it is. Lines that begin with a dollar sign say that it talks, even while it knows no place."
 
 [[about]]
 of = "SIM800L"
@@ -1069,6 +1166,7 @@ supply = "3.4 to 4.4 V"
 current = "10 mA, for moments 2 A"
 used = "text messages without Wi-Fi"
 looks = "a red board with a slot for a SIM card and an antenna"
+test = "Its light blinks once a second while it looks for a network, and once in three seconds when it has one. If it starts again and again, its supply is too weak: it wants 3.7 to 4.2 volts and 2 amps for a moment. Ask it AT, and it says OK."
 
 [[about]]
 of = "HC-05"
@@ -1079,6 +1177,7 @@ supply = "3.6 to 6 V, its signal has 3.3"
 current = "40 mA"
 used = "a phone that talks to the board"
 looks = "a small green board on a blue one, with a zigzag line"
+test = "Its light blinks fast while it waits. Look for it with an Android phone: the code is 1234 or 0000. An iPhone never shows it. With its button held while the power comes on, it blinks very slowly and takes AT commands at 38400 baud."
 
 [[about]]
 of = "nRF24L01"
@@ -1089,6 +1188,7 @@ supply = "3.3 V, never 5"
 current = "15 mA"
 used = "short messages between boards"
 looks = "a small black board with a zigzag line and eight pins"
+test = "Let a program write a value into it and read it back: the same one means that it is alive and wired right. Then set two of them a meter apart. If they lose much, solder a capacitor of 10 to 100 microfarads to its power."
 
 [[about]]
 of = "LoRa module"
@@ -1099,6 +1199,7 @@ supply = "3.3 V"
 current = "10 mA listening, 120 mA sending"
 used = "a few bytes over kilometers"
 looks = "a small board with a metal cover and an antenna"
+test = "Let a program ask for its version: 12 means that an SX1278 is alive. Screw its antenna on before it sends, or the sender may break. Then set two of them in two rooms with the same settings."
 
 [[about]]
 of = "camera module"
@@ -1109,6 +1210,7 @@ supply = "3.3 V"
 current = "100 mA and more"
 used = "pictures and slow video"
 looks = "a small lens on a flat ribbon or a board"
+test = "Lift the black flap, slide the ribbon in straight with its gold side down, and close it. Then start the camera example. If it says that no camera is there, that ribbon is the reason most of the time, and a weak supply comes next."
 
 [[about]]
 of = "TP4056"
@@ -1119,6 +1221,7 @@ supply = "5 V"
 current = "up to 1 A"
 used = "charging an 18650 or a flat cell"
 looks = "a tiny blue board with a USB socket and two lights"
+test = "Give it USB power with no cell: its blue light is on. With an empty cell the red one is on while it fills, and the blue one comes back when it is full. Between B+ and B- there should be 4.2 volts then."
 
 [[about]]
 of = "18650 battery"
@@ -1130,6 +1233,7 @@ current = "up to some amperes, as its label says"
 used = "projects without a cable"
 looks = "a round cell, a bit longer than an AA one"
 instead = "power bank"
+test = "Measure it at rest: 4.2 volts are full, 3.7 about half, 3.0 empty. Below 2.5 do not charge it any more. Measure again while it feeds something: if it falls by more than half a volt, it is old. A swollen or hot one goes to where batteries are collected."
 
 [[about]]
 of = "power bank"
@@ -1141,6 +1245,7 @@ current = "1 to 3 A, as its label says"
 used = "projects without a cable"
 looks = "a flat box with USB sockets and small lights"
 instead = "18650 battery"
+test = "Many switch themselves off when a board takes less than about 50 milliamps, and that is no fault. Try it with a phone first. Then let the board blink, and look whether it still runs after five minutes."
 
 [[about]]
 of = "LM2596"
@@ -1152,6 +1257,7 @@ current = "up to 2 A without cooling"
 used = "5 V from 12 V"
 looks = "a small blue board with a coil and a brass screw"
 instead = "AMS1117"
+test = "Join only the supply and a multimeter. Turn its screw to the left until the voltage at OUT falls to what you want: it may take ten turns before anything moves. Join your board only then."
 
 [[about]]
 of = "MT3608"
@@ -1162,6 +1268,7 @@ supply = "2 to 24 V in, up to 28 V out"
 current = "up to 1 A"
 used = "5 V from one lithium cell"
 looks = "a tiny blue board with a coil and a brass screw"
+test = "Join only a supply of 3 to 5 volts and a multimeter. Turn its screw to the left: for the first ten turns or more nothing may happen, then the voltage climbs. Set it before anything is joined, for it can reach 28 volts."
 
 [[about]]
 of = "AMS1117"
@@ -1173,6 +1280,7 @@ current = "up to 800 mA, and it gets hot"
 used = "3.3 V from 5 V"
 looks = "a small black part with three legs and a wide tab"
 instead = "LM2596"
+test = "Measure its input and its output against ground. The output should have the voltage of its name. The same as the input means that it is burnt through: unplug everything behind it. Too hot to touch means too much current or a short."
 
 [[about]]
 of = "solar panel"
@@ -1184,6 +1292,7 @@ current = "as its label says, in full sun"
 used = "projects outdoors"
 looks = "a dark blue or black sheet under glass, two wires"
 instead = "18650 battery"
+test = "In full sun measure the volts with nothing joined: a little more than is written on it. Then the amps, with the red probe in the 10 A socket. Under a lamp or behind a window it is far less. No volts in the sun means a broken wire or cell."
 
 [[about]]
 of = "voltage sensor"
@@ -1195,6 +1304,7 @@ current = "less than 1 mA"
 used = "batteries and supplies up to 16 V"
 looks = "a tiny board with a green screw terminal and three pins"
 instead = "INA219"
+test = "It is only two resistors. Give it a battery you have measured: its output has a fifth of that voltage. If it has none, the ground of the battery is not joined with the ground of the board."
 
 [[about]]
 of = "ZMPT101B"
@@ -1206,3 +1316,336 @@ current = "some mA"
 used = "the voltage of the wall, by somebody who was trained for it"
 looks = "a blue board with a blue or black block and two screws"
 instead = "PZEM-004T"
+
+# ---------------------------------------------------------------- Round 27
+
+[[about]]
+of = "flex sensor"
+title = "How a flex sensor works"
+works = "It is a strip with a layer of carbon. When it bends, tiny cracks open in that layer and its resistance grows from about 25,000 to 100,000 ohms. A second resistor beside it turns that into a voltage for an analog pin. It feels a bend one way only."
+kind = "Input, analog"
+supply = "3.3 to 5 V"
+current = "under 1 mA"
+used = "a finger in a glove, a door that bends something"
+looks = "a thin strip as long as a finger, with a silver pattern and two legs"
+instead = "potentiometer"
+test = "Measure its ohms: about 25,000 when it lies flat, and up to four times as much when it is bent to a right angle. Bend it over a pencil and never at its legs, for there it breaks."
+
+[[about]]
+of = "force sensor"
+title = "How a force sensor works"
+works = "Two thin films lie on each other with a little air between them. The harder you press, the more they touch, and the resistance falls from nearly endless to a few hundred ohms. A second resistor beside it turns that into a voltage for an analog pin."
+kind = "Input, analog"
+supply = "3.3 to 5 V"
+current = "under 1 mA"
+used = "whether somebody sits, steps or presses, and roughly how hard"
+looks = "a flat black circle or square on clear film, two legs"
+instead = "HX711"
+test = "Measure its ohms: nearly endless when nothing touches it, and some thousand or less when you press hard. Lay it on something flat and firm, or it feels its own bend."
+
+[[about]]
+of = "EMG sensor"
+title = "How an EMG sensor works"
+works = "A muscle makes a tiny voltage when it is tightened, some thousandths of a volt. Three pads on the skin pick it up, two over the muscle and one over a bone. The board makes it a thousand times larger and smooths it, so that an analog pin sees it climb."
+kind = "Input, analog"
+supply = "3.3 to 5 V, from a battery"
+current = "10 mA"
+used = "steering something with an arm. It is no medical device"
+looks = "a small board with three snaps or three cables for round pads"
+test = "Put two pads along the muscle of the forearm and the third over the elbow. Make a fist: the value climbs, and falls when you let go. Dry or old pads are the usual fault. Run it from a battery and not from the mains."
+
+[[about]]
+of = "anemometer"
+names = "anemometer|wind speed sensor|wind sensor|cup anemometer|wind speed meter|wind meter"
+title = "How an anemometer works"
+works = "Three cups catch the wind and turn a small magnet past a reed switch or a hall sensor. Each turn gives one pulse or some more. Count the pulses of a few seconds, and multiply by the number from its sheet: for the common one, one pulse a second stands for 2.4 kilometers an hour."
+kind = "Input, digital: pulses"
+supply = "none for the kind with a reed switch, 5 to 24 V for others"
+current = "nearly nothing"
+used = "a weather station"
+looks = "three half balls on arms, on a pole"
+instead = "hall sensor"
+test = "Set the multimeter to the beep sign on its two wires and turn the cups slowly by hand: it beeps once or some times in each turn. One with three wires has to have its supply first. In a program the count must not move while the cups stand still."
+
+[[about]]
+of = "wind vane"
+title = "How a wind vane works"
+works = "The arrow turns a magnet over eight small switches in a circle. Each switch has another resistor behind it, so every direction gives a voltage of its own at an analog pin. A table in the program turns the voltage into north, east, south or west."
+kind = "Input, analog"
+supply = "3.3 V and one more resistor"
+current = "under 1 mA"
+used = "where the wind comes from"
+looks = "an arrow with a tail on a pole"
+test = "Turn the arrow slowly once round and watch the value: it stands still and then jumps, eight times or sixteen. If two directions give the same number, one of its switches is stuck."
+
+[[about]]
+of = "CAN module"
+title = "How a CAN module works"
+works = "On a CAN bus all share two wires, and what counts is the voltage between the two, so noise harms it little. A brain packs the messages and checks them: the MCP2515 is one, and most ESP32 chips have one inside. A second chip, such as the SN65HVD230, puts them on the wires."
+kind = "Input and output, SPI for the MCP2515"
+supply = "SN65HVD230: 3.3 V, TJA1050: 5 V"
+current = "10 to 70 mA"
+used = "cars, and boards that are up to a kilometer apart"
+looks = "a blue board with a green plug for two wires, marked H and L"
+test = "Switch the power off and measure between H and L: 60 ohms, for a resistor of 120 stands at each end. Then let the module send to itself, which its loopback setting does. One alone on the wires always reports errors, for nobody answers it."
+
+[[about]]
+of = "linear actuator"
+title = "How a linear actuator works"
+works = "A small motor turns a long screw inside a tube, and a nut on the screw pushes a rod out or pulls it in. Change plus and minus, and it goes the other way. Two switches inside stop it at both ends. Without power it stays where it is, for the screw holds it."
+kind = "Output, two wires, through a motor driver"
+supply = "mostly 12 V"
+current = "1 to 5 A"
+used = "lifting, opening and closing something heavy"
+looks = "a tube with a thinner rod in it, and a motor at the side"
+instead = "servo"
+test = "Hold its two wires to its voltage: it moves out, and in when you change them. At its end it stops with a click and takes no more current. If it hums and does not move, it is overloaded or the supply is too weak."
+
+[[about]]
+of = "Peltier module"
+title = "How a Peltier module works"
+works = "Many small blocks of two materials sit between two white plates. A current through them carries heat from one side to the other, so one side gets cold and the other hot. It gives off all the power it takes as heat as well, so the hot side needs a large heat sink with a fan, always."
+kind = "Output, through a MOSFET or a relay"
+supply = "12 V"
+current = "up to 6 A"
+used = "cooling something small by some 20 degrees"
+looks = "a white square plate as thick as a coin, a red and a black wire"
+test = "Hold it to one AA battery and lay a finger on each side: one gets cool and one warm within seconds. Never give it 12 volts without a heat sink, or it is broken in less than a minute."
+
+[[about]]
+of = "tilt switch"
+title = "How a tilt switch works"
+works = "A small metal ball rolls in a tube. When the tube stands upright the ball lies on two contacts and joins them, and when it is tilted the ball rolls away. It says yes or no, and no angle. For an angle take an MPU6050."
+kind = "Input, digital, like a button"
+supply = "none"
+current = "nothing"
+used = "something that fell over or was lifted"
+looks = "a small metal tube with two legs, it rattles"
+instead = "MPU6050"
+test = "Set the multimeter to the beep sign and turn it over slowly: it beeps on one side and is silent on the other. It flutters on the way, so a program should wait a moment before it believes it."
+
+[[about]]
+of = "PZEM-004T"
+title = "How a PZEM-004T works"
+works = "It measures the voltage and the current of the mains many times a second, works out the power and adds up the energy, and answers over a serial port when it is asked. A ring round one wire feels the current. Light carries the answers over, so your board does not touch the mains."
+kind = "Input, serial at 9600 baud"
+supply = "5 V for the side of the board"
+current = "10 mA"
+used = "kilowatt hours of a machine or a house"
+looks = "a small board with screws on one side, 4 pins, and often a black ring"
+instead = "SCT-013"
+test = "Give its small plug 5 volts and let a program ask it. Without the mains it does not answer at all, for its other half lives from the mains. Let somebody who may do it connect that side, and never touch it while it is on."
+
+[[about]]
+of = "DFPlayer Mini"
+title = "How a DFPlayer Mini works"
+works = "It reads MP3 files from a memory card, turns them into sound and drives a small speaker by itself. A program only tells it which file to play, over a serial port. The files want names such as 0001.mp3 in a folder named mp3."
+kind = "Output, serial at 9600 baud"
+supply = "3.3 to 5 V"
+current = "20 mA, some hundred while it plays"
+used = "a voice, a song or a doorbell"
+looks = "a black square board with a slot for a card"
+instead = "buzzer"
+test = "Put in a card with one file, join a speaker to SPK1 and SPK2, and touch IO2 with ground for a moment: it plays. So the module, the card and the speaker are fine, and what is left is the wire to RX, which wants 1,000 ohms in it."
+
+[[about]]
+of = "laser module"
+title = "How a laser module works"
+works = "A tiny crystal gives light of one color only, in step, and a lens bundles it to a thin beam. Any pin can switch it. With an LDR on the other side it is a barrier: when somebody walks through, the LDR goes dark."
+kind = "Output, digital"
+supply = "3.3 to 5 V"
+current = "30 mA"
+used = "a light barrier, a point to aim with"
+looks = "a brass tube as thick as a pencil, on a small black board"
+instead = "LED"
+test = "Give it power and point it at a wall: a red dot. Never look into it and never point it at an eye or a mirror, also not one that seems weak. No dot means that S and minus are changed."
+
+[[about]]
+of = "MAX98357"
+title = "How a MAX98357 works"
+works = "It takes the sound as numbers over three wires of I2S, turns them into a strong wave and drives a speaker with up to 3 watts. So the sound stays clean on its way, and the board needs no analog pin."
+kind = "Output, I2S"
+supply = "2.5 to 5.5 V"
+current = "up to 1 A when it is loud"
+used = "music and voices from a board"
+looks = "a small purple or blue board with a green plug for the speaker"
+instead = "DFPlayer Mini"
+test = "Let a program send it a plain tone of 440 hertz. Silence: look whether SD hangs free or is at plus, for at ground it sleeps. A crackle means that BCLK and LRC are changed or the speaker takes more than the supply gives."
+
+[[about]]
+of = "12 volt LED strip"
+title = "How a 12 volt LED strip works"
+works = "Three LEDs and a resistor stand in a row in each piece, and all the pieces beside each other between plus and minus. So the whole strip shows one color. A MOSFET in the minus wire switches it for a pin and dims it with PWM."
+kind = "Output, through a MOSFET"
+supply = "12 V"
+current = "about 1 A for each meter, less for thin ones"
+used = "light in a room, one color at a time"
+looks = "a white band, every few centimeters marked with 12V and R, G and B"
+instead = "WS2812 strip"
+test = "Hold plus and minus to 12 volts: it shines. With four wires join plus with 12 volts and touch ground with R, G and B, one after the other. 5 volts are too little to see anything. Cut it only at the lines with the copper dots."
+
+[[about]]
+of = "BTS7960"
+title = "How a BTS7960 works"
+works = "Two strong half bridges put the voltage on the motor one way or the other, and PWM on RPWM or LPWM sets the speed. It loses far less than an L298N and bears many amps with the heat sink on its back."
+kind = "Output, two pins with PWM"
+supply = "6 to 27 V for the motor, 5 V for its logic"
+current = "up to some 20 A in practice"
+used = "the motor of a scooter, a wiper or an actuator"
+looks = "a red or blue board with a large heat sink"
+instead = "L298N"
+test = "Join VCC, R_EN and L_EN with 5 volts, and ground with ground. Then hold RPWM to 5 volts: the motor turns, and with LPWM the other way. Never both at once. If it stays still, one of the two EN pins is open."
+
+[[about]]
+of = "heating pad"
+title = "How a heating pad works"
+works = "It is a long thin wire in rubber that gets warm when current flows. A MOSFET or a relay switches it, and a thermometer beside it tells the program when it is warm enough. Without that it goes on getting hotter."
+kind = "Output, through a MOSFET or a relay"
+supply = "5 or 12 V, as is written on it"
+current = "1 to 5 A"
+used = "keeping an egg, a plant or a sensor warm"
+looks = "an orange mat with two wires"
+test = "Measure its ohms: some few or some ten. Then give it its voltage for a minute and feel it carefully. Never leave it alone without a thermometer beside it that switches it off."
+
+[[about]]
+of = "mist maker"
+title = "How a mist maker works"
+works = "A thin disk trembles more than a hundred thousand times a second and throws tiny drops out of the water on it. Its driver makes that beat by itself, so a pin only switches it on and off."
+kind = "Output, through a MOSFET or its own input"
+supply = "5 V"
+current = "300 mA"
+used = "fog and moist air"
+looks = "a metal disk with a white ring on a small driver board"
+test = "Lay the disk on a wet cotton stick and give it 5 volts: after some seconds fog rises. Dry it breaks in a minute. No fog means that its tiny holes are full of lime: a drop of vinegar for some minutes helps."
+
+[[about]]
+of = "EEPROM module"
+title = "How an EEPROM module works"
+works = "It keeps bytes without any power, for a hundred years. A program writes to an address and reads it back over I2C. Each place can be written about a million times, and each write takes five thousandths of a second."
+kind = "Input and output, I2C"
+supply = "1.8 to 5.5 V"
+current = "under 3 mA"
+used = "settings, counters and short records"
+looks = "a small board with a black chip of eight legs and three small switches"
+instead = "SD card module"
+test = "An I2C scan finds it at 50. Write a number to it, pull the plug, and read it again. Always 255 means that it was never written, or that its WP leg is at plus."
+
+[[about]]
+of = "ESP-01"
+title = "How an ESP-01 works"
+works = "It is a whole small ESP8266 with Wi-Fi. Fresh from the shop it waits for AT commands on its serial port and does the network for another board. With an ESP32 you do not need it, for that has the radio inside."
+kind = "Input and output, serial at 115200 baud"
+supply = "3.3 V, never 5"
+current = "up to 300 mA"
+used = "Wi-Fi for a board that has none"
+looks = "a tiny board with eight pins in two rows and a golden zigzag"
+test = "Give it 3.3 volts from a strong supply, join EN with plus, and send it AT: it answers OK. Strange letters mean another speed, 9600 or 115200. If it starts again and again, the supply is too weak."
+
+[[about]]
+of = "USB to TTL adapter"
+title = "How a USB to TTL adapter works"
+works = "It takes what a PC sends over USB and gives it on two pins as a serial port, and the other way. TX goes to the RX of the board and RX to its TX. It is how boards without a USB plug are programmed and heard."
+kind = "Input and output, serial"
+supply = "from USB, with a jumper for 3.3 or 5 V"
+current = "up to 500 mA from USB"
+used = "an ESP32-CAM, a Blue Pill or a GPS that has no USB"
+looks = "a stick with a USB plug and five or six pins"
+test = "Join its own TX and RX with a wire and open a serial monitor on its port: what you type comes back. No port at all means the driver, a CH340 or a CP2102, or a cable without data."
+
+[[about]]
+of = "ST-Link"
+title = "How an ST-Link works"
+works = "It talks to an STM32 over two wires, SWDIO and SWCLK, and can stop it, read its memory and write a program into it. It does that even when the program on the chip has hung."
+kind = "Tool, over USB"
+supply = "from USB"
+current = "up to 100 mA for the board"
+used = "programming and debugging an STM32"
+looks = "a metal stick in blue or pink with ten pins"
+instead = "USB to TTL adapter"
+test = "Its light turns steady when the PC knows it. Join four wires, 3.3 V, GND, SWDIO and SWCLK, and let the tool of ST ask for the chip. If it finds none, hold RESET while it asks, or look whether the order of the pins is that on its case."
+
+[[about]]
+of = "resistor"
+names = "resistor|resistors|ohm resistor"
+title = "How a resistor works"
+works = "Its material lets electrons through only with effort, and that effort becomes heat. So it holds the current back: at 5 volts a resistor of 1,000 ohms lets 5 thousandths of an amp through. In a row their ohms add up, and side by side the current has more ways and the whole is smaller."
+kind = "Part without a signal"
+supply = "any, up to its power"
+current = "what the voltage divided by its ohms gives"
+used = "protecting an LED, dividing a voltage, holding a pin high or low"
+looks = "a small tube with colored rings and two wires"
+test = "Take one leg out of the circuit, or you measure everything around it as well. Then the ohm range shows its value, within the 1 or 5 percent that its last ring promises. It has no plus and no minus."
+
+[[about]]
+of = "capacitor"
+names = "capacitor|capacitors|electrolytic capacitor|ceramic capacitor|decoupling capacitor|condenser"
+title = "How a capacitor works"
+works = "Two plates lie close together with something between them that does not lead. Charge gathers on them until they have the voltage of the supply, and flows back when that falls. So it calms a voltage. Steady current it stops, and a change it lets through."
+kind = "Part without a signal"
+supply = "up to the volts written on it, take double"
+current = "only while it fills or empties"
+used = "beside a motor, a servo or a chip, against dips and noise"
+looks = "a small can with a stripe, or a tiny yellow or brown bead"
+test = "Let it go empty through a resistor and take it out. On the ohm range the number climbs from low to endless: it fills. A beep that stays means a short. A top that is swollen means that it is done. The leg beside the stripe is minus."
+
+[[about]]
+of = "vibration motor"
+title = "How a vibration motor works"
+works = "It is a tiny motor with a weight on one side of its axle, so it never runs smoothly and shakes everything it is fixed to. In a flat one the weight turns inside the coin. The more voltage it gets, the faster and stronger it shakes."
+kind = "Output, through a transistor"
+supply = "2.5 to 3.5 V"
+current = "60 to 100 mA"
+used = "a silent signal in a watch, a phone or a glove"
+looks = "a silver coin as small as a button, with two thin wires"
+instead = "buzzer"
+test = "Hold its two wires to one or two AA batteries: it buzzes at once, either way round. If it only twitches, the weight rubs on something. If it does nothing, look at its thin wires, which tear off easily."
+
+[[about]]
+of = "switch"
+names = "switch|switches|toggle switch|slide switch|rocker switch|on off switch|power switch|rotary switch|dip switch|spdt switch|spst switch"
+title = "How a switch works"
+works = "Inside two pieces of metal touch or do not touch. Pressed over, it stays as it is, where a button springs back. With three legs the middle one is joined to one side or to the other. To a board it is one wire to a pin and one to ground, read like a button."
+kind = "Input, digital, or in the wire of a supply"
+supply = "none"
+current = "as much as is printed on it, often 1 to 10 A"
+used = "turning a circuit or a mode on and off"
+looks = "a lever, a slider or a rocker with two or three legs"
+test = "On the beep mode of a multimeter hold the tips to two legs: it beeps in one position and is silent in the other. With three legs the middle one belongs to both sides. Without a meter, a battery, an LED and its resistor in line with the switch tell the same."
+
+[[about]]
+of = "buck-boost converter"
+names = "buck boost converter|buck boost|buck boost module|buck boost regulator|boost buck converter|step up step down converter"
+title = "How a buck-boost converter works"
+works = "A coil is filled from the supply many thousand times a second and emptied into the output, and for how long each time decides the voltage. So it makes 5 volts out of 3 as well as out of 12. That is of use with a battery, whose voltage falls while it empties."
+kind = "Power, no signal"
+supply = "often 3 to 30 V"
+current = "1 to 4 A, less when it lifts the voltage a lot"
+used = "a steady voltage out of a battery"
+looks = "a small board with a thick coil and a small screw"
+instead = "LM2596|MT3608"
+test = "Give it its input and measure the output before anything else is joined. Turn its small screw slowly until the meter shows what you want. Then try it with the load on: the voltage should hardly move."
+
+[[about]]
+of = "diode"
+names = "diode|diodes|rectifier diode|1n4007|1n4148|1n5819|zener diode|schottky diode"
+title = "How a diode works"
+works = "Two layers of silicon meet in it. One way the voltage pushes charges to the border and they cross, and that costs about 0.7 volts. The other way it pulls them apart and nothing flows. So it is a one way street, and four of them make direct current out of alternating."
+kind = "Part without a signal"
+supply = "up to its reverse voltage, 1,000 V for a 1N4007"
+current = "1 A for a 1N4007, 0.2 A for a 1N4148"
+used = "across a relay or a motor, or where nothing may flow back"
+looks = "a small black or glass tube with a ring at the minus side"
+test = "On the diode sign of a multimeter it shows about 0.6 volts with red on the side without the ring, and nothing the other way. A Schottky diode shows about 0.3. The same both ways means that it is broken."
+
+[[about]]
+of = "digital potentiometer"
+names = "digital potentiometer|digipot|x9c103s|x9c103|mcp41010|mcp4131|digital pot"
+title = "How a digital potentiometer works"
+works = "It is a row of many small resistors with electronic switches between them, 100 or 256 steps. The program picks the step, over SPI or by counting pulses, and the middle leg is there as if somebody had turned a knob. It bears only a few milliamps."
+kind = "Output, SPI or three pins"
+supply = "5 V, some also 3.3 V"
+current = "1 mA, and not more than some through it"
+used = "the loudness of an amplifier, a value a machine takes from a knob"
+looks = "a chip with eight legs on a small board"
+instead = "potentiometer"
+test = "Measure between the middle leg and an outer one while a program goes through all the steps: the ohms climb evenly. It keeps to its supply: no leg may be higher than plus or lower than ground."

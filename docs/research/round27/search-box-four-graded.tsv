@@ -1,0 +1,105 @@
+# Search box, list four: 100 questions out of the suggestions of a search box, dealt by a hash (search_box_two.py) and unread until the program was frozen.
+# before: liyab-check 89c, the program of Round 26 with the mends of the long verification. with: liyab-check 90l, frozen before the list was read. Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	dust on sensor vs lens	stopped	no note: Dust in the air: PMS5003 | lesson: Dust in the air (PMS5003)	stopped	no note: Dust in the air: PMS5003 | lesson: Dust in the air (PMS5003)
+2	how to find type of variable in rust	right	typeof in Rust	right	typeof in Rust
+3	alarm clock arduino rtc ds3231	offered	asks back: Using a clock module: DS3231 | A clock that keeps the time | Something at a time of day | lesson: A real-time clock (DS3231)	right	A project: alarm clock
+4	arduino clock speed	right	Arduino Uno (ATmega328P) (Clock: 16 MHz on an Uno and a Nano.)	right	Arduino Uno (ATmega328P) (Clock: 16 MHz on an Uno and a Nano.)
+5	esp32 ph sensor	right	pH sensor: wires and code	right	pH sensor: wires and code
+6	fan control arduino	right	Switching a motor, a pump or a fan	right	Switching a motor, a pump or a fan
+7	ways to program esp32	wrong	Upload and Verify	wrong	Upload and Verify
+8	esp32 cam 18650 battery	right	Camera module and 18650 battery	right	Camera module and 18650 battery
+9	what is solid state relay and how it works	right	How a solid state relay works	right	How a solid state relay works
+10	how does anemometer work	wrong	no note: 	right	How an anemometer works
+11	how to use rotary encoder with arduino	right	Rotary encoder: wires and code	right	Rotary encoder: wires and code
+12	arduino struct array	offered	asks back: Arrays: a fixed row of values | Structs: values that belong together | An array that is too small | lesson: Structs: your own kind of value	right	Array of structs in Rust
+13	hx711 not working	right	A scale that shows nonsense	right	A scale that shows nonsense
+14	how does co2 detector work	wrong	no note: 	wrong	no note: 
+15	how do pneumatic linear actuators work	wrong	no note: How a servo is told its angle	wrong	guesses: How a linear actuator works | Linear actuator: wires and code | Testing a linear actuator | How a servo is told its angle
+16	solid state relay not working	wrong	asks back: A relay that does not click | A relay and 220 volts | A pump that does not run | lesson: A relay, and the diode across its coil	right	guesses: Testing a solid state relay | A relay that does not click | A pump that does not run | Wiring a relay module
+17	esp32 ground penetrating radar	stopped	no note: A common ground	stopped	no note: A common ground
+18	vibration motor 3.7 v	wrong	no note: 	wrong	no note: 
+19	esp32 tft display st7735	right	Wiring: TFT display	right	Wiring: TFT display
+20	esp32 arduino examples	right	The examples	right	The examples
+21	arduino esp32 bluetooth serial	right	First steps with Bluetooth	right	First steps with Bluetooth
+22	arduino alarm system	right	A project: burglar alarm	right	A project: burglar alarm
+23	how do resistors work on a breadboard	offered	A lesson speaks of that	right	guesses: How a resistor works | Testing a resistor | Why an LED needs a resistor | An LED and its resistor
+24	pca9685 vs pca9685pw	wrong	no note: More pins over the bus: a port expander	wrong	PCA9685, and one I do not know
+25	esp32 cam camera not working	right	guesses: A camera that does not start | A camera on a board	right	guesses: A camera that does not start | A camera on a board
+26	how does a co2 probe work	wrong	no note: A debug probe	wrong	no note: A debug probe
+27	anemometer and beaufort scale	wrong	no note: 	wrong	no note: 
+28	what is dht used for in males	stopped	no note: Reading temperature and humidity | A DHT22 that will not read	stopped	no note: Reading temperature and humidity | A DHT22 that will not read
+29	what does a level shifter do	right	Level shifter	right	Level shifter
+30	obstacle avoiding robot without arduino	offered	asks back: A robot that turns before the wall | A sensor module without a board | Doing two things without waiting	offered	asks back: A robot that turns before the wall | A sensor module without a board | Doing two things without waiting
+31	rfid arduino circuit diagram	right	Wiring: RC522	right	Wiring: RC522
+32	photoresistor arduino uno code	right	LDR: wires and code	right	LDR: wires and code
+33	what is arduino ide	right	IDE	right	IDE
+34	how to program esp32 with arduino	right	From the box to the first light	right	From the box to the first light
+35	how do optical ph sensors work	wrong	no note: Measuring pH	wrong	How a pH sensor works
+36	can i use tapo sensor without hub	stopped	no note: SpiBus and SpiDevice	stopped	no note: SpiBus and SpiDevice
+37	rust gpio library	right	Setting a pin high or low	right	Setting a pin high or low
+38	which lora module is best	right	Which LoRa module is allowed	right	Which LoRa module is allowed
+39	where is pic microcontroller used	wrong	no note: Which boards Liyab programs | What a microcontroller is	wrong	no note: Which boards Liyab programs | What a microcontroller is
+40	what is solar energy used for in australia	stopped	no note: Running from the sun	stopped	no note: Running from the sun
+41	how do piezoelectric force sensors work	wrong	no note: A motion sensor (PIR)	wrong	guesses: How a force sensor works | Force sensor: wires and code | Testing a force sensor | A motion sensor (PIR)
+42	arduino timer code	right	Timers	right	An interrupt from a timer
+43	esp32 monitor speed	wrong	no note: Making the chip run faster or slower | When the board prints too fast	wrong	no note: Making the chip run faster or slower | When the board prints too fast
+44	pir sensor arduino wiring	right	PIR sensor: wires and code	right	PIR sensor: wires and code
+45	how does peltier cooling work	wrong	no note: 	right	guesses: How a Peltier module works | Peltier module: wires and code | Testing a Peltier module
+46	arduino ds3231 example	right	DS3231: wires and code	right	DS3231: wires and code
+47	rust embedded hal gpio	offered	asks back: embedded-hal is not a HAL | embedded-hal: one driver, every chip | A Raspberry Pi with Linux | lesson: embedded-hal: the traits every HAL speaks	offered	asks back: embedded-hal is not a HAL | embedded-hal: one driver, every chip | A Raspberry Pi with Linux | lesson: embedded-hal: the traits every HAL speaks
+48	pca9685 arduino uno code	right	PCA9685: wires and code	right	PCA9685: wires and code
+49	how to power arduino uno	wrong	pow in Rust	wrong	pow in Rust
+50	how to control joystick with arduino	right	Joystick: wires and code	right	Joystick: wires and code
+51	28byj 48 vs sg90	wrong	no note: A stepper motor	right	28BYJ-48 or servo?
+52	rp2040 arduino dual core	right	Using the second core	right	Using the second core
+53	what is a high quality crate in rust	stopped	no note: Crates and Cargo	stopped	no note: Crates and Cargo
+54	how do thermistors work a level	right	A thermistor: heat as resistance	right	A thermistor: heat as resistance
+55	buck converter vs boost converter	wrong	no note: 	right	Buck converter or boost converter?
+56	how to test solar panel with volt meter	offered	asks back: A multimeter | ADC: measuring a voltage	right	Testing a solar panel
+57	what is rfid used in nlex	offered	asks back: RFID: cards and tags | The number of a card | Wiring an RC522 card reader | lesson: An RFID reader (RC522): reading a card	offered	asks back: RFID: cards and tags | The number of a card | Wiring an RC522 card reader | lesson: An RFID reader (RC522): reading a card
+58	fire detector arduino code	right	Flame sensor: wires and code	right	Flame sensor: wires and code
+59	how do force sensors and emg electrodes work together	wrong	no note: 	wrong	no note: 
+60	how to use vibration sensor with arduino	right	Vibration sensor: wires and code	right	Vibration sensor: wires and code
+61	esp32 ntc thermistor	right	A thermistor: heat as resistance	right	A thermistor: heat as resistance
+62	arduino function return	right	A function that gives a value back	right	A function that gives a value back
+63	how does limit switch work	right	How a limit switch works	right	How a limit switch works
+64	esp32 button debounce library	right	Debouncing	right	Debouncing
+65	how to use switch case in arduino ide	right	switch case in Rust	right	switch case in Rust
+66	how does sensor work	right	Sensor	right	Sensor
+67	ac capacitor not working meaning	stopped	no note: The small capacitor by a chip	spoke	guesses: Testing a capacitor | How a capacitor works | Is my sensor broken? | The small capacitor by a chip
+68	rust cannot move out of a mutable reference	offered	asks back: Borrowing: & and &mut | mut: a value that may change | Changing a field of a struct | lesson: Borrowing: lending the light	offered	asks back: Borrowing: & and &mut | mut: a value that may change | Changing a field of a struct | lesson: Borrowing: lending the light
+69	arduino 74hc595 code	right	Shift register: wires and code	right	Shift register: wires and code
+70	max30101 vs max30102 vs max30105	wrong	no note: A light matrix with a MAX7219	wrong	MAX30102
+71	esp32 gpio debounce	right	Debouncing	right	Debouncing
+72	how much is arduino microcontroller	offered	no note: What a project costs	wrong	Arduino Uno
+73	esp32 string to int	right	atoi in Rust	right	atoi in Rust
+74	arduino project ideas	right	Ideas for a first project	right	Ideas for a first project
+75	arduino nano sleep mode	right	Sleep and saving power	right	Sleep and saving power
+76	arduino serial bluetooth terminal	offered	no note: A light from the phone, by HC-05	right	First steps with Bluetooth
+77	rust format string with variable	offered	asks back: Printing values: {} and {:?} | Text: &str and String | Printing a value with words round it | lesson: Macros: using them, and reading what they expand to	right	sprintf in Rust
+78	what does raspberry pi pico do	wrong	PIO: tiny programs beside the processor	right	What a Pico is good for
+79	what is microcontroller 8051	offered	asks back: What a microcontroller is | Numbers with a fraction	right	8051
+80	rust compare string to str	wrong	Text: &str and String	wrong	Text: &str and String
+81	rust comment types	right	guesses: Comments | Rust at a glance | Why a type is sometimes asked for	right	guesses: Comments | Rust at a glance | Why a type is sometimes asked for
+82	how to make esp32 battery powered	offered	asks back: Where the battery goes | Running from a battery | From 12 volts to a board | lesson: Deep sleep, and what wakes the chip	right	guesses: Where the battery goes | Running from a battery | Power for the board | From 12 volts to a board
+83	does esp32 have 5v output	right	guesses: 3.3 volts and 5 volts | When the voltage is wrong | Attenuation: what an ESP32 can measure	right	ESP32-C3 Super Mini (Its power pins: 5V is joined to USB and gives some 500 milliamps. 3V3 comes from the reg
+84	how to call function in arduino ide	right	Calling a function	right	Calling a function
+85	rust hashmap get multiple values	wrong	guesses: HashMap in Rust	wrong	guesses: HashMap in Rust
+86	rust concat string with variable	right	Two texts put together	right	String concatenation in Rust
+87	what is the use of clock speed in processor	offered	asks back: Making the chip run faster or slower | The clock of a chip | The clock tree of a chip | lesson: The clock: what makes the chip tick, and how fast	offered	asks back: Making the chip run faster or slower | The clock of a chip | The clock tree of a chip | lesson: The clock: what makes the chip tick, and how fast
+88	how to get a random number in rust	right	random in Rust	right	random in Rust
+89	rust handle errors	right	Result: it worked, or why not	right	Result: it worked, or why not
+90	rust iterate with index	offered	asks back: Iterators: map, filter, sum | Reading a list without a crash | for: once for each	right	Loop with an index in Rust
+91	arduino rs485 module	wrong	no note: A module on a serial port | Why CAN uses a pair of wires | Can I use an Arduino library?	right	RS485
+92	why does my esp32 keep disconnecting	offered	asks back: When it will not join | A connection that drops | Brownout: the power dips	wrong	Why a board restarts
+93	how far can esp32 transmit	right	How far ESP-NOW reaches	right	How far ESP-NOW reaches
+94	how to take input in rust	right	Typing to the board: heard	right	Serial.read in Rust
+95	rust share read only data between threads	wrong	guesses: Why not just a global variable? | Sharing a value with an interrupt | Why an interrupt needs care	wrong	guesses: Why not just a global variable? | Sharing a value with an interrupt | Why an interrupt needs care
+96	rust arm cortex m	offered	A lesson speaks of that	right	guesses: cortex-m crate in Rust | RISC-V, ARM and Xtensa | Assembly inside Rust
+97	rust import file	offered	asks back: Files beside the sketch | Bringing an Arduino sketch over | Code in a second file | lesson: Crates: using other people's work	offered	asks back: Files beside the sketch | Bringing an Arduino sketch over | Code in a second file | lesson: Crates: using other people's work
+98	how to sleep in rust	wrong	Sleep and saving power	right	delay in Rust
+99	rust embassy rtic	right	RTIC and Embassy	right	RTIC and Embassy
+100	how to import files in rust	offered	asks back: Code in a second file | Files beside the sketch | lesson: Your sketches, and the project behind them	offered	asks back: Code in a second file | Files beside the sketch | lesson: Your sketches, and the project behind them

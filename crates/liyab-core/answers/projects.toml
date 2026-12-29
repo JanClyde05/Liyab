@@ -13,7 +13,7 @@
 
 [[project]]
 name = "robot"
-also = "robot car|car robot|smart car|two wheel robot|wheeled robot|moving robot|robot with wheels|simple robot|smart robot|car|toy car"
+also = "robot kit|car kit|robot car kit|robot car|car robot|smart car|two wheel robot|wheeled robot|moving robot|robot with wheels|simple robot|smart robot|car|toy car"
 legs = [
     "driver IN1: PIN_A",
     "driver IN2: PIN_B",
@@ -44,7 +44,7 @@ see = ["robot-turns", "how-avoid-wall", "robot-still"]
 
 [[project]]
 name = "obstacle avoiding robot"
-also = "obstacle avoidance robot|obstacle avoiding car|robot that avoids walls|robot that avoids obstacles|wall avoiding robot|self driving car|autonomous car|autonomous robot"
+also = "obstacle avoiding robot car|obstacle avoidance robot car|obstacle avoidance car|obstacle avoidance|obstacle avoidance robot|obstacle avoiding car|robot that avoids walls|robot that avoids obstacles|wall avoiding robot|self driving car|autonomous car|autonomous robot"
 legs = [
     "sonar VCC: 5V",
     "sonar TRIG: PIN_A",
@@ -530,7 +530,7 @@ see = ["how-knob-dims", "how-fade", "pwm"]
 
 [[project]]
 name = "smart home"
-also = "home automation|home automation system|smart house|smart home system|iot home|smart room|smart home project"
+also = "smart home automation|smart home automation system|smart home monitoring|smart home monitoring system|home automation|home automation system|smart house|smart home system|iot home|smart room|smart home project"
 legs = [
     "relay IN: PIN_A",
     "relay VCC: 5V",
@@ -630,7 +630,7 @@ see = ["how-fan-when-hot", "how-threshold"]
 
 [[project]]
 name = "plant watering system"
-also = "automatic plant watering|automatic watering system|plant waterer|irrigation system|automatic irrigation system|smart irrigation system|smart irrigation|self watering plant|auto watering system|watering system|water pump system"
+also = "irrigation|garden irrigation|irrigation automation|irrigation controller|irrigation project|sprinkler controller|automatic plant watering|automatic watering system|plant waterer|irrigation system|automatic irrigation system|smart irrigation system|smart irrigation|self watering plant|auto watering system|watering system|water pump system"
 legs = [
     "probe AOUT: ANALOG",
     "probe VCC: 3V3",
@@ -765,7 +765,7 @@ see = ["ph-sensor", "liquid-temperature"]
 
 [[project]]
 name = "burglar alarm"
-also = "security alarm|security system|home security system|motion alarm|intruder alarm|alarm system|house alarm|anti theft alarm|anti theft system|theft alarm|motion detector alarm"
+also = "alarm buzzer|buzzer alarm|alarm panel|alarm control panel|security alarm|security system|home security system|motion alarm|intruder alarm|alarm system|house alarm|anti theft alarm|anti theft system|theft alarm|motion detector alarm"
 legs = [
     "motion sensor OUT: PIN_A",
     "motion sensor VCC: 5V",
@@ -830,7 +830,7 @@ see = ["ldr", "how-alarm"]
 
 [[project]]
 name = "fire alarm"
-also = "fire detector|smoke detector|smoke alarm|gas leak detector|gas detector|gas leakage detector|gas alarm|lpg detector|fire and smoke detector|gas leak alarm|fire alarm system"
+also = "fire detection|fire detection system|fire detection alarm|fire detector|smoke detector|smoke alarm|gas leak detector|gas detector|gas leakage detector|gas alarm|lpg detector|fire and smoke detector|gas leak alarm|fire alarm system"
 legs = [
     "gas sensor AO: ANALOG, through 1,000 ohms, and 2,000 from the pin to GND",
     "gas sensor VCC: 5V",
@@ -1113,7 +1113,7 @@ see = ["door-code", "solenoid-lock", "keypad-wiring"]
 
 [[project]]
 name = "RFID attendance system"
-also = "rfid attendance|attendance system|rfid door lock|rfid lock|rfid access control|access control system|rfid system|rfid based attendance system|student attendance system|card reader system|fingerprint attendance system|fingerprint door lock"
+also = "biometric attendance system|biometric attendance|time attendance system|time attendance|rfid attendance|attendance system|rfid door lock|rfid lock|rfid access control|access control system|rfid system|rfid based attendance system|student attendance system|card reader system|fingerprint attendance system|fingerprint door lock"
 legs = [
     "reader SDA: CS",
     "reader SCK: SCK",
@@ -1202,7 +1202,7 @@ see = ["outdoors", "web-server", "i2c-scan"]
 
 [[project]]
 name = "air quality monitor"
-also = "air quality meter|air monitor|co2 monitor|co2 meter|carbon dioxide monitor|air pollution monitor|air quality monitoring system|pollution monitor|classroom air monitor"
+also = "co2 detector|air quality meter|air monitor|co2 monitor|co2 meter|carbon dioxide monitor|air pollution monitor|air quality monitoring system|pollution monitor|classroom air monitor"
 legs = [
     "sensor VDD: 3V3",
     "sensor GND: GND",
@@ -1664,7 +1664,7 @@ see = ["how-count-presses", "debounce"]
 
 [[project]]
 name = "object counter"
-also = "product counter|conveyor counter|item counter|conveyor belt counter|parts counter|visitor counter|customer counter|people counter|bidirectional visitor counter|room counter"
+also = "counter with sensor|sensor counter|product counter|conveyor counter|item counter|conveyor belt counter|parts counter|visitor counter|customer counter|people counter|bidirectional visitor counter|room counter"
 legs = [
     "sensor OUT: PIN_A",
     "sensor VCC: 3V3",

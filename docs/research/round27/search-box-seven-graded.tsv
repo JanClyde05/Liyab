@@ -1,0 +1,105 @@
+# Search box, list seven: 100 questions out of the suggestions of a search box, dealt by a hash (search_box_two.py) and unread until the program was frozen.
+# Before: liyab-check 89c, the program of Round 26. With: liyab-check 90s, frozen first (SHA-256 begins 78b4969595adba9b). Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	esp32 led flash code	right	Every second, the light blinks	right	Every second, the light blinks
+2	heart rate sensor not working on garmin watch	stopped	asks back: When a sensor gives nothing | Is my sensor broken?	stopped	asks back: When a sensor gives nothing | Is my sensor broken?
+3	max7219 vs hub75	wrong	asks back: A light matrix with a MAX7219 | Choosing the board | lesson: A driver for a MAX7219: registers over SPI	wrong	MAX7219, and one I do not know
+4	laser sensor vs ultrasonic sensor	wrong	no note: Measuring a distance | lesson: An ultrasonic distance sensor (HC-SR04)	wrong	Laser and receiver or HC-SR04?
+5	blink mini motion detection not working	stopped	asks back: When a blink does not blink | When a sensor gives nothing	stopped	asks back: When a blink does not blink | When a sensor gives nothing
+6	18650 battery not charging	wrong	no note: Charging a lithium cell	right	guesses: Testing an 18650 battery | Wiring: 18650 battery | How an 18650 battery works | Is my sensor broken?
+7	esp32 pca9685 code	right	PCA9685: wires and code	right	PCA9685: wires and code
+8	does esp32 cam work with arduino	wrong	Which boards Liyab programs	wrong	Is my board broken?
+9	how to test water pump without removing	wrong	asks back: Testing on the computer, without the chip | Testing a driver without the part	wrong	asks back: Testing on the computer, without the chip | Testing a driver without the part
+10	how to control 7 segment display with arduino	right	7 segment display: wires and code	right	7 segment display: wires and code
+11	how to connect hx711 to arduino	right	HX711: wires and code	right	HX711: wires and code
+12	esp32 water ph sensor	right	pH sensor: wires and code	right	pH sensor: wires and code
+13	how to control servo motor with joystick arduino	right	The joystick sets where the servo stands	right	The joystick sets where the servo stands
+14	what is dht used for in adult males	stopped	no note: A DHT22 that will not read | Reading temperature and humidity	stopped	no note: A DHT22 that will not read | Reading temperature and humidity
+15	esp32 e paper display board	right	Wiring: E-paper display	right	Wiring: E-paper display
+16	what is an ir receiver	right	IR receiver	right	IR receiver
+17	esp32 cam and arduino uno	wrong	Wiring: Camera module	wrong	Wiring: Camera module
+18	arduino nano a4988 code	right	A4988: wires and code	right	A4988: wires and code
+19	mcp2515 arduino example	wrong	no note: The examples	wrong	Wiring: CAN module
+20	diode vs transistor	right	Diode and transistor	right	Diode and transistor
+21	esp32 ir receiver circuit	right	IR receiver: wires and code	right	IR receiver: wires and code
+22	led arduino circuit	right	LED: wires and code	right	LED: wires and code
+23	how to test l298n motor driver	wrong	L298N: wires and code	right	Testing an L298N
+24	laser distance sensor vs lidar	wrong	no note: 	wrong	no note: 
+25	esp32 rotary encoder display	offered	asks back: A menu on the display, with two buttons | Which way a knob was turned | Writing on a small screen | lesson: A rotary encoder	wrong	guesses: Rotary encoder: wires and code | Debouncing | A knob that counts wrong | Which way a knob was turned
+26	what is a potentiometer used for in a car	wrong	asks back: Reading a knob | ADC: measuring a voltage | Sensors that give a voltage | lesson: A potentiometer as a knob	wrong	Potentiometer, in short
+27	how do resistors work in series	wrong	guesses: An LED and its resistor | Why an LED needs a resistor | Where a resistor belongs	wrong	guesses: An LED and its resistor | Why an LED needs a resistor | Where a resistor belongs
+28	df player mini arduino code	right	DFPlayer Mini: wires and code	right	DFPlayer Mini: wires and code
+29	what is lcd used for in math	stopped	no note: Which screen to take | Large letters on the OLED	stopped	no note: Which screen to take | Large letters on the OLED
+30	what is the water pump used for in a camper	stopped	asks back: Joining a small pump | Volts, amperes, ohms and watts, simply	stopped	asks back: Joining a small pump | Volts, amperes, ohms and watts, simply
+31	pir sensor arduino connection	right	PIR sensor: wires and code	right	PIR sensor: wires and code
+32	what is lcd and how it works	right	How an LCD 1602 works	right	How an LCD 1602 works
+33	ds18b20 arduino connection	right	DS18B20: wires and code	right	DS18B20: wires and code
+34	tft lcd monitor not working	offered	asks back: When the serial monitor stays empty | A screen that stays white or black	right	guesses: Testing a TFT display | Wiring: TFT display | How a TFT display works | Is my sensor broken?
+35	zener diode not working	wrong	no note: The diode across a coil | Tell me what you see	right	guesses: Testing a diode | The diode across a coil | Tell me what you see | How a diode works
+36	3 v vibration motor	wrong	no note: How a servo is told its angle	right	Vibration motor, in short
+37	esp32 s3 dfplayer mini	right	DFPlayer Mini: wires and code	right	DFPlayer Mini: wires and code
+38	what is lora module	right	LoRa module	right	LoRa module
+39	what is optocoupler	right	Optocoupler	right	Optocoupler
+40	how to use photo resistor arduino	wrong	no note: Why it needs a second resistor | An LED and its resistor	wrong	no note: Why it needs a second resistor | An LED and its resistor
+41	hx711 vs ads1115	wrong	no note: Weighing with an HX711 | Fewer or more bits from an ADC | lesson: A sixteen-bit converter (ADS1115)	right	HX711 or ADS1115?
+42	how to connect tds sensor to esp32	right	TDS sensor: wires and code	right	TDS sensor: wires and code
+43	where is stm32 produced	wrong	no note: Which boards Liyab programs | Is an STM32 hard for a beginner?	wrong	no note: Which boards Liyab programs | Is an STM32 hard for a beginner?
+44	why is my photoresistor not working	right	An analog part that does not react	right	An analog part that does not react
+45	stem force sensor not working	right	guesses: When a sensor gives nothing | Is my sensor broken?	right	guesses: When a sensor gives nothing | Is my sensor broken?
+46	why does my arduino ide keep crashing	wrong	When the program crashes	wrong	When the program crashes
+47	why is my sensor not pairing	offered	asks back: When a sensor gives nothing | Pairing and bonding | lesson: A thermometer that does not touch (MLX90614)	offered	asks back: When a sensor gives nothing | Pairing and bonding | lesson: A thermometer that does not touch (MLX90614)
+48	mq2 vs mq3 sensor	wrong	no note: 	right	MQ-2 or MQ-3?
+49	how to program stm32 blue pill	offered	asks back: The two jumpers of a Blue Pill | Blue Pill and Black Pill | Is an STM32 hard for a beginner? | lesson: Getting a program onto a board	right	Is an STM32 hard for a beginner?
+50	does microcontroller have ram	offered	asks back: What a microcontroller is | How much memory a chip has | lesson: What is inside the chip: processor, flash, RAM, peripherals	right	Microcontroller (RAM: From some bytes to some hundred kB: 2 kB in an Arduino Uno, 520 kB in an ESP32.)
+51	does stm32 support rust	offered	asks back: Which boards Liyab programs | #![no_std]: no operating system | Is an STM32 hard for a beginner?	offered	asks back: Which boards Liyab programs | #![no_std]: no operating system | Is an STM32 hard for a beginner?
+52	does raspberry pi pico have bluetooth	right	Raspberry Pi Pico (Bluetooth: No. A Pico W has it, on a second chip.)	right	Raspberry Pi Pico (Bluetooth: No. A Pico W has it, on a second chip.)
+53	is esp32 and esp8266 same	offered	asks back: The ESP32 family: which is which | ESP32, RP2040 or STM32: how they differ | Which boards Liyab programs	right	ESP8266 NodeMCU and ESP32 DevKit V1
+54	does arduino need power supply	offered	asks back: Does this part work with my board? | Power for the board | How much current does it all draw? | lesson: A servo: position from pulse width	right	Arduino Uno (Supply: 7 to 12 volts at the round plug or VIN, or 5 volts at the USB plug. At 12 its re
+55	what is the function of crystal oscillator in microcontroller	offered	asks back: The clock tree of a chip | The clock of a chip	right	Oscillator
+56	can i use esp32 without breadboard	wrong	asks back: What an ESP32 is good for | Which board to buy first | What a starter kit should hold	wrong	asks back: What an ESP32 is good for | Which board to buy first | What a starter kit should hold
+57	how to reset code in arduino nano	offered	asks back: Restarting from the program | When the program crashes	offered	asks back: Restarting from the program | When the program crashes
+58	arduino reset button function	wrong	no note: Switching a board on and off | Restarting from the program | The reset handler	wrong	Arduino Uno
+59	how to do if statements in arduino	wrong	Two conditions in one if	wrong	Two conditions in one if
+60	how to choose microcontroller	wrong	no note: Which board for which project? | Choosing the board | ESP32, RP2040 or STM32: how they differ	right	Which board to buy first
+61	arduino 3.3v pin	wrong	asks back: When the voltage is wrong | 3.3 volts and 5 volts	right	Arduino Uno (Its power pins: 5V gives about 500 milliamps from USB, and 3.3V only 50.)
+62	is stm32 better than esp32	right	Is an STM32 hard for a beginner?	right	Is an STM32 hard for a beginner?
+63	arduino struct tm timeinfo	wrong	no note: 	wrong	no note: 
+64	arduino 5v pin output	wrong	guesses: 3.3 volts and 5 volts | The power of an L298N | When the voltage is wrong | Is my pin an output or an input?	right	Arduino Uno (Its power pins: 5V gives about 500 milliamps from USB, and 3.3V only 50.)
+65	arduino loop until	right	Leaving a loop at 5	right	Leaving a loop at 5
+66	esp32 static ip address arduino	right	A fixed address for the board	right	A fixed address for the board
+67	what is the main function of microcontroller in a robot	right	guesses: What a microcontroller is | #[entry]: where the chip starts	right	guesses: What a microcontroller is | #[entry]: where the chip starts
+68	esp32 pid autotune	wrong	no note: PID: steering toward a value	right	guesses: PID: steering toward a value | How fast a motor turns | Switching at a level, without flicker | The serial plotter: numbers as lines
+69	arduino bluetooth serial	right	First steps with Bluetooth	right	First steps with Bluetooth
+70	arduino string array	right	Array of strings in Rust	right	Array of strings in Rust
+71	arduino pro mini 3.3 v pin	wrong	no note: When the voltage is wrong	wrong	guesses: Power for the board | Running from a battery | How a servo is told its angle | The small capacitor by a chip
+72	esp32 string concat	right	Two texts put together	right	Two texts put together
+73	rust format string debug	offered	asks back: Printing values: {} and {:?} | A number as text, and back | Seeing what a value is | lesson: Macros: using them, and reading what they expand to	offered	asks back: Printing values: {} and {:?} | A number as text, and back | Seeing what a value is | lesson: Macros: using them, and reading what they expand to
+74	rust function pass by reference	right	Pass by reference in Rust	right	Pass by reference in Rust
+75	rust match result example	wrong	A match with several cases	right	Result: it worked, or why not
+76	rust rand generate random number	right	guesses: Doing something at random | Random numbers | A dice that rolls on a press	right	random in Rust
+77	rust check type at runtime	wrong	asks back: From Python to Rust | Why a type is sometimes asked for | lesson: Typestate in depth	right	guesses: typeof in Rust | From Python to Rust | Why a type is sometimes asked for
+78	digital clock arduino uno	right	A project: clock	right	A project: clock
+79	esp32 weather display	right	The weather on the OLED	right	Getting data from a website
+80	what is the default trait in rust	right	Default in Rust	right	Default in Rust
+81	line follower arduino nano	right	A project: line follower robot	right	A project: line follower robot
+82	rust comment with exclamation mark	wrong	guesses: Comments | main never returns: -> ! | Macros: the words with a !	wrong	guesses: Comments | main never returns: -> ! | Macros: the words with a !
+83	rust analyzer not running	offered	asks back: When the logic analyzer shows nothing | rust-analyzer underlines everything	wrong	guesses: not in Rust | When the logic analyzer shows nothing | rust-analyzer underlines everything
+84	iot mini projects using esp32	wrong	The internet of things	right	Ideas for a first project
+85	rust write proc macro	wrong	guesses: Macros: the words with a ! | What a macro writes | Assembly inside Rust	wrong	guesses: Macros: the words with a ! | What a macro writes | Assembly inside Rust
+86	rust use local module	offered	asks back: A module or a crate? | Modules and use | pub: what others may use | lesson: Modules: a sketch in more than one file	right	guesses: Modules and use | A module or a crate? | pub: what others may use
+87	internet of things projects with esp32	wrong	The internet of things	right	Ideas for a first project
+88	rust error e0502	right	Something is reading this while something else wants to change it	right	Something is reading this while something else wants to change it
+89	is rust a shade of orange	stopped	asks back: The colors in the editor | Which resistor is this?	stopped	Another Rust?
+90	line follower arduino robot	right	A robot that follows a line	right	A robot that follows a line
+91	rust borrow vs reference	wrong	guesses: A reference or a pointer? | When to write an ampersand | Borrowing: & and &mut	wrong	guesses: A reference or a pointer? | When to write an ampersand | Borrowing: & and &mut
+92	arduino alarm clock without rtc	wrong	no note: Something at a time of day | A clock that keeps the time | Setting the clock of a board | lesson: A real-time clock (DS3231)	wrong	no note: Something at a time of day | A clock that keeps the time | Setting the clock of a board | lesson: A real-time clock (DS3231)
+93	i2c rust esp32	right	I2C	right	I2C
+94	why does rust cause tetanus	stopped	no note: 	stopped	Another Rust?
+95	how to match strings in rust	right	Two texts compared	right	Two texts compared
+96	esp32 robot car kit	wrong	no note: What a starter kit should hold | Which board for which project?	right	A project: robot
+97	rust average players	stopped	no note: Sum, highest and mean of a list | Smoothing a reading by its average	spoke	guesses: Sum of an array in Rust | Sum, highest and mean of a list | Smoothing a reading by its average
+98	rust cannot move out of dereference	offered	asks back: A pin used twice | Ownership: one owner for each value	right	Cannot move out of in Rust
+99	rust get random value	right	random in Rust	right	random in Rust
+100	rust esp32 blink led	right	Blinking the light	right	Blinking the light

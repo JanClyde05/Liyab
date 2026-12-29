@@ -48,7 +48,9 @@ fn is_in(word: &str, list: &str) -> bool {
 fn named(question: &str, chosen: &'static Board) -> (Vec<&'static Board>, Vec<String>) {
     let (mut found, loosely, mut rest) = facts::boards_in(question, chosen);
     let is_arduino = |word: &String| matches!(word.as_str(), "uno" | "nano" | "mega" | "atmega328" | "atmega2560");
-    if loosely || found.iter().any(|board| board.id == "arduino-uno") && !facts::words_in(question).iter().any(is_arduino) {
+    // "Does ESP32 support Rust" is asked of the family, and is a yes for each board of it.
+    let of_a_family = loosely && rest.iter().any(|word| is_in(word, "rust liyab"));
+    if loosely && !of_a_family || found.iter().any(|board| board.id == "arduino-uno") && !facts::words_in(question).iter().any(is_arduino) {
         found.clear();
     }
     for (name, id) in OTHERS {
@@ -68,7 +70,7 @@ fn named(question: &str, chosen: &'static Board) -> (Vec<&'static Board>, Vec<St
 }
 
 /// How far Liyab is with a board, beginning with a yes or a no.
-fn today(board: &Board) -> String {
+pub(super) fn today(board: &Board) -> String {
     match board.standing {
         Standing::Builds if board.has_run() => "Yes. Liyab builds for it and uploads to it, and a real one has run its programs.".to_string(),
         Standing::Builds if board.can_upload() => "Yes. Liyab builds for it, and has the upload ready. No real one has been tried yet.".to_string(),
@@ -167,6 +169,10 @@ mod tests {
             assert_eq!(told.title, title, "{question}");
             assert!(told.rows[0].value.starts_with(begins), "{question}: {:?}", told.rows);
             assert_eq!(told.also.is_empty(), begins.starts_with("Yes"), "{question}");
+        }
+        for question in ["does esp32 support rust", "is rust supported on stm32"] {
+            let told = on(question).unwrap_or_else(|| panic!("{question}"));
+            assert!(told.rows.len() == 2 && told.rows.iter().all(|row| row.value.starts_with("Yes")), "{question}: {:?}", told.rows);
         }
         let pics = on("how to program pic microcontroller").unwrap();
         assert_eq!(pics.rows.iter().map(|row| row.name.as_str()).collect::<Vec<_>>(), ["PIC32MX", "PIC16F877A", "PIC18F4550"]);

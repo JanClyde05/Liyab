@@ -11,6 +11,28 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## A harder search box, 29 December 2026
+
+What changed in the program: two things are put side by side out of a list of 282 (`answers/beside.toml`, `tutor/beside.rs`), 136 parts have a line on how to test them, a board is asked what it can bear (`tutor/boards_asked.rs`), 418 words of Rust instead of 289, a question about Rust is read in its plainest form, 231 subjects instead of 153, and a part with a word beside it that she does not know gets a best guess. The study is
+[40. A harder search box](research/40-a-harder-search-box.md).
+
+Four lists of 100 questions out of the suggestions of a search box stayed sealed until the program was frozen, two for 90l and two for 90s, and each was read once. Of the 371 questions that are hers, of 100:
+
+| Program | right at once | offered | wrong or nothing |
+|---|---|---|---|
+| Round 26 (89c) | 53.9 | 15.1 | 31.0 |
+| frozen for them (90l, 90s) | 74.7 | 5.7 | 19.7 |
+
+Every grade stands beside its answer in `docs/research/round27/`. What the lists showed was mended after they had been graded, and that is not measured.
+
+- **The tests of the core:** 674 of 674 with everything that is mended, and 7 more beside them.
+- **The guard set** of 1,476 questions with known answers: 1,408 right at once, 60 offered, 8 rightly refused, none lost.
+- **The lines she offers:** 2,340 for each of the ten boards, 0 warnings (`liyab-check recipes`).
+- **New: the lines of 216 words of Rust run on a computer** (`tools/run_words.py`), and 167 comments that promise a value are held against what is printed. It found an example that did not build where it stands, and it is part of the first stage of the verification from now on.
+- **Mended before it could hurt:** the self-test of the verifier (`tools/test_verify.py`, 77 tests) still counted one answer as a question back. The long run would have stopped at its first stage.
+
+An AI assistant wrote the scripts and the program, and graded the replies. No person did.
+
 ## What people really type, 29 December 2026
 
 What changed in the program: 153 subjects lead to their note when somebody types one and nothing more (`answers/subjects.toml`, `tutor/subjects.rs`), the entry of a part answers "what is it", "what does it do" and "what does it look like", the

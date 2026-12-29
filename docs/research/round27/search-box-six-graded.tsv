@@ -1,0 +1,105 @@
+# Search box, list six: 100 questions out of the suggestions of a search box, dealt by a hash (search_box_two.py) and unread until the program was frozen.
+# Before: liyab-check 89c, the program of Round 26. With: liyab-check 90s, frozen first (SHA-256 begins 78b4969595adba9b). Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	insinkerator magnetic switch not working	wrong	no note: Reed, tilt and hall switches	right	guesses: Testing a reed switch | Reed switch: wires and code | How a reed switch works | Is my sensor broken?
+2	how does buck boost converter work	wrong	asks back: From 12 volts to a board | Power for the board	wrong	guesses: How an MT3608 works | Wiring: MT3608 | Setting a voltage converter | Testing an MT3608
+3	esp32 co2 monitor	right	A project: air quality monitor	right	SCD40: wires and code
+4	lm35 vs dht11	wrong	no note: DHT11, DHT22 or something newer? | How exact a sensor is	right	LM35 or DHT11?
+5	esp32 with 18650 battery holder	wrong	no note: Which chip for a battery?	right	guesses: Wiring: 18650 battery | Where the battery goes | How long will the battery last? | Which battery for a board
+6	rotary encoder and push button	right	Rotary encoder and button	right	Rotary encoder and button
+7	esp32 i2s microphone example	right	Wiring: INMP441	right	Wiring: INMP441
+8	co2 sensor and alarm	wrong	no note: Measuring the air | lesson: A gas sensor (MQ-2): warming up, and a threshold	wrong	no note: Measuring the air | lesson: A gas sensor (MQ-2): warming up, and a threshold
+9	resistor vs inductor	wrong	no note: An LED and its resistor | Why an LED needs a resistor	right	Resistor or inductor?
+10	led strip arduino wiring	right	Wiring: WS2812 strip	right	Wiring: WS2812 strip
+11	esp32 ads1115 code	right	ADS1115: wires and code	right	ADS1115: wires and code
+12	nrf24l01 module not working	right	An nRF24L01 that does not answer	right	An nRF24L01 that does not answer
+13	diode vs gentlemax pro	stopped	no note: The diode across a coil	stopped	no note: The diode across a coil
+14	esp32 a4988 example	right	A4988: wires and code	right	A4988: wires and code
+15	mcp2515 vs mcp25625	wrong	no note: More pins: which chip to take	wrong	MCP2515, and one I do not know
+16	capacitor vs inductor vs resistor	wrong	no note: 	right	Capacitor or inductor or resistor?
+17	what is rfid used in	right	RFID: cards and tags	right	RFID: cards and tags
+18	how to connect solid state relay to esp32	right	Solid state relay: wires and code	right	Solid state relay: wires and code
+19	esp32 heart rate monitor	right	A project: heart rate monitor	right	MAX30102: wires and code
+20	how to read photoresistor in arduino	right	The light in the Serial tab	right	The light in the Serial tab
+21	esp32 dfplayer mini mp3	wrong	no note: Files for the DFPlayer	right	DFPlayer Mini: wires and code
+22	how to control ws2811 rgb led with arduino	wrong	no note: Power and wiring for an LED strip | Colored lights on one wire	wrong	no note: Power and wiring for an LED strip | Colored lights on one wire
+23	vl53l0x vs vl53l4cd	wrong	no note: 	wrong	VL53L0X, and one I do not know
+24	turbidity sensor not working	right	An analog part that does not react	right	An analog part that does not react
+25	how does mq135 sensor work	right	How a gas sensor works	right	How a gas sensor works
+26	arduino mosfet code	right	MOSFET: wires and code	right	MOSFET: wires and code
+27	how to control potentiometer with arduino	right	Reading a knob	right	Reading a knob
+28	thermistor vs thyristor	wrong	guesses: A thermistor: heat as resistance | Sensors that give a voltage	wrong	Thermistor, and one I do not know
+29	arduino keypad wiring diagram	right	Keypad: wires and code	right	Keypad: wires and code
+30	arduino 74hc595 example	right	Shift register: wires and code	right	Shift register: wires and code
+31	esp32 e paper display	right	Wiring: E-paper display	right	Wiring: E-paper display
+32	ds3231 vs ds3232	wrong	guesses: How exact a clock module is | A clock that keeps the time | Using a clock module: DS3231	wrong	DS3231, and one I do not know
+33	how to connect limit switch to esp32	right	Limit switch: wires and code	right	Limit switch: wires and code
+34	level shifter vs regulator	wrong	guesses: 3.3 volts and 5 volts | Power and wiring for an LED strip	right	Level shifter or voltage regulator?
+35	why breadboard is used	right	A breadboard	right	A breadboard
+36	esp32 laser detector	wrong	no note: Brownout: the power dips	wrong	guesses: Laser module: wires and code | How much a pin can drive | Brownout: the power dips
+37	esp32 vs esp32 cam	offered	asks back: A camera on a board | ESP32, RP2040 or STM32: how they differ | Which board for which project?	right	ESP32 or ESP32-CAM?
+38	how much current does a microcontroller draw	right	guesses: How much current does it all draw? | How much a pin can drive	right	Microcontroller (What it draws: From some milliamps to about a tenth of an amp at work, up to a third wit
+39	arduino processor speed	right	Arduino Uno (ATmega328P) (Clock: 16 MHz on an Uno and a Nano.)	right	Arduino Uno (ATmega328P) (Clock: 16 MHz on an Uno and a Nano.)
+40	arduino brownout detector was triggered	right	Brownout: the power dips	right	Brownout: the power dips
+41	what is the bell used for in stethoscope	stopped	no note: 	stopped	no note: 
+42	sd card module arduino connection	right	Wiring: SD card module	right	Wiring: SD card module
+43	laser vs sensor	wrong	no note: 	right	Laser or sensor?
+44	how does optoisolation work in a solid state relay ssr	wrong	no note: 	right	guesses: How a solid state relay works | Solid state relay: wires and code | A relay and 220 volts | Testing a solid state relay
+45	peltier vs compressor	wrong	no note: 	right	Peltier module or compressor?
+46	how to use if else in arduino	right	if and else	right	if and else
+47	how many sensor in human body	stopped	no note: Counting people at a door	stopped	no note: Counting people at a door
+48	how to check inverter battery water level without indicator	stopped	asks back: How full is the battery? | A sensor that runs on a battery | How full a tank is	stopped	asks back: How full is the battery? | A sensor that runs on a battery | How full a tank is
+49	rgb led arduino connection	right	RGB LED: wires and code	right	RGB LED: wires and code
+50	pca9685 arduino code example	right	PCA9685: wires and code	right	PCA9685: wires and code
+51	which arduino uno pins are pwm	wrong	Which pins can do PWM	wrong	Which pins can do PWM
+52	why is my arduino ide not detecting com ports	right	Ports	right	Ports
+53	can arduino explode	wrong	no note: 	wrong	no note: 
+54	esp32 5v pin input or output	wrong	guesses: Is my pin an output or an input? | 3.3 volts and 5 volts | When the voltage is wrong	wrong	guesses: Is my pin an output or an input? | 3.3 volts and 5 volts | When the voltage is wrong
+55	esp32 alarm board	wrong	no note: Which chip for a battery? | An alarm that beeps until you press | lesson: A real-time clock (DS3231)	wrong	no note: Which chip for a battery? | An alarm that beeps until you press | lesson: A real-time clock (DS3231)
+56	what is arduino uno full form	wrong	no note: Coming from Arduino: setup and loop | Bringing an Arduino sketch over | lesson: Arduino Uno in Rust: what is different from a sketch in C	right	Arduino Uno (Its name: Uno is Italian for one. Arduino was the name of a bar in Ivrea, called after a
+57	how does arduino uno work	wrong	Arduino Uno in Liyab	right	What a microcontroller is
+58	how to raspberry pi pico	right	Your first program on a Pico	right	Your first program on a Pico
+59	arduino due dma	wrong	no note: DMA: data moved without the processor | Using DMA in a program | lesson: STM32: ADC with DMA	wrong	guesses: Using DMA in a program | DMA: data moved without the processor | A buffer that DMA writes to | I2S: sound in and out
+60	line follower arduino	right	A robot that follows a line	right	A robot that follows a line
+61	arduino reset button circuit	wrong	asks back: Switching a board on and off | Restarting from the program | The BOOT button	right	The EN pin and its button
+62	where is sensor on smoke detector	stopped	no note: Testing a sensor with a multimeter | Where does this wire go? | Measuring the air | lesson: A gas sensor (MQ-2): warming up, and a threshold	stopped	no note: Testing a sensor with a multimeter | Where does this wire go? | Measuring the air | lesson: A gas sensor (MQ-2): warming up, and a threshold
+63	esp32 loop time	offered	asks back: When the loop is too slow | Doing something every second | A Timer or a Ticker | lesson: What is inside the chip: processor, flash, RAM, peripherals	right	Measuring how long something takes
+64	esp32 boot strapping pins	right	Pins with a job at start	right	Pins with a job at start
+65	when to use interrupts arduino	offered	asks back: Interrupts | Writing an interrupt handler | An interrupt or an async task? | lesson: A button by interrupt	wrong	Writing an interrupt handler
+66	arduino struct tutorial	right	Structs: values that belong together	right	Structs: values that belong together
+67	esp32 float to string	right	sprintf in Rust	right	sprintf in Rust
+68	can i use esp32 as a server	right	A web server on the board	right	A web server on the board
+69	can i use maf sensor cleaner on electronics	stopped	no note: 	stopped	no note: 
+70	fan speed meaning	stopped	no note: A computer fan with four wires | A fan that does not turn | How fast a motor turns	stopped	no note: A computer fan with four wires | A fan that does not turn | How fast a motor turns
+71	smart home security system project using esp32	right	A project: burglar alarm	right	A project: burglar alarm
+72	esp32 flash memory module	right	Flash	right	Flash
+73	arduino i2s esp32	right	I2S: sound in and out	right	I2S: sound in and out
+74	esp32 soldering iron controller	wrong	Soldering	wrong	Soldering
+75	how to declare an empty vector in rust	wrong	no note: heapless: lists with a fixed room | lesson: The smallest no_std program, from an empty file	right	Growing list in Rust
+76	arduino sleep mode example	right	Sleep and saving power	right	Sleep and saving power
+77	rust volatile equivalent	right	Writing to an address	right	Writing to an address
+78	esp32 brownout reset	right	Brownout: the power dips	right	Brownout: the power dips
+79	rust pass vector by reference	wrong	no note: Handing things to a task	right	Pass by reference in Rust
+80	how to take user input in rust	offered	asks back: Typing to the board: heard | Doing what is typed to the board | Is my pin an output or an input?	offered	asks back: Typing to the board: heard | Doing what is typed to the board | Is my pin an output or an input?
+81	rust cast int to string	right	A number as text, and back	right	sprintf in Rust
+82	convert u8 to char in rust	wrong	guesses: Letters as numbers | Changing one number type to another | A number as text, and back	wrong	guesses: Letters as numbers | Changing one number type to another | A number as text, and back
+83	how to get user input in rust	right	Serial.read in Rust	right	Serial.read in Rust
+84	rust print hexadecimal	right	Print in hex in Rust	right	Print in hex in Rust
+85	rust mic settings	stopped	asks back: A microphone on a board | The settings of Liyab	stopped	asks back: A microphone on a board | The settings of Liyab
+86	what is pub crate in rust	wrong	pub: what others may use	wrong	pub: what others may use
+87	rust iterate over an array	right	Loop with an index in Rust	right	Loop with an index in Rust
+88	rust pass by reference vs value	wrong	no note: A reference or a pointer? | Handing things to a task | lesson: Borrowing: lending the light	wrong	no note: A reference or a pointer? | Handing things to a task | lesson: Borrowing: lending the light
+89	rust cast float to int	right	guesses: Float to int in Rust | From a whole number to a fraction | Mismatched types	right	Float to int in Rust
+90	how to blink led	right	Blinking the light	right	Blinking the light
+91	rust import struct from another file	offered	asks back: Code in a second file | Structs: values that belong together	offered	asks back: Code in a second file | Structs: values that belong together
+92	rust volatile pointer	right	Writing to an address	right	Writing to an address
+93	rust initialize array of structs	right	guesses: Array of structs in Rust | Structs: values that belong together | Arrays: a fixed row of values | A struct without every field	right	Array of structs in Rust
+94	how to convert float to int in rust	right	Float to int in Rust	right	Float to int in Rust
+95	rust vs c++ benchmark	wrong	no note: Why Rust on a microcontroller?	right	Rust or C++?
+96	what is a macro in rust	right	Macros: the words with a !	right	Macros: the words with a !
+97	variable speed fan arduino	wrong	no note: The speed of a motor | Changing a speed little by little | How fast a motor turns	right	guesses: DC motor: wires and code | Driving a motor | The diode across a coil | How fast a motor turns
+98	esp32 door lock system	right	A project: door lock	right	A project: door lock
+99	obstacle avoiding robot using arduino	right	A project: obstacle avoiding robot	right	A project: obstacle avoiding robot
+100	esp32 door lock	right	A project: door lock	right	A project: door lock

@@ -1127,6 +1127,19 @@ Most of what is typed into a search box is no sentence: "esp32 uart code", "rasp
 - **Who asks calmly gets no row on a trouble.** "Esp32 transistor switch" is not answered with a transistor that does not switch.
 - **A word of Rust and one more** ("rust closure move"): what she knows of the word is her best guess, where the word is not too wide.
 
+## Kinds that got a table (29 December)
+
+A second pool of such questions showed kinds that no note can hold, because each of them has thousands of pairs. ([Study 40](research/40-a-harder-search-box.md).)
+
+- **Two things side by side** (`tutor/beside.rs`, `answers/beside.toml`): 282 things, each with one line on what it is and one on when to take it. Both sides of the question have to be names of the list, or one of them a name she has never heard, which she says.
+  A language or a board beside the name is left out: "Arduino Rust vs C++". A note that was written for the very pair goes first.
+- **Does it work at all** (`test` in `answers/about-parts.toml`): how to find out whether a part is broken, for 136 parts, mostly with a multimeter. "Relay not working" and nothing more gets it as her best guess.
+- **What a board can bear** (`tutor/boards_asked.rs`): 19 facts more for each chip in `answers/chips.toml`, such as what it may be fed with, how long it lasts on a battery and whether Linux runs on it, and 23 forms of question that lead to a note and show the facts of the board below it.
+  Boards that Liyab does not list have a table as well.
+- **A question about Rust in its plainest form** (`plain_form` in `tutor/syntax.rs`): words that mean the same become one word, and what says nothing falls away, so "how to append to a vector in rust" and "rust add item to vector" are both "add vec". Names that are only meant beside the word Rust begin with it in the list.
+- **A word she does not know makes it a guess** (`near_by` in `tutor/wires.rs`, `about_parts.rs`, `subjects.rs` and `syntax.rs`): one or two unknown words beside a part, a subject or a word of Rust. It comes last, after every note that is sure or nearly sure.
+- **Another Rust** (`tutor/another_rust.rs`): the game and what iron gets in the rain. She says which one she knows.
+
 ## The serial monitor holds still (25 December)
 
 Some 140 of 20,161 gathered questions ask for four things it did not have. They are four small buttons beside the one that opens it

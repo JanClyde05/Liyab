@@ -55,7 +55,7 @@ impl Row {
 
 type Chips = BTreeMap<String, BTreeMap<String, String>>;
 
-fn chips() -> &'static Chips {
+pub(super) fn chips() -> &'static Chips {
     static READ: OnceLock<Chips> = OnceLock::new();
     READ.get_or_init(|| toml::from_str(include_str!("../../answers/chips.toml")).unwrap_or_else(|problem| panic!("answers/chips.toml: {problem}")))
 }
@@ -85,8 +85,9 @@ const KINDS: &[Kind] = &[
     Kind { key: "clock", name: "Clock", said: "cpu clock speed|processor clock speed|clock speed|clock frequency|clock rate|cpu speed|cpu frequency|cpu clock|processor speed|processing speed|core speed|how fast|mhz|speed|frequency", beside: "run runs running go goes cpu processor core maximum max top highest mhz speed fast clock clocked at default", is_a_size: true, see: &["clock-speed", "clock"] },
     Kind { key: "cores", name: "Cores", said: "how many cores|number of cores|dual core|single core|multi core|dualcore|multicore|two cores|2 cores|cores|core", beside: "cpu processor two 2 one 1 single dual second", is_a_size: true, see: &["second-core"] },
     Kind { key: "range", name: "What the ADC measures", said: "analog input voltage range|adc input voltage range|analog voltage range|adc voltage range|analog input range|adc input range|adc measuring range|range of the adc|range of adc|analog range|adc range|maximum adc voltage|max adc voltage|adc maximum voltage|adc max voltage|adc input voltage|analog input voltage|adc pin limit|adc limit", beside: "voltage volts volt input pin pins max maximum min highest measure measures read full 3 3v 3v3 5 5v 1 1v", is_a_size: true, see: &["voltage-divider", "adc-bits"] },
+    // Before the ADC, or "analog" of "analog outputs" is taken for an input.
+    Kind { key: "dac", name: "DAC", said: "digital to analog converter|digital to analog|analog outputs|analog output|true analog|real analog|dacs|dac", beside: "channels channel pins pin output outputs true real converter audio voltage range resolution bits maximum max value", is_a_size: false, see: &["dac"] },
     Kind { key: "adc", name: "ADC", said: "analog to digital converters|analog to digital converter|analog to digital|adc resolution|analog inputs|analog input|analog channels|adc channels|adc inputs|adc pins|analog pins|adcs|adc|analog", beside: "channels channel inputs input pins pin resolution bits bit how many hardware measure voltage converter converters unit units 8 10 12 13 16 or vs different setting settings effective maximum max", is_a_size: true, see: &["adc", "adc-bits"] },
-    Kind { key: "dac", name: "DAC", said: "digital to analog converter|digital to analog|analog outputs|analog output|true analog|real analog|dacs|dac", beside: "channels channel pins pin output outputs true real converter audio", is_a_size: false, see: &["dac"] },
     Kind { key: "touch", name: "Touch", said: "capacitive touch pins|capacitive touch sensor|capacitive touch|touch sensing|touch pins|touch pin|touch sensors|touch sensor|touch inputs|touch input|touch buttons|touch", beside: "capacitive pins pin sensing inputs channels buttons", is_a_size: false, see: &["touch-pins"] },
     Kind { key: "pwm", name: "PWM", said: "pwm channels|pwm outputs|pwm pins|hardware pwm|pwm", beside: "channels channel pins pin outputs output ledc signals", is_a_size: false, see: &["pwm", "pwm-pins"] },
     Kind { key: "uart", name: "UART", said: "hardware serial ports|hardware serial|serial ports|serial port|uarts|uart|usart|usarts", beside: "hardware serial ports port interfaces interface peripherals controllers", is_a_size: false, see: &["uart"] },
@@ -94,19 +95,19 @@ const KINDS: &[Kind] = &[
     Kind { key: "spi", name: "SPI", said: "spi buses|spi busses|spi bus|spi ports|spi controllers|spi", beside: "bus buses busses ports port controllers controller hardware interfaces interface peripherals", is_a_size: false, see: &["spi"] },
     Kind { key: "can", name: "CAN bus", said: "can bus controller|can bus|canbus|twai|can controller|can interface", beside: "bus controller interface hardware", is_a_size: false, see: &["can-bus"] },
     Kind { key: "usb", name: "USB of its own", said: "native usb|usb otg|usb hid|usb device|usb host|usb keyboard|a keyboard|keyboard|game pad|gamepad|usb mouse|usb", beside: "native host device otg hid keyboard mouse drive be act as port hardware", is_a_size: false, see: &["usb", "usb-keyboard"] },
-    Kind { key: "wifi", name: "Wi-Fi", said: "wi fi|wifi|wireless|wlan", beside: "internet 5ghz 5 ghz 2 4 4ghz band network networks version connection connectivity capable capability capabilities compatible module antenna wireless", is_a_size: false, see: &["wifi", "wifi-lines"] },
-    Kind { key: "bluetooth", name: "Bluetooth", said: "bluetooth low energy|bluetooth classic|classic bluetooth|bluetooth le|bluetooth|ble", beside: "classic low energy le version 5 connection connectivity capable compatible module ble", is_a_size: false, see: &["ble", "bluetooth-start"] },
+    Kind { key: "wifi", name: "Wi-Fi", said: "wi fi|wifi|wireless|wlan", beside: "internet 5ghz 5g 5 ghz 2 4 4ghz band network networks version connection connectivity capable capability capabilities compatible module antenna wireless connect connects router join", is_a_size: false, see: &["wifi", "wifi-lines"] },
+    Kind { key: "bluetooth", name: "Bluetooth", said: "bluetooth low energy|bluetooth classic|classic bluetooth|bluetooth le|bluetooth|ble", beside: "classic low energy le version 5 connection connectivity capable compatible module ble connect connects phone", is_a_size: false, see: &["ble", "bluetooth-start"] },
     Kind { key: "zigbee", name: "Zigbee and Thread", said: "802 15 4|zigbee|thread and matter|matter and thread|thread support|matter support|thread radio|thread network|matter|thread", beside: "matter thread zigbee radio network networks protocol", is_a_size: false, see: &["thread-matter"] },
     Kind { key: "fpu", name: "Fractions in hardware", said: "floating point unit|hardware floating point|floating point|hardware float|float unit|fpu", beside: "hardware unit math numbers number", is_a_size: false, see: &["floats"] },
     Kind { key: "thermometer", name: "Thermometer inside", said: "internal temperature sensor|temperature sensor|chip temperature|internal temperature|thermometer|temperature", beside: "internal sensor measure read its", is_a_size: false, see: &["chip-temperature"] },
     Kind { key: "rtc", name: "Clock for the time", said: "real time clock|rtc|built in clock|builtin clock", beside: "time clock hardware battery", is_a_size: false, see: &["rtc"] },
     Kind { key: "pio", name: "PIO", said: "pio state machines|state machines|programmable io|pio", beside: "state machines blocks units", is_a_size: false, see: &["pio"] },
-    Kind { key: "volts", name: "5 volts on a pin", said: "5v tolerant|5 v tolerant|5 volt tolerant|5 volts tolerant|5v safe|5v compatible|5v logic|logic level|logic voltage|operating voltage|tolerant|5v|5 volts|5 volt|voltage", beside: "pins pin gpio gpios input inputs safe ok okay take takes handle run runs work 3v 3 3v 3v3 v volt volts level logic tolerant 5v put onto", is_a_size: true, see: &["levels"] },
+    Kind { key: "volts", name: "5 volts on a pin", said: "5v tolerant|5 v tolerant|5 volt tolerant|5 volts tolerant|5v safe|5v compatible|5v logic|logic level|logic voltage|operating voltage|tolerant|5v|5 volts|5 volt|voltage", beside: "pins pin gpio gpios input inputs safe ok okay take takes handle work 3v 3 3v 3v3 v volt volts level logic tolerant 5v put onto", is_a_size: true, see: &["levels"] },
     Kind { key: "led", name: "Light", said: "built in led|builtin led|onboard led|on board led|built in light|onboard light|led pin|status led|led|light", beside: "pin pins gpio number built in onboard connected to blue status which", is_a_size: true, see: &["active-low"] },
     Kind { key: "button", name: "Button", said: "built in button|boot button|user button|onboard button|button pin|button", beside: "pin pins gpio number built in onboard connected to boot user which", is_a_size: true, see: &["button"] },
-    Kind { key: "pinout", name: "Pinout", said: "pinout diagram|pin diagram|pins diagram|pin layout|pin map|pin mapping|pin configuration|pin out|pinouts|pinout|pin names", beside: "diagram map picture pin pins layout gpio full image drawing see where names reference chart 30 36 38 40 44 devkit v1 wroom wroom32 guide", is_a_size: true, see: &["pin-map", "pins-by-name", "pin-check"] },
+    Kind { key: "pinout", name: "Pinout", said: "pinout diagram|pin diagram|pins diagram|pin layout|pin map|pin mapping|pin configuration|pin out|pinouts|pinout|pin names|pin numbers|pins description|pin description|pin functions|pin details", beside: "diagram map picture pin pins layout gpio full image drawing see where names reference chart 30 36 38 40 44 devkit v1 wroom wroom32 guide", is_a_size: true, see: &["pin-map", "pins-by-name", "pin-check"] },
     Kind { key: "pins", name: "Pins", said: "how many pins|how many gpio pins|how many gpios|how many gpio|how many io pins|number of pins|number of gpio pins|number of gpio|gpio count|pin count", beside: "gpio pins io digital usable free input output", is_a_size: true, see: &["pin-check"] },
-    Kind { key: "processor", name: "Processor", said: "what chip|which chip|what processor|what cpu|what microcontroller|kind of chip|type of chip|instruction set|processor|cpu|microprocessor|architecture|risc v|riscv|cortex m0|cortex m3|cortex m4|cortex|arm|xtensa|avr|32 bit|64 bit|8 bit|bits", beside: "chip arm risc v xtensa 32 64 8 bit cortex based use uses core kind type inside", is_a_size: true, see: &["which-chip"] },
+    Kind { key: "processor", name: "Processor", said: "how many bits|how many bit|what chip|which chip|what processor|what cpu|what microcontroller|kind of chip|type of chip|instruction set|processor|cpu|architecture|risc v|riscv|cortex m0|cortex m3|cortex m4|cortex|arm|xtensa|avr|32 bit|64 bit|8 bit|bits", beside: "chip arm risc v xtensa 32 64 8 bit cortex based use uses core kind type inside", is_a_size: true, see: &["which-chip"] },
     Kind { key: "specs", name: "", said: "technical specifications|technical specs|full specs|specifications|specification|spec sheet|specs|spec|features", beside: "full technical main all", is_a_size: true, see: &["which-chip"] },
 ];
 
@@ -122,12 +123,12 @@ const COMPARED: &[&str] = &["cores", "clock", "ram", "flash", "wifi", "bluetooth
 const ASKS: &str = "how many much what whats which is are was the a an of on in inside for with and to do does did has have having had got get i we you it its \
     this that these my your our there here tell me please show give list say know want about can could will would actually really exactly total all any some \
     support supports supported supporting come comes built builtin integrated board boards chip chips microcontroller microcontrollers mcu controller \
-    device module dev kit devkit available also even just version sir maam po pls plz use using used raspberry pi esp stm32 arduino when value values";
+    device module dev kit devkit available also even just version sir maam po pls plz use using used raspberry pi esp stm32 arduino nucleo when value values";
 /// Words that ask whether there is any, or how many.
 const WHETHER: &str = "has have having support supports supported supporting many number count there available come comes capable can compatible is does do are with included";
 /// Words of a question that picks one board out of several.
 const PICKING: &str = "best better good should get pick choose buy need most more fastest faster biggest bigger largest larger highest higher only without no one ones \
-    each every have has than between or versus vs compare compared comparison difference differences different differ least fewest";
+    each every have has than between or versus vs compare compared comparison difference differences different differ least fewest same alike";
 
 /// The words of a question, each name of a chip in one shape: "ESP32C3", "esp32-c3" and "C3" are the same.
 pub(super) fn words_in(question: &str) -> Vec<String> {
@@ -171,7 +172,7 @@ const CALLED: &[(&str, &str)] = &[
     ("raspberry pi pico w", "pico-w"), ("pi pico w", "pico-w"), ("pico w", "pico-w"),
     ("raspberry pi pico", "pico"), ("pi pico", "pico"), ("pico", "pico"),
     ("esp32 c3 devkitm 1", "esp32-c3-devkitm-1"), ("esp32 c3 devkitm", "esp32-c3-devkitm-1"), ("c3 devkitm", "esp32-c3-devkitm-1"),
-    ("esp32 c3 super mini", "esp32-c3-supermini"), ("c3 super mini", "esp32-c3-supermini"), ("esp32 c3", "esp32-c3-supermini"), ("c3", "esp32-c3-supermini"),
+    ("esp32 c3 super mini", "esp32-c3-supermini"), ("c3 super mini", "esp32-c3-supermini"), ("esp32 c3 mini", "esp32-c3-supermini"), ("c3 mini", "esp32-c3-supermini"), ("esp32 c3", "esp32-c3-supermini"), ("c3", "esp32-c3-supermini"),
     ("esp32 c6 devkitc 1", "esp32-c6-devkitc-1"), ("esp32 c6 devkitc", "esp32-c6-devkitc-1"), ("esp32 c6", "esp32-c6-devkitc-1"), ("c6", "esp32-c6-devkitc-1"),
     ("esp32 s3 devkitc 1", "esp32-s3-devkitc-1"), ("esp32 s3 devkitc", "esp32-s3-devkitc-1"), ("esp32 s3", "esp32-s3-devkitc-1"), ("s3", "esp32-s3-devkitc-1"),
     ("esp32 s2 mini", "esp32-s2-mini"), ("s2 mini", "esp32-s2-mini"), ("esp32 s2", "esp32-s2-mini"), ("s2", "esp32-s2-mini"),
@@ -243,7 +244,7 @@ fn has_same_chip(one: &Board, other: &Board) -> bool {
 }
 
 /// What the table has of a chip or a board, or the board itself knows.
-fn fact(board: &Board, key: &str) -> Option<String> {
+pub(super) fn fact(board: &Board, key: &str) -> Option<String> {
     let of_the_board = |board: &Board| -> Option<String> {
         match key {
             "flash" if board.flash_bytes > 0 => {
@@ -317,6 +318,28 @@ struct Asked {
     unnamed: bool,
 }
 
+/// What stands before a fact in an answer: "Wi-Fi" for `wifi`.
+pub(super) fn name_of_a_kind(key: &str) -> Option<&'static str> {
+    KINDS.iter().find(|kind| kind.key == key).map(|kind| kind.name)
+}
+
+/// The kinds that these words name, in the order of the table (Round 27, for the boards that Liyab does not list).
+pub(super) fn kinds_named(words: &[String]) -> Vec<&'static str> {
+    KINDS.iter().filter(|kind| without(words, kind.said).is_some()).map(|kind| kind.key).take(3).collect()
+}
+
+/// Whether the words ask for these kinds and for nothing else.
+pub(super) fn are_only_about(words: &[String], keys: &[&str]) -> bool {
+    let of_these: Vec<&Kind> = KINDS.iter().filter(|kind| keys.contains(&kind.key)).collect();
+    let mut rest = words.to_vec();
+    for kind in &of_these {
+        while let Some(left) = without(&rest, kind.said) {
+            rest = left;
+        }
+    }
+    rest.iter().all(|word| is_in(word, ASKS) || of_these.iter().any(|kind| is_in(word, kind.beside)))
+}
+
 fn says_any(words: &[String], known: &str) -> bool {
     words.iter().any(|word| is_in(word, known))
 }
@@ -362,7 +385,7 @@ fn read(question: &str, chosen: &'static Board) -> Option<Asked> {
     let of_several = words.windows(2).any(|pair| {
         matches!(pair[0].as_str(), "which" | "what" | "each" | "every" | "any" | "all") && matches!(pair[1].as_str(), "board" | "boards" | "chip" | "chips" | "microcontroller" | "microcontrollers" | "one" | "ones")
     });
-    let compares = says_any(&words, "vs versus or than compare compared comparison difference differences between differ better");
+    let compares = says_any(&words, "vs versus or than compare compared comparison difference differences between differ better same alike");
     let picks = of_several && !pointed_at && (boards.is_empty() || kinds.iter().any(|kind| kind.key != "processor")) && boards.len() != 1;
     if picks || boards.len() >= 2 && compares {
         allowed.push(PICKING);
@@ -400,7 +423,11 @@ fn read(question: &str, chosen: &'static Board) -> Option<Asked> {
         "touch" => !words.windows(2).any(|pair| pair[0] == "i" && pair[1] == "touch") && says_any(&words, "has have support supports many pins sensor sensors sensing capacitive"),
         "zigbee" => says_any(&words, "zigbee support supports supported radio 802 thread") && !says_any(&words, "it"),
         // "Can I flash the Blue Pill" is a deed, and "my board will not flash" a trouble.
+        // Round 27: and "what is flash memory in Arduino" what that is, where "what is the flash memory of an Uno" wants the number.
+        "flash" | "ram" | "memory" if words.windows(2).any(|pair| pair[0] == "is" && matches!(pair[1].as_str(), "flash" | "ram" | "sram" | "memory")) && !says_any(&words, "size much many big large kb mb") => false,
         "flash" => says_any(&words, "memory size storage much big large space capacity kb mb megabytes") || says_any(&words, "has have") && says_any(&words, "how"),
+        // "ESP32 analog output range" asks for what it has, and "ESP32 analog output" how it is done.
+        "dac" => whether || says_any(&words, "voltage range resolution bits maximum max many"),
         "rtc" | "thermometer" => whether,
         "led" => !unnamed || boards[0].id != chosen.id,
         // What the BOOT button is for is a note's.
@@ -424,7 +451,9 @@ fn read(question: &str, chosen: &'static Board) -> Option<Asked> {
     // Which pins do a thing is what the board itself knows best.
     let asks_which_pin = says_any(&words, "pin pins gpio") && says_any(&words, "which what where show list") && !says_any(&words, "many");
     let has_own_words = kinds.iter().any(|kind| matches!(kind.key, "led" | "button" | "touch" | "volts" | "pins"));
-    if !is_asked || asks_which_pin && !has_own_words || words.iter().any(|word| word == "or") && kinds.len() > 1 && !whether {
+    // Of an Uno no map is drawn here, and its line in the table names the pins.
+    let has_no_map = boards.iter().all(|board| !board.has_pin_map());
+    if !is_asked || asks_which_pin && !has_own_words && !has_no_map || words.iter().any(|word| word == "or") && kinds.len() > 1 && !whether {
         return None;
     }
     // All there is to know, and every pin, is asked of one board.
@@ -742,6 +771,9 @@ mod tests {
             ("boot button pin esp32-c3", "Button: On GPIO9"),
             ("does the esp32-s3 have psram", "PSRAM: On many boards"),
             ("does my board have a dac", "DAC: None"),
+            ("does arduino have analog outputs", "DAC: None"),
+            ("arduino analog output voltage", "DAC: None"),
+            ("which arduino uno pins are pwm", "PWM: 6 pins: 3, 5, 6, 9, 10 and 11"),
             ("can this board do wifi", "Wi-Fi: Yes"),
             ("can the pico be a keyboard", "USB of its own: Yes"),
             ("How many state machines does a RP2040 have?", "PIO: Yes: two of them"),
@@ -864,9 +896,12 @@ mod tests {
     fn every_chip_says_everything() {
         let of_a_chip: Vec<&str> = KINDS.iter().map(|kind| kind.key).filter(|key| !matches!(*key, "memory" | "led" | "button" | "pinout" | "specs" | "flash")).collect();
         for (chip, facts) in chips() {
-            assert!(chip == "pico-w" || of_a_chip.iter().all(|key| facts.contains_key(*key)), "{chip}: {:?}", of_a_chip.iter().filter(|key| !facts.contains_key(**key)).collect::<Vec<_>>());
-            for (key, sentence) in facts {
-                assert!(KINDS.iter().any(|kind| kind.key == key), "{chip}: {key}");
+            // Round 27: a board has a table for what its chip does not say, how large it is and when it came out, and what Liyab does not
+            // list has one with the names that people call it by.
+            let is_no_chip = boards::find(chip).is_some() || facts.contains_key("called");
+            assert!(is_no_chip || of_a_chip.iter().all(|key| facts.contains_key(*key)), "{chip}: {:?}", of_a_chip.iter().filter(|key| !facts.contains_key(**key)).collect::<Vec<_>>());
+            for (key, sentence) in facts.iter().filter(|(key, _)| !matches!(key.as_str(), "called" | "title")) {
+                assert!(KINDS.iter().any(|kind| kind.key == key) || boards_asked::is_more(key), "{chip}: {key}");
                 assert!(sentence.ends_with('.') && sentence.len() < 230 && !sentence.contains([';', '\u{2014}']), "{chip} {key}: {sentence}");
             }
         }

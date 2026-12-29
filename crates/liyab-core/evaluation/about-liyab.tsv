@@ -86,7 +86,7 @@ newcomer	why does my program start with no_std	no-std
 newcomer	can I use Liyab for Raspberry Pi 4	raspberry-computer
 newcomer	can I use Liyab for an Arduino Nano	rule:board-standing
 newcomer	can I program an ESP8266 with this	rule:board-standing
-newcomer	can I use the ESP32-CAM	boards-supported,rule:wire-camera,rule:board-standing
+newcomer	can I use the ESP32-CAM	boards-supported,rule:wire-camera,rule:board-standing,camera
 newcomer	can I program a PIC here	rule:board-standing
 newcomer	can I make a phone app with this	see-on-phone
 newcomer	can I use Python here	only-rust

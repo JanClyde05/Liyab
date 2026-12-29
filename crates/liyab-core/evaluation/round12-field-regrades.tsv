@@ -180,3 +180,9 @@ final	electronics	91307	675b0a9ec29f7feac4ae13dad891d773bd15430698fbc372bd0fb31a
 # stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
 # not evidence.
 final	arduino	3688	20b53f89ef8fbdf654cbc88731d43141d460113a6bb163f6a7ec94809a2a5c88	outside	helpful	nyyyy	A 9 volt block for a board
+# Round 27 (29 December 2026): answers that changed when kinds of questions got tables (two things side by side, debouncing by its
+# subject, a best guess in the place of a question back). Graded again by the AI assistant that develops Liyab, with the Round 11
+# rubric, on the title of each question. Regression cases, not evidence.
+final	arduino	13462	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	156	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	79498	f3b0c8f151c06f3e1fbc9420824d70cd1e33e506e8b30fe6416219d1abd39ad6	outside	helpful	nyyyy	Brushless motor or stepper motor?

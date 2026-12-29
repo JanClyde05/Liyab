@@ -1,0 +1,105 @@
+# Search box, list five: 100 questions out of the suggestions of a search box, dealt by a hash (search_box_two.py) and unread until the program was frozen.
+# before: liyab-check 89c, the program of Round 26 with the mends of the long verification. with: liyab-check 90l, frozen before the list was read. Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	arduino 10k thermistor code	right	Thermistor: wires and code	right	Thermistor: wires and code
+2	how to use lm35 temperature sensor with arduino	wrong	no note: The temperature of a body | Measuring temperature	right	LM35: wires and code
+3	how does max30102 sensor work	right	How a MAX30102 works	right	How a MAX30102 works
+4	arduino tds sensor code	right	TDS sensor: wires and code	right	TDS sensor: wires and code
+5	reed switch vs proximity switch	wrong	guesses: Reed, tilt and hall switches | A door that reports	right	Reed switch or proximity switch?
+6	brushless motor vs dc motor	offered	asks back: The kinds of motors | A servo, a stepper or a DC motor? | Driving a motor | lesson: A DC motor through an H-bridge	right	Brushless motor or DC motor?
+7	nema 17 a4988 arduino code	right	A4988: wires and code	right	A4988: wires and code
+8	how to connect tft display to esp32	right	Wiring: TFT display	right	Wiring: TFT display
+9	peltier mini fridge not working	wrong	no note: When a sensor gives nothing	right	guesses: Testing a Peltier module | Peltier module: wires and code | How a Peltier module works | Is my sensor broken?
+10	vibration sensor arduino code	right	Vibration sensor: wires and code	right	Vibration sensor: wires and code
+11	buck converter vs step down converter	wrong	asks back: From 12 volts to a board | The steps between two readings	right	Buck converter
+12	ads1115 vs esp32 adc	wrong	no note: Analog pins and Wi-Fi | lesson: A sixteen-bit converter (ADS1115)	wrong	ADS1115, and one I do not know
+13	how to use thermistor with esp32	right	Thermistor: wires and code	right	Thermistor: wires and code
+14	capacitive soil moisture sensor v1 2 esp32 code	wrong	guesses: Which soil probe to buy | Soil moisture in percent | A soil probe that rusts	wrong	guesses: Which soil probe to buy | Soil moisture in percent | A soil probe that rusts
+15	how to control a stepper motor with a joystick arduino	right	Stepper motor and joystick	right	Stepper motor and joystick
+16	lora to lora communication using arduino	offered	asks back: LoRa and LoRaWAN | Which LoRa module is allowed | LoRa: far and slow | lesson: LoRa with an SX1278 (Ra-02): two boards, kilometers apart	offered	asks back: LoRa and LoRaWAN | Which LoRa module is allowed | LoRa: far and slow | lesson: LoRa with an SX1278 (Ra-02): two boards, kilometers apart
+17	which dc motor used in elevator	stopped	no note: Driving a motor | The kinds of motors | lesson: A DC motor through an H-bridge	stopped	no note: Driving a motor | The kinds of motors | lesson: A DC motor through an H-bridge
+18	esp32 dust sensor	right	Dust sensor: wires and code	right	Dust sensor: wires and code
+19	esp32 pca9685 servo control	right	PCA9685: wires and code	right	PCA9685: wires and code
+20	how to control stepper motor speed with arduino	right	How fast a small stepper turns	right	How fast a small stepper turns
+21	why is my mosfet not working	right	A MOSFET that gets hot	right	A MOSFET that gets hot
+22	alarm clock arduino project	right	A project: alarm clock	right	A project: alarm clock
+23	how to program tft display arduino	right	Wiring: TFT display	right	Wiring: TFT display
+24	soil moisture sensor arduino connection	right	Soil moisture sensor: wires and code	right	Soil moisture sensor: wires and code
+25	esp32 ultrasonic anemometer	wrong	asks back: Measuring a distance | Measuring distance by sound | How full a tank is | lesson: An ultrasonic distance sensor (HC-SR04)	wrong	guesses: HC-SR04: wires and code | Which HC-SR04 to take | Distances that are wrong | Measuring a distance
+26	echo flex motion sensor not working	stopped	asks back: When a sensor gives nothing | A motion sensor (PIR) | Is my sensor broken? | lesson: An ultrasonic distance sensor (HC-SR04)	stopped	asks back: When a sensor gives nothing | A motion sensor (PIR) | Is my sensor broken? | lesson: An ultrasonic distance sensor (HC-SR04)
+27	how does co2 sensor work	right	How an SCD40 works	right	How an SCD40 works
+28	esp32 boot button pin	right	Button	right	Button
+29	how are microcontrollers programmed	wrong	guesses: What a microcontroller is | What Liyab is	right	From the box to the first light
+30	vibration sensor not working	right	Always on, or never	right	Always on, or never
+31	how to use reset button on arduino	right	The EN pin and its button	right	The EN pin and its button
+32	dc motor arduino code with h bridge	right	L298N: wires and code	right	L298N: wires and code
+33	how to use a reed switch with arduino	right	Reed switch: wires and code	right	Reed switch: wires and code
+34	how to connect vibration motor to arduino	offered	no note: Driving a motor	right	Vibration motor: wires and code
+35	arduino while loop counter	offered	asks back: loop, while or for? | Counting up, and printing the count | loop: again and again for ever | lesson: Choosing and repeating: if, loop, while, for	wrong	guesses: loop, while or for? | loop: again and again for ever | while: repeat as long as | for: once for each
+36	how to use resistor arduino	offered	asks back: An LED and its resistor | Why an LED needs a resistor	offered	asks back: An LED and its resistor | Why an LED needs a resistor
+37	esp32 door lock controller	offered	asks back: Wiring an electric door lock | A lock that opens with a code	offered	asks back: Wiring an electric door lock | A lock that opens with a code
+38	esp32 5v buck converter	right	Setting a voltage converter	right	Setting a voltage converter
+39	arduino diode code	offered	asks back: The diode across a coil | Setting a pin high or low	offered	asks back: The diode across a coil | Setting a pin high or low
+40	esp32 ground pad	wrong	asks back: A common ground | A game controller for a board	wrong	guesses: A common ground | 3.3 volts and 5 volts | Power for the board | A common ground
+41	home automation using esp32 code	right	A project: smart home	right	A project: smart home
+42	esp32 standby mode	offered	no note: Sleep and saving power	offered	no note: Sleep and saving power
+43	arduino modbus slave	wrong	asks back: Two drivers on one bus | SpiBus and SpiDevice	right	Modbus
+44	is arduino a microcontroller	right	guesses: What a microcontroller is | Coming from Arduino: setup and loop	right	Arduino Uno
+45	water level sensor arduino circuit	right	Water level sensor: wires and code	right	Water level sensor: wires and code
+46	how to program esp32	right	From the box to the first light	right	From the box to the first light
+47	how do soil ph sensors work	offered	asks back: Soil moisture in percent | The code for a sensor | Measuring pH | lesson: Soil moisture: a reading you calibrate yourself	right	guesses: How a pH sensor works | pH sensor: wires and code | An analog part that does not react | Testing a pH sensor
+48	what is a potentiometer used for in a circuit	wrong	Potentiometer: wires and code	wrong	Potentiometer: wires and code
+49	arduino analog output shield	offered	no note: Analog output	right	guesses: Analog output | PWM | ADC: measuring a voltage | Analog output
+50	tds meter not working	right	An analog part that does not react	right	An analog part that does not react
+51	arduino stepper 28byj 48 code	right	Stepper motor: wires and code	right	Stepper motor: wires and code
+52	arduino flash ram	right	Flash and RAM	right	Flash and RAM
+53	esp32 wrover with 18650 battery holder	wrong	no note: 	right	guesses: Wiring: 18650 battery | Where the battery goes | How long will the battery last? | Which battery for a board
+54	does sensor dry work	stopped	asks back: When a sensor gives nothing | Soil moisture in percent | Watering when the soil is dry | lesson: Soil moisture: a reading you calibrate yourself	stopped	asks back: When a sensor gives nothing | Soil moisture in percent | Watering when the soil is dry | lesson: Soil moisture: a reading you calibrate yourself
+55	how to connect resistor to esp32	offered	asks back: An LED and its resistor | Where does this wire go? | Where a resistor belongs | lesson: I2C: two wires, many devices	offered	asks back: An LED and its resistor | Where does this wire go? | Where a resistor belongs | lesson: I2C: two wires, many devices
+56	ldr sensor arduino wiring	right	LDR: wires and code	right	LDR: wires and code
+57	how to control ultrasonic sensor with arduino	right	HC-SR04: wires and code	right	HC-SR04: wires and code
+58	load cell arduino connection	right	HX711: wires and code	right	HX711: wires and code
+59	ads1115 not working	right	Finding a part on the bus	right	Finding a part on the bus
+60	74hc595 arduino code example	right	Shift register: wires and code	right	Shift register: wires and code
+61	what is flash memory in arduino	wrong	Arduino Uno (ATmega328P) (Flash: 32 kB.)	wrong	Arduino Uno (ATmega328P) (Flash: 32 kB.)
+62	rust embassy framework	right	What Embassy is	right	What Embassy is
+63	does sensor light consume electricity	stopped	asks back: How much current does it all draw? | A light that goes on when somebody moves	stopped	asks back: How much current does it all draw? | A light that goes on when somebody moves
+64	is esp32 a microcontroller or microprocessor	wrong	Processor	wrong	Processor
+65	password door lock with fingerprint	offered	guesses: A card that opens a door | A fingerprint sensor	offered	guesses: A card that opens a door | A fingerprint sensor
+66	arduino alarm buzzer	wrong	At the start, it beeps	wrong	At the start, it beeps
+67	esp32 random number generator	right	Random numbers	right	Random numbers
+68	arduino while loop example	right	while: repeat as long as	right	while: repeat as long as
+69	esp32 global variable	right	Why not just a global variable?	right	Why not just a global variable?
+70	esp32 project for kids	wrong	asks back: Which board for which project? | Liyab in a class | What an ESP32 is good for	right	Ideas for a first project
+71	do i need tpms sensors for new tires	stopped	no note: 	stopped	no note: 
+72	rust define constant in struct	wrong	no note: Structs: values that belong together | How names are written | const and static | lesson: Structs: your own kind of value	wrong	guesses: Structs: values that belong together | Methods and impl | Enums: one of several | derive: code written for you
+73	is the raspberry pi pico good for gaming	offered	asks back: What a Pico is good for | Which board to buy first	offered	asks back: What a Pico is good for | Which board to buy first
+74	arduino esp32 modbus tcp server	wrong	no note: TCP and UDP	right	Modbus
+75	is rust mobile offline	spoke	Does Liyab need the internet?	spoke	Does Liyab need the internet?
+76	how to use pid in arduino	offered	asks back: PID: steering toward a value | A Raspberry Pi with Linux | Which chip is on my board?	right	PID: steering toward a value
+77	what is stm32 microcontroller	offered	asks back: What a microcontroller is | Is an STM32 hard for a beginner? | Which boards Liyab programs	wrong	STM32 Blue Pill
+78	how to append strings in rust	right	String concatenation in Rust	right	String concatenation in Rust
+79	arduino for loop increment by 5	right	5 more in every round	right	5 more in every round
+80	how many arduino sensors are there	wrong	no note: Two sensors on one bus | lesson: The sensors: make it, read it, check it	wrong	no note: Two sensors on one bus | lesson: The sensors: make it, read it, check it
+81	how use raspberry pi pico	right	Your first program on a Pico	right	Your first program on a Pico
+82	why is my esp32 not working	right	guesses: Is my board broken? | Tell me what you see | Ports	right	Is my board broken?
+83	what is ownership and borrowing in rust	right	Ownership: one owner for each value	right	Ownership: one owner for each value
+84	arduino thermometer module	right	A project: thermometer	right	A project: thermometer
+85	what does unwrap do in rust	right	unwrap and expect	right	unwrap and expect
+86	how to comment in rust	right	Comments	right	Comments
+87	esp32 alarm keypad	offered	no note: How a keypad is read | Wiring a keypad with Liyab | lesson: A keypad: rows and columns	right	guesses: Keypad: wires and code | Wiring a keypad with Liyab | How a keypad is read | A lock that opens with a code
+88	rust rpi gpio	right	A Raspberry Pi with Linux	right	A Raspberry Pi with Linux
+89	rust web server example	right	A web server on the board	right	A web server on the board
+90	rust concat string and int	offered	asks back: int, void and String in Rust | A number as text, and back	right	String concatenation in Rust
+91	rust function definition	right	Functions	right	Functions
+92	rust format a string	right	sprintf in Rust	right	sprintf in Rust
+93	rust volatile variable	right	Writing to an address	right	Writing to an address
+94	rust embedded uart	right	UART: serial	right	UART: serial
+95	how to convert string to int in rust	right	atoi in Rust	right	atoi in Rust
+96	rust or c++ for embedded	offered	no note: Why Rust on a microcontroller? | How to begin with Rust | Python, C++ or blocks in here | lesson: Operating systems in Rust: Tock, Hubris, Ariel OS	right	Rust or C++?
+97	rust foreach loop with index	right	guesses: Loop with an index in Rust | Reading a list without a crash | for: once for each | An array that is too small	right	guesses: Loop with an index in Rust | Reading a list without a crash | for: once for each | An array that is too small
+98	how to debug rust in neovim	wrong	asks back: Debugging on the real board | Finding a mistake | Debug: a board in the window | lesson: The bar at the top	wrong	asks back: Debugging on the real board | Finding a mistake | Debug: a board in the window | lesson: The bar at the top
+99	how to format a string in rust	right	sprintf in Rust	right	sprintf in Rust
+100	how to implement a trait in rust	right	Traits: what a type can do	right	Traits: what a type can do

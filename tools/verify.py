@@ -322,6 +322,12 @@ def host(run: Path, release: Path, env: dict) -> dict:
     code, model_log = execute([sys.executable, TOOLS / 'check_models.py'], ROOT, env,
                               run / 'models.log', 300)
     check(code == 0, 'model outputs failed; see models.log')
+    # The lines of the words of Rust build for a board in the matrix. Here they run, and what their comments promise is
+    # held against what they print (Round 27).
+    code, words_log = execute([sys.executable, TOOLS / 'run_words.py'], ROOT, env, run / 'words.log', 900)
+    said = re.search(r'(\d+) words run on this computer\. (\d+) promises', words_log)
+    check(code == 0 and said, 'the lines of a word of Rust print something else than their comment says; see words.log')
+    counts['words_run'], counts['promises_kept'] = int(said[1]), int(said[2])
     for item in ('liyab.exe', 'liyab-check.exe'):
         counts[item] = sha(release / item)
     corpus = hashlib.sha256()

@@ -6,11 +6,11 @@
 //! What two parts are mostly joined for may stand in a note. And where there is neither, she shows both of them, each with its
 //! wires and its lines, and says how the two come into one program.
 
-use super::wires::{is_in, plain, Part};
+use super::wires::{is_in, is_it, plain, Part};
 use super::*;
 
 /// What a part tells: when it sets something off, and what of it can be shown.
-const TELLS: [(&str, &str, &str); 28] = [
+const TELLS: [(&str, &str, &str); 29] = [
     ("button", "the button is pressed", ""),
     ("limit switch", "the switch is pressed", ""),
     ("touch sensor", "it is touched", ""),
@@ -18,6 +18,7 @@ const TELLS: [(&str, &str, &str); 28] = [
     ("HC-SR04", "something is nearer than 20 cm", "the distance"),
     ("vibration sensor", "it is shaken", ""),
     ("reed switch", "the door is open", ""),
+    ("tilt switch", "it is tilted", ""),
     ("hall sensor", "a magnet is near", ""),
     ("DHT22", "it is hotter than 30 degrees", "the temperature and the humidity"),
     ("LDR", "it is dark", "the ldr"),
@@ -107,7 +108,6 @@ fn over_the_network(question: &str) -> Option<(&'static Part, &'static str)> {
 
 /// Where the name of a part stands in some words.
 fn place_of(part: &Part, words: &[String]) -> usize {
-    let is_it = |said: &str, name: &str| said == name || said.strip_suffix('s') == Some(name);
     let place = |name: Vec<String>| words.windows(name.len().max(1)).position(|window| window.iter().zip(&name).all(|(said, word)| is_it(said, word)));
     part.names().map(plain).filter(|name| !name.is_empty()).filter_map(place).min().unwrap_or(usize::MAX)
 }

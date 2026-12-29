@@ -20,7 +20,7 @@ read temperature and humidity	turn on a fan if it is hot	how-fan-when-hot
 what is pwm	what is the best frequency	pwm-wrap
 how long will a 2000 mah battery last at 80 ma	and at 20	rule:a-formula
 my upload failed	it says no port	ports
-connect esp32 to wifi	can the pico do that	pico-w
+connect esp32 to wifi	can the pico do that	pico-w,rule:chips-beside
 string in rust	how do i turn it to a number	number-to-text
 how to measure distance	beep when it is close	rule:wish-state
 what is deep sleep	does it lose the variables	kept-in-sleep
@@ -311,7 +311,7 @@ how do i use a bme280	is it value an integer or float	rule:next-reading-kind
 how do i use async	it rust no digitalwrite	how-pin-high
 how do i use a struct	rust file it for projects	project-files
 how do i use a servo	it is jumping	rule:next-servo-start
-how do i use a string	rust it to number	number-to-text
+how do i use a string	rust it to number	number-to-text,rule:rust-atoi
 how do i use a kept value	is it forever	rule:in-there
 how do i use an hc-sr04	what resistors for it	hc-sr04-plus
 how do i use a servo	which resistor for it	rule:next-no-resistor
@@ -555,14 +555,14 @@ connect esp32 to wifi	it keeps failing	wifi-fails
 blink an led	without delay	millis-pattern
 how long will a 2000 mah battery last at 80 ma	how do i make it last longer	sleep
 what is ownership	why does rust do that	rule:next-borrow-why
-for loop in rust	and while	which-loop
+for loop in rust	and while	which-loop,while
 how do i make an array	how do i get the last one	safe-get
 paano mag blink ng led	pabilisin mo	rule:faster-now
 what is pwm	how do i use it to control a motor	motor-speed
 how do i use a servo	why does it shake	rule:next-servo-shakes
 how to read a button	it counts two times when i press once	debounce
 what is i2c	which pins	rule:pin-for-this
-which board should i buy	what about the pico	rule:in-there
+which board should i buy	what about the pico	rule:in-there,pico-good-for
 how do i make an array	what is the biggest number in it	rule:rust-maximum-of-array
 how do i use a servo	can i run two of them	how-two-servos
 count button presses	save it when power is off	eeprom

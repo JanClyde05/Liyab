@@ -137,7 +137,7 @@
 42	what is a struct and why i need it	structs
 42	where do I connect the ground wire	rule:pin-where,where-wires-go
 42	why is the plotter line jumping so much	how-average,noise
-42	how to make the led blink on my pico	pico-light
+42	how to make the led blink on my pico	pico-light,how-blink
 42	i2c address wrong	sensor-address,i2c-scan,i2c-wiring
 41	my screen is blank	oled-nothing
 41	too slow code	loop-speed
@@ -157,7 +157,7 @@
 39	too much current	output-current,current-total,led
 39	flash too big why	flash-overflow
 39	Why does led stay on	stays-on
-39	how to stop loop	how-once
+39	how to stop loop	how-once,break
 39	how fix compile error	long-error
 38	is my sensor broken	sensor-ok
 38	how to use interrupts	interrupt-write
@@ -204,7 +204,7 @@
 34	how to check if pin is high	how-pin-read
 33	why is the interrupt not firing	interrupt-silent
 33	how do i make the chip sleep to save battery	sleep
-33	i2c vs spi	spi-or-i2c
+33	i2c vs spi	spi-or-i2c,rule:side-by-side
 33	why is my binary size so huge	flash-overflow
 33	help i have pin conflict	pin-one-owner
 33	how to turn light on	how-light-on
@@ -259,7 +259,7 @@
 30	How to fix the reset loop	reset
 30	Is the wiring wrong for sensor	is-wiring-right
 30	how connect the sensor	wire-a-sensor
-30	using heapless string	strings
+30	using heapless string	strings,rule:rust-heapless
 30	Is parity setting wrong	parity-bit
 30	led is too bright	led-brightness
 30	how to see ram usage	memory-left
@@ -308,7 +308,7 @@
 28	why does it say header missing	c-include
 27	what is reset handler	own-reset
 27	why does the flash region overflow	flash-overflow
-27	stm32 vs pico	which-chip
+27	stm32 vs pico	which-chip,rule:side-by-side
 27	Why is nothing happening when I press upload	builds-nothing
 27	how do I save my code	save-sketch,unsaved-changes
 27	Why is my reading always zero	average-zero,sensor-nothing,rule:next-analog-still
@@ -448,7 +448,7 @@
 21	rust no std meaning	no-std
 21	Paano i-handle ang error	result
 21	is rust hard	begin-rust
-21	probe-rs what it is	cargo-embed
+21	probe-rs what it is	cargo-embed,rule:rust-probe-rs
 21	how to use internal pullup	pull-up
 21	ano ang i2c	i2c
 21	read sensor i2c	sensor-register,sensor-nothing,i2c-wiring
@@ -523,7 +523,7 @@
 19	why does it stop	led-stops
 19	adc 12 bit	adc-resolution
 19	why is the relay not clicking	relay-silent
-19	what does move mean in rust code	pin-one-owner
+19	what does move mean in rust code	pin-one-owner,ownership
 19	explain this line	explain-line
 19	need boot button	boot-mode
 19	How to upload	upload

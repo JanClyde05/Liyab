@@ -1,0 +1,1754 @@
+# What two things are, side by side: "BME280 vs DHT22", "a relay or a MOSFET".
+#
+# Round 27, 29 December 2026. One entry for each thing, and every pair answers itself.
+#
+# names  how people write it, with "|" between
+# name   how she writes it
+# what   goes on from the name: "measures temperature ...", "is a resistor that ...". No full stop at its end
+# take   goes on from "Take it when"
+
+# ---- temperature, humidity and pressure
+
+[[thing]]
+names = "bme280|bme 280"
+name = "BME280"
+what = "measures temperature, humidity and air pressure, over I2C or SPI, at 3.3 volts. Within about 1 degree, 3 percent and 1 hectopascal"
+take = "you want all three from one small part"
+
+[[thing]]
+names = "bmp280|bmp 280"
+name = "BMP280"
+what = "measures air pressure and temperature, and no humidity, over I2C or SPI, at 3.3 volts"
+take = "the pressure or the height is enough, for it costs less"
+
+[[thing]]
+names = "bmp180|bmp 180|bmp085"
+name = "BMP180"
+what = "is the older one for air pressure and temperature, over I2C only"
+take = "one lies in your drawer. For a new project the BMP280 is newer and finer"
+
+[[thing]]
+names = "bmp388|bmp 388|bmp390|bmp 390|bmp581|bmp 581|bmp384"
+name = "BMP388, BMP390 and BMP581"
+what = "are the newer pressure sensors of Bosch, over I2C or SPI, made for small changes of height: they see a step of less than a meter"
+take = "something flies or climbs, as a drone does"
+
+[[thing]]
+names = "ms5611"
+name = "MS5611"
+what = "measures air pressure finely enough to see a height change by some ten centimeters, over I2C or SPI"
+take = "you build something that flies"
+
+[[thing]]
+names = "bme680|bme 680|bme688"
+name = "BME680"
+what = "measures temperature, humidity and pressure, and with a small heater the gases in the air as well"
+take = "you want to know when the air gets bad. Its gas value has no unit, so compare it with fresh air"
+
+[[thing]]
+names = "dht11|dht 11"
+name = "DHT11"
+what = "measures 0 to 50 degrees within 2, and humidity within 5 percent, once a second, on one pin"
+take = "it only has to be cheap and roughly right"
+
+[[thing]]
+names = "dht22|dht 22|am2302"
+name = "DHT22"
+what = "measures from 40 below zero to 80 degrees within half a degree, and humidity within 2 to 5 percent, every 2 seconds, on one pin"
+take = "half a degree is good enough and a new value every 2 seconds too"
+
+[[thing]]
+names = "aht20|aht 20|aht10|aht21"
+name = "AHT20"
+what = "measures temperature within 0.3 degrees and humidity within 2 percent, over I2C"
+take = "you want better values than a DHT gives, for as little money"
+
+[[thing]]
+names = "sht31|sht 31|sht30|sht35|sht3x"
+name = "SHT31"
+what = "measures temperature within 0.2 to 0.3 degrees and humidity within 2 percent, over I2C, and stays right for years"
+take = "the values are for a record, or the sensor hangs outside"
+
+[[thing]]
+names = "sht41|sht 41|sht40|sht45|sht4x"
+name = "SHT40, SHT41 and SHT45"
+what = "are the family after the SHT31, smaller, over I2C. The SHT45 is the best of them: within 0.1 degree and 1 percent"
+take = "you buy a new one and want the best humidity"
+
+[[thing]]
+names = "lm35|lm 35|lm35dz"
+name = "LM35"
+what = "gives 10 millivolts for each degree, needs 4 volts or more, and is right within half a degree. The letters behind the 35 only say the case and the range"
+take = "you have 5 volts and one analog pin"
+
+[[thing]]
+names = "tmp36|tmp 36"
+name = "TMP36"
+what = "gives 10 millivolts for each degree and 500 on top, so it can tell frost as well. It runs from 2.7 volts"
+take = "the board gives 3.3 volts, or it may freeze"
+
+[[thing]]
+names = "tmp35|tmp 35"
+name = "TMP35"
+what = "gives 10 millivolts for each degree as an LM35 does, and runs from 2.7 volts already. It begins at 10 degrees"
+take = "it never gets colder than that and you have only 3.3 volts"
+
+[[thing]]
+names = "lm335|lm 335"
+name = "LM335"
+what = "gives 10 millivolts for each kelvin, so 2.98 volts stand for 25 degrees. It needs a resistor to the supply"
+take = "you find one. For a new project the TMP36 is simpler"
+
+[[thing]]
+names = "ds18b20|ds18b20 temperature sensor"
+name = "DS18B20"
+what = "measures from 55 below zero to 125 degrees, within half a degree in daily life, as numbers over one wire. Many of them share one pin"
+take = "it goes into water, hangs on a long cable, or you want several"
+
+[[thing]]
+names = "thermistor|ntc|ntc thermistor"
+name = "thermistor"
+what = "is a resistor that changes with the heat. It is cheap and quick, needs a second resistor and an analog pin, and its curve is no straight line"
+take = "one or two degrees more or less do not matter"
+
+[[thing]]
+names = "thermocouple|k type thermocouple|type k"
+name = "thermocouple"
+what = "is two wires of different metals that give a tiny voltage when their tip is hot. It needs a chip such as the MAX6675 or MAX31855"
+take = "it gets hotter than 150 degrees: an oven, a flame, an engine"
+
+[[thing]]
+names = "rtd|pt100|pt1000"
+name = "PT100"
+what = "is a thin platinum wire with 100 ohms at 0 degrees that gains 0.385 ohms with each degree. It needs a chip such as the MAX31865"
+take = "the value must stay exact for years"
+
+[[thing]]
+names = "mlx90614|infrared thermometer"
+name = "MLX90614"
+what = "measures the heat of a surface from a distance, without touching it, over I2C"
+take = "the thing moves, is too hot to touch, or must stay clean"
+
+[[thing]]
+names = "thermometer|temperature sensor|temp sensor"
+name = "temperature sensor"
+what = "gives the temperature as a number or a voltage to a program"
+take = "a program is to do something with it"
+
+[[thing]]
+names = "thermostat"
+name = "thermostat"
+what = "is a switch that turns something on or off at a temperature you set. It needs no program"
+take = "something only has to be kept warm or cool"
+
+[[thing]]
+names = "varistor|mov"
+name = "varistor"
+what = "is a resistor that lets the current through at once when the voltage gets too high"
+take = "a supply has to be protected from surges"
+
+# ---- current, voltage and power
+
+[[thing]]
+names = "ina219|ina 219"
+name = "INA219"
+what = "measures the current both ways and the voltage of a supply up to 26 volts, and up to 3.2 amps with the shunt on its board, over I2C"
+take = "it is a battery, a solar panel or a small motor"
+
+[[thing]]
+names = "ina226|ina 226"
+name = "INA226"
+what = "does what an INA219 does with finer steps, up to 36 volts, and can call with a pin when a limit is passed. The shunt on the board decides the most amps"
+take = "you measure small currents finely, or need that alarm"
+
+[[thing]]
+names = "ina228|ina 228"
+name = "INA228"
+what = "measures with 20 bits up to 85 volts, and adds up the charge and the energy by itself"
+take = "you want to know how much a battery has given"
+
+[[thing]]
+names = "ina260|ina 260"
+name = "INA260"
+what = "has its shunt inside and measures up to 15 amps and 36 volts, over I2C"
+take = "the current is more than an INA219 bears and you want nothing to solder"
+
+[[thing]]
+names = "ina3221|ina 3221"
+name = "INA3221"
+what = "measures three supplies at once, up to 26 volts each, over I2C"
+take = "you watch a solar panel, a battery and what they feed together"
+
+[[thing]]
+names = "ina231|ina 231"
+name = "INA231"
+what = "is the small sister of the INA226, up to 28 volts"
+take = "you make a circuit board and have little room"
+
+[[thing]]
+names = "acs712|acs 712"
+name = "ACS712"
+what = "feels the magnetic field of a current that flows through it, 5, 20 or 30 amps, direct or alternating, and stays apart from it. It needs 5 volts and gives half of them at no current"
+take = "the current is large, or it must not touch your board"
+
+[[thing]]
+names = "pzem 004t|pzem-004t|pzem004t|pzem004|pzem"
+name = "PZEM-004T"
+what = "measures voltage, current, power and energy of the mains by itself and tells them over a serial port. Version 3 comes for 10 amps, or for 100 with a ring round the wire. Mains can kill: let somebody who may do it connect that side"
+take = "you want kilowatt hours without any math"
+
+[[thing]]
+names = "pzem 016|pzem-016|pzem016"
+name = "PZEM-016"
+what = "measures the mains as a PZEM-004T does, and talks over RS485, so the cable may be long"
+take = "the meter hangs far from the board"
+
+[[thing]]
+names = "zmpt101b|zmpt 101b"
+name = "ZMPT101B"
+what = "is a small transformer that turns the voltage of the mains into a small wave for an analog pin. Mains can kill: let somebody who may do it connect that side"
+take = "you want the shape of the voltage, or its value for little money"
+
+[[thing]]
+names = "sct 013|sct-013|sct013|current clamp"
+name = "SCT-013"
+what = "is a ring that is clipped round one wire of the mains and gives a small wave that grows with the current"
+take = "you do not want to cut any wire"
+
+[[thing]]
+names = "current sensor"
+name = "current sensor"
+what = "sits in the way of the current, or round its wire, and tells how many amps flow"
+take = "you want to know what something uses"
+
+# ---- analog to digital
+
+[[thing]]
+names = "ads1115|ads 1115|1115"
+name = "ADS1115"
+what = "turns 4 voltages into numbers with 16 bits, up to 860 times a second, over I2C"
+take = "it changes slowly and small steps matter"
+
+[[thing]]
+names = "ads1015|ads 1015|1015"
+name = "ADS1015"
+what = "is the quick sister of the ADS1115: 12 bits, up to 3300 times a second, over I2C"
+take = "speed matters more than the last digits"
+
+[[thing]]
+names = "ads1118|ads 1118"
+name = "ADS1118"
+what = "is an ADS1115 that talks over SPI and has a thermometer inside"
+take = "I2C is not wanted, or you read a thermocouple"
+
+[[thing]]
+names = "ads1220|ads 1220"
+name = "ADS1220"
+what = "has 24 bits, 4 inputs, an amplifier inside and up to 2000 values a second, over SPI"
+take = "the voltage is tiny, as from a load cell or a thermocouple"
+
+[[thing]]
+names = "ads1256|ads 1256"
+name = "ADS1256"
+what = "has 24 bits, 8 inputs and up to 30,000 values a second, over SPI. It costs more and wants clean wires"
+take = "you measure finely and quickly at once"
+
+[[thing]]
+names = "mcp3008|mcp 3008"
+name = "MCP3008"
+what = "turns 8 voltages into numbers with 10 bits, tens of thousands of times a second, over SPI"
+take = "you need many inputs, or quick ones"
+
+[[thing]]
+names = "hx711|hx 711|hx711 green|hx711 purple"
+name = "HX711"
+what = "is made for load cells: 24 bits, 10 or 80 values a second, two wires. The color of its board says nothing about it"
+take = "you build a scale"
+
+[[thing]]
+names = "hx710|hx710b|hx 710|hx710a"
+name = "HX710"
+what = "is the simpler brother of the HX711, with one input. It often sits on pressure modules"
+take = "it came with the module you have"
+
+[[thing]]
+names = "nau7802|nau 7802"
+name = "NAU7802"
+what = "reads load cells with 24 bits over I2C, up to 320 times a second"
+take = "the I2C pins are free and you want a scale with fewer lines"
+
+[[thing]]
+names = "ads1232|ads 1232"
+name = "ADS1232"
+what = "reads load cells with 24 bits and little noise, for two cells"
+take = "a scale has to show single grams of a large weight"
+
+[[thing]]
+names = "tm7711|tm 7711"
+name = "TM7711"
+what = "reads one load cell with 24 bits, 10 or 40 times a second, much as an HX710 does"
+take = "it is on the board you bought"
+
+[[thing]]
+names = "ad620|ad 620"
+name = "AD620"
+what = "is an amplifier for tiny voltages. It gives a voltage and no number, so an analog pin has to follow"
+take = "you want the signal itself, and not a scale"
+
+# ---- gas and air
+
+[[thing]]
+names = "mq2|mq 2|mq-2"
+name = "MQ-2"
+what = "reacts to smoke and to gas that burns, such as cooking gas"
+take = "you want to notice smoke or leaking gas"
+
+[[thing]]
+names = "mq3|mq 3|mq-3"
+name = "MQ-3"
+what = "reacts to alcohol in the air"
+take = "you want to notice alcohol in somebody's breath"
+
+[[thing]]
+names = "mq4|mq 4|mq-4"
+name = "MQ-4"
+what = "reacts to methane, the gas in natural gas"
+take = "the house has natural gas"
+
+[[thing]]
+names = "mq5|mq 5|mq-5|mq6|mq-6"
+name = "MQ-5"
+what = "reacts to cooking gas and natural gas, and less to smoke and alcohol"
+take = "you want to notice a leak and not the frying pan"
+
+[[thing]]
+names = "mq7|mq 7|mq-7"
+name = "MQ-7"
+what = "reacts to carbon monoxide, and needs its heater switched between two voltages for it"
+take = "you learn about that gas. It is no alarm to trust your life to"
+
+[[thing]]
+names = "mq135|mq 135|mq-135"
+name = "MQ-135"
+what = "reacts to ammonia, smoke, alcohol and other vapors together, and cannot say which one it was"
+take = "you want to see that the air gets worse"
+
+[[thing]]
+names = "mq136|mq 136|mq-136"
+name = "MQ-136"
+what = "reacts to hydrogen sulfide, the smell of rotten eggs"
+take = "you watch a drain or a biogas tank"
+
+[[thing]]
+names = "mq137|mq 137|mq-137"
+name = "MQ-137"
+what = "reacts to ammonia, the sharp smell of a stable"
+take = "you watch a stable or a chicken house"
+
+[[thing]]
+names = "ens160|ens 160"
+name = "ENS160"
+what = "works out how bad the air is, and guesses the carbon dioxide from other gases, over I2C"
+take = "you want a number for air quality with no calibration"
+
+[[thing]]
+names = "co2 sensor|co2|scd40|scd41|mh z19|mh-z19|co2 detector|co2 monitor"
+name = "CO2 sensor"
+what = "counts the gas we breathe out. The SCD40 and the MH-Z19 truly measure it"
+take = "you want to know when to open a window"
+
+[[thing]]
+names = "carbon monoxide|carbon monoxide detector|co detector|co"
+name = "carbon monoxide alarm"
+what = "warns of the gas a bad fire or an engine makes. Nobody smells it, and it kills"
+take = "anything burns indoors. Buy one that is certified and do not build it"
+
+[[thing]]
+names = "smoke detector|smoke|smoke alarm"
+name = "smoke alarm"
+what = "sees the tiny grains of smoke"
+take = "you sleep there. Buy one that is certified and do not build it"
+
+# ---- distance and movement
+
+[[thing]]
+names = "hc sr04|hc-sr04|hcsr04|ultrasonic|ultrasonic sensor"
+name = "HC-SR04"
+what = "measures from 2 centimeters to 4 meters with sound, and does not mind light or color. Soft things swallow the sound"
+take = "the thing is large and hard, or you measure water"
+
+[[thing]]
+names = "vl53l0x|vl53l0xv2"
+name = "VL53L0X"
+what = "measures up to 2 meters with a point of invisible laser light, over I2C. Bright sun makes it shorter"
+take = "the thing is small, or the sensor has to be"
+
+[[thing]]
+names = "vl53l1x|vl53l1"
+name = "VL53L1X"
+what = "measures up to 4 meters with laser light, over I2C, and can look at a part of its view"
+take = "2 meters are too short"
+
+[[thing]]
+names = "vl53l3cx|vl53l4cx"
+name = "VL53L3CX"
+what = "measures up to 3 meters with laser light and can tell several things behind one another"
+take = "there is glass or a second thing in the way"
+
+[[thing]]
+names = "vl53l5cx|vl53l7cx|vl53l8cx"
+name = "VL53L5CX"
+what = "measures 64 distances at once, 8 by 8, up to 4 meters, over I2C"
+take = "you want to see a hand move or a shape"
+
+[[thing]]
+names = "vl6180x|vl6180"
+name = "VL6180X"
+what = "measures only the last 10 centimeters, and the light as well, over I2C"
+take = "something comes very near, as a hand over a tap"
+
+[[thing]]
+names = "lidar|lidar sensor|tf luna|tfmini"
+name = "lidar"
+what = "measures with laser light over many meters, and some turn round to draw a map"
+take = "a robot has to find its way"
+
+[[thing]]
+names = "laser module|ky 008|laser receiver|laser barrier|laser tripwire"
+name = "laser and receiver"
+what = "make a beam that something breaks"
+take = "you only want to know that somebody went through"
+
+[[thing]]
+names = "ir sensor|infrared sensor|ir obstacle sensor"
+name = "IR obstacle sensor"
+what = "says yes or no when something some centimeters away throws its light back. Black things throw little back"
+take = "near is all you want to know"
+
+[[thing]]
+names = "pir|pir sensor|motion sensor"
+name = "PIR sensor"
+what = "notices a warm body that moves, up to about 7 meters away"
+take = "you want to notice people, and not how far they are"
+
+[[thing]]
+names = "photoelectric sensor|optical sensor"
+name = "photoelectric sensor"
+what = "is a light and an eye in one strong case, for machines"
+take = "it has to work for years in dust"
+
+[[thing]]
+names = "proximity sensor|proximity switch|inductive sensor"
+name = "proximity switch"
+what = "notices metal or other things some millimeters away without touching them. Many want 6 volts or more, so their signal needs a divider"
+take = "there is dirt, or a lever would wear out"
+
+[[thing]]
+names = "accelerometer|adxl345|mpu6050"
+name = "accelerometer"
+what = "feels how something is tilted and how hard it is shaken, in three directions, as numbers"
+take = "you want to know how much, and which way"
+
+[[thing]]
+names = "vibration sensor|sw 420|sw-420"
+name = "vibration sensor"
+what = "only says that something shook"
+take = "a knock is all you want to know"
+
+# ---- light and color
+
+[[thing]]
+names = "ldr|photoresistor|photocell|light dependent resistor|light sensor"
+name = "LDR"
+what = "is a resistor that falls when it gets light. LDR, photoresistor and photocell are three names for one thing. It is slow and cheap"
+take = "dark or light is all you want to know"
+
+[[thing]]
+names = "esp32 adc|built in adc|internal adc|onboard adc|arduino adc|pico adc|stm32 adc|adc of the chip|analog pin|analog pins"
+name = "The ADC in the chip"
+what = "measures up to about 3 volts with 12 bits, or 5 volts with 10 on an Arduino Uno. On an ESP32 it is some hundredths of a volt wrong near both ends"
+take = "you read a knob, a light sensor or a battery"
+
+[[thing]]
+names = "max30101"
+name = "MAX30101"
+what = "is a MAX30102 with a green light more, which suits skin that moves"
+take = "it sits on a wrist"
+
+[[thing]]
+names = "max30105|max 30105|30105"
+name = "MAX30105"
+what = "has red, infrared and green light, and is sold to notice smoke and small particles. A pulse it finds as well"
+take = "one part should notice smoke and a pulse"
+
+[[thing]]
+names = "ir receiver|infrared receiver|ir remote receiver|ir receiver module|tsop|vs1838b"
+name = "IR receiver"
+what = "understands the fast flicker of a remote control and gives its pulses clean and loud. Plain light it does not notice"
+take = "a remote control should command your project"
+
+[[thing]]
+names = "photodiode"
+name = "photodiode"
+what = "lets a tiny current through that grows evenly with the light, within a millionth of a second. It needs an amplifier"
+take = "it has to be quick or exact"
+
+[[thing]]
+names = "phototransistor"
+name = "phototransistor"
+what = "is a photodiode with an amplifier in it: quicker than an LDR, and it gives more current"
+take = "you count pulses of light or read a remote"
+
+[[thing]]
+names = "bh1750|bh 1750|ambient light sensor|lux meter"
+name = "BH1750"
+what = "gives the brightness in lux, as we see it, over I2C"
+take = "you want a number that means something"
+
+[[thing]]
+names = "tcs3200|tcs 3200|tcs230|tcs 230"
+name = "TCS3200"
+what = "turns a color into a beat on a pin, one color after the other. The TCS230 is the version before it and is read the same way"
+take = "you have one. It needs five pins"
+
+[[thing]]
+names = "tcs34725|tcs 34725"
+name = "TCS34725"
+what = "gives red, green, blue and brightness as numbers over I2C, and keeps infrared light out"
+take = "you buy a color sensor today"
+
+# ---- the body
+
+[[thing]]
+names = "max30102|max 30102|30102|max30100|max 30100|30100"
+name = "MAX30102"
+what = "shines red and infrared light into a finger to find the pulse and the oxygen. The MAX30100 is the older one, the MAX30101 and MAX30105 have a green light as well, and the MAX30105 is also made for smoke and dust. None of them is a medical device"
+take = "a finger can rest on it"
+
+[[thing]]
+names = "ad8232|ecg|ecg sensor|ekg"
+name = "AD8232"
+what = "draws the small voltage of the heart with three pads on the skin. It is for learning and no medical device"
+take = "you want the wave of each beat"
+
+[[thing]]
+names = "emg|emg sensor"
+name = "EMG sensor"
+what = "measures the small voltage of a muscle that is tightened, with pads on the skin"
+take = "a hand or an arm should steer something"
+
+[[thing]]
+names = "pulse sensor|heart rate sensor|heart rate monitor"
+name = "pulse sensor"
+what = "shines green light on a finger or an ear and gives a wave for an analog pin"
+take = "the beats are enough"
+
+# ---- motors and their drivers
+
+[[thing]]
+names = "a4988|a 4988"
+name = "A4988"
+what = "drives a stepper motor with 8 to 35 volts, about 1 amp without a heat sink, in up to 16 small steps for each step"
+take = "the motor is small and the price matters"
+
+[[thing]]
+names = "drv8825|drv 8825|8825"
+name = "DRV8825"
+what = "drives a stepper motor with 8.2 to 45 volts, about 1.5 amps without a heat sink, in up to 32 small steps. It fits where an A4988 was, and its current is set by another formula"
+take = "the motor needs more than an A4988 gives"
+
+[[thing]]
+names = "tmc2208|tmc 2208|tmc2209|tmc 2209"
+name = "TMC2208 and TMC2209"
+what = "drive a stepper motor nearly without a sound. The TMC2209 gives more current and can feel when the motor is stuck"
+take = "it stands on a desk or in a bedroom"
+
+[[thing]]
+names = "tb6600|tb 6600"
+name = "TB6600"
+what = "is a driver in a case for large stepper motors, up to about 4 amps and 40 volts"
+take = "the motor is as large as a fist"
+
+[[thing]]
+names = "uln2003|uln 2003"
+name = "ULN2003"
+what = "is seven simple switches for the small motor with five wires, the 28BYJ-48"
+take = "you have just that motor"
+
+[[thing]]
+names = "l298n|l298|l 298n"
+name = "L298N"
+what = "drives two DC motors with 5 to 35 volts and up to 2 amps, and loses about 2 volts as heat"
+take = "the battery has 7 volts or more"
+
+[[thing]]
+names = "l293d|l293"
+name = "L293D"
+what = "drives two DC motors with 0.6 amps each, and has the diodes inside"
+take = "the motors are toys"
+
+[[thing]]
+names = "drv8833|drv 8833"
+name = "DRV8833"
+what = "drives two DC motors from 2.7 to 10.8 volts with 1.5 amps, and loses little"
+take = "it runs on a small battery"
+
+[[thing]]
+names = "tb6612|tb6612fng"
+name = "TB6612"
+what = "drives two DC motors from 4.5 to 13.5 volts with 1.2 amps, and stays cool"
+take = "it is a robot with a battery"
+
+[[thing]]
+names = "28byj 48|28byj-48|28byj48"
+name = "28BYJ-48"
+what = "is a small geared stepper motor for 5 volts, with 2048 steps for one turn. It is slow and weak, and costs little. There is one for 12 volts as well: read its label"
+take = "it turns a pointer or a small flap"
+
+[[thing]]
+names = "nema 17|nema17"
+name = "NEMA 17"
+what = "is a stepper motor with 200 steps for one turn, strong enough for a 3D printer. It needs 12 volts or more and a driver such as the A4988"
+take = "something has to move with force"
+
+[[thing]]
+names = "servo|servo motor|sg90|mg996r"
+name = "servo"
+what = "turns to an angle you name and holds it, mostly from 0 to 180 degrees"
+take = "you want a position and no turning round and round"
+
+[[thing]]
+names = "stepper|stepper motor"
+name = "stepper motor"
+what = "turns in equal steps and stands still where you want it, round and round. It draws current while it stands"
+take = "you want exact turns"
+
+[[thing]]
+names = "dc motor|brushed motor|brushed dc motor|normal motor|brushed|motor|non brushless"
+name = "DC motor"
+what = "turns as long as it has power, fast and simply. Two small brushes inside wear down with the years"
+take = "it only has to turn: a wheel, a fan, a pump"
+
+[[thing]]
+names = "brushless motor|bldc|brushless|bldc motor|brushless dc motor"
+name = "brushless motor"
+what = "is strong for its weight and lasts long. It has three wires and needs a controller, an ESC"
+take = "it flies, or runs for years"
+
+[[thing]]
+names = "linear actuator|electric actuator"
+name = "linear actuator"
+what = "is a motor with a screw in a tube, that pushes and pulls slowly with much force"
+take = "something has to be lifted or opened"
+
+[[thing]]
+names = "solenoid|solenoid lock"
+name = "solenoid"
+what = "is a coil that pulls in a pin at once, for a centimeter or so. It gets hot when it stays on"
+take = "it is a short, quick pull: a lock or a bell"
+
+[[thing]]
+names = "vibration motor"
+name = "vibration motor"
+what = "is a small motor with a weight on one side, that shakes"
+take = "somebody should feel it"
+
+# ---- switching
+
+[[thing]]
+names = "relay|relay module|mechanical relay|electromechanical relay|coil relay|regular relay"
+name = "relay"
+what = "is a switch that a coil moves. It clicks, wears out after some hundred thousand times, and switches anything, direct or alternating"
+take = "it switches seldom, or it is the mains"
+
+[[thing]]
+names = "solid state relay|ssr|solid state"
+name = "solid state relay"
+what = "switches without a sound and without wear, gets warm, and lets a tiny current through when it is off. Most are for alternating current only"
+take = "it switches often, as for a heater"
+
+[[thing]]
+names = "contactor|magnetic contactor"
+name = "contactor"
+what = "is a large relay for motors and machines on the mains. An electrician connects it"
+take = "the current is more than about 10 amps"
+
+[[thing]]
+names = "mosfet|n channel mosfet|irlz44n|fet"
+name = "MOSFET"
+what = "switches with a voltage and nearly no current at its gate, and loses little even at many amps. For a board it must be a logic level type"
+take = "it is a strip of LEDs, a motor or a pump"
+
+[[thing]]
+names = "transistor|bjt|bjt transistor|bipolar transistor|2n2222|bc547|npn transistor"
+name = "transistor"
+what = "switches with a small current at its base, through a resistor. It is right for up to some hundred milliamps"
+take = "it is a buzzer, a relay or a small lamp"
+
+[[thing]]
+names = "jfet"
+name = "JFET"
+what = "is a transistor that leads until a voltage closes it. It is found in amplifiers"
+take = "you amplify something very weak"
+
+[[thing]]
+names = "igbt"
+name = "IGBT"
+what = "is a transistor for some hundred volts and many amps, as in a welding machine"
+take = "it is a machine and no project for a board"
+
+[[thing]]
+names = "triac"
+name = "triac"
+what = "is a switch for alternating current that opens again at each half wave. It sits in dimmers and in solid state relays"
+take = "the mains is to be dimmed. Buy a finished module for that"
+
+[[thing]]
+names = "optocoupler|optoisolator|pc817|opto isolator"
+name = "optocoupler"
+what = "passes a signal on by light, so that the two sides do not touch"
+take = "one side has a high voltage or much noise"
+
+[[thing]]
+names = "photomos"
+name = "PhotoMOS relay"
+what = "is an optocoupler with two MOSFETs behind it: small, silent, for direct and alternating current"
+take = "it is a small current and nothing may click"
+
+[[thing]]
+names = "digital isolator"
+name = "digital isolator"
+what = "does the work of an optocoupler much faster and with less current"
+take = "it is a bus such as SPI"
+
+[[thing]]
+names = "level shifter|logic level converter|level converter|logic level shifter"
+name = "level shifter"
+what = "takes a signal from 3.3 to 5 volts and back, both ways"
+take = "it is I2C with a part for 5 volts, or a fast signal"
+
+[[thing]]
+names = "voltage divider"
+name = "voltage divider"
+what = "is two resistors that make a voltage smaller, one way only. It feeds nothing"
+take = "a signal of 5 volts goes into a pin"
+
+[[thing]]
+names = "op amp|operational amplifier|amplifier"
+name = "amplifier"
+what = "makes a small voltage larger"
+take = "the signal is too weak for the pin"
+
+[[thing]]
+names = "buffer|74hc245|74hct245"
+name = "buffer chip"
+what = "copies a signal and makes it stronger, one way. A 74HCT type takes 3.3 volts in and gives 5"
+take = "it is the data wire of a long LED strip"
+
+# ---- chips that give pins and light LEDs
+
+[[thing]]
+names = "74hc595|74hc595d|74hc595n|sn74hc595n|595|74ls595|74hct595|shift register"
+name = "74HC595"
+what = "makes 8 outputs out of 3 pins, and more in a row. HC, LS and HCT are families: the HCT takes the 3.3 volts of a board when it runs on 5. The letter behind the number is the case"
+take = "you need outputs"
+
+[[thing]]
+names = "74hc165|165"
+name = "74HC165"
+what = "reads 8 inputs with 3 pins, and more in a row"
+take = "you need inputs, such as many buttons"
+
+[[thing]]
+names = "74hc594"
+name = "74HC594"
+what = "is a 74HC595 that can clear its outputs with a pin, and cannot let go of them"
+take = "all outputs must start low"
+
+[[thing]]
+names = "74hc164"
+name = "74HC164"
+what = "makes 8 outputs out of 2 pins, but they flicker while it is filled"
+take = "nobody sees that"
+
+[[thing]]
+names = "mcp23017|mcp 23017"
+name = "MCP23017"
+what = "adds 16 pins, each an input or an output, over I2C, and calls when one changes"
+take = "you need both kinds, and many"
+
+[[thing]]
+names = "pcf8574|pcf 8574"
+name = "PCF8574"
+what = "adds 8 simple pins over I2C, and sits on the back of most LCDs"
+take = "eight are enough"
+
+[[thing]]
+names = "pca9685|pca 9685"
+name = "PCA9685"
+what = "makes 16 pins that dim LEDs or turn servos, over I2C, and keeps the beat by itself. Its chip runs from VCC, and the servos from V+"
+take = "you have many servos"
+
+[[thing]]
+names = "tlc5940|tlc 5940|tlc5947|tlc 5947"
+name = "TLC5940 and TLC5947"
+what = "dim 16 and 24 LEDs with an even current and need no resistor for each"
+take = "many LEDs are to shine alike"
+
+[[thing]]
+names = "max7219|max 7219|7219|max7221|max 7221|7221"
+name = "MAX7219"
+what = "lights 8 digits or 64 LEDs over three pins, and wants 5 volts. The MAX7221 does the same and is quieter for a radio nearby"
+take = "it is a matrix of 8 by 8 or a long number"
+
+[[thing]]
+names = "ht16k33|ht16k 33"
+name = "HT16K33"
+what = "lights up to 128 LEDs or 4 digits over I2C, and reads buttons. Its datasheet asks for 5 volts"
+take = "only the I2C pins are free"
+
+[[thing]]
+names = "tm1637|tm 1637"
+name = "TM1637"
+what = "lights four digits over two pins, mostly with a colon for a clock"
+take = "it is a clock or a small number"
+
+[[thing]]
+names = "tm1638|tm 1638"
+name = "TM1638"
+what = "is a board of 8 digits, 8 LEDs and 8 buttons over three pins"
+take = "you want to type something in as well"
+
+[[thing]]
+names = "tm1650|tm 1650"
+name = "TM1650"
+what = "lights four digits and reads buttons over two wires that look like I2C"
+take = "it is the one on your display"
+
+[[thing]]
+names = "tm1628|tm 1628"
+name = "TM1628"
+what = "lights the digits of a DVD player or a stove over three pins"
+take = "you use an old front panel"
+
+# ---- screens
+
+[[thing]]
+names = "lcd|lcd 1602|1602|lcd display|lcd1602"
+name = "LCD 1602"
+what = "shows two lines of 16 letters, large and cheap, and only letters"
+take = "words and numbers are enough"
+
+[[thing]]
+names = "oled|oled display|ssd1306"
+name = "OLED"
+what = "is small and sharp, black where nothing shines, and draws anything in one color. Its dots fade over the years"
+take = "you want small pictures, or read it in the dark"
+
+[[thing]]
+names = "tft|tft display|tft lcd|ili9341|st7735"
+name = "TFT"
+what = "is a color screen that is always lit from behind, over SPI"
+take = "you want color"
+
+[[thing]]
+names = "ips|ips display|ips screen"
+name = "IPS"
+what = "is a TFT that looks right from the side as well"
+take = "people do not stand straight in front of it"
+
+[[thing]]
+names = "amoled|amoled display"
+name = "AMOLED"
+what = "is a color screen whose dots shine by themselves. For a board it is rare and dear"
+take = "it is a phone or a watch"
+
+[[thing]]
+names = "e paper|e-paper|e ink|epaper|e-ink|eink|e paper display|e ink display|e-paper display"
+name = "e-paper"
+what = "keeps its picture without any power and is read in the sun. A new picture takes some seconds. E-paper and e-ink are the same thing"
+take = "it changes seldom and runs on a battery"
+
+[[thing]]
+names = "led display|led matrix|7 segment|7 segment display"
+name = "LED display"
+what = "is read from across the room and shows little"
+take = "it is a clock or a score"
+
+# ---- radio
+
+[[thing]]
+names = "nrf24l01|nrf24l01+|nrf24|nrf24l01p|nrf24l01 plus"
+name = "nRF24L01"
+what = "sends small packets to another one of its kind, over some 30 meters, over SPI. The plus is the newer version. One with an antenna, PA and LNA, reaches some hundred meters and needs a good supply"
+take = "the other side has one too and no Wi-Fi"
+
+[[thing]]
+names = "cc1101|cc 1101"
+name = "CC1101"
+what = "sends at 315, 433, 868 or 915 megahertz, farther than an nRF24L01 and slower"
+take = "walls are in the way, or a remote for 433 is to be heard"
+
+[[thing]]
+names = "lora|lora module|sx1278|sx1276|rfm95"
+name = "LoRa"
+what = "sends a few bytes over kilometers with little power, slowly"
+take = "it is a field, a river or a farm"
+
+[[thing]]
+names = "esp now|esp-now|espnow"
+name = "ESP-NOW"
+what = "lets ESP32 boards talk to each other without a router, up to 250 bytes at once"
+take = "both sides are an ESP32"
+
+[[thing]]
+names = "wifi|wi-fi|wi fi"
+name = "Wi-Fi"
+what = "brings the board into the internet, needs a router and a good deal of power"
+take = "a phone, a page or a server is on the other side"
+
+[[thing]]
+names = "bluetooth|ble"
+name = "Bluetooth"
+what = "talks to a phone nearby with little power"
+take = "a phone is on the other side and no internet is needed"
+
+[[thing]]
+names = "hc 05|hc-05|hc05"
+name = "HC-05"
+what = "gives a board Bluetooth Classic through a serial port. An iPhone does not find it"
+take = "the board has no radio of its own"
+
+[[thing]]
+names = "hc 06|hc-06|hc06"
+name = "HC-06"
+what = "is an HC-05 that can only be called and never calls"
+take = "a phone does the calling"
+
+[[thing]]
+names = "rc522|rfid|mfrc522"
+name = "RC522"
+what = "reads cards for 13.56 megahertz over SPI, some centimeters away"
+take = "it only has to know a card"
+
+[[thing]]
+names = "pn532|nfc|pn 532"
+name = "PN532"
+what = "reads the same cards as an RC522 and phones as well, over I2C, SPI or a serial port"
+take = "a phone should be the key"
+
+# ---- buses
+
+[[thing]]
+names = "mcp2515|mcp 2515"
+name = "MCP2515"
+what = "is the brain for a CAN bus and talks over SPI. A second chip has to stand between it and the wires. The crystal beside it, 8 or 16 megahertz, has to be the one your program names"
+take = "your chip has no CAN of its own"
+
+[[thing]]
+names = "mcp2551|mcp 2551|2551|tja1050|tja 1050|mcp2562|mcp 2562"
+name = "MCP2551 and TJA1050"
+what = "put the signal of a CAN brain on the two wires, and need 5 volts. The MCP2562 is the newer one, with a leg for the 3.3 volts of a board"
+take = "the board runs on 5 volts"
+
+[[thing]]
+names = "sn65hvd230|vp230|sn65hvd 230"
+name = "SN65HVD230"
+what = "puts a CAN signal on the two wires and runs on 3.3 volts"
+take = "it is an ESP32, whose chip has the brain for CAN already"
+
+[[thing]]
+names = "mcp2518fd|mcp 2518fd|mcp2518"
+name = "MCP2518FD"
+what = "is a brain for the newer CAN FD, with longer and quicker messages, over SPI"
+take = "the other side speaks CAN FD"
+
+[[thing]]
+names = "elm327|elm 327"
+name = "ELM327"
+what = "asks a car for its values and gives them as text"
+take = "you want to read a car and not to build the bus"
+
+# ---- time
+
+[[thing]]
+names = "ds3231|ds 3231|ds3231sn|ds3231m"
+name = "DS3231"
+what = "keeps the time within a minute or two a year, over I2C, with a battery. The one with SN has a crystal and is the best, the one with M is a little less exact"
+take = "the time has to be right"
+
+[[thing]]
+names = "ds1307|ds 1307|1307"
+name = "DS1307"
+what = "keeps the time over I2C, needs 5 volts, and may be some minutes wrong in a month"
+take = "it is there already"
+
+[[thing]]
+names = "ds1302|ds 1302|1302"
+name = "DS1302"
+what = "keeps the time over three wires of its own and may be some minutes wrong in a month"
+take = "it came with a kit"
+
+[[thing]]
+names = "pcf8563|pcf 8563|pcf8523|pcf 8523"
+name = "PCF8563 and PCF8523"
+what = "keep the time over I2C with very little power, and drift some seconds a day or less"
+take = "the battery has to last for years"
+
+# ---- buttons and knobs
+
+[[thing]]
+names = "limit switch|end switch|endstop"
+name = "limit switch"
+what = "is a switch in a case that something presses at the end of its way"
+take = "a machine has to know where the end is"
+
+[[thing]]
+names = "micro switch|microswitch"
+name = "micro switch"
+what = "is the small switch with the lever and the click. Most limit switches have one inside"
+take = "it is small and touched gently"
+
+[[thing]]
+names = "level switch|float switch"
+name = "float switch"
+what = "swims and says that the water has come that high"
+take = "full or empty is all you want to know"
+
+[[thing]]
+names = "pressure switch"
+name = "pressure switch"
+what = "turns at a pressure, as in a water pump"
+take = "the pump has to stop by itself"
+
+[[thing]]
+names = "reed switch|magnetic switch"
+name = "reed switch"
+what = "closes when a magnet comes near, and needs no power"
+take = "it is a door or a window on a battery"
+
+[[thing]]
+names = "hall sensor|hall effect sensor|hall effect|hall switch"
+name = "hall sensor"
+what = "feels a magnet without any moving part, thousands of times a second, and needs power"
+take = "it counts the turns of a wheel"
+
+[[thing]]
+names = "rotary encoder|incremental encoder|encoder"
+name = "rotary encoder"
+what = "clicks round and round without an end and says which way"
+take = "you set a value or walk through a menu"
+
+[[thing]]
+names = "linear encoder"
+name = "linear encoder"
+what = "tells how far something has slid along a line"
+take = "a printer or a machine moves straight"
+
+[[thing]]
+names = "potentiometer|pot|variable resistor|knob"
+name = "potentiometer"
+what = "has a start and an end and remembers where it stands, also without power. It is a resistor whose value you turn"
+take = "the position itself is the value: loudness or brightness"
+
+[[thing]]
+names = "rotary switch"
+name = "rotary switch"
+what = "clicks between some fixed places, each with a contact of its own"
+take = "there are a few choices and they should be seen"
+
+[[thing]]
+names = "push button|button"
+name = "push button"
+what = "is on as long as somebody presses it"
+take = "one thing is to happen"
+
+# ---- power
+
+[[thing]]
+names = "18650|18650 battery|li ion|lithium ion|li-ion|lithium-ion|lithium battery"
+name = "18650 cell"
+what = "is a round lithium cell, 18 by 65 millimeters, 3.7 volts, 2 to 3.5 amp hours"
+take = "it should last long and can be changed"
+
+[[thing]]
+names = "21700|21700 battery|26650|26650 battery"
+name = "21700 and 26650"
+what = "are larger cells than an 18650 with the same 3.7 volts, and hold more"
+take = "there is room for them"
+
+[[thing]]
+names = "14500|14500 battery|18350|18350 battery|cr123a|cr123"
+name = "14500 and 18350"
+what = "are smaller lithium cells with 3.7 volts and less in them. A 14500 looks like an AA and has more than twice its voltage. A CR123A has 3 volts and is mostly not to be charged"
+take = "it has to be small"
+
+[[thing]]
+names = "lipo|lipo battery|lithium polymer"
+name = "LiPo"
+what = "is a flat, soft lithium cell of 3.7 volts that gives much current. It must not be bent, pierced or emptied below 3 volts"
+take = "it has to be flat and light"
+
+[[thing]]
+names = "lifepo4|lifepo4 battery|life po4"
+name = "LiFePO4"
+what = "is a lithium cell of 3.2 volts that lasts for thousands of charges and hardly burns. It needs a charger of its own kind"
+take = "it stands outside for years, as with a solar panel"
+
+[[thing]]
+names = "nimh|nimh battery|rechargeable aa"
+name = "NiMH"
+what = "is the cell you charge that looks like an AA, with 1.2 volts"
+take = "it should be safe and easy to buy"
+
+[[thing]]
+names = "aa|aa battery|aaa|aaa battery|aa size|alkaline"
+name = "AA cell"
+what = "has 1.5 volts, less as it empties, and is not to be charged"
+take = "it runs with little current for months"
+
+[[thing]]
+names = "lead acid|lead acid battery|car battery|12v battery"
+name = "lead battery"
+what = "is heavy and cheap, 12 volts, and wants to be kept full"
+take = "it does not move, as with a large solar panel"
+
+[[thing]]
+names = "supercapacitor|super capacitor"
+name = "supercapacitor"
+what = "is charged in seconds, nearly for ever, and holds little"
+take = "a board only has to live through a short gap"
+
+[[thing]]
+names = "buck converter|lm2596|step down converter|dc dc converter|step down|voltage converter"
+name = "buck converter"
+what = "makes a lower voltage out of a higher one and wastes only a tenth or so"
+take = "there are 7 volts or more, or the current is large"
+
+[[thing]]
+names = "boost converter|mt3608|step up converter"
+name = "boost converter"
+what = "makes a higher voltage out of a lower one"
+take = "one cell has to feed something for 5 volts"
+
+[[thing]]
+names = "voltage regulator|ldo|linear regulator|ams1117|7805|lm7805|regulator"
+name = "voltage regulator"
+what = "makes a steady lower voltage and turns the rest into heat. It is quiet and small"
+take = "the two voltages are near each other and the current is small"
+
+[[thing]]
+names = "transformer"
+name = "transformer"
+what = "changes an alternating voltage with two coils, and does nothing with direct voltage"
+take = "it is the mains, inside a finished supply"
+
+[[thing]]
+names = "voltage stabilizer|stabilizer"
+name = "voltage stabilizer"
+what = "is a box that keeps the mains of a house at its voltage"
+take = "the lights in the house flicker"
+
+[[thing]]
+names = "rectifier|bridge rectifier"
+name = "rectifier"
+what = "is four diodes that make direct out of alternating current"
+take = "it comes from a transformer or a dynamo"
+
+[[thing]]
+names = "ups|uninterruptible power supply"
+name = "UPS"
+what = "is a supply with a battery that takes over when the power goes"
+take = "the board has to run on through a power cut"
+
+[[thing]]
+names = "surge protector"
+name = "surge protector"
+what = "keeps short high voltages of the mains away from what is behind it"
+take = "lightning is common where you live"
+
+# ---- small parts
+
+[[thing]]
+names = "resistor"
+name = "resistor"
+what = "holds a current back and turns the rest into heat"
+take = "an LED or a pin needs less current"
+
+[[thing]]
+names = "capacitor|electrolytic capacitor|ceramic capacitor|polarized capacitor"
+name = "capacitor"
+what = "stores a little electricity and gives it back at once. The round ones with a stripe have a plus and a minus, the small flat ones have none"
+take = "a voltage has to be kept calm"
+
+[[thing]]
+names = "inductor|coil"
+name = "inductor"
+what = "is a coil that does not let a current change at once"
+take = "it is part of a converter or a filter"
+
+[[thing]]
+names = "diode|1n4007|1n4148"
+name = "diode"
+what = "lets the current through one way only and loses about 0.7 volts"
+take = "nothing may flow back, as from a motor"
+
+[[thing]]
+names = "zener diode|zener"
+name = "Zener diode"
+what = "lets the current through backward from a certain voltage on"
+take = "a small voltage has to be held or limited"
+
+[[thing]]
+names = "schottky diode|schottky"
+name = "Schottky diode"
+what = "is a diode that loses only about 0.3 volts and is quick"
+take = "it is a battery, where every bit counts"
+
+[[thing]]
+names = "fuse"
+name = "fuse"
+what = "melts when too much current flows, once"
+take = "there is a battery or a supply that can start a fire"
+
+[[thing]]
+names = "conductor"
+name = "conductor"
+what = "lets the current through easily, as copper does"
+take = "it is a wire"
+
+[[thing]]
+names = "insulator"
+name = "insulator"
+what = "lets no current through, as plastic and dry wood"
+take = "nobody is to touch the wire"
+
+# ---- weight and force
+
+[[thing]]
+names = "load cell|strain gauge load cell|force transducer"
+name = "load cell"
+what = "is a piece of metal that bends a little under a weight, with thin strips on it that tell how much. It needs an HX711"
+take = "you want grams or kilos"
+
+[[thing]]
+names = "force sensor|fsr|force sensitive resistor|pressure pad"
+name = "force sensor"
+what = "is a flat pad whose resistance falls when it is pressed, and is not exact"
+take = "pressed or not, and roughly how hard, is enough"
+
+[[thing]]
+names = "strain gauge"
+name = "strain gauge"
+what = "is a strip that is glued on something and tells how far that bends"
+take = "you build the scale or test a bridge yourself"
+
+[[thing]]
+names = "flex sensor"
+name = "flex sensor"
+what = "is a strip whose resistance grows when it is bent"
+take = "a finger in a glove should steer something"
+
+[[thing]]
+names = "pressure sensor"
+name = "pressure sensor"
+what = "tells how hard air or water presses"
+take = "it is a tire, a tank or a pipe"
+
+# ---- water and soil
+
+[[thing]]
+names = "turbidity sensor|turbidity meter|turbidity"
+name = "turbidity sensor"
+what = "shines through water and tells how cloudy it is"
+take = "you want to see mud or a filter that is full"
+
+[[thing]]
+names = "tds|tds sensor|tds meter|ec|ec meter|ec sensor|ppm"
+name = "TDS sensor"
+what = "tells how much salt is dissolved in water, in ppm. An EC meter measures the same thing and gives another number for it"
+take = "it is about plants in water or a filter"
+
+[[thing]]
+names = "ph|ph sensor|ph meter|ph probe"
+name = "pH probe"
+what = "tells how sour water is, needs to be set with two known liquids, and must stay wet"
+take = "you want a number that a program can use"
+
+[[thing]]
+names = "universal indicator|ph strips|indicator|ph indicator|strips|litmus"
+name = "pH strips"
+what = "show how sour water is by a color, within half a step or a whole one"
+take = "you measure now and then with your own eyes"
+
+[[thing]]
+names = "colorimeter|spectrophotometer"
+name = "colorimeter"
+what = "sends light of one color through a liquid and tells how much comes out"
+take = "a chemical is to be measured by its color"
+
+# ---- heat and cold
+
+[[thing]]
+names = "peltier|peltier module|tec1 12706|tec|thermoelectric cooler|peltier effect"
+name = "Peltier module"
+what = "is a flat plate that gets cold on one side and hot on the other with some amps. It wastes most of them, and the hot side needs a fan"
+take = "it is small and has to be cooled a little"
+
+[[thing]]
+names = "seebeck|seebeck effect|thermoelectric generator"
+name = "Seebeck effect"
+what = "is the other way round: a plate that is hot on one side and cold on the other gives a small voltage"
+take = "you want a little electricity out of heat"
+
+[[thing]]
+names = "compressor|compressor fridge|compressor dehumidifier"
+name = "compressor"
+what = "cools with several times less electricity than a Peltier plate, and is large and heavy"
+take = "it is a real fridge"
+
+# ---- sound
+
+[[thing]]
+names = "dfplayer mini|dfplayer|df player"
+name = "DFPlayer Mini"
+what = "plays MP3 files from a memory card and drives a small speaker, told over a serial port"
+take = "it should speak or play a song"
+
+[[thing]]
+names = "mp3 tf 16p|mp3-tf-16p"
+name = "MP3-TF-16P"
+what = "is a copy of the DFPlayer Mini with another chip. Most of the commands are the same, and some are slower or missing"
+take = "you have one"
+
+[[thing]]
+names = "buzzer|passive buzzer|active buzzer|piezo"
+name = "buzzer"
+what = "beeps. An active one makes its tone by itself, a passive one plays the tones your program names"
+take = "a beep is enough"
+
+[[thing]]
+names = "speaker"
+name = "speaker"
+what = "makes any sound and needs an amplifier"
+take = "it is music or a voice"
+
+[[thing]]
+names = "microphone|inmp441|i2s microphone"
+name = "INMP441"
+what = "is a microphone that gives the sound as numbers over I2S"
+take = "the sound itself is wanted: to record it or to find a tone"
+
+# ---- wind
+
+[[thing]]
+names = "anemometer|velometer"
+name = "anemometer"
+what = "measures how fast the wind is, mostly with cups that turn"
+take = "it is a weather station"
+
+[[thing]]
+names = "manometer|balometer"
+name = "manometer"
+what = "measures the pressure of air or water in a pipe. A balometer measures how much air comes out of a vent"
+take = "it is a pipe and not the wind"
+
+# ---- boards and chips
+
+[[thing]]
+names = "esp32|esp 32|esp32 wroom|esp32 devkit"
+name = "ESP32"
+what = "has two cores at 240 megahertz, Wi-Fi, both kinds of Bluetooth and about 25 pins to use"
+take = "you want one board for nearly everything"
+
+[[thing]]
+names = "esp32 c3|esp32-c3|c3"
+name = "ESP32-C3"
+what = "has one RISC-V core at 160 megahertz, Wi-Fi, Bluetooth LE and about 13 pins, and is small and cheap"
+take = "it is one sensor and one job"
+
+[[thing]]
+names = "esp32 s2|esp32-s2|s2"
+name = "ESP32-S2"
+what = "has one core at 240 megahertz, Wi-Fi and a USB port of its own, and no Bluetooth"
+take = "it should be a keyboard or a drive for a PC"
+
+[[thing]]
+names = "esp32 s3|esp32-s3|s3"
+name = "ESP32-S3"
+what = "has two cores at 240 megahertz, Wi-Fi, Bluetooth LE, USB, and room for a camera or a color screen"
+take = "pictures, sound or a large screen are wanted"
+
+[[thing]]
+names = "esp32 c6|esp32-c6|c6"
+name = "ESP32-C6"
+what = "has one RISC-V core at 160 megahertz, Wi-Fi 6, Bluetooth LE, and the radio for Zigbee and Thread"
+take = "it belongs to a smart home"
+
+[[thing]]
+names = "raspberry pi camera module|raspberry pi camera|raspberry pi cam|rpi camera|pi camera|pi cam"
+name = "Raspberry Pi Camera"
+what = "is a camera with 5 to 12 million points on a flat cable for the computers of Raspberry Pi. No microcontroller has the memory for its pictures"
+take = "you have a Raspberry Pi and want film or sharp pictures"
+
+[[thing]]
+names = "esp32 cam|esp32-cam|esp32 camera"
+name = "ESP32-CAM"
+what = "is an ESP32 with a camera and a card slot, and few free pins. It has no USB plug"
+take = "it should take pictures for little money"
+
+[[thing]]
+names = "esp8266|nodemcu|esp 8266"
+name = "ESP8266"
+what = "is the one before the ESP32: one core at 80 megahertz, Wi-Fi, one analog input and no Bluetooth. Rust has hardly any support for it"
+take = "you have one and use Arduino"
+
+[[thing]]
+names = "arduino uno|arduino|uno|arduino nano"
+name = "Arduino Uno"
+what = "has 8 bits at 16 megahertz, 2 kilobytes of memory, 14 pins with 5 volts, and no radio"
+take = "you follow a book that was written for it"
+
+[[thing]]
+names = "raspberry pi pico|pico|rp2040"
+name = "Raspberry Pi Pico"
+what = "has two cores at 133 megahertz, 26 pins, very exact timing and no radio"
+take = "you want many pins and no Wi-Fi"
+
+[[thing]]
+names = "raspberry pi|raspberry pi 4|raspberry pi 5|raspberry pi zero"
+name = "Raspberry Pi"
+what = "is a small computer with Linux, a screen and files. It takes a minute to start and does not like it when the plug is pulled"
+take = "you need a camera with software, a database or a screen"
+
+[[thing]]
+names = "blue pill|stm32|stm32f103"
+name = "STM32 Blue Pill"
+what = "has one core at 72 megahertz, 32 pins and no radio. It needs a small programmer"
+take = "you want to learn the chip that industry uses"
+
+[[thing]]
+names = "nrf52840|nrf52|nrf 52840"
+name = "nRF52840"
+what = "is a chip for Bluetooth LE that lives for months on a small battery"
+take = "it is worn or hangs on a door"
+
+[[thing]]
+names = "microcontroller|mcu"
+name = "microcontroller"
+what = "is a whole small computer in one chip, memory and pins with it. It does one job from the moment it has power"
+take = "it is a thing that senses and switches"
+
+[[thing]]
+names = "microprocessor|cpu"
+name = "microprocessor"
+what = "is only the part that computes. Memory and everything else stand beside it, as in a PC"
+take = "it has to run many programs"
+
+[[thing]]
+names = "fpga"
+name = "FPGA"
+what = "is a chip whose wiring you describe, so that many things truly happen at once. It is harder to learn"
+take = "a microcontroller is not fast enough"
+
+[[thing]]
+names = "plc"
+name = "PLC"
+what = "is a strong controller for machines, with screws for its wires and rules for its safety"
+take = "it is a factory and somebody has to answer for it"
+
+# ---- words of the trade
+
+[[thing]]
+names = "sensor|sensors"
+name = "sensor"
+what = "turns something of the world into a signal: light, heat, a distance"
+take = "a program has to know something"
+
+[[thing]]
+names = "transducer|transducers"
+name = "transducer"
+what = "is anything that turns one kind of energy into another. Every sensor is one, and so are a speaker and a motor"
+take = "you mean both directions at once"
+
+[[thing]]
+names = "actuator|actuators"
+name = "actuator"
+what = "does something in the world when a signal tells it to: a motor, a valve, a lamp"
+take = "a program has to move or switch something"
+
+[[thing]]
+names = "detector|detectors"
+name = "detector"
+what = "is a sensor that only says yes or no"
+take = "it is enough to know that something is there"
+
+[[thing]]
+names = "transmitter"
+name = "transmitter"
+what = "sends the value of a sensor on over a long wire, often as a current of 4 to 20 milliamps"
+take = "the sensor stands far away, as in a factory"
+
+# ---- languages
+
+[[thing]]
+names = "rust|rust language|embedded rust"
+name = "Rust"
+what = "is as fast as C and checks while it builds that memory is used safely, so many mistakes never reach the board. Its compiler is strict and takes some weeks to get used to"
+take = "it has to run for a long time without a crash"
+
+[[thing]]
+names = "c|c language|embedded c|c programming language"
+name = "C"
+what = "is small, fast and over fifty years old. Every maker of chips has its libraries in it, and a mistake with memory shows only when the program runs"
+take = "you use the libraries of a maker, or a chip that Rust does not know"
+
+[[thing]]
+names = "c++|cpp|c plus plus"
+name = "C++"
+what = "is C with classes and much more on top, as fast as C and as careless with memory"
+take = "you write for Arduino, or a large library you need is written in it"
+
+[[thing]]
+names = "arduino language|arduino c++|arduino code|arduino programming"
+name = "Arduino"
+what = "is C++ with simple words such as digitalWrite, and a library for nearly every part"
+take = "you want to try a part this evening"
+
+[[thing]]
+names = "python|micropython|circuitpython"
+name = "MicroPython"
+what = "is read line by line on the chip, so a change is tried at once. It is some ten to a hundred times slower and needs more memory"
+take = "it is a first try or a lesson, and speed does not matter"
+
+[[thing]]
+names = "java"
+name = "Java"
+what = "is for phones and servers and needs a machine around it that a small chip has no room for"
+take = "it is an app for Android or a large program in a company"
+
+[[thing]]
+names = "c sharp|c#"
+name = "C#"
+what = "is for programs and games on a PC, and needs a machine around it. A few boards run a small version"
+take = "it is a program for Windows or a game with Unity"
+
+[[thing]]
+names = "javascript|js"
+name = "JavaScript"
+what = "is the language of web pages"
+take = "it is the page that your board sends to a browser"
+
+[[thing]]
+names = "go|golang"
+name = "Go"
+what = "is for servers and tools and cleans up its memory by itself. TinyGo runs on some chips"
+take = "it is the server your boards talk to"
+
+[[thing]]
+names = "zig"
+name = "Zig"
+what = "is a young language near to C, with fewer traps and few libraries for chips"
+take = "you like to try something new"
+
+[[thing]]
+names = "assembly|assembly language|assembler"
+name = "assembly"
+what = "is the chip's own words, one line for each step, another one for each kind of chip"
+take = "some few lines have to be exact to the beat"
+
+# ---- programs to write in
+
+[[thing]]
+names = "arduino ide"
+name = "Arduino IDE"
+what = "is simple: one window, a button to check and one to upload, in C++, for hundreds of boards"
+take = "you begin, or follow a book for Arduino"
+
+[[thing]]
+names = "vs code|vscode|visual studio code"
+name = "VS Code"
+what = "is an editor for every language, with extensions for everything, and wants to be set up first"
+take = "you write large programs, or many languages"
+
+[[thing]]
+names = "platformio"
+name = "PlatformIO"
+what = "is an extension of VS Code that builds for a thousand boards and keeps the versions of libraries for each project"
+take = "the Arduino IDE has become too small for your project"
+
+[[thing]]
+names = "stm32cubeide|stm32 cube ide|cubeide|stm32cubemx|cubemx"
+name = "STM32CubeIDE"
+what = "is the program of ST for its chips: it sets the pins with the mouse, writes the beginning in C, and debugs"
+take = "you work with an STM32 in C"
+
+[[thing]]
+names = "liyab|liyab ide"
+name = "Liyab IDE"
+what = "is as simple as the Arduino IDE and speaks Rust, with lessons and with me"
+take = "you want to learn Rust on a chip"
+
+# ---- more of them
+
+[[thing]]
+names = "voltage sensor"
+name = "voltage sensor"
+what = "is two resistors on a small board that make a voltage five times smaller for an analog pin, up to 16 volts at a pin for 3.3"
+take = "you want to know how full a battery is"
+
+[[thing]]
+names = "led|leds|light emitting diode"
+name = "LED"
+what = "is a diode that shines, with a plus on its long leg. It needs a resistor and lasts for years"
+take = "a light is all it takes"
+
+[[thing]]
+names = "light bulb|bulb|incandescent bulb"
+name = "light bulb"
+what = "is a wire that glows, for the mains or a car. A pin cannot switch it without a relay"
+take = "it is a lamp for a room"
+
+[[thing]]
+names = "pneumatic cylinder|pneumatic|hydraulic cylinder|hydraulic|pneumatic actuator|hydraulic actuator"
+name = "cylinder"
+what = "is pushed by air or oil under pressure, with great force and very fast, and needs a compressor or a pump"
+take = "it is a machine in a workshop"
+
+[[thing]]
+names = "lead screw|ball screw"
+name = "lead screw"
+what = "is the screw alone: a stepper motor turns it and a nut on it moves exactly"
+take = "you build a printer or a table that moves"
+
+[[thing]]
+names = "rotary actuator"
+name = "rotary actuator"
+what = "turns by some angle with force, as a servo does"
+take = "a valve or a flap has to turn"
+
+[[thing]]
+names = "ds3234|ds 3234"
+name = "DS3234"
+what = "is the DS3231 for SPI, as exact and with a little memory"
+take = "the I2C pins are not free"
+
+[[thing]]
+names = "laser|laser diode"
+name = "laser"
+what = "is a diode whose light is one color and one thin beam. Never look into it"
+take = "you want a point or a light barrier"
+
+[[thing]]
+names = "vactrol"
+name = "vactrol"
+what = "is an LED and an LDR in one case: the light changes the resistance, slowly and softly"
+take = "it is about music"
+
+[[thing]]
+names = "cmos"
+name = "CMOS"
+what = "is not a part: it is the way to build chips out of pairs of MOSFETs, and nearly all chips are built so"
+take = "you read it in a datasheet"
+
+[[thing]]
+names = "smart watch|fitness tracker|fitbit|apple watch|garmin watch|whoop|watch"
+name = "watch"
+what = "has the same green light and years of work in its program, so it is right more often"
+take = "you want to know your pulse and build nothing"
+
+[[thing]]
+names = "solar cell|solar panel"
+name = "solar panel"
+what = "gives current while the sun shines, and nothing at night"
+take = "it stands outside, with a battery beside it"
+
+[[thing]]
+names = "power bank"
+name = "power bank"
+what = "is a battery with a charger and 5 volts at a USB plug. Many switch off when little is taken"
+take = "it has to work today"
+
+[[thing]]
+names = "i2c|i2c bus|i2c protocol|iic"
+name = "I2C"
+what = "joins many parts with two shared wires, SDA and SCL. Each is called by its address, at 100 or 400 kHz, and the wires stay under some 30 centimeters"
+take = "you have several small sensors and displays, and few pins to spare"
+
+[[thing]]
+names = "spi|spi bus|spi protocol"
+name = "SPI"
+what = "sends over three shared wires and one more for each part, at 1 to 80 MHz. It is far quicker than I2C and takes more pins"
+take = "much has to go through: a colored display, an SD card, a radio"
+
+[[thing]]
+names = "uart|uart protocol|serial port"
+name = "UART"
+what = "joins two devices with a wire for each direction and no clock. Both sides have to be set to the same baud rate, mostly 9,600 or 115,200"
+take = "a GPS, a modem or another board talks with yours"
+
+[[thing]]
+names = "i2s|i2s bus|i2s protocol|iis"
+name = "I2S"
+what = "carries sound as numbers over three wires, without a break. In spite of its name it has nothing to do with I2C"
+take = "you have a digital microphone or an amplifier for a speaker"
+
+[[thing]]
+names = "can bus|canbus|can protocol|can network"
+name = "CAN bus"
+what = "lets many devices talk over two twisted wires, with a check in every message. It works beside strong motors, and each device needs a transceiver chip"
+take = "you read a car, or many boards have to talk in a noisy place"
+
+[[thing]]
+names = "rs485|rs 485|rs485 bus"
+name = "RS485"
+what = "carries a serial line over two twisted wires for up to a kilometer, with many devices on it of which one talks at a time. A small module makes it from a UART"
+take = "the wire is long, or a meter speaks Modbus"
+
+[[thing]]
+names = "1 wire|one wire|onewire|1 wire protocol|one wire protocol"
+name = "1-Wire"
+what = "joins small sensors with one data wire and a pull-up resistor. Each has a number of its own from the factory"
+take = "you hang several DS18B20 on one pin"
+
+[[thing]]
+names = "ethernet|ethernet cable|wired network|lan cable"
+name = "Ethernet"
+what = "joins a board to the network with a cable. A module such as the W5500 does it over SPI, and there is no password and no weak signal"
+take = "the connection must never drop, and a cable is no trouble"
+
+[[thing]]
+names = "laser sensor|laser distance sensor|tof sensor|tof|time of flight|time of flight sensor|laser rangefinder"
+name = "laser distance sensor"
+what = "measures how long light takes to a thing and back, from a few centimeters to some meters, in a narrow cone. The small ones are named VL53L0X and VL53L1X"
+take = "the sensor has to be small and exact, and the sun does not shine on it"
+
+[[thing]]
+names = "vl53l4cd"
+name = "VL53L4CD"
+what = "measures from 1 millimeter to 1.2 meters with laser light, over I2C, a hundred times a second"
+take = "the thing is near and has to be measured exactly"
+
+[[thing]]
+names = "ds3232|ds 3232|ds3232sn|ds3232m"
+name = "DS3232"
+what = "is a DS3231 with 236 bytes of memory that its battery keeps"
+take = "some numbers have to stay without power as well"
+
+[[thing]]
+names = "mcp25625"
+name = "MCP25625"
+what = "is an MCP2515 and its transceiver in one case, and runs from 3.3 volts with 5 volts beside it for the bus"
+take = "you draw a board of your own and have little room"
+
+[[thing]]
+names = "hub75|hub75 panel|hub75 matrix|rgb matrix panel|rgb led matrix panel"
+name = "HUB75 panel"
+what = "is a large panel of colored lights, often 64 by 32. The program has to draw it again and again over some 13 pins, for it keeps nothing by itself"
+take = "you want a picture in color that is seen across a room"
+
+[[thing]]
+names = "thyristor|scr"
+name = "thyristor"
+what = "is a switch for strong current that a short pulse closes, and that opens only when the current stops"
+take = "a charger or a machine at the mains is built, which is for somebody who has learned it"

@@ -1138,7 +1138,12 @@ note = "many-leds"
 
 [[next]]
 of = "LED"
-ask = "how do i blink two|how do i add another one|a second one"
+ask = "it does not blink|it is not blinking"
+note = "blink-fails"
+
+[[next]]
+of = "LED"
+ask = "how do i add another one|a second one|two of them at different speeds"
 note = "how-two-lights"
 
 [[next]]
@@ -1289,7 +1294,7 @@ see = ["sensor-needs-time", "air-quality"]
 id = "gas-ppm"
 of = "gas sensor"
 title = "Gas in real numbers"
-ask = "how do i get ppm|how accurate is it|which gas is it|can it tell which gas it is|can it save my life|what is the normal value"
+ask = "how do i get ppm|how do i convert it to ppm|how do i convert its reading to ppm|how accurate is it|which gas is it|can it tell which gas it is|can it save my life|what is the normal value"
 say = "It says more or less, and not how much of what: gas from the kitchen, alcohol and smoke all move the same number. Note what it reads in clean air and take a limit above that. For your safety buy a tested alarm, and never build on this one."
 see = ["air-quality", "sensor-limit"]
 
@@ -2387,7 +2392,7 @@ see = ["stepper", "millis-pattern"]
 id = "stepper-two"
 of = "stepper motor|A4988"
 title = "Two steppers at once"
-ask = "can i use two|how do i run two at the same time|how do i run two of them at once|how many can i connect|how do i add another one"
+ask = "can i use two|how do i run two at the same time|how do i run two of them at once|how many can i connect|how do i add another one|how do i control 2|how do i control 3|how do i control 4|how do i control several"
 say = "Let them take turns: one step of the first, one step of the second, and so on, and they seem to turn together. The word step waits until all its steps are done, so ask it for one at a time. Two of them with a ULN2003 take eight pins."
 see = ["stepper", "millis-pattern"]
 

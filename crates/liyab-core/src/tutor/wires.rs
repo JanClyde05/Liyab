@@ -147,7 +147,7 @@ impl Table {
 
     /// The card a question names, the words that are left without it, and whether the name has a figure in it.
     pub(super) fn named_in(&self, words: &[String]) -> Option<(&Part, Vec<String>, bool)> {
-        let one_of = |said: &str, name: &str| said == name || said.strip_suffix('s') == Some(name);
+        let one_of = is_it;
         let place = |words: &[String], name: &[String]| {
             words.windows(name.len()).position(|window| window.iter().zip(name).all(|(said, word)| one_of(said, word)))
         };
@@ -166,7 +166,7 @@ impl Table {
     /// The word that stands right behind the name of a card in a question.
     pub(super) fn word_behind<'a>(&self, words: &'a [String], card: &Part) -> Option<&'a str> {
         let at = self.cards.iter().position(|other| std::ptr::eq(other, card))?;
-        let one_of = |said: &str, name: &str| said == name || said.strip_suffix('s') == Some(name);
+        let one_of = is_it;
         let ends = |name: &[String]| {
             let from = words.windows(name.len()).position(|window| window.iter().zip(name).all(|(said, word)| one_of(said, word)))?;
             Some(from + name.len())
@@ -216,6 +216,12 @@ pub(super) fn plain(said: &str) -> Vec<String> {
         .collect()
 }
 
+/// Whether a word of a question is this word of a name, or more than one of it: "sensors", "switches", "batteries".
+pub(super) fn is_it(said: &str, name: &str) -> bool {
+    let of_many = |ending: &str| said.strip_suffix(ending) == Some(name);
+    said == name || of_many("s") || of_many("es") || said.strip_suffix("ies").is_some_and(|stem| name.strip_suffix('y') == Some(stem))
+}
+
 /// Words that ask for the wires.
 const CONNECTS: &str = "connect connects connecting connected connection connections wire wires wiring wired hook hooking hooked hookup plug \
     plugging plugged attach attaching attached join joining circuit schematic diagram ikonekta";
@@ -234,11 +240,12 @@ const BESIDE: &str = "how do i we you can could should would shall to a an the m
     over via now too just also let lets add provide initialize init \
     esp esp32 c3 s3 c6 s2 devkit devkitc devkitm v1 v2 wroom wroom32 supermini super mini zero pico rp2040 raspberry pi blue black pill bluepill blackpill \
     stm32 stm32f103 stm32f411 f103 f411 arduino uno nano mega esp8266 nodemcu wemos red brown orange yellow white green \
-    5v shield demo analog grove keyes elegoo sunfounder adafruit sparkfun ang ng sa ko mo ba paano naman";
+    v3 v4 gy interface interfacing interfaced integrate 12v 9v 6v 24v \
+    5v shield demo analog grove keyes elegoo sunfounder adafruit sparkfun dfrobot seeed seeedstudio keyestudio hiletgo diymore waveshare pololu tinkercad wokwi proteus ang ng sa ko mo ba paano naman";
 /// Words for what is done with a part. They ask nothing by themselves.
 const DEEDS: &str = "use uses used using read reads reading control controls controlling drive drives driving run runs running test tests testing try \
     write make get gets getting set setup start turn move spin play detect measure value values data output basic sample full complete working minimal \
-    embedded ide library";
+    embedded ide library work working";
 
 pub(super) fn is_in(word: &str, list: &str) -> bool {
     list.split_ascii_whitespace().any(|known| known == word)
@@ -329,12 +336,22 @@ fn with_what_drives_it((part, rest, has_a_figure): (&'static Part, Vec<String>, 
     }
 }
 
+/// Round 27: "v1.2" is a version, and its 2 counts nothing.
+fn without_a_version(mut words: Vec<String>) -> Vec<String> {
+    let is_a_version = |word: &str| matches!(word, "v1" | "v2" | "v3" | "v4" | "ver" | "version" | "rev");
+    let is_a_figure = |word: &str| word.len() == 1 && word.bytes().all(|letter| letter.is_ascii_digit());
+    while let Some(at) = words.windows(2).position(|pair| is_a_version(&pair[0]) && is_a_figure(&pair[1])) {
+        words.remove(at + 1);
+    }
+    words
+}
+
 /// The part of a question that asks for its wires or its code, and for nothing else.
 fn wanted(question: &str) -> Option<&'static Part> {
     if question.len() > 140 || question.contains(['`', '{', '(', '=', ';']) {
         return None;
     }
-    let words = plain(question);
+    let words = without_a_version(plain(question));
     let (part, rest, has_a_figure) = with_what_drives_it(parts().named_in(&words)?);
     let says = |list: &str| rest.iter().any(|word| is_in(word, list));
     let of_the_board = rest.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
@@ -350,6 +367,10 @@ fn wanted(question: &str) -> Option<&'static Part> {
     // the window.
     let line = format!(" {} ", words.join(" "));
     let has_the_board = [" on the board ", " on my board ", " on board ", " of the board ", " onboard ", " builtin ", " built in "].iter().any(|said| line.contains(said));
+    // "What is a potentiometer used for in a circuit" wants no wires.
+    if line.contains(" used for ") && says("what whats") {
+        return None;
+    }
     let is_on_the_board = part.name == "LED" && has_the_board;
     let is_in_the_window = part.name == "button" && line.starts_with(" which button ") && says("runs run sends send uploads upload checks verifies builds saves opens starts press click");
     if is_on_the_board || is_in_the_window {
@@ -403,16 +424,36 @@ pub(super) fn of_the_part(question: &str, chosen: &Board) -> Option<Answer> {
     rest.iter().all(|word| may_stand_beside(word, part)).then(|| shown(part, question, chosen))
 }
 
+/// Round 27: "optical rotary encoder arduino code", "esp32 pzem 004t 3 phase wiring": a part that is named, its wires or its code asked
+/// for, and a word or two more that she has nothing on. The card of the part is her best guess, and no more than that.
+pub(super) fn near_by(question: &str, chosen: &Board) -> Option<Answer> {
+    const ASKS_FOR_MORE: &str = "what whats which why when where who whose is are was does did will vs versus or not cant doesnt dont isnt wont without instead error errors problem problems fail fails \
+        failed print printed 3d case stl enclosure price cost buy cheap best datasheet calibrate calibration calibrating accuracy accurate range interrupt interrupts library libraries crate linux python \
+        react angular javascript php sql excel matlab simulation";
+    let words = without_a_version(plain(question));
+    let says = |list: &str| words.iter().any(|word| is_in(word, list));
+    let asks = [CONNECTS, LEGS, CODE].iter().any(|list| says(list)) || says("use using control interface driver receiver transmitter sender module esp32 esp8266 arduino pico stm32 rp2040");
+    if !(3..=9).contains(&words.len()) || !asks || says(ASKS_FOR_MORE) || question.contains(['`', '{', '(', '=', ';']) {
+        return None;
+    }
+    let (part, rest, _) = parts().named_in(&words).map(with_what_drives_it).filter(|(part, ..)| !is_in_the_chip(part, &words))?;
+    let unknown = rest.iter().filter(|word| !may_stand_beside(word, part)).count();
+    ((1..=2).contains(&unknown) && parts().named_in(&rest).is_none()).then(|| Answer { guess: true, ..shown(part, question, chosen) })
+}
+
 /// "Which pins for the RFID": the pins of the usual parts are known by the board, and what has more wires than two has its card.
 pub(super) fn legs_of(question: &str, chosen: &Board) -> Option<Answer> {
     let words = plain(question);
-    let asks = words.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
+    // Round 27: "how many wires does a hall effect sensor have".
+    let counts = words.windows(3).any(|three| three[0] == "how" && three[1] == "many" && is_in(&three[2], "wire wires pin pins leg legs connection connections"));
+    let asks = counts || words.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
     if !asks || question.len() > 140 {
         return None;
     }
     let (part, rest, _) = parts().named_in(&words)?;
     let signals = part.legs.iter().filter(|leg| wire(leg, Some(chosen)).carries == Carries::Signal).count();
-    (signals > 1 && rest.iter().all(|word| may_stand_beside(word, part))).then(|| shown(part, question, chosen))
+    let fits = |word: &String| may_stand_beside(word, part) || counts && is_in(word, "many have has");
+    ((signals > 1 || counts) && rest.iter().all(fits)).then(|| shown(part, question, chosen))
 }
 
 /// "Which library do I need for the RC522", "is there a crate for a stepper": the Liyab library that has it. A part without one
@@ -651,6 +692,18 @@ mod tests {
             "is it safe to plug in the relay now",
         ] {
             assert!(on("esp32-c3-supermini", question).is_none(), "{question}");
+        }
+    }
+
+    /// Round 27: the card of a part shows each of its wires.
+    #[test]
+    fn how_many_wires_a_part_has_stands_on_its_card() {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        for (question, name) in [("how many wires does a hall effect sensor have", "hall sensor"), ("how many pins does a servo have", "servo")] {
+            assert_eq!(legs_of(question, board).and_then(|answer| answer.voice), named(name), "{question}");
+        }
+        for question in ["how many pins does the esp32 have", "how many servos can i connect", "how many wires does my house have"] {
+            assert!(legs_of(question, board).is_none(), "{question}");
         }
     }
 

@@ -27,10 +27,25 @@ const BESIDE: &str = "how do i we you can could would should will to a an the my
     automatic automated homemade school class thesis capstone final year semester student students kid kids beginner beginners friend home \
     rust liyab embedded arduino uno nano mega microcontroller microcontrollers mcu board boards based powered module modules \
     esp esp32 esp8266 c3 s3 c6 s2 devkit wroom supermini super zero pico rp2040 raspberry pi stm32 bluepill blackpill nodemcu \
+    iot ble kit kits model models explanation demo online \
     gumawa gawa ng ang po paano ako";
 /// Words of somebody whose thing is there and does not do what it should.
 const TROUBLE: &str = "not dont doesnt wont cant cannot never wrong error errors fail fails failed problem problems broken stuck stops stopped crash crashes \
     crashed burn burned smells hot slow why";
+
+/// Round 27: the words beside a project without the parts that it is made of: "a calculator using a keypad and an LCD" is a calculator.
+fn without_its_parts(project: &Part, mut rest: Vec<String>) -> Vec<String> {
+    // One display does as well as another.
+    const DISPLAYS: [&str; 4] = ["OLED display", "LCD 1602", "TM1637", "TFT display"];
+    while let Some((part, left, _)) = wires::parts().named_in(&rest) {
+        let is_a_display = DISPLAYS.contains(&part.name.as_str());
+        if project.is_made_with(&[part.name.as_str()]).or_else(|| is_a_display.then(|| project.is_made_with(&DISPLAYS)).flatten()).is_none() {
+            break;
+        }
+        rest = left;
+    }
+    rest
+}
 
 /// The thing a question wants to make, and nothing beside it.
 fn wanted(question: &str) -> Option<&'static Part> {
@@ -38,6 +53,7 @@ fn wanted(question: &str) -> Option<&'static Part> {
         return None;
     }
     let (project, rest, _) = projects().named_in(&plain(question))?;
+    let rest = without_its_parts(project, rest);
     let asks = rest.iter().any(|word| is_in(word, MAKES) || is_in(word, WANTS));
     let holds = |word: &String| [MAKES, WANTS, BESIDE].iter().any(|list| is_in(word, list));
     (asks && rest.iter().all(holds)).then_some(project)
@@ -55,6 +71,7 @@ pub(super) fn of_the_project(question: &str, chosen: &Board) -> Option<Answer> {
     }
     let words = plain(question);
     let (project, rest, _) = projects().named_in(&words)?;
+    let rest = without_its_parts(project, rest);
     let says = |list: &str| rest.iter().any(|word| is_in(word, list));
     let is_named_alone = rest.iter().all(|word| is_in(word, BESIDE)) && !says("what which where is are");
     // "A robot arm with six servos" is a robot arm, and a "game controller" is no game: the word behind a name may make
