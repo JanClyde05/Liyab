@@ -1717,7 +1717,7 @@ fn gives_way(answer: &Answer, question: &str, board: &Board) -> bool {
         return false;
     }
     let from_the_notes = || decide::reply(&decide::weighed(&decide::Asked::of(question, board)));
-    match requests::claim(question, answer) {
+    match requests::claim(&coach::with_plain_rates(question), answer) {
         requests::Claim::Stands => false,
         requests::Claim::UnlessSaid => matches!(from_the_notes(), decide::Reply::Say(_)),
         requests::Claim::UnlessNear => !matches!(from_the_notes(), decide::Reply::Stop(_)),
@@ -1730,6 +1730,24 @@ fn gives_way(answer: &Answer, question: &str, board: &Board) -> bool {
 /// about interrupts. So it stands among those she asks about.
 fn guided_to(question: &str, sensed: &Sensed) -> Option<&'static Note> {
     a_note_of(&coach::guide(question).filter(|hint| sensed.lets_coach(hint))?)
+}
+
+/// Round 27: whether the coach explains the matter in so many words, and neither asks back nor only points at a note. Each of
+/// these explanations waits for certain words, so it needs no other sign. "How do I make a sliding mean over a window of nine
+/// ADC readings" had got a choice of two notes since Round 21, for the notes were asked first and were not sure.
+fn explains(answer: &Answer) -> bool {
+    let asks_back = matches!(answer.voice.as_deref(), Some("ask/coach-clarify" | "ask/coach-profile" | "ask/coach-retry"));
+    !answer.also.is_empty() && !asks_back
+}
+
+/// Round 27: what a question says of itself besides the thing it asks. "Why is the serial monitor blank even though Verify
+/// succeeded" is answered by the note on an empty monitor, and by what Verify does not do.
+fn said_beside(note: &Note, words: &[String]) -> Option<&'static str> {
+    let has_built = || words.iter().any(|word| matches!(word.as_str(), "verify" | "verified" | "verifies" | "compiled" | "compiles" | "builds" | "built"));
+    match note.id.as_str() {
+        "monitor-empty" if has_built() => Some("Verify builds a sketch but does not upload it. Press Upload first, and then look again."),
+        _ => None,
+    }
 }
 
 /// The note an answer says, if it says one.
@@ -2674,6 +2692,18 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 };
             }
             decide::Reply::AskBack(mut notes) => {
+                if let Some(mut answer) = guide(question).filter(explains) {
+                    answer.related = titles(&notes);
+                    answer.related.retain(|(title, _)| *title != answer.title);
+                    return answer;
+                }
+                // The coach's router was taught apart from the notes. Where it is sure of its topic, and the first of the choices is
+                // that topic's own note, two signs mean the same.
+                let is_of_both = notes.first().is_some_and(|first| {
+                    let is_probable = weighed.iter().any(|one| one.note.id == first.id && one.helps >= PROBABLE);
+                    let topic = if is_probable { coach::topic_notes_from(question, 0.2) } else { coach::topic_notes(question) };
+                    topic.contains(&first.id.as_str())
+                });
                 if let Some(note) = guided_to(question, sensed).filter(|note| notes.iter().all(|other| other.id != note.id)) {
                     notes.truncate(2);
                     notes.push(note);
@@ -2682,13 +2712,13 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 // 1,056 plain questions 66 had one like that, and 48 times it was the right one. Between 0.5 and here it was
                 // right about every second time, and then a choice of all of them is of more use.
                 let is_guessed = !says_little && notes.first().is_some_and(|first| weighed.iter().any(|one| one.note.id == first.id && one.helps >= GUESSED));
-                if is_guessed {
+                if is_guessed || is_of_both {
                     let first = notes.remove(0);
                     let mut answer = note_answer(first);
                     answer.also = figures_shown(first, &question_words, board);
                     answer.related = with_the_row(titles(&notes), 0);
                     answer.related.retain(|(title, _)| *title != answer.title);
-                    answer.guess = true;
+                    answer.guess = !is_of_both;
                     return answer;
                 }
                 return Answer {
@@ -2699,7 +2729,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 };
             }
             decide::Reply::Stop(notes) => {
-                if let Some(hint) = guide(question).filter(|hint| sensed.lets_coach(hint)) {
+                if let Some(hint) = guide(question).filter(|hint| explains(hint) || sensed.lets_coach(hint)) {
                     return hint;
                 }
                 if in_lessons::speaks(&lessons) {
@@ -2866,6 +2896,9 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
             let mut answer = note_answer(note);
             // Round 12: the numbers of the chip in question, under what she says.
             answer.also = figures_shown(note, &question_words, board);
+            if let Some(more) = said_beside(note, &question_words).filter(|_| answer.also.is_empty()) {
+                answer.also = more.to_string();
+            }
             if answer.related.is_empty() {
                 answer.related = nearest(&fits, Some(&note.id), 2);
             }
@@ -2879,7 +2912,7 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
         },
         None => {
             if let Some(hint) = guide(question) {
-                if sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&hint)) {
+                if explains(&hint) || sensed.as_ref().is_none_or(|sensed| sensed.lets_coach(&hint)) {
                     return hint;
                 }
             }
@@ -3622,6 +3655,12 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         .filter(|word| !word.is_empty())
         .map(str::to_owned)
         .collect();
+    // Round 27: who asks what a word gives back names what it might be: "does it return a printable wrapper or a float".
+    let asks_what_it_gives = asked.iter().any(|word| matches!(word.as_str(), "return" | "returns" | "returned"));
+    let is_about_a_word = |word: &str| {
+        let is_in = |list: &str| list.split_ascii_whitespace().any(|known| known == word);
+        is_in(ABOUT_A_WORD) || asks_what_it_gives && is_in(WHAT_IT_GIVES)
+    };
     // A crate of the same name is another thing, and has an answer of its own.
     let of_a_crate = ["crate", "crates", "cargo", "version", "dependency"];
     if asked.iter().any(|word| of_a_crate.contains(&word.as_str())) {
@@ -3653,7 +3692,11 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     // button of the board are a Light and a Button.
     for token in question.split_whitespace() {
         let token = token.trim_matches(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '_' || letter == ')'));
-        let called = token.contains('(') || token.matches('.').count() >= 2 || token.contains("::");
+        // Round 27: and "temperature.dec" in a sentence, where the word behind the dot is one of theirs.
+        let is_a_method = token.split_once('.').is_some_and(|(thing, word)| {
+            thing.starts_with(|letter: char| letter.is_ascii_alphabetic()) && !kit_guide::named(word).is_empty()
+        });
+        let called = is_a_method || token.contains('(') || token.matches('.').count() >= 2 || token.contains("::");
         if !called {
             continue;
         }
@@ -3708,7 +3751,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         let asks_more = asked.iter().any(|word| {
             !pieces_of_token.contains(word)
                 && !word.bytes().all(|byte| byte.is_ascii_digit())
-                && !ABOUT_A_WORD.split_ascii_whitespace().any(|known| known == word)
+                && !is_about_a_word(word)
         });
         if !words.is_empty() && !asks_more {
             return Some(match written_as {
@@ -3729,7 +3772,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         asked.iter().any(|other| {
             other != named
                 && !other.bytes().all(|byte| byte.is_ascii_digit())
-                && !ABOUT_A_WORD.split_ascii_whitespace().any(|known| known == other)
+                && !is_about_a_word(other)
         })
     };
     for word in asked
@@ -3737,6 +3780,7 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
         .filter(|word| {
             word.contains('_') || word.ends_with('!') || alone
                 || matches!(word.as_str(), "microsec" | "kilo" | "milvolts" | "microvolts")
+                || (asks_what_it_gives && word.as_str() == "dec")
                 || (!compares_amps && matches!(word.as_str(), "milamps" | "microamps"))
         })
     {
@@ -3816,6 +3860,9 @@ const ABOUT_A_PART: &str = "what whats is are was does do did how to use using u
 /// What a question about one word of the libraries is made of, besides the word: what
 /// it is, what it does, why it is an error or is written another way.
 const ABOUT_A_WORD: &str = "what whats is are was does do did mean means meaning how to use using used the a an my i why error errors wrong work works working not dont doesnt isnt t it this that in code sketch call called calling return returns returned of for with and help explain me please word words function method can could should spell spelled spelling written write instead same thing don doesn isn didn t";
+
+/// What a word of the libraries may give back, in the words of whoever asks.
+const WHAT_IT_GIVES: &str = "if or give gives giving back printable print wrapper float floats floating integer integers whole number numbers decimal value values type text string bool boolean true false option u8 u16 u32 u64 i8 i16 i32 i64 f32 f64";
 
 /// Round 14: whether a question that names a crate asks about the crate as such: besides its
 /// name, it holds only the words a question about a part is made of, and words for a crate.
@@ -4204,6 +4251,56 @@ mod tests {
         assert!(guesses > 0, "none of them is nearly sure any more: take others");
         assert!(!question("help with i2c error").guess);
         assert!(!question("what is a servo").guess);
+    }
+
+    /// Eighteen questions of Round 8 had a full answer in the last release candidate, and since Round 21 she had asked back at
+    /// fourteen of them, for the notes were asked first and were not sure. Nobody had run that set again.
+    #[test]
+    fn round27_what_had_a_full_answer_has_one_again() {
+        if crate::sense::taught().is_none() {
+            return;
+        }
+        for (asked_as, title, says) in [
+            // The coach explains, with a line she can speak.
+            ("How do I make a sliding mean over a window of nine ADC readings?", "A moving average", "window of readings"),
+            ("Reduce analog fluctuations by averaging several conversions at a time", "A moving average", "window of readings"),
+            ("My current meter reports whole milliamps and hides the sign of a tiny negative load", "Keep the sign before rounding", "signed reading"),
+            ("Is the return from dec on a Tenths sensor value suitable for multiplication?", "Print or calculate?", "returns f32"),
+            ("Can the free dec helper convert tenths to degrees like the method does?", "Print or calculate?", "free dec"),
+            ("How does a Result differ from an Option when a conversion fails?", "Result: it worked, or why not", "Err(error)"),
+            // A note, and under it what the question says besides.
+            ("Why is the serial monitor blank even though Verify succeeded?", "When the serial monitor stays empty", "does not upload"),
+            // Two signs that were taught apart mean the same.
+            ("Can a WebSocket carry the latest analog measurement to a dashboard?", "WebSocket", "a board can push each new reading"),
+            ("Forward my ADC result to a browser via a websocket", "WebSocket", "a board can push each new reading"),
+            // What is left to ask, when the rate and the time are there in words? Nothing.
+            ("Make the indicator blink at a quarter hertz for exactly one minute", "Rate and duration", "Nominal 0.25 Hz, 15 cycles in 60000 ms. Each half is 2000 ms."),
+            ("Run the onboard light at fifty cycles per second for 400 milliseconds", "Rate and duration", "Nominal 50 Hz, 20 cycles in 400 ms. Each half is 10 ms."),
+        ] {
+            let reply = question(asked_as);
+            assert_eq!(reply.title, title, "{asked_as}");
+            assert!(reply.text.contains(says) || reply.also.contains(says), "{asked_as}: {} {}", reply.text, reply.also);
+            assert!(!reply.guess && reply.voice.is_some(), "{asked_as}");
+            assert!(reply.related.iter().all(|(other, _)| *other != reply.title), "{asked_as}: {:?}", reply.related);
+        }
+    }
+
+    /// A word of the libraries behind a dot is one without its parentheses too, and who asks what it gives back is told.
+    #[test]
+    fn round27_a_word_says_what_it_gives_back() {
+        for asked_as in [
+            "temperature.dec",
+            "If I call temperature.dec does it return a printable wrapper or a float?",
+            "does temperature.dec() return a float",
+        ] {
+            let reply = question(asked_as);
+            assert!(reply.title.starts_with("dec") && reply.more.contains("-> f32"), "{asked_as}: {} {}", reply.title, reply.more);
+        }
+        assert!(question("what does dec return").title.starts_with("dec"));
+        // A dot that ends a sentence, and a page on the internet, are no words of theirs.
+        for asked_as in ["i pressed the button.on the screen nothing changes", "is crates.io free"] {
+            assert!(!question(asked_as).title.contains("a word of"), "{asked_as}: {}", question(asked_as).title);
+        }
     }
 
     #[test]

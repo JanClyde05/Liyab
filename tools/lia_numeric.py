@@ -293,6 +293,24 @@ STARTERS = {1: ['08b', '17_u32'], 7: ['02X', '202_u32'], 31: ['Every::ms(50)', '
 DETAIL = {3: ['20 ms', '500 ms'], 6: ['7 samples'], 35: ['0.25 hz'],
           37: ['250 ms'], 46: ['500 ms'], 50: ['50 hz']}
 
+# Round 27: what is answered otherwise than in Round 8, each read again beside its question. Where the coach had asked back,
+# she says a note now, explains, or writes the program the question has the values for. A best guess and a choice of notes
+# are neither: they fail here, as fourteen of these had failed unseen since Round 21, when nobody ran this set.
+SINCE = {
+    9: dict(kind='explain', says=('decimal number',), code=('-> f32',)),
+    21: dict(kind='explain', says=('pad with zeros',), code=(':02x}',)),
+    23: dict(kind='explain', says=('push each new reading',)),
+    25: dict(kind='explain', says=('window of readings',)),
+    26: dict(kind='explain', says=('push each new reading',)),
+    27: dict(kind='explain', says=('on above the higher',), code=('board.led.off()',)),
+    35: dict(kind='program', says=('nominal 0.25 hz, 15 cycles',), code=('0..15', 'wait_ms(2000)')),
+    38: dict(kind='explain', says=('divide by the highest number',), code=('* 3300 / 4095',)),
+    41: dict(kind='explain', says=('on above the higher',), code=('board.led.off()',)),
+    42: dict(kind='explain', says=('do not wait',), code=('Every::ms(500)',)),
+    46: dict(kind='explain', says=('every 500 ms',), code=('due: &mut Every',)),
+    50: dict(kind='program', says=('nominal 50 hz, 20 cycles',), code=('0..20', 'wait_ms(10)')),
+}
+
 
 def expose(ask, report):
     return [dict(case=i, expected=r['expected'], prediction=r['rust'], query=r['query'],
@@ -313,9 +331,12 @@ def exposure(records, report):
         shown = ' '.join((reply['text'], reply['also'], reply['title'])).casefold()
         needed = ('program' if i in STARTERS else 'board' if i in {33, 36} else
                   'clarify' if i in ASK else 'explain')
-        spec = study.case(str(i), row['query'], needed, code=STARTERS.get(i, ()),
-                          says=(MINIMUM[i - 1],), resume=i == 31)
-        if study.judge(spec, reply):
+        wanted = SINCE.get(i) or dict(kind=needed, says=(MINIMUM[i - 1],), code=STARTERS.get(i, ()))
+        spec = study.case(str(i), row['query'], wanted['kind'], code=wanted.get('code', ()),
+                          says=wanted['says'], resume=i == 31)
+        # The lines of a recipe may be put into the sketch since Round 12.
+        errors = study.judge(spec, reply)
+        if [error for error in errors if not error.startswith('offered to insert')]:
             lost.append(i)
         if any(term not in shown for term in DETAIL.get(i, ())):
             incomplete.append(i)

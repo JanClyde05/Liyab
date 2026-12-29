@@ -108,6 +108,8 @@ pub const PWM_FASTEST: u32 = 40_000;
 
 /// A pin that beats, for the tests: it keeps what it was told.
 pub struct RawPwm {
+    /// Which pin it is. Only a test asks.
+    #[cfg_attr(not(test), allow(dead_code))]
     pub number: u8,
     pub hertz: u32,
     /// How long it is on, in parts of a million of each beat.

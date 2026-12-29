@@ -608,6 +608,119 @@ fn number(word: &str) -> Option<u32> {
     }
 }
 
+/// And the tens, which stand in a sentence more often than in a program.
+fn cardinal(word: &str) -> Option<u32> {
+    match word {
+        "twenty" => Some(20),
+        "thirty" => Some(30),
+        "forty" => Some(40),
+        "fifty" => Some(50),
+        "sixty" => Some(60),
+        "seventy" => Some(70),
+        "eighty" => Some(80),
+        "ninety" => Some(90),
+        _ => number(word),
+    }
+}
+
+/// A number with up to three places, in thousandths: "2" is 2000 and "0.25" is 250.
+fn thousandths(word: &str) -> Option<u32> {
+    if let Some(whole) = number(word) {
+        return whole.checked_mul(1000);
+    }
+    let (whole, part) = word.split_once('.')?;
+    let places = u32::try_from(part.len()).ok().filter(|places| (1..=3).contains(places))?;
+    let whole = if whole.is_empty() { 0 } else { unsigned(whole)? };
+    whole.checked_mul(1000)?.checked_add(unsigned(part)? * 10_u32.pow(3 - places))
+}
+
+/// Round 27: a rate and a time that are put in words, as the numbers a program is made with. "At a quarter hertz for exactly
+/// one minute" is 0.25 Hz for 60 seconds, and "fifty cycles per second" is 50 Hz: she had asked back at both. Only where
+/// nothing is left to ask is anything put in other words: a rate with its time, a light that flashes so many times a
+/// second, or how often something goes through a WebSocket.
+pub(super) fn with_plain_rates(text: &str) -> String {
+    let said: Vec<&str> = text.split_whitespace().collect();
+    let plain: Vec<String> = said
+        .iter()
+        .map(|word| word.to_lowercase().trim_matches(|letter: char| !letter.is_ascii_alphanumeric()).to_string())
+        .collect();
+    let word = |at: usize| plain.get(at).map_or("", String::as_str);
+    let is_in = |list: &str, word: &str| list.split_ascii_whitespace().any(|known| known == word);
+    let says = |list: &str| plain.iter().any(|word| is_in(list, word));
+    let flashes = says("blink blinks blinking flash flashes flashing");
+    let toggles = says("toggle toggles toggling") && !flashes;
+    let goes_through_a_socket = says("websocket websockets") || plain.windows(2).any(|pair| pair[0] == "web" && is_in("socket sockets", &pair[1]));
+    let mut put: Vec<String> = Vec::new();
+    let (mut has_rate, mut has_time, mut is_whole) = (false, false, false);
+    let mut at = 0;
+    while at < said.len() {
+        let share = match word(at) {
+            "quarter" => Some("0.25"),
+            "half" => Some("0.5"),
+            _ => None,
+        };
+        // "A quarter hertz", "half a hertz", "a quarter of a hertz".
+        let unit = (1..=3)
+            .find(|far| is_in("hertz hz", word(at + far)))
+            .filter(|far| (1..*far).all(|step| is_in("a of one", word(at + step))));
+        if let (Some(share), Some(far)) = (share, unit) {
+            put.extend([share.to_string(), "hz".to_string()]);
+            has_rate = true;
+            at += far + 1;
+            continue;
+        }
+        let many = cardinal(word(at));
+        // "Five times a second" has one word more than "twice a second".
+        let named = if word(at) == "twice" { 0 } else { usize::from(is_in("cycles times flashes blinks", word(at + 1))) };
+        let is_a_rate = (named == 1 || word(at) == "twice")
+            && is_in("per a each every", word(at + named + 1))
+            && word(at + named + 2) == "second";
+        if let Some(many) = many.filter(|many| is_a_rate && *many > 0) {
+            // Ten toggles a second are one every 100 ms, and five flashes.
+            if toggles && 1000 % many == 0 {
+                put.extend(["every".to_string(), (1000 / many).to_string(), "ms".to_string()]);
+                is_whole = true;
+            } else {
+                put.extend([many.to_string(), "hz".to_string()]);
+                has_rate = true;
+                is_whole |= flashes;
+            }
+            at += named + 3;
+            continue;
+        }
+        // "Every half second".
+        let milliseconds = match word(at) {
+            "quarter" => Some("250"),
+            "half" => Some("500"),
+            _ => None,
+        };
+        let after = if word(at + 1) == "a" { 2 } else { 1 };
+        let is_every = put.last().is_some_and(|before| before.eq_ignore_ascii_case("every"));
+        if let Some(milliseconds) = milliseconds.filter(|_| goes_through_a_socket && is_every && word(at + after) == "second") {
+            put.extend([milliseconds.to_string(), "ms".to_string()]);
+            is_whole = true;
+            at += after + 1;
+            continue;
+        }
+        // "For one minute" is how long it lasts. An hour is no matter of a loop that counts its flashes.
+        let lasts = put.iter().rev().take(2).any(|before| before.eq_ignore_ascii_case("for"));
+        let minutes = many.or_else(|| (word(at) == "a").then_some(1)).filter(|many| *many <= 10 && lasts);
+        if let Some(minutes) = minutes.filter(|_| is_in("minute minutes min mins", word(at + 1))) {
+            put.extend([(minutes * 60).to_string(), "seconds".to_string()]);
+            has_time = true;
+            at += 2;
+            continue;
+        }
+        let unit = word(at).trim_start_matches(|letter: char| letter.is_ascii_digit() || letter == '.');
+        has_rate |= is_in("hz hertz", unit);
+        has_time |= is_in("ms milsec millisecond milliseconds s sec secs second seconds", unit)
+            && (unit.len() < word(at).len() || at.checked_sub(1).is_some_and(|before| cardinal(word(before)).is_some()));
+        put.push(said[at].to_string());
+        at += 1;
+    }
+    if is_whole || has_rate && has_time { put.join(" ") } else { text.to_string() }
+}
+
 /// How often something is to happen. Round 22: "at once" is no count, and neither is the one of "while the
 /// first one flashes": both had made a program that flashes one light a single time.
 fn counts(words: &[String]) -> impl Iterator<Item = u32> + '_ {
@@ -821,9 +934,9 @@ fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
             .or_else(|| token.strip_suffix("hertz"))
         {
             let rate = if prefix.is_empty() {
-                i.checked_sub(1).and_then(|at| number(&words[at]))
+                i.checked_sub(1).and_then(|at| thousandths(&words[at]))
             } else {
-                number(prefix)
+                thousandths(prefix)
             };
             if let Some(value) = rate {
                 rates.push(value);
@@ -845,13 +958,15 @@ fn frequency(cx: &Context<'_>, words: &[String]) -> Answer {
             "How many hertz, and for how long? For example, a blue LED at 2 Hz for 5 seconds.",
         );
     };
-    let hz = *hz;
-    if hz == 0 || 500 % hz != 0 {
+    // In thousandths, for a light that blinks once in four seconds has a rate as well.
+    let thousandths = *hz;
+    let hz = f64::from(thousandths) / 1000.0;
+    if thousandths == 0 || 500_000 % thousandths != 0 {
         return clarify(
             "This example uses equal whole-millisecond half periods. That rate needs finer timing. Would a hardware timer be suitable?",
         );
     }
-    let half = 500 / hz;
+    let half = 500_000 / thousandths;
     let n = length.ms / (2 * half);
     if n == 0 || n > 10_000 || length.ms % (2 * half) != 0 {
         return clarify(
@@ -1282,17 +1397,6 @@ fn quantities_in_words(words: &[String]) -> Option<Answer> {
     ) {
         return None;
     }
-    let cardinal = |w: &str| match w {
-        "twenty" => Some(20),
-        "thirty" => Some(30),
-        "forty" => Some(40),
-        "fifty" => Some(50),
-        "sixty" => Some(60),
-        "seventy" => Some(70),
-        "eighty" => Some(80),
-        "ninety" => Some(90),
-        _ => number(w),
-    };
     let explain = |title, body| Answer::new(title, body).in_the_manner(Manner::Look);
     if has("mean average averaging") && has("current this it") && !has("excluding without omit") {
         let mut history = words.windows(3).filter_map(|w| {
@@ -1392,17 +1496,25 @@ fn quantities_in_words(words: &[String]) -> Option<Answer> {
 /// with where the board's light is.
 pub(super) fn confident_topic(text: &str) -> bool {
     let (topic, score) = route(text);
-    topic != "other" && score >= 0.3
+    topic != "other" && score >= SURE_OF_A_TOPIC
 }
+
+const SURE_OF_A_TOPIC: f64 = 0.3;
 
 /// Round 10: the notes that belong to each coaching topic. In a near tie between notes,
 /// a confident router's topic decides: "just a capacitor to debounce a button" is about
 /// debouncing, not about the capacitor beside a chip.
 pub(super) fn topic_notes(text: &str) -> &'static [&'static str] {
-    if !confident_topic(text) {
+    topic_notes_from(text, SURE_OF_A_TOPIC)
+}
+
+/// The same with another bar: a second sign beside one that is nearly sure by itself need not be as strong.
+pub(super) fn topic_notes_from(text: &str, least: f64) -> &'static [&'static str] {
+    let (topic, score) = route(text);
+    if score < least {
         return &[];
     }
-    match route(text).0 {
+    match topic {
         "debounce" => &["debounce"],
         "tally" => &["how-count-presses"],
         "smooth" => &["how-average", "noise"],
@@ -1415,7 +1527,7 @@ pub(super) fn topic_notes(text: &str) -> &'static [&'static str] {
         "dht" => &["how-temperature"],
         "amps" => &["how-measure-current"],
         "base" => &["format", "hex-binary", "how-four-bases"],
-        "adc-scale" => &["adc", "how-read-knob"],
+        "adc-scale" => &["raw-to-volts", "adc", "how-read-knob"],
         "stream" => &["websocket"],
         _ => &[],
     }
@@ -1443,27 +1555,28 @@ fn guide_with(text: &str, topical_only: bool) -> Option<Answer> {
             .any(|term| words.iter().any(|w| w == term))
     };
     let (topic, _) = route(text);
-    let explain = |title: &str, body: &str| Answer::new(title, body).in_the_manner(Manner::Look);
-    let note = |key: &str| {
+    // Round 27: with its lines, as she gives every note. They had been left out here since Round 8.
+    let note = |key: &str| crate::answers::find(key).map(super::note_answer);
+    // Round 27: a note with its lines, and under it what the question asks besides.
+    let beside = |key: &str, words: &str| {
         let mut answer = super::note_answer(crate::answers::find(key)?);
-        answer.more.clear();
-        answer.put = false;
+        answer.also = words.to_string();
         Some(answer)
     };
     if topical_only {
-        return topical(topic, &has, &note, &explain).filter(|_| !more_than_one_light(&words));
+        return topical(topic, &has, &note).filter(|_| !more_than_one_light(&words));
     }
     if has("serial") && has("monitor console") && has("blank empty nothing silent") {
-        return Some(explain(
-            "Where to look for text",
+        return beside(
+            "monitor-empty",
             "Verify builds a sketch but does not upload it. Check which sketch is running, that the monitor has the right port, and that the program actually prints. Try a repeated message in case the first went by before you opened the monitor.",
-        ));
+        );
     }
     if has("result") && has("option") && has("differ different difference compare vs versus") {
-        return Some(explain(
-            "Absence or an error?",
+        return beside(
+            "result",
             "Option<T> is Some(value) or None. Result<T, E> is Ok(value) or Err(error). Use Result if the caller needs the reason a conversion failed. Turning an error into None loses that reason.",
-        ));
+        );
     }
     if topic == "decimal"
         && has("tenths temperature.dec dec")
@@ -1490,7 +1603,7 @@ fn guide_with(text: &str, topical_only: bool) -> Option<Answer> {
     if matches!(topic, "blink" | "burst" | "frequency") && more_than_one_light(&words) {
         return None;
     }
-    topical(topic, &has, &note, &explain)
+    topical(topic, &has, &note)
 }
 
 /// The answers that belong to one routed topic.
@@ -1498,8 +1611,13 @@ fn topical(
     topic: &str,
     has: &dyn Fn(&str) -> bool,
     note: &dyn Fn(&str) -> Option<Answer>,
-    explain: &dyn Fn(&str, &str) -> Answer,
 ) -> Option<Answer> {
+    // She says a line of hers that fits, and the explanation stands under it. Until Round 27 she was silent here.
+    let spoken = |title: &str, name: &str, words: &str| {
+        let mut answer = begun(title, name).in_the_manner(Manner::Look);
+        answer.also = words.to_string();
+        Some(answer)
+    };
     match topic {
         "timer"
             if has("blocking responsive polling background")
@@ -1530,15 +1648,17 @@ fn topical(
             if has("reading readings analog conversions noisy")
                 && has("mean average averaging") =>
         {
-            Some(explain(
+            spoken(
                 "A moving average",
+                "coach-window",
                 "Keep the latest window of readings. Add the new value to a wide sum and remove the value that leaves. Divide by the number actually stored, not by a full window during startup. Including the current sample takes one more slot than the number of previous readings. What sample interval should the program use?",
-            ))
+            )
         }
-        "amps" if has("current meter") && has("milliamps milliamperes rounding") => Some(explain(
+        "amps" if has("current meter") && has("milliamps milliamperes rounding") => spoken(
             "Keep the sign before rounding",
+            "coach-current",
             "A small signed current can become zero when truncated to whole milliamps. Inspect the signed reading at higher resolution before rounding. Which sensor and shunt are you using?",
-        )),
+        ),
         "base" if has("hex hexadecimal binary octal") && has("padding zero-padded padded") => {
             Some(clarify(
                 "Which unsigned integer should I print, and what minimum width in digits? Padding does not truncate a larger value.",
@@ -1549,10 +1669,8 @@ fn topical(
                 && has("volts voltage millivolts")
                 && has("scale reference") =>
         {
-            Some(explain(
-                "An endpoint model",
-                "For unsigned endpoint arithmetic, divide the count by the largest code (two to the power of the bit width, minus one), then multiply by the reference voltage. This is not a calibration. What count, resolution and reference should I use?",
-            ))
+            // Her note has the sum and the lines for it.
+            crate::answers::find("raw-to-volts").map(super::note_answer)
         }
         "pixel" if has("rgb neopixel ws2812") && has("color yellow red blue green") => {
             Some(clarify(
@@ -1579,7 +1697,7 @@ fn topical(
 pub(super) fn compose(text: &str, cx: &Context<'_>) -> Option<Answer> {
     let board = pins::meant(text, cx.board);
     let there = Context { board, source: cx.source, help: cx.help, problem: cx.problem, lesson: cx.lesson };
-    let mut answer = compose_here(&pins::with_names_in_one(text), &there)?;
+    let mut answer = compose_here(&with_plain_rates(&pins::with_names_in_one(text)), &there)?;
     if answer.more.is_empty() {
         if board.id != cx.board.id {
             answer.also = answer.also.replacen("Selected: ", "", 1);
@@ -1968,6 +2086,35 @@ mod tests {
     #[test]
     fn reviewed_intents_generalize_to_separate_wordings() {
         review("original", "intent", CORPUS, 33, 33);
+    }
+
+    #[test]
+    fn round27_a_rate_in_words_is_a_rate() {
+        for (said, meant) in [
+            ("Make the indicator blink at a quarter hertz for exactly one minute", "Make the indicator blink at a 0.25 hz for exactly 60 seconds"),
+            ("blink the led at half a hertz for 20 seconds", "blink the led at 0.5 hz for 20 seconds"),
+            ("Run the onboard light at fifty cycles per second for 400 milliseconds", "Run the onboard light at 50 hz for 400 milliseconds"),
+            ("flash the lamp 5 times a second for 2 minutes", "flash the lamp 5 hz for 120 seconds"),
+            ("blink at 2 Hz for a minute", "blink at 2 Hz for 60 seconds"),
+            ("blink the led twice a second", "blink the led 2 hz"),
+            ("toggle the led 10 times a second", "toggle the led every 100 ms"),
+            ("Transmit one sample every half second over web sockets", "Transmit one sample every 500 ms over web sockets"),
+        ] {
+            assert_eq!(with_plain_rates(said), meant, "{said}");
+        }
+        // One of the two is missing, or the words are about something else.
+        for said in [
+            "read the sensor 3 times a second",
+            "turn the light on for five minutes",
+            "read the sensor every half second",
+            "how do I wait for a minute",
+            "one of the cycles per second",
+            "print the time at half past ten for 5 seconds",
+        ] {
+            assert_eq!(with_plain_rates(said), said);
+        }
+        assert_eq!([thousandths("2"), thousandths("0.25"), thousandths(".5"), thousandths("two")], [Some(2000), Some(250), Some(500), Some(2000)]);
+        assert_eq!([thousandths("0.1234"), thousandths("a"), thousandths("1."), thousandths("4294968")], [None, None, None, None]);
     }
 
     /// Round 24: the board that is named is the one that is meant, and what has to be chosen first is said.

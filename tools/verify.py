@@ -347,7 +347,7 @@ def lock_files(env: dict) -> dict:
 
 def checked_cli(release: Path, env: dict, args, timeout=90) -> str:
     # Deliberately narrow: none of these commands communicate with a device.
-    check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program',
+    check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program', 'pieces',
                       'ask', 'trace', 'boards', 'marks', 'routes', 'gate'), 'not a read-only command')
     result = subprocess.run(
         [release / 'liyab-check.exe', *args], cwd=ROOT, env=env, timeout=timeout,
@@ -462,7 +462,7 @@ def voice_audit(run: Path, env: dict) -> dict:
 
 ASK_CASES = {
     'micsec': 'micsec is written microsec',
-    'micros()': 'micros is written microsec',
+    'micros()': 'The word is microsec: the microseconds since the start.',
     'what is microsec?': 'microsec() -> u64',
     'knob.per_thousand()': 'per_thousand is written kilo',
     'how do I use kilo?': 'knob.kilo() -> u32',
