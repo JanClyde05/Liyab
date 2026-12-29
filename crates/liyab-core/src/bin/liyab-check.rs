@@ -1529,13 +1529,15 @@ fn declared(args: &[String]) -> Result<bool, String> {
     Ok(true)
 }
 
-/// Round 25: works out the numbers of the usual next questions (`answers/next.toml`) and writes them to a file:
-/// `answers/next.bin`, which the program is built with.
+/// Rounds 25 and 26: works out the numbers of the usual next questions (`answers/next.toml`) and writes them to a file which the
+/// program is built with: `usual` as they stand to `answers/next.bin`, `spelled` with the name of their thing to
+/// `answers/next-spelled.bin`.
 fn usual(args: &[String]) -> Result<bool, String> {
     use liyab_core::sense;
-    let file = args.get(1).ok_or("usual wants the file to write: liyab-check usual crates\\liyab-core\\answers\\next.bin")?;
+    let is_spelled = args.first().is_some_and(|word| word == "spelled");
+    let file = args.get(1).ok_or("the file to write is missing: liyab-check usual answers\\next.bin, or liyab-check spelled answers\\next-spelled.bin")?;
     let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
-    let texts = liyab_core::tutor::usual_questions();
+    let texts = if is_spelled { liyab_core::tutor::spelled_questions() } else { liyab_core::tutor::usual_questions() };
     let bytes = sense::Declared::write(encoder, &texts);
     std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
     println!("{file}: {} usual questions, {} bytes, texts {}", texts.len(), bytes.len(), sense::texts_sha256(&texts));
@@ -1784,7 +1786,7 @@ fn main() -> ExitCode {
         Some("go-on") => go_on(&args),
         Some("numbers") => numbers(&args),
         Some("declared") => declared(&args),
-        Some("usual") => usual(&args),
+        Some("usual" | "spelled") => usual(&args),
         Some("taught") => taught(&args),
         Some("steps") => steps(&args),
         // The small pieces of a program and what each prints, for tools/lia_pieces.py.

@@ -39,6 +39,8 @@ static IN_WINDOW: &[u8] = include_bytes!("../answers/in-window.bin");
 static GOES_ON: &[u8] = include_bytes!("../answers/goes-on.bin");
 /// Round 25: the numbers of the questions that are asked next about a thing, worked out by `liyab-check usual`.
 static NEXT: &[u8] = include_bytes!("../answers/next.bin");
+/// Round 26: the same questions with the name of their thing in them, worked out by `liyab-check spelled`.
+static NEXT_SPELLED: &[u8] = include_bytes!("../answers/next-spelled.bin");
 
 /// A network file that is used: the one built in, or the file of that name beside the program
 /// or in Liyab's home.
@@ -102,6 +104,12 @@ pub fn declared() -> Option<&'static Declared> {
 pub fn next() -> Option<&'static Declared> {
     static READ: OnceLock<Option<Declared>> = OnceLock::new();
     READ.get_or_init(|| Declared::read(NEXT)).as_ref()
+}
+
+/// The usual next questions with the name of their thing spelled out, when the file reads.
+pub fn next_spelled() -> Option<&'static Declared> {
+    static READ: OnceLock<Option<Declared>> = OnceLock::new();
+    READ.get_or_init(|| Declared::read(NEXT_SPELLED)).as_ref()
 }
 
 /// What was learned from graded questions, when the file reads and the encoder made it.

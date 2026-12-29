@@ -5878,3 +5878,197 @@ put = true
 lesson = "time-and-printing"
 manner = "code"
 see = ["how-print-value", "how-bar", "format"]
+
+[[note]]
+id = "freertos"
+title = "FreeRTOS, and what Rust has for it"
+ask = "freertos|rtos|real time operating system|freertos on esp32|freertos tutorial|freertos task|freertos queue|freertos semaphore|install freertos on pico|rtos in rust|do i need an rtos"
+points = [
+    "Does Liyab use FreeRTOS?",
+    "How do I use FreeRTOS in Rust?",
+    "What takes the place of FreeRTOS in Rust?",
+]
+say = "FreeRTOS is a small operating system that shares the chip between tasks. The Arduino core of the ESP32 runs on it, and a Liyab sketch does not. In Rust the crate Embassy does that work: a task is an async function, the spawner starts it, a timer lets it wait, and a channel stands in for the queue. Tasks take turns where one awaits. For FreeRTOS itself there are the crates of Espressif with the standard library: each thread there is one of its tasks."
+lesson = "lab-embedded-os"
+manner = "code"
+see = ["cooperative", "embassy-start", "std-or-no-std", "threads"]
+
+[[note]]
+id = "google-sheet"
+title = "Readings into a Google sheet"
+ask = "google sheets|google sheet|google spreadsheet|send data to google sheets|esp32 google sheets|google sheets api|log data to google sheets|google apps script|ifttt google sheets|save readings in a google sheet"
+points = [
+    "How do I send readings to Google Sheets?",
+    "Can an ESP32 write into a Google sheet?",
+    "Do I need IFTTT for Google Sheets?",
+]
+say = "The sheet gets a small script of its own, an Apps Script, which is published under a web address and writes a line each time somebody calls it. The board calls that address with the number in it. The hard part is that Google wants HTTPS, and that takes much memory and many lines on a chip. Two easier ways: a computer or a Raspberry Pi at home hears the reading over MQTT and calls Google, or the Serial tab writes a file, and the sheet opens it."
+lesson = "lab-https-budget"
+manner = "radio"
+see = ["to-a-database", "readings-to-excel", "https", "mqtt-start"]
+
+[[note]]
+id = "e-mail"
+title = "An e-mail from the board"
+ask = "send an email|esp32 send email|email alert|email notification|smtp|gmail from esp32|send mail from the board|mail when the alarm goes off|send email example"
+points = [
+    "How do I send an e-mail from the ESP32?",
+    "Can the board send me a mail when the door opens?",
+    "How do I use Gmail from a board?",
+]
+say = "A mail server wants an encrypted connection and a password, and Gmail wants one that was made for this one use. That is much work for a small chip. So let somebody else write the mail: the board sends a short message by HTTP or MQTT, and a service or a computer at home passes it on as a mail. If it only has to reach you, a message to your phone through ntfy is quicker, and needs no password at all."
+lesson = "http-by-hand"
+manner = "radio"
+see = ["phone-message", "https", "mqtt-start"]
+
+[[note]]
+id = "game-controller"
+title = "A game controller for a board"
+ask = "ps4 controller|ps5 controller|ps3 controller|xbox controller|game controller|gamepad|connect a ps4 controller to esp32|bluetooth controller|wireless controller for my robot|gamepad code"
+points = [
+    "Can I connect a PS4 controller to the ESP32?",
+    "How do I drive my robot with a game controller?",
+    "Does an Xbox controller work with an ESP32?",
+]
+say = "The pads of a PlayStation speak the old kind of Bluetooth, which only the first ESP32 has, and in Rust that is still new ground. The newest ones of an Xbox speak Bluetooth Low Energy, so a C3 or an S3 can reach them, but Liyab has no library that reads their buttons. For a robot two ways work today: a page with buttons on your phone, which the board serves itself, or a second board with a joystick that sends by ESP-NOW."
+lesson = "a-live-page"
+manner = "radio"
+see = ["web-server", "esp-now", "bluetooth-start"]
+
+[[note]]
+id = "usb-host"
+title = "A keyboard or a mouse on the board"
+ask = "connect a usb keyboard to esp32|connect keyboard to esp32|usb host|usb mouse to esp32|read a usb keyboard|plug a usb stick into the board|ps2 keyboard|connect a mouse to the board"
+points = [
+    "How do I connect a USB keyboard to the ESP32?",
+    "Can I plug a mouse into the board?",
+    "Can the board read a USB stick?",
+]
+say = "Then the board has to be the host, the side that a computer is on other days. The USB of an ESP32-S2, an S3 and an RP2040 can do that, and that of a C3 or a C6 cannot. The keyboard wants its 5 volts from you as well. Liyab has no library for it yet. Two easier ways: type into the Serial tab and let the board read it, or take a keypad with eight wires. A board that types into a computer is the other way round, and that works well."
+lesson = "lab-usb-keys"
+manner = "wire"
+see = ["typed-lines", "keypad-wiring", "usb-keyboard", "usb"]
+
+[[note]]
+id = "i2c-answers"
+title = "Answering on a bus instead of asking"
+ask = "i2c slave|i2c target|esp32 as i2c slave|pico i2c slave|make the board an i2c slave|two boards over i2c|spi slave|i2c slave mode"
+points = [
+    "How do I make the board an I2C slave?",
+    "Can two boards talk over I2C?",
+    "Can the ESP32 be an I2C slave?",
+]
+say = "On I2C and on SPI one side asks and all others answer. A Liyab sketch is always the one who asks, and so is nearly every driver in Rust. For two boards of yours there is an easier way than making one of them answer: join TX to RX both ways and GND to GND, and let them write lines to each other. Or use ESP-NOW. If it has to be a bus, the crates of some chips have the other side as well, under the name slave or target, often marked as unstable."
+lesson = "many-parts-one-bus"
+manner = "wire"
+see = ["boards-by-wire", "i2c", "how-serial-module"]
+
+[[note]]
+id = "panic-abort"
+title = "Abort or unwind at a panic"
+ask = "panic abort|panic unwind|abort or unwind|panic abort vs unwind|panic immediate abort|stack unwinding|what does panic equals abort do"
+points = ["What is the difference between abort and unwind?", "What does panic abort do in Cargo.toml?"]
+say = "They are two ways to end after a panic. Unwinding goes back through every open function and tidies up its values, so that one thread may fail while the others go on: that is the usual way on a computer. Aborting stops at once, tidies up nothing, and makes the program smaller. The choice stands in Cargo.toml, under the profile. On a chip without an operating system there is nothing to unwind to: the panic handler is called, and the program ends there."
+lesson = "lab-panic-policy"
+manner = "idea"
+see = ["catch-panic", "panic", "which-panic", "cargo-toml"]
+
+[[note]]
+id = "raw-pointer"
+title = "Raw pointers"
+ask = "raw pointer|raw pointers|const pointer|mut pointer|const vs mut pointer|pointer to a register|slice from raw parts|dereference a raw pointer|what is a raw pointer"
+points = [
+    "What is a raw pointer in Rust?",
+    "What is the difference between a const and a mut pointer?",
+    "When do I need a raw pointer?",
+]
+say = "A raw pointer is only an address. The kind with const is meant for reading, and the kind with mut for writing as well. Rust does not check whether anything lives at that address, so you may make one anywhere, but following it is allowed only inside unsafe. They are for registers, for C code and for memory you manage yourself. For everything else take a reference: that is an address as well, and the compiler vouches for it."
+more = '''
+let reading: u32 = 21;
+let address: *const u32 = &reading;
+// Safe here, for the value lives and nobody changes it.
+println!("{}", unsafe { *address });
+'''
+lesson = "lab-unsafe-contract"
+manner = "code"
+see = ["reference-or-pointer", "unsafe", "volatile", "print-address"]
+
+[[note]]
+id = "stream"
+title = "A stream: values that come over time"
+ask = "async stream|stream in rust|streams in rust|futures stream|what is a stream|stream trait|async iterator|streamext"
+points = ["What is a stream in async Rust?", "What is the difference between a stream and an iterator?"]
+say = "An iterator hands over the next value at once, and a stream hands it over when it comes: each step is an await. So it suits what arrives by itself, such as lines from a port, presses, or messages. The trait is called Stream, in the crate futures, and its helper StreamExt has next, map and filter. In Embassy you seldom need it: a loop that awaits the receive of a channel does the same, and is easier to read."
+lesson = "channels"
+manner = "code"
+see = ["channels", "iterators", "async"]
+
+[[note]]
+id = "dates"
+title = "Dates and times in Rust"
+ask = "chrono crate|rust chrono|date and time in rust|naivedatetime|time crate|parse a date|difference between two dates|work with dates|day of the week from a date"
+points = [
+    "Which crate is for dates in Rust?",
+    "Does chrono work on a microcontroller?",
+    "How do I work with dates in Rust?",
+]
+say = "On a computer the crate chrono, or the smaller one called time, knows days, months and time zones. Both run on a chip as well, with their default features switched off. But they only reckon: the time itself has to come from a clock module or from the network. A sketch often needs neither crate. The clock module gives day, hour and minute as numbers, and two times in seconds since 1970 are simply taken from each other."
+lesson = "a-real-time-clock"
+manner = "code"
+see = ["rtc", "ntp", "unix-time", "time-zone"]
+
+[[note]]
+id = "pico-good-for"
+title = "What a Pico is good for"
+ask = "what can the raspberry pi pico do|uses of the raspberry pi pico|what is the pico used for|what is a raspberry pi pico good for|advantages of the pico|raspberry pi pico projects"
+points = [
+    "What can a Raspberry Pi Pico do?",
+    "What is the Pico used for?",
+    "What are the advantages of a Pico?",
+]
+say = "It is a small and cheap board that does one program, over and over: read sensors, drive lights, motors and displays, and talk over USB. It has 26 pins, two cores, and small helpers called PIO that keep exact beats by themselves. It shows up as a drive, so uploading is easy. It has no radio: for Wi-Fi take a Pico W or an ESP32. And it is no small computer like the other Raspberry Pi: it runs no Linux and shows no desktop."
+lesson = "the-rp2040"
+manner = "chip"
+see = ["pico-first", "pico-w", "project-ideas", "pio"]
+
+[[note]]
+id = "wipe-board"
+title = "A board as on its first day"
+ask = "factory reset|reset the board to factory settings|erase the flash|wipe the board|delete the program from the board|flash nuke|erase everything on the esp32|restore the board"
+points = [
+    "How do I factory reset my ESP32?",
+    "How do I erase everything on a Pico?",
+    "How do I delete the program from the board?",
+]
+say = "Most days you need not do it: every upload puts the new program in the place of the old one. What stays is what a program has saved, such as a password for the Wi-Fi. To wipe an ESP32 whole, the tool espflash has the command erase-flash, for a terminal. For a Pico the makers offer a file called flash_nuke: hold BOOTSEL while you plug it in, and copy that file onto the drive. After that the board is empty, and not broken."
+lesson = "lab-loader-path"
+manner = "tool"
+see = ["upload-fails", "boot-mode", "espflash", "eeprom"]
+
+[[note]]
+id = "adc-source"
+title = "What may stand before an ADC"
+ask = "adc input impedance|input impedance of the adc|source impedance|how large may the resistors of a divider be|why does my adc read too low|adc and a large resistor|buffer before the adc"
+points = [
+    "What is the input impedance of the ADC?",
+    "How large may the resistors before an ADC be?",
+    "Do I need a buffer before the ADC?",
+]
+say = "For each measurement the ADC fills a tiny capacitor inside the chip from your pin. If what stands before it is weak, that is not full in time, and the reading comes out too low. Up to some 10,000 ohms all is well. The RP2040 names more than 100,000 for its own side, and an ESP32 is more delicate. With large resistors, as on a battery, put a capacitor of 100 nanofarads from the pin to ground: it lends the charge. An op-amp as a buffer is seldom needed."
+lesson = "analog-input"
+manner = "chip"
+see = ["adc", "which-divider", "adc-off", "noise"]
+
+[[note]]
+id = "low-power-core"
+title = "The small second processor for sleep"
+ask = "low power core|lp core|ulp|ulp coprocessor|rtc coprocessor|ultra low power coprocessor|esp32 low power core"
+points = [
+    "What is the ULP of an ESP32?",
+    "What is the low-power core?",
+    "Can the ESP32 read a sensor while it sleeps?",
+]
+say = "Some ESP32 chips have a second, very small processor that stays awake in deep sleep. It can watch a pin or read a sensor for some millionths of an ampere, and wakes the large one only when something happens. On the C6 it is a small RISC-V, on the S2 and S3 as well, and on the first ESP32 a simpler thing with a language of its own. The C3 has none. In Rust there is the crate esp-lp-hal for it, and it needs a program of its own. Liyab does not build for it."
+lesson = "lab-lp-core"
+manner = "chip"
+see = ["sleep", "kept-in-sleep", "second-core"]

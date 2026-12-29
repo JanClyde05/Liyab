@@ -172,3 +172,9 @@ final	arduino	51519	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74a
 dev	arduino	91	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	arduino	6696	6b3e43639200fdf42b38fee51c3b82fb621c43db736250757049e02bc7e9b0d3	outside	helpful	nyyyy	An analog part that does not react
 final	electronics	214436	7bb42c0ad0891be4fb84f5134fad78ddf4a2afd25985fc55545e24a7de16cfcd	outside	helpful	nyyyy	Why it needs a second resistor
+# Round 26: answers that changed with the candidate of Round 26 (liyab-check 88q, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+dev	arduino	17542	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	12882	9feabf279cef396dafd2a79599857b005212b1d7325d67d57f298fe6a2db785f	outside	helpful	nyyyy	The EN pin and its button

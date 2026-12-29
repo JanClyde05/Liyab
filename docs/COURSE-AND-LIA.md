@@ -598,8 +598,30 @@ part, and its pins. Some 4,000 plain sentences were declared for 330 notes as we
 | 1, 2 and 3, of 100 | 49, 51, 58 | 20 to 24 | 21 to 29 |
 | 4, with all of this, of 100 | **72** | 18 | 10 |
 | 5, a robot, a page of the board, and 30 of 80 in Taglish and Bisaya, of 100 | **84** | 11 | 5 |
+| 6, a week of projects, read a day later | 63 | 29 | 8 |
 
 The lists were written and graded by the AI assistant that develops Liyab. A real class will ask other things. See the [study](research/38-the-first-hour.md).
+
+## Round 26: what people really type
+
+**This time nobody wrote the questions.** A search box was asked what it suggests to 674 fixed beginnings about 48 parts, 40 subjects and 50 words of Rust, and that is what many people have typed before. 3,922 different questions were
+dealt by a hash into three sealed lists and a rest to learn from.
+
+**People name a subject and stop.** "esp32 uart code", "raspberry pi pico interrupt pins", "what is pwm in arduino". A part that is named alone had its card, and a subject had nothing: Lia asked back which of three notes was meant. Now 153
+subjects lead to their note, and to another one where "pins", "not working" or "range" stands beside them.
+
+**More of the usual kinds.** What is it, what does it do, what does it look like. Can it work without a board. "DHT11 not working with ESP32", where the board says where and not what. The pins of SPI and of the serial port, read off the
+board that is chosen. 14 notes are new, 1,012 in all, and 70 rows on what is asked next, 32 words of Rust and two parts.
+
+**Measured on two lists that stayed sealed until the program was frozen,** 180 questions that are about her subjects:
+
+| Of 100 | Round 25 | Round 26 |
+|---|---|---|
+| right at once | 54 | **73** |
+| asked back, with the right one among the rows | 22 | 9 |
+| wrong or nothing | 24 | 17 |
+
+The assistant that develops Liyab graded all of them. See the [round 26 study](research/39-what-people-type.md).
 
 ## Improvement loop
 

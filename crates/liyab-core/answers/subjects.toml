@@ -1,0 +1,709 @@
+# Which note a subject has, for who types the subject and nothing else: "esp32 uart code", "how to use i2c on esp32",
+# "raspberry pi pico timer", "what is pwm in arduino".
+#
+# Round 26, 29 December 2026. Of 755 questions that people type into a search box, she asked back at 397, and very many of
+# those named a subject and said no more of it. A part that is named alone has its card since Round 22; this is the same for
+# what is no part.
+#
+# names  how people write it, the plain words with "|" between them
+# is     the note that says what it is
+# use    the note that shows how it is used, where that is another one
+# and the notes for a word beside it: fails, pins, range, speed, power, bits, library, wires
+# Each is the id of a note, or of a row in next.toml.
+
+# ---------------------------------------------------------------- the network
+
+[[subject]]
+names = "wifi|wifi connection|wifi network|wifi connect|wireless network"
+is = "wifi"
+use = "wifi-lines"
+fails = "wifi-fails"
+range = "wifi-reach"
+power = "wifi-power"
+
+[[subject]]
+names = "pico wifi|pico w wifi|wifi pico|wifi pico w"
+is = "pico-wifi"
+
+[[subject]]
+names = "wifi scan|wifi scanner|network scanner|wifi networks nearby|scan wifi|scan networks"
+is = "wifi-scan"
+
+[[subject]]
+names = "wifi manager|wifimanager|config portal|wifi setup page|wifi provisioning"
+is = "setup-page"
+fails = "portal-loop"
+
+[[subject]]
+names = "captive portal|captive web portal"
+is = "captive-portal"
+fails = "portal-loop"
+
+[[subject]]
+names = "access point|access point and station|access point and station mode|ap and sta|access point mode|wifi access point|ap mode|softap|soft ap|wifi ap|wifi hotspot"
+is = "access-point"
+
+[[subject]]
+names = "web server|webserver|http server|async web server|asyncwebserver|web interface|webpage server|local web server"
+is = "web-server"
+fails = "no-connection"
+
+[[subject]]
+names = "web page|web server html|web server html css|html css|webpage|html page|html web page"
+is = "page-in-program"
+
+[[subject]]
+names = "websocket|websockets|web socket|web sockets|websocket server|websocket client"
+is = "websocket"
+fails = "no-connection"
+
+[[subject]]
+names = "mqtt|mqtt protocol|mqtt client|mqtt broker"
+is = "mqtt"
+use = "mqtt-start"
+fails = "mqtt-fails"
+library = "mqtt-crate"
+
+[[subject]]
+names = "http|http protocol"
+is = "http"
+use = "fetch-data"
+
+[[subject]]
+names = "http request|http call|http requests|http get|http get request|http post|http post request|http client|get request|post request|rest api|api request|api call|web api|api"
+is = "fetch-data"
+fails = "no-connection"
+
+[[subject]]
+names = "https|ssl|tls|https request|https get|https client"
+is = "https"
+
+[[subject]]
+names = "ntp|ntp time|ntp server|ntp client|internet time|time server|network time"
+is = "ntp"
+use = "set-the-clock"
+
+[[subject]]
+names = "firebase|firebase realtime database|realtime database|database|mysql|mysql database|sql database|supabase|influxdb"
+is = "to-a-database"
+
+[[subject]]
+names = "telegram|telegram bot|telegram api|telegram channel|universal telegram bot|telegram bot send message|send telegram message|telegram message|telegram notification|whatsapp|whatsapp message|push notification|push notifications|notification|notifications"
+is = "phone-message"
+
+[[subject]]
+names = "esp now|espnow|esp now communication|esp now protocol"
+is = "esp-now"
+fails = "espnow-arrived"
+range = "espnow-range"
+elsewhere = "now-other-boards"
+
+[[subject]]
+names = "bluetooth|bluetooth classic|bluetooth serial|bluetooth connection|bluetooth communication|bluetooth device"
+is = "bluetooth-start"
+fails = "ble-nothing"
+range = "ble-reach"
+
+[[subject]]
+names = "ble|bluetooth low energy|bluetooth le|ble server|ble peripheral"
+is = "ble"
+use = "gatt-server"
+fails = "ble-nothing"
+range = "ble-reach"
+
+[[subject]]
+names = "ota|ota update|ota updates|over the air update|over the air updates|over the air|wireless update"
+is = "ota"
+
+[[subject]]
+names = "mdns|mdns name"
+is = "mdns"
+
+[[subject]]
+names = "tcp|udp|tcp ip|tcp and udp|tcp vs udp"
+is = "tcp-udp"
+use = "tcp-connection"
+
+[[subject]]
+names = "tcp server|tcp client|tcp socket|socket"
+is = "tcp-connection"
+
+[[subject]]
+names = "ip address|dhcp"
+is = "ip-address"
+
+[[subject]]
+names = "static ip|fixed ip|static ip address|fixed ip address"
+is = "fixed-address"
+
+[[subject]]
+names = "mac address"
+is = "mac-address"
+
+[[subject]]
+names = "lora|lora communication"
+is = "lora"
+fails = "lora-silent"
+range = "lora-range"
+
+[[subject]]
+names = "lorawan"
+is = "lorawan"
+
+[[subject]]
+names = "zigbee|thread and matter|matter protocol"
+is = "thread-matter"
+
+[[subject]]
+names = "voice control|voice recognition|speech recognition|voice command|voice commands|voice assistant"
+is = "voice-command"
+
+[[subject]]
+names = "iot|internet of things"
+is = "iot"
+
+# ---------------------------------------------------------------- what is in the chip
+
+[[subject]]
+names = "deep sleep|deepsleep|deep sleep mode|sleep mode|sleep modes|sleep|hibernation"
+is = "sleep"
+power = "sleep-current"
+
+[[subject]]
+names = "light sleep|light sleep mode|light sleep vs deep sleep|deep sleep vs light sleep"
+is = "light-or-deep-sleep"
+
+[[subject]]
+names = "low power|low power mode|power saving|power saving mode|power management"
+is = "sleep"
+
+[[subject]]
+names = "power consumption|current consumption|current draw"
+is = "current-total"
+
+[[subject]]
+names = "rtc memory|rtc ram|deep sleep memory"
+is = "kept-in-sleep"
+
+[[subject]]
+names = "interrupt|interrupts|external interrupt|external interrupts|gpio interrupt|gpio interrupts|pin interrupt|pin change interrupt|attachinterrupt|isr|interrupt service routine|interrupt handler|button interrupt"
+is = "interrupts"
+use = "interrupt-write"
+fails = "interrupt-silent"
+pins = "interrupt-pins"
+
+[[subject]]
+names = "timer interrupt|timer interrupts|hardware timer interrupt"
+is = "timer-interrupt"
+
+[[subject]]
+names = "timer|timers|hardware timer|hardware timers"
+is = "timers"
+
+[[subject]]
+names = "pwm|pwm signal|pwm output|pulse width modulation|analogwrite|analog write|ledc|led pwm"
+is = "pwm"
+use = "how-fade"
+fails = "pwm-silent"
+pins = "pwm-pins"
+speed = "pwm-wrap"
+bits = "pwm-wrap"
+
+[[subject]]
+names = "adc|analog read|analogread|analog input|analog inputs|analog pin|analog to digital converter|analog digital converter|adc pin"
+is = "adc"
+use = "how-read-knob"
+fails = "adc-off"
+range = "attenuation"
+speed = "adc-speed"
+bits = "adc-resolution"
+
+[[subject]]
+names = "dac|analog output|digital to analog converter"
+is = "dac"
+
+[[subject]]
+names = "i2c|i2c communication|i2c bus|i2c protocol|i2c interface|i2c device|i2c devices|twi"
+is = "i2c"
+use = "i2c-wiring"
+fails = "i2c-scan"
+speed = "i2c-speed"
+
+[[subject]]
+names = "i2c scanner|i2c scan|i2c address|i2c addresses|i2c address scanner|i2c address finder"
+is = "i2c-scan"
+
+[[subject]]
+names = "spi|spi communication|spi bus|spi protocol|spi interface|spi device"
+is = "spi"
+use = "use-spi"
+fails = "spi-wrong"
+pins = "bus-pins"
+
+[[subject]]
+names = "uart|uart communication|uart protocol|uart interface|serial communication|serial port|hardware serial|software serial|softwareserial|serial2|uart0|uart1|uart2|usart"
+is = "uart"
+use = "how-serial-module"
+fails = "how-serial-module"
+speed = "baud-rates"
+
+[[subject]]
+names = "baud rate|baudrate|baud"
+is = "baud-rates"
+
+[[subject]]
+names = "1 wire|one wire|onewire|1 wire protocol"
+is = "one-wire"
+
+[[subject]]
+names = "can bus|can protocol|can controller|canbus|twai"
+is = "can-bus"
+fails = "can-off"
+
+[[subject]]
+names = "i2s|i2s audio|i2s sound"
+is = "i2s-sound"
+
+[[subject]]
+names = "dma|direct memory access"
+is = "dma"
+use = "dma-use"
+
+[[subject]]
+names = "watchdog|watchdog timer|wdt|task watchdog"
+is = "watchdog"
+use = "watchdog-feed"
+
+[[subject]]
+names = "eeprom|eeprom memory|eeprom vs preferences|preferences vs eeprom|preferences|nvs|non volatile storage"
+is = "eeprom"
+use = "how-keep-number"
+
+[[subject]]
+names = "flash memory|spiffs|littlefs|file system|filesystem|data folder|flash storage"
+is = "flash-files"
+
+[[subject]]
+names = "partition|partitions|partition table|partition scheme|flash partition"
+is = "partitions"
+
+[[subject]]
+names = "psram|ram size|flash size|memory size"
+is = "chip-memory"
+
+[[subject]]
+names = "ram|sram"
+is = "flash-ram"
+
+[[subject]]
+names = "touch pin|touch pins|capacitive touch|capacitive touch pins|touchread|touch gpio"
+is = "touch-pins"
+
+[[subject]]
+names = "bootloader|burn bootloader"
+is = "bootloader"
+
+[[subject]]
+names = "boot button|boot mode|boot pin|bootloader mode|download mode|flash mode|programming mode"
+is = "boot-mode"
+
+[[subject]]
+names = "en pin|enable pin|reset button|reset pin|en button"
+is = "en-pin"
+
+[[subject]]
+names = "strapping pins|strapping pin|boot strapping pins"
+is = "strapping-pins"
+
+[[subject]]
+names = "brownout|brownout detector|brown out|brownout detector was triggered"
+is = "brownout"
+
+[[subject]]
+names = "guru meditation|guru meditation error|guru meditation error core 0|core 0 panic ed"
+is = "guru-meditation"
+
+[[subject]]
+names = "software reset|soft reset|software restart|reset from code"
+is = "reset-from-code"
+
+[[subject]]
+names = "dual core|second core|multicore|multi core|both cores|core 1"
+is = "second-core"
+use = "second-core-start"
+
+[[subject]]
+names = "clock speed|cpu frequency|clock frequency|cpu speed|overclock|overclocking"
+is = "clock-speed"
+
+[[subject]]
+names = "pio|programmable io|pio state machine"
+is = "pio"
+use = "pio-use"
+
+[[subject]]
+names = "internal temperature sensor|internal temperature|chip temperature|onboard temperature sensor|built in temperature sensor|core temperature"
+is = "chip-temperature"
+use = "chip-thermometer"
+
+[[subject]]
+names = "usb|usb serial|native usb|usb port"
+is = "usb"
+
+[[subject]]
+names = "usb hid|hid|keyboard emulator|hid keyboard"
+is = "usb-keyboard"
+
+[[subject]]
+names = "secure boot|flash encryption"
+is = "secure-boot"
+
+[[subject]]
+names = "camera|esp32cam|cam module"
+is = "camera"
+
+# ---------------------------------------------------------------- pins and electricity
+
+[[subject]]
+names = "gpio|gpio pin|gpio pins|digital pin|digital pins|digital write|digitalwrite|digital output|digital outputs|output pin"
+is = "gpio"
+use = "how-pin-high"
+fails = "pin-high-nothing"
+
+[[subject]]
+names = "digital read|digital input pin|digitalread|digital input|digital inputs|input pin|read digital pin|read digital input|read a digital pin"
+is = "how-pin-read"
+
+[[subject]]
+names = "input pullup|input pull up|internal pullup|internal pull up|pull up resistor|pull down resistor|pullup resistor|pulldown resistor|pull up resistors|pull up and pull down resistor|pull up|pull down"
+is = "pull-up"
+
+[[subject]]
+names = "voltage divider|voltage divider circuit|resistor divider"
+is = "voltage-divider"
+use = "which-divider"
+fails = "divider-wrong"
+
+[[subject]]
+names = "3 3v to 5v|5v to 3 3v|3 3 volts to 5 volts|5 volts to 3 3 volts"
+is = "levels"
+
+[[subject]]
+names = "common ground"
+is = "common-ground"
+
+[[subject]]
+names = "short circuit"
+is = "short-circuit"
+
+[[subject]]
+names = "ohms law|ohm law"
+is = "ohms-law"
+
+[[subject]]
+names = "breadboard|breadboards"
+is = "breadboard"
+
+[[subject]]
+names = "multimeter|voltmeter"
+is = "multimeter"
+
+[[subject]]
+names = "soldering|solder"
+is = "soldering"
+
+# ---------------------------------------------------------------- the window, the port and the program
+
+[[subject]]
+names = "serial monitor|serial print|serial println|serial begin|serial output"
+is = "serial"
+use = "how-hello"
+fails = "monitor-empty"
+
+[[subject]]
+names = "serial plotter|plotter"
+is = "plotter"
+fails = "plotter-nothing"
+
+[[subject]]
+names = "com port|usb com port|comport|com ports"
+is = "ports"
+
+[[subject]]
+names = "com port driver|usb driver|ch340|ch340 driver|ch340g|cp2102 driver|cp210x|cp210x driver|usb to uart driver|usb serial driver|usb drivers"
+is = "usb-driver"
+
+[[subject]]
+names = "upload error|upload failed|uploading error|upload problem|failed uploading|flash error"
+is = "upload-fails"
+
+[[subject]]
+names = "debounce|debouncing|button debounce|switch debounce|debounce button|button debouncing"
+is = "debounce"
+
+[[subject]]
+names = "state machine|finite state machine|fsm"
+is = "state-machine"
+
+[[subject]]
+names = "random number|random numbers|random number generator|random"
+is = "random"
+
+[[subject]]
+names = "json|json parsing|arduinojson|json data|json parser"
+is = "json"
+
+[[subject]]
+names = "checksum|crc|crc8|crc16|crc32"
+is = "checksum"
+
+[[subject]]
+names = "machine learning|ai|tensorflow lite|tinyml|artificial intelligence"
+is = "ai-on-a-chip"
+
+[[subject]]
+names = "data logger|data logging|datalogger"
+is = "data-logger"
+
+[[subject]]
+names = "embassy|embassy rs|embassy framework"
+is = "embassy-or-hal"
+use = "embassy-start"
+
+[[subject]]
+names = "rtic"
+is = "rtic"
+
+# ---------------------------------------------------------------- things that many ask for and that are no single part
+
+[[subject]]
+names = "freertos|free rtos|rtos|real time operating system"
+is = "freertos"
+
+[[subject]]
+names = "google sheets|google sheet|google sheets api|google sheet api|google spreadsheet|google spreadsheets|google sheets integration|ifttt google sheets"
+is = "google-sheet"
+
+[[subject]]
+names = "email|email server|email client|email sender|email library|e mail|send email|send an email|smtp|gmail|email alert|email notification|email alerts|send email alert"
+is = "e-mail"
+
+[[subject]]
+names = "ps4 controller|ps5 controller|ps3 controller|xbox controller|xbox one controller|game controller|gamepad|bluetooth controller|bluetooth gamepad|wireless controller|playstation controller"
+is = "game-controller"
+
+[[subject]]
+names = "usb keyboard|usb host|usb mouse|keyboard|usb hid host|ps2 keyboard|wireless keyboard|bluetooth keyboard"
+is = "usb-host"
+
+[[subject]]
+names = "i2c slave|i2c target|i2c slave mode|spi slave|spi slave mode"
+is = "i2c-answers"
+
+[[subject]]
+names = "temperature sensor|temp sensor|temperature sensors"
+is = "temperature"
+use = "how-temperature"
+fails = "sensor-nothing"
+
+[[subject]]
+names = "screen|display|small screen|small display|mini screen|mini display|displays|i2c display"
+is = "which-screen"
+use = "how-screen"
+fails = "oled-nothing"
+library = "find-library"
+
+[[subject]]
+names = "sensor|sensors"
+is = "first-sensors"
+use = "sensor-code"
+wires = "wire-a-sensor"
+fails = "sensor-nothing"
+
+[[subject]]
+names = "battery|rechargeable battery|battery power|battery pack|battery module|battery shield"
+is = "battery"
+use = "battery-where"
+
+[[subject]]
+names = "battery charging|battery charging circuit|battery charger circuit|charge a battery|battery management"
+is = "battery-charge"
+
+[[subject]]
+names = "ir led|ir transmitter|ir emitter|infrared led|infrared transmitter|ir blaster|ir led transmitter"
+is = "ir-remote"
+
+[[subject]]
+names = "rtc gpio|rtc gpio pins|rtc pins"
+is = "pins-asleep"
+
+[[subject]]
+names = "analog pins|analog input pins|analog input pin|analog and digital pins|digital and analog pins"
+is = "digital-or-analog"
+
+[[subject]]
+names = "rpm|rpm counter|rpm sensor|rpm meter|tachometer"
+is = "wheel-speed"
+
+[[subject]]
+names = "watchdog disable|disable watchdog|watchdog timer disable|disable watchdog timer"
+is = "watchdog-off"
+
+[[subject]]
+names = "embedded rust|rust embedded"
+is = "why-rust"
+use = "begin-rust"
+
+[[subject]]
+names = "rust pico|embedded rust pico|embedded rust pi pico|embedded rust raspberry pi pico|rust raspberry pi pico|rust on raspberry pi pico|rust on pico|pico rust|raspberry pi pico rust|rust rp2040"
+is = "pico-first"
+
+[[subject]]
+names = "rust stm32|embedded rust stm32|stm32 rust|rust on stm32|embedded rust with stm32"
+is = "stm32-first"
+
+[[subject]]
+names = "rust esp32|esp32 embedded rust|embedded rust esp32|esp32 rust|rust on esp32|rust with esp32|embedded rust on esp32|embedded rust with esp32"
+is = "first-steps"
+
+[[subject]]
+names = "power|power supply|external power|external power supply|power input|vin pin|vin port|vin|5v pin|power requirements"
+is = "regulator"
+
+[[subject]]
+names = "wifi repeater|wifi extender|wifi range extender|range extender"
+is = "wifi-repeater"
+
+[[subject]]
+names = "wifi antenna|antenna|external antenna|bluetooth antenna"
+is = "wifi-antenna"
+
+[[subject]]
+names = "ble beacon|ibeacon|beacon|ble advertising|ble advertisement"
+is = "ble-packet"
+
+[[subject]]
+names = "push button on off|button on off|on off button|push button led on off|led on off button|push button led on and off|toggle button|toggle switch|push on push off"
+is = "how-toggle-on-press"
+
+[[subject]]
+names = "2 servo|2 servos|two servos|3 servo|3 servos|4 servo|2 servo motor|3 servo motor|4 servo motor|2 servo motors|two servo motors|3 servo motors|multiple servo|multiple servos|multiple servo motors"
+is = "how-two-servos"
+
+[[subject]]
+names = "rainbow|rgb led rainbow|rainbow effect|rainbow led|led rainbow"
+is = "how-rainbow"
+
+[[subject]]
+names = "pwm channel|pwm channels|pwm slice|pwm slices"
+is = "ledc-mcpwm"
+elsewhere = "pwm-slice"
+
+[[subject]]
+names = "adc input|adc value|adc reading|adc channel|analog value|analog reading|analogread value"
+is = "adc"
+use = "how-read-knob"
+
+[[subject]]
+names = "http post json|http json|json http post|http request json|http get json|json api"
+is = "fetch-data"
+
+[[subject]]
+names = "ble keyboard|ble mouse|bluetooth mouse|bluetooth hid|ble hid|ble gamepad"
+is = "midi-and-keys"
+
+[[subject]]
+names = "normally open|normally closed|normally open and normally closed|no and nc|nc and no|no nc com|com no nc|relay no nc"
+is = "relay-wiring"
+
+[[subject]]
+names = "factory reset|reset to factory settings|flash erase|erase flash|flash nuke"
+is = "wipe-board"
+
+[[subject]]
+names = "getting started with esp32|esp32 getting started|how to use esp32|how to program esp32|how to start with esp32|how to use an esp32|how to program an esp32"
+is = "first-steps"
+
+[[subject]]
+names = "getting started with raspberry pi pico|getting started with pico|how to use raspberry pi pico|how to program raspberry pi pico|how to use the pico|how to program a pico|how to use a raspberry pi pico"
+is = "pico-first"
+
+[[subject]]
+names = "what can raspberry pi pico do|uses for raspberry pi pico|use of raspberry pi pico|uses of raspberry pi pico|what is raspberry pi pico used for|what is the raspberry pi pico"
+is = "pico-good-for"
+
+[[subject]]
+names = "blink|blink sketch|blink example"
+is = "how-blink"
+
+[[subject]]
+names = "serial example|serial code"
+is = "how-hello"
+
+[[subject]]
+names = "serial read|read serial|serial input|serial readline|serial readstring|read from serial"
+is = "how-read-typed"
+
+[[subject]]
+names = "output current|pin current|gpio current|max current per pin|pin output current|gpio output current"
+is = "output-current"
+
+[[subject]]
+names = "boot process|boot sequence|startup sequence"
+is = "chip-starts"
+
+[[subject]]
+names = "battery level|battery percentage|battery voltage|battery monitor|battery monitoring|battery indicator"
+is = "battery-level"
+
+[[subject]]
+names = "multiple ds18b20|several ds18b20|two ds18b20|2 ds18b20"
+is = "probe-several"
+
+[[subject]]
+names = "esp32 hal|esp hal|rust esp32 hal"
+is = "hal-or-idf"
+
+[[subject]]
+names = "hall sensor rpm|hall effect sensor rpm|hall sensor rpm counter"
+is = "wheel-speed"
+
+[[subject]]
+names = "adc input impedance|input impedance|adc impedance|source impedance"
+is = "adc-source"
+
+[[subject]]
+names = "low power core|lp core|ulp|ulp coprocessor|rtc coprocessor|ultra low power coprocessor"
+is = "low-power-core"
+
+[[subject]]
+names = "pwm fan|4 pin fan|4 wire fan|pc fan|computer fan|pwm fan controller|pwm fan control"
+is = "fan-four-wires"
+
+[[subject]]
+names = "adc non linear|adc nonlinear|adc not linear|adc linearity|adc calibration|adc accuracy"
+is = "adc-off"
+
+[[subject]]
+names = "wifi bluetooth|bluetooth wifi|wifi and bluetooth|bluetooth and wifi"
+is = "coexist"
+
+[[subject]]
+names = "output voltage|pin voltage|gpio voltage|digital pin output voltage|logic level|logic levels"
+is = "levels"
+
+[[subject]]
+names = "connect esp32 to arduino|connect arduino to esp32|connect esp32 to esp32|connect two esp32|connect 2 esp32|arduino to esp32|esp32 to arduino|esp32 to esp32|connect arduino to raspberry pi pico|connect esp32 to raspberry pi pico"
+is = "boards-by-wire"
+
+[[subject]]
+names = "rust microcontroller support|microcontroller support|supported boards|supported microcontrollers|supported chips"
+is = "boards-supported"
+
+[[subject]]
+names = "rust jobs|embedded rust jobs|rust developer jobs"
+is = "rust-jobs"
+
+[[subject]]
+names = "fingerprint lock|fingerprint door lock|fingerprint sensor lock|fingerprint sensor door lock"
+is = "fingerprint"

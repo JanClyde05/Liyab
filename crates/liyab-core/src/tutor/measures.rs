@@ -72,7 +72,9 @@ pub(super) fn which_one(question: &str, board: &Board) -> Option<Answer> {
         .iter()
         .any(|said| line.contains(said))
         && says(MEASURES);
-    if words.len() > 16 || !(names_a_sensor && asks_which || asks_with_what) || says(TROUBLE) || wires::parts().named_in(&words).is_some() {
+    // "Which sensor is used to detect water level": that is what a part is called as well, and the word sensor stands apart from it.
+    let names_a_part = wires::parts().named_in(&words).is_some_and(|(_, rest, _)| !(names_a_sensor && rest.iter().any(|word| is_in(word, "sensor sensors"))));
+    if words.len() > 16 || !(names_a_sensor && asks_which || asks_with_what) || says(TROUBLE) || names_a_part {
         return None;
     }
     meant_in(&words).map(|measure| shown(measure, board))

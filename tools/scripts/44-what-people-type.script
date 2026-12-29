@@ -1,0 +1,55 @@
+# Round 26: what people type into a search box, which is no sentence. A subject and nothing more, the pins of a bus, what a part is
+# and what it looks like, the board beside a fault, a part without a board, and a word of Rust with one more beside it. Nothing here
+# opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+ask esp32 uart code
+wait 1.4
+expect ask A module on a serial port
+expect ask (these lines can be put in)
+shot scratch\shots\44-a-subject.png
+ask esp32 uart pinout
+wait 1.2
+expect ask The serial port on the ESP32-C3 Super Mini
+shot scratch\shots\44-pins-of-a-bus.png
+ask what does a flame sensor look like
+wait 1.2
+expect ask Flame sensor, in short
+expect ask Looks like:
+shot scratch\shots\44-looks-like.png
+ask what is a rgb led
+wait 1.2
+expect ask Good for:
+shot scratch\shots\44-what-it-is.png
+ask dht11 not working with esp32
+wait 1.2
+expect ask A DHT11 that will not read
+shot scratch\shots\44-the-board-beside-it.png
+ask can ultrasonic sensor work without arduino
+wait 1.2
+expect ask An ultrasonic sensor without a board
+shot scratch\shots\44-without-a-board.png
+ask how to use zmpt101b voltage sensor with esp32
+wait 1.2
+expect ask ZMPT101B: wires and code
+expect ask wire:
+shot scratch\shots\44-a-new-part.png
+ask rust u8 to enum
+wait 1.4
+expect ask Number to enum in Rust
+expect ask (these lines can be put in)
+shot scratch\shots\44-a-word-of-rust.png
+# What she knows of the word is her best guess, and is called so.
+ask rust closure move
+wait 1.2
+expect ask (my best guess
+shot scratch\shots\44-a-word-and-one-more.png
+ask esp32 google sheets
+wait 1.2
+expect ask Readings into a Google sheet
+shot scratch\shots\44-google-sheet.png
+quit

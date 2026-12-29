@@ -35,6 +35,7 @@ mod projects;
 mod requests;
 mod small_talk;
 mod standing;
+mod subjects;
 mod sums;
 mod syntax;
 mod languages;
@@ -2290,6 +2291,10 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
     if let Some(answer) = wires::legs_of(question, cx.board).or_else(|| wires::library_for(question, cx.board)) {
         return answer;
     }
+    // Round 26: and a subject that is named and nothing more, as people type it into a search box: "esp32 uart code".
+    if let Some(answer) = subjects::answer(question, cx.board).filter(|_| !awaits_a_detail && !has_a_plan) {
+        return answer;
+    }
     // Preserve requested quantities and comparisons before reducing a question to a keyword.
     if let Some(mut answer) = coach::resume_adc(question, &cx, previous)
         .or_else(|| coach::revise(question, &cx, previous))
@@ -2552,6 +2557,11 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
             decide::Reply::Say(note) => !wishes::is_of_the_note(answer, note, cx.board),
             decide::Reply::AskBack(_) | decide::Reply::Stop(_) => true,
         };
+        // "Help with i2c error" says too little for a guess: there a choice is the better answer.
+        let says_little = question_words.iter().any(|word| matches!(word.as_str(), "help" | "error" | "errors" | "problem" | "problems" | "issue" | "issues" | "question"));
+        // Round 26: and the same table by what its rows mean, for a thing that goes by another word: "how do I convert gas reading to
+        // ppm". What comes very near is said, what comes near is a guess, and what is only near by stands among the choices.
+        let by_meaning = if is_about_what_is_open || names_lessons { None } else { next::by_meaning(question) };
         // Round 25: a usual question about a thing it names ("how far does a PIR sensor see") stands in a table of its own.
         if !is_about_what_is_open && !names_lessons {
             let helps = weighed.first().map_or(0.0, |first| first.helps);
@@ -2559,7 +2569,21 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
             if let Some(answer) = next::answer(question, helps, is_one, put_together.is_some()) {
                 return answer;
             }
+            if let Some((row, _)) = by_meaning.filter(|(_, near)| next::goes_before(*near, helps, put_together.is_some())) {
+                return row.reply();
+            }
         }
+        // The choices, with the row that came near among them.
+        let with_the_row = |mut rows: Vec<(String, String)>, at: usize| {
+            if let Some((row, _)) = by_meaning {
+                let heading = row.heading().to_string();
+                if rows.iter().all(|(title, _)| *title != heading) {
+                    rows.insert(rows.len().min(at), (heading.clone(), heading));
+                    rows.truncate(3);
+                }
+            }
+            rows
+        };
         if let Some(mut answer) = put_together.filter(is_nearer) {
             match &decided {
                 decide::Reply::Say(note) => answer.related.splice(0..0, titles(&[*note])).for_each(drop),
@@ -2586,6 +2610,29 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                     let more: Vec<_> = titles(near).into_iter().filter(|note| !answer.related.contains(note)).collect();
                     answer.related.extend(more);
                     answer.related.truncate(room);
+                    return answer;
+                }
+                if let Some((row, how_near)) = by_meaning.filter(|(_, how_near)| *how_near >= next::SPELLED_GUESS && !says_little) {
+                    let is_a_guess = how_near < next::SPELLED_SAID;
+                    // Which part measures a thing, and what a part needs or what can stand in its place, she knows outright: a guess
+                    // waits for that.
+                    let is_known = || measures::how_to(question, cx.board).or_else(|| about_parts::more(question));
+                    if let Some(answer) = Some(()).filter(|()| is_a_guess).and_then(|()| is_known()) {
+                        return answer;
+                    }
+                    let mut answer = row.reply();
+                    if is_a_guess {
+                        answer.guess = true;
+                        let others: Vec<_> = titles(near).into_iter().filter(|(title, _)| title != row.heading()).take(3).collect();
+                        if !others.is_empty() {
+                            answer.related = others;
+                        }
+                    }
+                    return answer;
+                }
+                // Round 26: "rust closure return type" names a word of Rust and something more, and what she knows of the word may help.
+                if let Some(mut answer) = syntax::near_by(question, cx.board) {
+                    answer.related = titles(near).into_iter().filter(|(title, _)| *title != answer.title).take(3).collect();
                     return answer;
                 }
             }
@@ -2634,21 +2681,20 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                 // Round 25: a note that is nearly sure is shown at once, as what it is: a guess, with the others below it. Of
                 // 1,056 plain questions 66 had one like that, and 48 times it was the right one. Between 0.5 and here it was
                 // right about every second time, and then a choice of all of them is of more use.
-                // "Help with i2c error" says too little for a guess: there a choice is the better answer.
-                let says_little = question_words.iter().any(|word| matches!(word.as_str(), "help" | "error" | "errors" | "problem" | "problems" | "issue" | "issues" | "question"));
                 let is_guessed = !says_little && notes.first().is_some_and(|first| weighed.iter().any(|one| one.note.id == first.id && one.helps >= GUESSED));
                 if is_guessed {
                     let first = notes.remove(0);
                     let mut answer = note_answer(first);
                     answer.also = figures_shown(first, &question_words, board);
-                    answer.related = titles(&notes);
+                    answer.related = with_the_row(titles(&notes), 0);
+                    answer.related.retain(|(title, _)| *title != answer.title);
                     answer.guess = true;
                     return answer;
                 }
                 return Answer {
                     lesson: of_a_note(&notes),
                     lessons: first_named(),
-                    related: titles(&notes),
+                    related: with_the_row(titles(&notes), 1),
                     ..begun("Which of these do you mean?", "which-one").in_the_manner(Manner::Choose)
                 };
             }
@@ -2663,11 +2709,12 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                         ..begun("A lesson speaks of that", "in-a-lesson").in_the_manner(Manner::Idea)
                     };
                 }
-                let name = if notes.is_empty() { "nothing-near" } else { "unknown" };
+                let rows = with_the_row(titles(&notes), 0);
+                let name = if rows.is_empty() { "nothing-near" } else { "unknown" };
                 return Answer {
                     lesson: of_a_note(&notes),
                     lessons: first_named(),
-                    related: titles(&notes),
+                    related: rows,
                     ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
                 };
             }
@@ -3432,6 +3479,11 @@ pub(crate) fn card_programs() -> impl Iterator<Item = (&'static str, &'static st
     of_parts.chain(of_projects).chain(syntax::programs().map(|(name, lines)| ("syntax", name, lines))).chain(of_wishes).chain(of_what_comes_next)
 }
 
+/// Round 26: the same with the name of their thing in them. `liyab-check spelled` works out their numbers.
+pub fn spelled_questions() -> Vec<(String, String)> {
+    next::spelled_questions()
+}
+
 /// Round 25: every way the usual next questions are asked, with the place of the entry each belongs to. `liyab-check usual`
 /// works out their numbers.
 pub fn usual_questions() -> Vec<(String, String)> {
@@ -4143,9 +4195,10 @@ mod tests {
             let reply = question(asked_as);
             if reply.guess {
                 guesses += 1;
-                assert!(answers::all().iter().any(|note| note.title == reply.title), "{asked_as}: {}", reply.title);
+                // Round 26: it is a note, or a row of the usual next questions.
+                assert!(answers::all().iter().any(|note| note.title == reply.title) || next::has_a_row(&reply.title), "{asked_as}: {}", reply.title);
                 assert!(!matches!(reply.manner, Manner::Choose | Manner::Unknown), "{asked_as}");
-                assert!(reply.related.len() <= 2 && reply.related.iter().all(|(title, _)| *title != reply.title), "{asked_as}: {:?}", reply.related);
+                assert!(reply.related.len() <= 3 && reply.related.iter().all(|(title, _)| *title != reply.title), "{asked_as}: {:?}", reply.related);
             }
         }
         assert!(guesses > 0, "none of them is nearly sure any more: take others");

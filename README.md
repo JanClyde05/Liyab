@@ -52,7 +52,7 @@ forgets the proposal. [Follow a worked conversation](docs/COURSE-AND-LIA.md#roun
 | Course | 407 topics, 2,477 steps, 390 quizzes. Includes 234 workshops and 62 new executable Rust models. |
 | Examples | 146: 89 for the ESP32, 54 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
 | The Liyab libraries | 38, on the Libraries list: 11 for the board itself and 27 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
-| What Lia answers in Ask | 998 notes on Rust, electronics, networks, Liyab and programming, 426 questions that are usually asked next about a part or a word ("how many can I connect", "it shakes"), what 109 parts are and how they work, what measures 47 things, what two parts do together ("rfid and servo code"), and every library, word, board, pin and numbered error. A second question may leave out the name: she knows what the first one was about. When no note is sure she asks which is meant, or names the lesson that teaches it. 127 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. "Beep when the door opens" is a wish: she puts that program together, with its wires. And she has 153 small programs without parts, each of them run. She speaks each answer, and says so when she has none |
+| What Lia answers in Ask | 1,012 notes on Rust, electronics, networks, Liyab and programming, 496 questions that are usually asked next about a part or a word ("how many can I connect", "it shakes"), what 111 parts are, how they work and what they look like, 153 subjects for who types one and nothing more ("esp32 uart code"), what measures 47 things, what two parts do together ("rfid and servo code"), and every library, word, board, pin and numbered error. A second question may leave out the name: she knows what the first one was about. When no note is sure she asks which is meant, or names the lesson that teaches it. 127 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. "Beep when the door opens" is a wish: she puts that program together, with its wires. And she has 153 small programs without parts, each of them run. She speaks each answer, and says so when she has none |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
 | Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colors the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
@@ -301,7 +301,7 @@ voice, and she holds herself by what the answer is about, counting on her finger
 at code, warning. What only a screen can carry, a few lines of a program, is shown under
 what she says, with the lesson that goes further and what to ask next.
 
-She answers from 998 notes that were written for her: Rust from a variable to a lifetime,
+She answers from 1,012 notes that were written for her: Rust from a variable to a lifetime,
 electronics from a resistor to a watchdog, networks, Liyab itself, and programming at
 large. Or she reads the answer off what is in the window: the pin of the light, what pin 5
 is on the board that is chosen, the waits in your program, the error, a step of a lesson.
@@ -338,8 +338,12 @@ the name again. "Shorter", "line by line", "give me the whole sketch", "use a re
 Over the answer stands what it goes on from (`docs/research/37-a-question-goes-on.md`).
 
 **She knows what a class asks.** "How does a servo work", "which sensor detects smoke", "rfid and servo code", "my stepper is not working", "which pins for the RFID": each of these
-kinds has a table of its own. When she is nearly sure she shows the answer as "My best guess", with the others below it. On five lists of a lab class, each read once with the
-program frozen, she was right at once in 49, 51 and 58 of 100, and with the tables in 72 and 84. An AI assistant wrote and graded them (`docs/research/38-the-first-hour.md`).
+kinds has a table of its own. When she is nearly sure she shows the answer as "My best guess", with the others below it. On six lists of a lab class, each read once with the
+program frozen, she was right at once in 49, 51 and 58 of 100, and with the tables in 72, 84 and 63. An AI assistant wrote and graded them (`docs/research/38-the-first-hour.md`).
+
+**She knows what people type.** Nobody writes a sentence into a search box: "esp32 web server tutorial", "dht11 not working with esp32", "rust u8 to enum". Two lists of 100 such questions, taken from the suggestions of a search
+box and dealt by a hash, stayed sealed until the program was frozen. Of those that are about her subjects she was right at once in 73 of 100, and 54 before; for another 9 the right answer stands among those she offers. An AI
+assistant graded them (`docs/research/39-what-people-type.md`).
 
 ![Ask: the lines of an answer, put into the sketch under the line of the cursor](docs/pictures/ask-lines.png)
 
@@ -947,7 +951,7 @@ rules for anything that touches a board.
 | Every program of every lesson, for the ten boards | 0 that should build did not. With the ninth build, each of the six ESP32 boards: 137 build, and 26 fail on purpose as their lessons say. Each of the two RP2040 boards: 25 and 2. Each of the two STM32 boards: 21 and 2. With the tenth build: the five new lessons for all ten boards. With the eleventh: the three new lessons for all ten boards, 30 programs, and every program of every lesson again for the two boards that are here, 145 and 26 for the ESP32-C3 Super Mini, 33 and 2 for the RP2040-Zero. With the thirteenth: the six programs of the new lessons on the window, for all ten boards |
 | The examples | With the eleventh build: all 134 for the ESP32-C3 Super Mini and all 50 for the RP2040-Zero, the two new ones for all ten boards, and the eight that join a network, with their placeholders, for the six ESP32 boards. For the eight boards that are not here the others were last built for the eighth and ninth builds. What changed since in how they are built went through the lines of the libraries, for all ten. With the thirteenth build: the frame a new sketch begins as, for all ten |
 | Voice pack | 3,725 clips checked for decoding, matching captions and stored recognition evidence. No speaker playback in automated checks. |
-| The lines Lia offers to put into a sketch | Round 25: the lines of 127 notes, of what is asked next about a part, and of the programs she puts together from the wishes that are written down, 2,186 in all, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). All 153 small programs without parts ran on a computer and print what they should (`tools/lia_pieces.py`) |
+| The lines Lia offers to put into a sketch | Round 26: the lines of 127 notes, of what is asked next about a part, of the words of Rust, and of the programs she puts together from the wishes that are written down, 2,209 in all, for each of the ten boards: each builds, with 0 warnings (`liyab-check recipes`). All 153 small programs without parts ran on a computer and print what they should (`tools/lia_pieces.py`) |
 | Older sketches | A sketch mixing earlier names, including `micsec`, `per_thousand`, `as_decimal`, `milliamps` and `millivolts`, with the current names builds for all ten profiles with 0 warnings |
 | The Recycle Bin of Windows | A file was put in it as deleting a sketch does, found there, and taken back out, by `tools\recycle-bin.ps1` |
 | On real boards | Two, the Waveshare RP2040-Zero and the ESP32-C3 Super Mini: uploaded to with no finger on a button and heard over USB, from a terminal and from the window, from 13 to 15 December. The programs of the five lessons on the chip itself ran on both as the lessons give them, and what the lessons say each chip prints is what it printed. Both did what was typed to them in the serial monitor. `docs/HARDWARE.md` |
@@ -1053,7 +1057,7 @@ the history of the repository.
 - Step through is a teaching simulator, not the chip. It follows a small program that does one
   thing after another: pins, delays, loops, simple functions. It does not run the radio or
   tasks, and it stops at the two newest libraries, `Every` and `heard`.
-- Ask answers from 998 written notes, from the source of the libraries, from what is in the
+- Ask answers from 1,012 written notes, from the source of the libraries, from what is in the
   window, and with the programs it puts together from checked pieces. It is not a chat and not
   a language model. Asked what it has no note for, it says so. A number it reads off your sketch is shown under its answer and not spoken: her
   voice is recorded, and nothing recorded knows your number.

@@ -27,7 +27,7 @@
 
 [[part]]
 name = "HC-SR04"
-also = "hcsr04|hc sr 04|sr04|ultrasonic sensor|ultrasonic|ultrasonic distance sensor|distance sensor|jsn sr04t|hc sr04p"
+also = "hcsr04|hc sr 04|sr04|ultrasonic sensor|ultrasonic|ultrasonic distance sensor|distance sensor|jsn sr04t|hc sr04p|sonar|sonar sensor|ping sensor|ultra sonic sensor|ultrasonic module"
 legs = [
     "VCC: 5V",
     "TRIG: PIN_A",
@@ -183,7 +183,7 @@ see = ["reed-tilt", "door-sensor"]
 
 [[part]]
 name = "hall sensor"
-also = "hall effect sensor|a3144|ky 003|44e|magnet sensor"
+also = "hall effect sensor|a3144|ky 003|44e|magnet sensor|hall effect|hall magnetic sensor|hall effect magnetic sensor"
 legs = [
     "S: PIN_A",
     "+: 3V3",
@@ -204,7 +204,7 @@ see = ["reed-tilt", "wheel-speed"]
 
 [[part]]
 name = "touch sensor"
-also = "ttp223|touch pad|touch button|capacitive touch sensor|touch switch"
+also = "ttp223|touch pad|touch button|capacitive touch sensor|touch switch|capacitive sensor"
 legs = [
     "SIG: PIN_A",
     "VCC: 3V3",
@@ -245,7 +245,7 @@ see = ["pull-up", "stepper"]
 
 [[part]]
 name = "DHT22"
-also = "dht11|dht 11|dht 22|dht|am2302|temperature and humidity sensor|temperature humidity sensor|humidity sensor"
+also = "dht11|dht 11|dht 22|dht|am2302|temperature and humidity sensor|temperature humidity sensor|humidity sensor|dht11 temperature sensor|dht11 temperature and humidity sensor|dht11 humidity sensor|dht11 sensor|dht22 sensor|dht22 temperature sensor"
 gives = "temperature temp humidity heat air room weather"
 legs = [
     "+: 3V3",
@@ -269,7 +269,7 @@ see = ["dht-reads", "how-temperature"]
 
 [[part]]
 name = "DS18B20"
-also = "ds18b20 probe|waterproof temperature sensor|temperature probe|dallas sensor"
+also = "ds18b20 probe|waterproof temperature sensor|temperature probe|dallas sensor|ds1820|18b20|ds18b20 temperature sensor|ds18b20 sensor|waterproof ds18b20"
 gives = "temperature temp water liquid"
 legs = [
     "VDD (red): 3V3",
@@ -556,7 +556,7 @@ see = ["ldr", "how-threshold"]
 
 [[part]]
 name = "gas sensor"
-also = "mq 2|mq2|mq 3|mq3|mq 4|mq4|mq 5|mq5|mq 6|mq6|mq 7|mq7|mq 9|mq9|mq 135|mq135|mq 2 gas sensor|mq 135 gas sensor|smoke sensor|alcohol sensor|air quality sensor"
+also = "mq 2|mq2|mq 3|mq3|mq 4|mq4|mq 5|mq5|mq 6|mq6|mq 7|mq7|mq 9|mq9|mq 135|mq135|mq 2 gas sensor|mq 135 gas sensor|smoke sensor|alcohol sensor|air quality sensor|mq2 gas sensor|mq135 gas sensor|mq2 smoke sensor|gas detector"
 legs = [
     "VCC: 5V",
     "AO: ANALOG, through the divider",
@@ -688,7 +688,7 @@ see = ["soil-calibrate", "how-water-when-dry"]
 
 [[part]]
 name = "rain sensor"
-also = "raindrop sensor|rain drop sensor|fc 37|yl 83"
+also = "raindrop sensor|rain drop sensor|fc 37|yl 83|rain detector|rain detector sensor|rain detection sensor"
 legs = [
     "VCC: 3V3",
     "AO: ANALOG",
@@ -709,7 +709,7 @@ see = ["threshold-modules"]
 
 [[part]]
 name = "water level sensor"
-also = "water sensor|water level|liquid level sensor"
+also = "water sensor|water level|liquid level sensor|water level probe|water level transducer|water level gauge|water level detector|water level switch"
 legs = [
     "S: ANALOG",
     "+: PIN_A, high only while you measure",
@@ -825,7 +825,7 @@ see = ["analog-sensors"]
 
 [[part]]
 name = "flame sensor"
-also = "fire sensor|ir flame sensor"
+also = "fire sensor|ir flame sensor|flame detector|fire detector|5 channel flame sensor"
 legs = [
     "VCC: 3V3",
     "DO: PIN_A",
@@ -847,7 +847,7 @@ see = ["threshold-modules", "smoke"]
 
 [[part]]
 name = "sound sensor"
-also = "ky 037|ky 038|clap sensor|noise sensor"
+also = "ky 037|ky 038|clap sensor|noise sensor|lm393 sound sensor|sound detection sensor|sound detector|sound detector sensor|big sound sensor|sound detection"
 legs = [
     "VCC: 3V3",
     "DO: PIN_A",
@@ -957,7 +957,7 @@ see = ["i2c-scan"]
 
 [[part]]
 name = "TCS34725"
-also = "color sensor|colour sensor|rgb sensor"
+also = "color sensor|colour sensor|rgb sensor|tcs3472|tcs34725 color sensor"
 gives = "red green blue"
 legs = [
     "VIN: 3V3",
@@ -989,7 +989,7 @@ see = ["i2c-scan"]
 
 [[part]]
 name = "TCS3200"
-also = "tcs230|gy 31"
+also = "tcs230|gy 31|tcs3200 color sensor|tcs230 color sensor"
 gives = "red green blue"
 legs = [
     "S0: 3V3",
@@ -1077,7 +1077,7 @@ see = ["how-measure-current"]
 
 [[part]]
 name = "ACS712"
-also = "current sensor|acs 712"
+also = "current sensor|acs 712|acs712 current sensor|dc current sensor|acs712 ac current sensor|hall effect current sensor|hall current sensor"
 gives = "current amps milliamps"
 legs = [
     "VCC: 5V",
@@ -1101,7 +1101,7 @@ see = ["how-measure-current", "safe-to-touch"]
 
 [[part]]
 name = "SCT-013"
-also = "ct clamp|current clamp|current transformer|sct 013 030|ct sensor"
+also = "ct clamp|current clamp|current transformer|sct 013 030|ct sensor|ac current sensor|non invasive current sensor|clamp current sensor"
 legs = [
     "tip of the plug: ANALOG",
     "sleeve of the plug: to the middle of two 10k resistors, from 3V3 and from GND",
@@ -1157,7 +1157,7 @@ see = ["safe-to-touch", "how-serial-module", "uart"]
 
 [[part]]
 name = "HX711"
-also = "load cell|weight sensor|weight scale|hx711 load cell|strain gauge|weighing scale|digital scale"
+also = "load cell|weight sensor|weight scale|hx711 load cell|strain gauge|weighing scale|digital scale|load cell amplifier|load sensor|hx711 module|hx711 amplifier"
 gives = "weight weigh grams kilograms kilo mass"
 legs = [
     "DT: PIN_A",
@@ -1268,7 +1268,7 @@ see = ["health-gadget"]
 
 [[part]]
 name = "button"
-also = "push button|pushbutton|tactile button|tactile switch|momentary switch|external button"
+also = "push button|pushbutton|tactile button|tactile switch|momentary switch|external button|button press|momentary push button|momentary button|push button switch"
 legs = [
     "one side: PIN_A",
     "other side: GND",
@@ -1369,7 +1369,7 @@ see = ["debounce"]
 
 [[part]]
 name = "keypad"
-also = "4x4 keypad|matrix keypad|membrane keypad|keypad 4x4|3x4 keypad|numeric keypad"
+also = "4x4 keypad|matrix keypad|membrane keypad|keypad 4x4|3x4 keypad|numeric keypad|4x3 keypad|keypad 4x3|keypad 3x4|3x4 matrix keypad|4x3 matrix keypad|keypad 3 4|keypad module"
 legs = [
     "row 1: PIN_A",
     "row 2: PIN_B",
@@ -1461,7 +1461,7 @@ see = ["how-color", "led-why-resistor"]
 
 [[part]]
 name = "WS2812 strip"
-also = "ws2812|ws2812b|neopixel|neopixels|neopixel strip|neopixel ring|led strip|addressable led strip|sk6812|rgb led strip|ws2811"
+also = "ws2812|ws2812b|neopixel|neopixels|neopixel strip|neopixel ring|led strip|addressable led strip|sk6812|rgb led strip|ws2811|led strip lights|rgb led strip lights|led strip light|strip lights|rgb strip|led strips|ws2812b led strip|ws2812 led strip|ws2812b rgb led|ws2812b rgb leds|ws2812 rgb led|ws2812b led|ws2812 led|ws2812b leds|addressable led|addressable leds|neopixel led"
 legs = [
     "DIN: PIN_A, through 330 ohms",
     "5V: 5V, for up to ten lights",
@@ -1631,7 +1631,7 @@ see = ["output-current"]
 
 [[part]]
 name = "OLED display"
-also = "oled|oled ssd1306|ssd1306|ssd1306 oled|sh1106|oled screen|i2c oled"
+also = "oled|oled ssd1306|ssd1306|ssd1306 oled|sh1106|oled screen|i2c oled|0 96 oled|0 96 inch oled|0 96 oled display|0 96 inch oled display|1 3 oled|1 3 inch oled|0 91 oled|oled module|oled 128x64|128x64 oled|oled 128x64 i2c|oled display 128x64|128x64 oled display|oled 128x32|128x32 oled"
 legs = [
     "VCC: 3V3",
     "GND: GND",
@@ -1731,7 +1731,7 @@ see = ["which-screen"]
 
 [[part]]
 name = "TM1637"
-also = "tm 1637|4 digit display|four digit display|4 digit 7 segment|7 segment module"
+also = "tm 1637|4 digit display|four digit display|4 digit 7 segment|7 segment module|4 digit 7 segment display|4 digit seven segment display|7 segment display 4 digit|3 digit 7 segment display"
 legs = [
     "CLK: PIN_A",
     "DIO: PIN_B",
@@ -1754,7 +1754,7 @@ see = ["tm1637"]
 
 [[part]]
 name = "7 segment display"
-also = "seven segment display|7 segment|seven segment|7seg|single digit display"
+also = "seven segment display|7 segment|seven segment|7seg|single digit display|7 segment led display|seven segment led display|7 segment led|1 digit 7 segment display"
 legs = [
     "a: PIN_A, through 330 ohms",
     "b: PIN_B, through 330 ohms",
@@ -1859,7 +1859,7 @@ see = ["stepper"]
 
 [[part]]
 name = "A4988"
-also = "a4988 driver|a4988 stepper driver|drv8825|nema 17|nema17|nema 17 stepper"
+also = "a4988 driver|a4988 stepper driver|drv8825|nema 17|nema17|nema 17 stepper|stepper motor driver|stepper driver|nema 17 stepper motor|nema 17 motor|nema17 stepper motor|nema17 motor|a4988 stepper motor|stepper motor a4988|drv8825 driver|drv8825 stepper driver|a4988 stepper motor driver|a4988 motor driver"
 legs = [
     "STEP: PIN_A",
     "DIR: PIN_B",
@@ -1890,7 +1890,7 @@ see = ["stepper", "power-12v"]
 
 [[part]]
 name = "L298N"
-also = "l298|motor driver|h bridge|dual h bridge|l298n motor driver"
+also = "l298|motor driver|h bridge|dual h bridge|l298n motor driver|motor shield|dc motor shield|motor driver shield|motor driver board|motor controller|dc motor controller|dc motor driver|motor driver module|l293d|l293d motor driver|l293d motor shield"
 legs = [
     "IN1: PIN_A",
     "IN2: PIN_B",
@@ -2035,7 +2035,7 @@ see = ["motor", "flyback", "motor-speed"]
 
 [[part]]
 name = "water pump"
-also = "pump|submersible pump|mini water pump|dc pump|peristaltic pump|air pump|small pump|5v pump|12v pump"
+also = "pump|submersible pump|mini water pump|dc pump|peristaltic pump|air pump|small pump|5v pump|12v pump|12v water pump|5v water pump|dc water pump"
 legs = [
     "relay IN: PIN_A",
     "relay VCC: 5V",
@@ -2082,7 +2082,7 @@ see = ["servo", "motor-upsets"]
 
 [[part]]
 name = "relay module"
-also = "relay|5v relay|relay board|2 channel relay|4 channel relay|relay switch"
+also = "relay|5v relay|relay board|2 channel relay|4 channel relay|relay switch|1 channel relay|one channel relay|single channel relay|8 channel relay|16 channel relay|1 channel relay module|2 channel relay module|4 channel relay module|8 channel relay module|16 channel relay module|relay module 1 channel|relay module 2 channel|relay module 4 channel|relay module 8 channel|relay module 5v|5v relay module|2 relay module|4 relay module|8 relay module|16 relay module"
 legs = [
     "VCC: 5V",
     "GND: GND",
@@ -2192,7 +2192,7 @@ see = ["levels"]
 
 [[part]]
 name = "solenoid lock"
-also = "solenoid|electric lock|solenoid door lock|solenoid valve|electromagnet|water valve|magnetic lock"
+also = "solenoid|electric lock|solenoid door lock|solenoid valve|electromagnet|water valve|magnetic lock|electronic lock|electronic door lock|electric door lock|shift lock solenoid"
 legs = [
     "one wire: to the plus of its own supply, mostly 12 volts",
     "other wire: to the drain of a MOSFET",
@@ -2558,7 +2558,7 @@ see = ["levels"]
 
 [[part]]
 name = "RC522"
-also = "mfrc522|rfid rc522|rc522 rfid|rfid reader|rfid|rfid module|rfid sensor"
+also = "mfrc522|rfid rc522|rc522 rfid|rfid reader|rfid|rfid module|rfid sensor|rfid scanner|rfid reader writer|rfid card reader|rfid tag reader|rfid tag|rfid card"
 gives = "card cards tag tags uid id scan scans scanning reader rfid"
 legs = [
     "SDA: CS",
@@ -2598,7 +2598,7 @@ see = ["rfid", "i2c-scan"]
 
 [[part]]
 name = "fingerprint sensor"
-also = "as608|r307|r305|fingerprint reader|fingerprint scanner|fingerprint module|fingerprint|fpm10a"
+also = "as608|r307|r305|fingerprint reader|fingerprint scanner|fingerprint module|fingerprint|fpm10a|biometric sensor|finger print sensor|optical fingerprint sensor|biometric fingerprint sensor"
 legs = [
     "VCC: 3V3, or 5V for an R307",
     "GND: GND",
@@ -2611,7 +2611,7 @@ see = ["fingerprint"]
 
 [[part]]
 name = "GPS module"
-also = "gps|neo 6m|neo6m|gps neo 6m|neo 7m|neo m8n|ublox|gps receiver"
+also = "gps|neo 6m|neo6m|gps neo 6m|neo 7m|neo m8n|ublox|gps receiver|neo 6m gps module|gps neo 6m module|neo 6m gps"
 gives = "location position place latitude longitude coordinates speed satellites"
 legs = [
     "TX: RX",
@@ -2867,3 +2867,55 @@ say = "Four wires to the four pins at the end of the board. Go by the print on t
 no_code = true
 lesson = "getting-a-program-onto-a-board"
 see = ["st-link", "boot-jumpers"]
+
+[[part]]
+name = "voltage sensor"
+also = "voltage sensor module|dc voltage sensor|25v voltage sensor|0 25v voltage sensor|voltage detector|voltage detection module"
+gives = "voltage volts volt battery"
+legs = [
+    "S: ANALOG",
+    "-: GND",
+    "+: free",
+    "screws: plus and minus of what you measure",
+]
+say = "It hands on a fifth of what it measures. A pin takes 3.3 volts at most, so it is good for 16 volts and not for the 25 that are printed on it. The minus of the battery is joined to the ground of the board by it."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    let volts = sensor.milVolts() * 5;  // two resistors leave a fifth
+    println!("{}.{:02} V", volts / 1000, volts % 1000 / 10);
+    wait_ms(500);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["voltage-divider", "battery-level"]
+
+[[part]]
+name = "ZMPT101B"
+also = "zmpt101b voltage sensor|zmpt101b module|ac voltage sensor|mains voltage sensor|voltage sensor zmpt101b|zmpt 101b"
+gives = "voltage volts volt mains ac"
+legs = [
+    "VCC: 5V",
+    "OUT: ANALOG, through the divider",
+    "GND: GND",
+    "screws: the 220 volts of the wall",
+]
+say = "Its two screws take the 220 volts of the wall: that is for somebody who was trained for it, with the power off and a box round it. The pin sees a wave, and its swing grows with the voltage. Turn the small screw until the tops are not cut off, and find the last factor with a multimeter."
+lines = '''
+let mut sensor = board.analog(ANALOG);
+loop {
+    // Two waves long, look for the highest and the lowest point.
+    let mut highest = 0;
+    let mut lowest = 5000;
+    let start = milsec();
+    while milsec() - start < 40 {
+        let now = sensor.milVolts();
+        highest = now.max(highest);
+        lowest = now.min(lowest);
+    }
+    println!("swing: {} mV", highest - lowest);
+    wait_ms(500);
+}
+'''
+lesson = "measuring-a-voltage"
+see = ["safe-to-touch", "voltage-divider"]

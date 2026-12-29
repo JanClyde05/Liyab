@@ -139,7 +139,7 @@ note = "strip-wiring"
 
 [[next]]
 id = "strip-cut"
-of = "WS2812 strip"
+of = "WS2812 strip|12 volt LED strip"
 title = "Cutting an LED strip"
 ask = "can i cut it|where do i cut it|how do i make it shorter|can i join two pieces|how do i connect two pieces"
 say = "Yes, between two lights, along the line across the copper spots. Each piece works by itself, if the data go in where its arrow begins. To join two pieces, solder plus to plus, ground to ground, and DOUT of the first to DIN of the second."
@@ -196,7 +196,7 @@ see = ["hc-sr04-plus", "distance-wrong", "sensor-nothing"]
 id = "sound-exact"
 of = "HC-SR04"
 title = "How exact an ultrasonic sensor is"
-ask = "how accurate is it|how exact is it|how precise is it|can it measure millimeters|does the temperature matter"
+ask = "how accurate is it|how exact is it|how precise is it|can it measure millimeters|does the temperature matter|it is not accurate|it is not exact"
 say = "To about 3 millimeters at its best, and to half a centimeter in daily use. Sound is faster in warm air, by nearly 2 percent for every 10 degrees. Take the middle one of five readings, and the single wrong ones are gone."
 see = ["distance-wrong", "how-average"]
 
@@ -731,7 +731,7 @@ note = "switch-choice"
 id = "motor-direction"
 of = "DC motor|L298N|DRV8833|TB6612"
 title = "Turning a motor the other way"
-ask = "how do i change the direction|change direction|how do i make it go backwards|make it turn the other way|how do i reverse it|it turns the wrong way|it only turns in one direction|it spins only one way|how do i make it go both ways"
+ask = "how do i change the direction|change direction|how do i make it go backwards|make it turn the other way|how do i reverse it|it turns the wrong way|it only turns in one direction|it spins only one way|how do i make it go both ways|can it turn both ways|can it spin both ways|does it turn both ways"
 say = "A number below zero turns it the other way. Stop first and give it half a second, for turning round at full speed tears at the gears and at your supply. If it always turns the wrong way, swap its two wires."
 lines = """
 let mut motor = Motor::new(PIN_A, PIN_B);
@@ -779,7 +779,7 @@ see = ["motor", "common-ground", "pin-high-nothing"]
 id = "motor-battery"
 of = "DC motor|L298N|DRV8833|TB6612|stepper motor|water pump"
 title = "Power for a motor"
-ask = "does it need its own battery|can i power it from the board|does it need its own power|how many volts does it need|which battery does it need|how much current does it need|can i power the board from the same battery"
+ask = "does it need its own battery|can i power it from the board|does it need its own power|how many volts does it need|which battery does it need|how much current does it need|can i power the board from the same battery|can i run it with a 9v battery|can i run it from a phone charger|how do i run it from a battery"
 say = "Yes, its own. A motor takes hundreds of milliamps, and a multiple of that as it starts, which neither a pin nor the USB cable has. Give its driver a battery that fits the motor, and join that ground to the ground of the board."
 see = ["motor-upsets", "common-ground", "regulator"]
 
@@ -805,7 +805,7 @@ note = "motor-encoder"
 id = "stepper-hums"
 of = "stepper motor|A4988"
 title = "A stepper motor that only hums"
-ask = "it only hums|it only vibrates|it shakes and does not turn|it does not turn|it jerks|it does not move|it makes noise but does not move|it is not working|it does not work|nothing happens"
+ask = "it only hums|it only vibrates|it jitters|it shakes and does not turn|it does not turn|it jerks|it does not move|it makes noise but does not move|it is not working|it does not work|nothing happens|it makes a noise|it is loud|it makes a lot of noise"
 say = "Two of its four wires are swapped, so its coils pull against each other. With the ULN2003 the order is IN1, IN2, IN3, IN4. With another motor, find the two pairs with a multimeter. Or it is asked to go too fast from a standing start: begin slowly."
 see = ["stepper", "multimeter"]
 
@@ -846,7 +846,7 @@ see = ["stepper"]
 id = "stepper-hot"
 of = "stepper motor"
 title = "A stepper motor that gets hot"
-ask = "it gets hot|is it normal that it is hot|it is warm when it stands still|how do i turn it off|how do i release it"
+ask = "it gets hot|it overheats|why is it so hot|is it normal that it is hot|it is warm when it stands still|how do i turn it off|how do i release it|can it hold its position|does it hold its position"
 say = "It takes its full current even when it stands still. The word release switches the coils off: it stays cool, but holds nothing any more. If it has to hold a weight, warm is normal, up to where you can still keep a finger on it."
 see = ["stepper", "warm-board"]
 
@@ -1045,7 +1045,7 @@ see = ["how-read-knob", "noise"]
 id = "stick-middle"
 of = "joystick"
 title = "The middle of a joystick"
-ask = "the middle is not zero|it does not stand at the middle|it moves by itself|what is the value in the middle|how do i know when it is not touched|how do i calibrate it|does it need calibration|how do i center it"
+ask = "the middle is not zero|it does not stand at the middle|it moves by itself|what is the value in the middle|how do i know when it is not touched|how do i calibrate it|does it need calibration|how do i center it|it drifts|can the drift be fixed|it does not return to the center"
 say = "Its springs never bring it back to exactly the same place. So read it once at the start and call that the middle. And take everything near it, some 5 percent to each side, as not touched."
 see = ["how-limit", "always-off"]
 
@@ -1094,7 +1094,7 @@ ask = "how do i use two buttons|how do i add another one|can i use more than one
 note = "many-buttons"
 
 [[next]]
-of = "button|limit switch|touch sensor|reed switch"
+of = "button|limit switch|reed switch"
 ask = "it does nothing|it does not work|nothing happens when i press it|it does not react"
 note = "button-nothing"
 
@@ -1274,7 +1274,7 @@ see = ["load-cell", "scale-wrong"]
 
 [[next]]
 of = "HX711"
-ask = "it shows nonsense|the value drifts|the value jumps|it does not work|it shows a negative number|it shows 0"
+ask = "it shows nonsense|the value drifts|the value jumps|it does not work|it shows a negative number|it shows 0|it does not read correctly|it reads wrong|it is not stable|it does not read anything"
 note = "scale-wrong"
 
 [[next]]
@@ -1418,7 +1418,7 @@ see = ["gate-resistor", "transistor"]
 id = "transistor-legs"
 of = "transistor"
 title = "The three legs of a transistor"
-ask = "which leg is which|it does not switch|which resistor does it need|how do i wire it|how much current can it switch|which one should i buy"
+ask = "which leg is which|which resistor does it need|how do i wire it|how much current can it switch|which one should i buy"
 say = "An S8050 or a 2N2222 switches some 500 milliamps. Its base goes to the pin through 1 kilohm, the emitter to ground, and the collector to the load, whose other end is at plus. The order of the legs differs from type to type, so look it up by the name printed on it."
 see = ["transistor", "switch-choice", "flyback"]
 
@@ -2395,7 +2395,7 @@ see = ["stepper", "millis-pattern"]
 id = "card-write"
 of = "RC522|PN532"
 title = "Writing to a card"
-ask = "how do i write to a card|can i save a name on it|can i save something on the card|how do i copy a card|how much fits on a card"
+ask = "how do i write to a card|can i save a name on it|can i save something on the card|how do i copy a card|how much fits on a card|can it be reprogrammed|can i change what is on it"
 say = "The white card has room for some 700 letters, in blocks of 16. A block is unlocked with a key first, and in a new card every byte of the key is 255. Leave the last block of each sector alone: it holds the keys, and a slip there locks that sector for ever."
 see = ["rfid-key", "rfid"]
 
@@ -2461,7 +2461,7 @@ see = ["relay-wiring", "how-port-expander", "current-total"]
 id = "motor-two"
 of = "DC motor|L298N|DRV8833|TB6612"
 title = "Two motors on one driver"
-ask = "how do i run two|can i connect two motors|can i use two|how many can i connect|how do i add another one|how do i control two|how do i use two of them"
+ask = "how do i run two|can i connect two motors|can i use two|how many can i connect|how do i add another one|how do i control two|how do i use two of them|can it control 4 motors|how many motors can it drive"
 say = "One of these drivers has room for two. The second motor goes to its other outputs and takes two more pins of the board. If a robot turns on the spot instead of going ahead, swap the two wires of one motor."
 lines = """
 let mut left = Motor::new(PIN_A, PIN_B);
@@ -2787,7 +2787,7 @@ see = ["tm1637", "multiplexing"]
 id = "common-leg"
 of = "7 segment display"
 title = "Common anode or common cathode"
-ask = "is it common anode or common cathode|how do i know if it is common anode|with common anode|it is a common anode|the wrong segments light up|what is the common leg for"
+ask = "is it common anode or common cathode|how do i know if it is common anode|with common anode|it is a common anode|the wrong segments light up|what is the common leg for|it does not work|it does not light up|it stays dark|nothing lights up"
 say = "All its bars share one leg. With a common cathode that leg goes to ground, and a bar lights when its pin is high. With a common anode it goes to 3.3 volts, and a bar lights when its pin is low, so turn every value round in the program. Try one bar with a resistor, and you know which kind you have."
 see = ["led", "where-resistor"]
 
@@ -3166,7 +3166,7 @@ see = ["motor", "how-switch-on"]
 id = "driver-power"
 of = "L298N"
 title = "The power of an L298N"
-ask = "what is the 5v pin for|what is the 12v pin|where does the power go|where do i connect the battery|can it power my board"
+ask = "what is the 5v pin for|can it handle 24v|how many volts can it take|what is the 12v pin|where does the power go|where do i connect the battery|can it power my board"
 say = "The battery goes to the pins marked 12V and GND: 7 to 12 volts are right. While the jumper beside them is on, the 5V pin gives 5 volts out and may feed your board. Join the GND of the board to this one as well, or the motors do what they like."
 see = ["common-ground", "power-12v"]
 
@@ -3334,7 +3334,7 @@ see = ["output-current", "switch-choice", "common-ground"]
 id = "relay-direct"
 of = "relay module"
 title = "A relay straight to a pin"
-ask = "can i connect it directly to the board|can i connect it directly|can i connect it directly to a pin|can i connect it to a pin|do i need a transistor|do i need a diode|can i connect it directly to the esp32"
+ask = "can i connect it directly to the board|can i connect it directly|can i connect it directly to a pin|can i connect it to a pin|do i need a transistor|do i need a diode|can i connect it directly to the esp32|how do i use it without a module|how do i use a bare relay|can i use it without the module"
 say = "A relay on a module, yes: its transistor is on the small board already, and its IN goes straight to a pin. A bare relay, no: its coil takes some 70 milliamps, and that is too much for a pin. It needs a transistor in between, and a diode across the coil that catches the kick as it lets go."
 see = ["relay-wiring"]
 
@@ -3408,3 +3408,591 @@ title = "A robot that stops after a moment"
 ask = "it stops after a few seconds|it stops after a while|it drives for a moment and stops|it stops by itself|it suddenly stops|it restarts while it drives"
 say = "Mostly it is the battery: as the motors pull, its voltage dips, and the board starts again from the top. The Serial tab shows that, with the lines of a new start. Four fresh cells or two 18650 cells help, and a capacitor of 470 microfarads across the supply of the board. If it does not start again, print a word before each wait."
 see = ["brownout", "led-stops"]
+
+# ---------------------------------------------------------------- Round 26: what people type into a search box
+
+[[next]]
+id = "stepper-loses"
+of = "stepper motor|A4988"
+title = "A stepper that loses steps"
+ask = "it loses steps|it skips steps|it is skipping steps|it misses steps|it is not accurate|it ends at the wrong place|it does not come back to the same place"
+say = "It was asked for more than it can do. Let it turn slower, and begin slowly, for it cannot follow a fast beat at once. Give the driver the voltage and the current that the motor is made for: an A4988 has a small screw for that. See whether the axle turns freely by hand. And let it run against a switch first, so it begins at a known place."
+see = ["stepper", "motor-stopped"]
+
+[[next]]
+id = "scale-zero"
+of = "HX711"
+title = "A scale that does not go back to zero"
+ask = "it does not return to zero|it does not go back to zero|the zero drifts|it shows weight when it is empty|the zero is another one each time|it drifts"
+say = "Call tare while it is empty, some seconds after the start. If the zero is another one each time, something touches the plate, or the cell sits askew: one end is screwed down, and the other hangs free. A cheap cell also creeps after a heavy load, and it follows the warmth. So take a new zero whenever the reading is small and still."
+see = ["scale-wrong", "load-cell"]
+
+[[next]]
+id = "scale-no-chip"
+of = "HX711"
+title = "A load cell without an HX711"
+ask = "how do i use a load cell without it|without hx711|without the amplifier|can i connect the load cell directly|do i need the hx711|how do i use it without|use it without the amplifier"
+say = "A cell gives a few thousandths of a volt at full load. No pin of a board can tell such small steps apart, so an amplifier has to stand between. The HX711 is the cheap one: it makes the signal 128 times larger and measures it with 24 bits. Only a pad that changes its resistance when it is pressed goes straight to an analog pin."
+see = ["load-cell", "adc-bits"]
+
+[[next]]
+id = "lcd-no-knob"
+of = "LCD 1602"
+title = "An LCD without a knob for the contrast"
+ask = "without potentiometer|without a potentiometer|without the contrast knob|what do i do with the v0 pin"
+say = "The one with four wires, for I2C, has the knob on its back: a small blue screw. An LCD with sixteen pins has one called V0 for the contrast. Without a knob, join V0 to GND through a resistor of about 1,000 ohms. A plain wire to GND works as well, and then the blocks behind the letters are a little too dark."
+see = ["lcd-contrast", "how-screen"]
+
+[[next]]
+id = "fan-four-wires"
+of = "DC motor"
+title = "A computer fan with four wires"
+ask = "how do i control a pc fan|how do i control a fan with four wires|how do i control a 4 pin fan|how do i control a pwm fan|how do i set the speed of a computer fan|as a pwm fan controller"
+say = "Its blue wire is an input for PWM: give it 25 kilohertz from a pin, through 1,000 ohms. It needs no transistor, for the fan has one inside. Yellow goes to 12 volts, black to the minus of that supply and to GND of the board. The green wire gives two pulses for each turn, and needs a pull-up. A fan with two wires is switched by a MOSFET."
+lines = '''
+let mut fan = board.pwm(PIN_A);
+fan.hertz(25_000);
+loop {
+    for speed in [30, 60, 100] {
+        fan.percent(speed);
+        println!("{} %", speed);
+        wait_ms(5000);
+    }
+}
+'''
+see = ["motor-speed", "power-12v", "how-fan-when-hot"]
+
+[[next]]
+id = "blue-commands"
+of = "HC-05"
+title = "Commands for an HC-05"
+ask = "how do i put it in at mode|it does not enter at mode|it does not answer at commands|how do i change its name|how do i change its password|how do i send at commands|at commands|at mode"
+say = "Hold the small button on the module while it gets its power. When its light blinks slowly, once in two seconds, it listens to commands, at 38,400 baud and no longer at 9,600. The word AT alone is answered with OK, and others set its name and its code. An HC-06 has no button: it listens at 9,600 as long as no phone is joined to it."
+lines = '''
+// Hold the button of the module while it gets its power.
+let mut module = board.serial(RX, TX, 38_400);
+for command in ["AT", "AT+NAME=Lia", "AT+PSWD=1234"] {
+    match module.ask(command, 1000) {
+        Some(answer) => println!("{}: {}", command, answer.text()),
+        None => println!("{}: no answer", command),
+    }
+}
+loop {
+    wait_ms(1000);
+}
+'''
+see = ["how-phone-switches", "how-serial-module"]
+
+[[next]]
+id = "transistor-dead"
+of = "transistor"
+title = "A transistor that does not switch"
+ask = "it does not work|it does not switch|it stays off|it stays on|it is always on|how do i test it|is it broken|what makes it fail"
+say = "Look at its legs first: a 2N2222 and a BC547 have two of them the other way round. The emitter goes to GND, and what it switches sits between plus and collector. Between pin and base stands a resistor of about 1,000 ohms, and the grounds are joined. A motor or a relay needs a diode across it. For more than half an ampere take a MOSFET."
+see = ["transistor", "flyback", "common-ground"]
+
+[[next]]
+id = "board-carries"
+of = "breadboard"
+title = "What a breadboard can carry"
+ask = "can it handle ac|can it handle 3 amps|can it handle 12v|can it handle 220 volts|how much current can it take|can it take 12 volts|how many amps can it take|how many volts can it take"
+say = "Low voltages and little current: some 12 volts, and about one ampere for a row. A motor, a heater or a long strip of lights gets wires of its own. Never the 220 volts of the wall, for its contacts are thin, the rows lie close together, and you can touch them. For those a relay module stands between, and only its screws meet the mains."
+see = ["safe-to-touch", "relay", "current-total"]
+
+[[next]]
+id = "board-nothing"
+of = "breadboard"
+title = "A circuit on a breadboard that is dead"
+ask = "it does not work|the circuit on it does not work|nothing works on it|is it broken|how do i test it|it stopped working"
+say = "Four things are wrong most often. A part has both legs in one row, and so it is bridged. A wire sits one row too far. The long rows at the side end in the middle, so the other half has no power. Or a leg is not pushed all the way in. Set a multimeter to volts and walk from the plus to the part: where the volts end, there it is."
+see = ["is-wiring-right", "multimeter", "loose-wire"]
+
+[[next]]
+id = "motion-alone"
+of = "PIR sensor"
+title = "A motion sensor without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Yes, it can stand alone. Its OUT pin gives 3.3 volts as soon as somebody moves, and its two screws set how far it sees and how long it stays on. That is enough for a transistor or a relay module with a supply of its own: so a lamp goes on without a board and without a program. You need a board when it shall count, wait, or tell somebody."
+see = ["pir", "switch-choice"]
+
+[[next]]
+id = "module-alone"
+of = "IR obstacle sensor|sound sensor|rain sensor|flame sensor|vibration sensor|line sensor|gas sensor|soil moisture sensor"
+title = "A sensor module without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Yes, for one thing: yes or no. The small chip on the module compares by itself, and its pin DO changes at the limit you set with the blue screw. Through a transistor that switches a buzzer or a relay. Many pull DO low when they notice something, so it may work the other way round. How much there is, on the pin AO, only a board can read."
+see = ["threshold-modules", "switch-choice"]
+
+[[next]]
+id = "sound-alone"
+of = "HC-SR04"
+title = "An ultrasonic sensor without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Not this one. Somebody has to give it a short pulse for each measurement, and to time how long the echo pin stays high. That is the work of a board, and the smallest and cheapest does it. What needs no board is a finished device with such a chip inside: a parking sensor with its display, or a level meter for a tank."
+see = ["how-distance", "no-board-yet"]
+
+[[next]]
+id = "part-needs-board"
+of = "DHT22|DS18B20|BME280|MPU6050|AHT20|SHT31|HX711|RC522|GPS module|OLED display|LCD 1602|keypad|DS3231|fingerprint sensor|WS2812 strip"
+title = "This part without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Not alone. It speaks in bits, so there has to be a chip that asks it and understands what comes. The smallest board does that, and the program is a few lines. For some jobs there is a finished module that has such a chip on it: a thermostat with a display, a scale with a screen, a small box that drives a strip of lights."
+see = ["no-board-yet", "starter-kit"]
+
+[[next]]
+id = "driver-alone"
+of = "L298N|DRV8833|TB6612|BTS7960"
+title = "A motor driver without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Yes. On an L298N leave the small caps on ENA and ENB. Join IN1 to its 5 volt pin and IN2 to GND, and the motor turns at full speed. Change the two over, and it turns the other way. A switch in each of these wires does the same. Only for a speed in between you need something that makes PWM: a board, or a small PWM generator with a knob."
+see = ["motor", "motor-speed"]
+
+[[next]]
+id = "stepper-alone"
+of = "stepper motor|A4988"
+title = "A stepper motor without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|without a driver|without a controller|does it need a driver"
+say = "Its coils have to be switched one after another, so a battery alone only makes it jerk once and get hot. Two things are needed: a driver that carries the current, and something that gives the steps. An A4988 takes one pulse for each step, and a small pulse generator with a knob can give those. With a board it is a few lines."
+see = ["stepper", "how-ramp"]
+
+[[next]]
+id = "servo-alone"
+of = "servo"
+title = "A servo without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board|can i run it from a battery alone|without programming|without code"
+say = "It wants a pulse fifty times in a second, and the length of that pulse is the angle. On a battery alone it does nothing. A servo tester makes these pulses: a small box with a knob, for the price of a sandwich. A 555 timer with a potentiometer does it as well. With a board it is three lines, and it can do more than follow a knob."
+see = ["servo", "how-servo-knob"]
+
+[[next]]
+id = "relay-alone"
+of = "relay module"
+title = "A relay module without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|does it need a board"
+say = "Yes. Give it 5 volts and GND, and join IN to GND by a button: most of these modules switch on with low, so it clicks, and lets go when you let go. A few want IN joined to plus instead. So a sensor module with a pin DO can work it straight. A board is needed when it shall wait, count, or listen to a phone."
+see = ["relay-wiring", "relay"]
+
+[[next]]
+id = "rgb-dark"
+of = "RGB LED"
+title = "An RGB LED that stays dark"
+ask = "it does not work|it does not light up|it stays dark|only one color works|only red works|nothing happens|it does not turn on"
+say = "Find its longest leg, for that one is shared. On one kind it goes to GND, and a color lights when its pin is high. On the other it goes to 3.3 volts, and a color lights when its pin is low. Try each color alone, with 220 ohms from its leg straight to the supply. If only red works, the supply is weak: green and blue want about 3 volts."
+see = ["how-color", "led-dark"]
+
+[[next]]
+id = "touch-silent"
+of = "touch sensor"
+title = "A touch sensor that does not react"
+ask = "it does not work|it does not react|nothing happens|it does not feel my finger|it is always on|it reacts by itself"
+say = "Keep your hand away while it gets its power, for it measures its surroundings then and takes them for nothing. Its pin is high while you touch it. If it is always on, metal or a wire lies behind the plate. If it does nothing, measure 3.3 volts between its VCC and GND, and see that SIG goes to your pin."
+see = ["touch-pins", "button-nothing"]
+
+[[next]]
+id = "hall-silent"
+of = "hall sensor"
+title = "A hall sensor that feels nothing"
+ask = "it does not work|it does not react|nothing happens|it does not detect the magnet|how do i check it|how do i test it"
+say = "Turn the magnet over: most of these feel only one of its sides, from about a centimeter. Take a strong small one, not the kind from the fridge. The pin goes low when the magnet is there, so it reads the other way round. A bare A3144 needs 4.5 volts, and 10,000 ohms from its output to 3.3 volts. On a module that resistor is there."
+see = ["reed-tilt", "active-low"]
+
+[[next]]
+id = "volts-or-amps"
+of = "ACS712|INA219"
+title = "A current sensor or a voltage sensor"
+ask = "what is the difference to a voltage sensor|current sensor vs voltage sensor|current sensor or voltage sensor|does it measure voltage"
+say = "Voltage is measured between two points, so a voltage sensor is joined beside the thing and cuts nothing. Current flows through a wire, so the wire is cut and the sensor goes in between. Voltage tells how full a battery is, and current how much something takes. An INA219 does both, and the two multiplied are the power in watts."
+see = ["how-measure-current", "voltage-divider", "explain-more-simply"]
+
+[[next]]
+id = "meter-sensor"
+of = "water level sensor|soil moisture sensor|LDR|IR obstacle sensor|flame sensor|gas sensor|sound sensor|rain sensor|potentiometer|PIR sensor|joystick|ACS712|vibration sensor|line sensor"
+title = "Testing a sensor with a multimeter"
+ask = "how do i test it with a multimeter|how do i check it|how do i check it with a multimeter|how do i measure whether it works"
+say = "Set the meter to volts, with its black tip on GND. First VCC: there must be 3.3 or 5 volts. Then the output, while you change what the sensor looks at. One that says yes or no jumps between nothing and the supply. An analog one glides from one to the other. If it never moves, turn the blue screw through its whole way before you give up."
+see = ["multimeter", "sensor-ok"]
+
+[[next]]
+id = "clock-old"
+of = "DS3231"
+title = "A DS1307 in place of a DS3231"
+ask = "can i use a ds1307|ds1307 code|does the ds1307 work|what is the difference to a ds1307|which clock module do i take"
+say = "The numbers of the time stand in the same places and at the same address, so the same lines read it. Three things differ. A DS1307 wants 5 volts. It stands still until somebody sets it for the first time. And it goes wrong by a minute or more in a month, where a DS3231 is off by seconds. For something new take the DS3231."
+see = ["rtc-steps", "clock-drifts"]
+
+[[next]]
+id = "gps-light"
+of = "GPS module"
+title = "The light on a GPS module"
+ask = "its light does not blink|the led does not blink|it is not blinking|the led is off|what does the blinking light mean|why does it blink"
+say = "On most of these modules it begins to blink, once in a second, only when the position is found. Dark means not yet, and is no fault. Under the open sky it takes a minute, and indoors it may never come. See that the small plug of the antenna sits tight, with the light square facing up. If no line comes either, look at VCC, RX and TX."
+see = ["gps", "sensor-nothing"]
+
+[[next]]
+id = "gsm-light"
+of = "SIM800L"
+title = "The light on a SIM800L"
+ask = "its light does not blink|the led does not blink|it is not blinking|the led is off|what does the blinking light mean|it blinks every second"
+say = "Once in a second means that it looks for a network, and once in three seconds that it has one. Dark means too little power: it wants 3.7 to 4.2 volts and jumps to 2 amperes, so give it a lithium cell and a large capacitor. If it never gets to three seconds, look at the antenna, the SIM card, and whether there is still 2G where you live."
+see = ["how-sms", "brownout"]
+
+[[next]]
+id = "lock-still"
+of = "solenoid lock"
+title = "A lock that does not open"
+ask = "it does not open|it does not work|it does not move|nothing happens|it only hums|it is too weak"
+say = "Join it straight to its supply for a second. If it pulls then, the lock is good, and the fault lies before it: the relay does not click, or the wires sit at NC and not at NO. If it does not pull, the supply is too weak: most want 12 volts and a full ampere. And see that the door does not press on the bolt, for then no coil gets it loose."
+see = ["solenoid-lock", "relay-silent"]
+
+[[next]]
+id = "motor-hot"
+of = "DC motor"
+title = "A DC motor that gets hot"
+ask = "why does it get hot|it gets hot|it overheats|why is it so hot|is it normal that it is hot"
+say = "Warm is normal, and too hot to touch is not. It has too much to push, or it is held fast while it has power, and then all the current turns into heat. Or it gets more volts than it is made for. Turn the axle by hand: it must go easily. Take a gear or a stronger motor for a heavy load, and switch it off when it does not move."
+see = ["motor", "motor-stopped"]
+
+[[next]]
+id = "motor-makes-power"
+of = "DC motor|stepper motor"
+title = "A motor that makes electricity"
+ask = "can it generate electricity|can i use it as a generator|does it work as a generator|can it charge a battery|how do i make a generator"
+say = "Yes. Turn its axle, and there are volts between its two tabs, the more the faster it turns. A toy motor gives one or two volts and some milliamps: enough for a red LED. Turned the other way, plus and minus change places, so a diode stands before a battery. It measures the wind as well: one tab at an analog pin, one at GND."
+see = ["how-switch-on", "voltage-divider"]
+
+[[next]]
+id = "knob-curve"
+of = "potentiometer"
+title = "A knob that does not go evenly"
+ask = "it is not linear|it does not go evenly|it jumps at one end|half a turn is not half|which taper do i need|logarithmic or linear"
+say = "There are two kinds. One marked B goes evenly: half a turn is half the value. One marked A is made for loudness, and does most in its last quarter. For a board take B. If a B bends at the ends, that is the converter of the ESP32: near nothing and near 3.3 volts it is not exact. Use the part between, and stretch it in the program."
+see = ["how-read-knob", "adc-off", "how-scale"]
+
+[[next]]
+id = "knob-ends"
+of = "potentiometer|joystick"
+title = "A knob that does not reach both ends"
+ask = "it does not reach the full range|it does not go to zero|it never reaches the maximum|it stops before the end|the highest value is too low"
+say = "Few do. The converter of an ESP32 is not exact near nothing and near 3.3 volts, and a cheap knob does not turn all the way either. So print the lowest and the highest reading once, turn it fully both ways, and let your program count between those two. If one end is far off, an outer leg sits at the wrong supply, or its wire is loose."
+see = ["how-scale", "how-limit", "attenuation"]
+
+[[next]]
+id = "obstacle-sun"
+of = "IR obstacle sensor|line sensor|IR receiver|flame sensor"
+title = "An infrared sensor in the sun"
+ask = "does it work in sunlight|it does not work in the sun|it does not work outside|does it work outdoors|can it be used outside"
+say = "The sun shines in infrared as well, far stronger than its small LED, so it sees too much all the time, or nothing any more. Put a short dark tube over it, turn it away from the sun, and set the blue screw where it will work and not on your desk. Outdoors an ultrasonic sensor or one with a laser does better for distances."
+see = ["threshold-modules", "how-distance", "outdoors"]
+
+[[next]]
+id = "wifi-antenna"
+of = "Wi-Fi"
+title = "The antenna of a board"
+ask = "where is the antenna|does it need an antenna|how do i get a better signal|how do i make it stronger|can i add an antenna"
+say = "It is the zigzag line of copper at one end of the board, or a small white block. It wants air: let that end stand out over the breadboard, and keep metal, wires, a battery and your hand away. A box of metal shuts it in. Some boards have a tiny round socket for an antenna on a cable, and often a small part has to be moved before it works."
+see = ["rssi", "wifi-fails"]
+
+[[next]]
+id = "wifi-repeater"
+of = "Wi-Fi"
+title = "A board as a Wi-Fi repeater"
+ask = "can it be a repeater|can i use it as a repeater|can it extend my network|can it make the signal stronger|range extender"
+say = "In C there are projects for it, and in Rust there is none that is ready. It would be slow as well, for one small radio has to hear and to repeat everything in turn: good for a few sensors, and not for a film. A finished repeater costs little and does it better. To bring readings further, let one board pass them on to the next by ESP-NOW."
+see = ["access-point", "esp-now", "espnow-range"]
+
+[[next]]
+id = "buzzer-alone"
+of = "buzzer"
+title = "A buzzer without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller"
+say = "An active one, yes: it beeps as soon as it has 3 to 5 volts, so a battery and a button are enough. Its longer leg goes to plus. A passive one only clicks, for it needs a tone: something that switches it on and off some thousand times in a second. Try yours on two AA cells, and you know which kind it is."
+see = ["buzzer-kinds", "how-beep"]
+
+[[next]]
+id = "light-alone"
+of = "LED|RGB LED|7 segment display"
+title = "Lights without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller|with a battery alone"
+say = "Yes, a battery and a resistor are enough. Three AA cells give 4.5 volts: the long leg goes through 220 ohms to plus, the short one to minus. An RGB LED and a digit of seven bars are several LEDs in one body, and each of them gets a resistor and a switch of its own. Never leave the resistor out: the light burns through in a moment."
+see = ["led-why-resistor", "ohms-law"]
+
+[[thing]]
+name = "watchdog"
+also = "watchdog timer|wdt|task watchdog"
+said = ["watchdog", "watchdog-feed"]
+
+[[next]]
+id = "watchdog-off"
+of = "watchdog"
+title = "Switching the watchdog off"
+ask = "how do i switch it off|how do i disable it|how do i turn it off|is it on by default|can i stop it|disable it"
+say = "In a Liyab sketch on an ESP32 it is off: the library of the chip switches it off at the start, and you begin one yourself if you want it. If a message still speaks of a watchdog, something else holds the chip up: a loop that never pauses, or a handler that takes too long. On an STM32 one of the two cannot be stopped once it runs."
+see = ["watchdog", "watchdog-feed", "blocking"]
+
+[[next]]
+id = "l293-or-l298"
+of = "L298N"
+title = "L293D or L298N"
+ask = "what is the difference to an l293d|l293d or l298n|can i use an l293d instead|difference between l293d and l298n"
+say = "They do the same, and their pins have the same names. The L293D is a small chip for the breadboard: 0.6 amperes for each motor, with the diodes inside. The L298N sits on a board with a heat sink and carries 2. Both swallow about two volts, so a small battery drives a weak motor. A DRV8833 loses far less, and suits a battery better."
+see = ["motor", "voltage-drop"]
+
+[[next]]
+id = "gate-not"
+of = "transistor"
+title = "Logic gates from transistors"
+ask = "how do i make a not gate|as a not gate|not gate circuit|as an inverter|how do i make an and gate|how do i make an or gate|as a logic gate"
+say = "For a NOT gate the input goes to the base through 10,000 ohms, the emitter to GND, and the collector through 1,000 ohms to plus. The output is the collector: a high input pulls it low. Two transistors, one above the other, make a NAND, and two side by side a NOR. In a program one mark before a value does it, so you need no parts."
+see = ["transistor", "logic"]
+
+[[next]]
+id = "transistor-amplifies"
+of = "transistor"
+title = "A transistor as an amplifier"
+ask = "how does it act as an amplifier|can it amplify a signal|as an amplifier|why is it current controlled|how do i amplify a signal with it"
+say = "A small current into the base lets one through the collector that is some hundred times larger and follows it: so it is called current controlled. As a switch it is only fully on or off. To amplify it has to stand in the middle, and two resistors at the base see to that. For a microphone take a ready module with an op-amp."
+see = ["transistor", "microphone"]
+
+[[next]]
+id = "cell-bridge"
+of = "HX711"
+title = "The bridge in a load cell"
+ask = "how does the wheatstone bridge work|what is the wheatstone bridge|which wire is which|what do the four wires mean|which color goes where"
+say = "Four resistors form a square, glued onto the metal. Two corners get the supply: the red and the black wire. When the metal bends, two of them grow and two shrink, so a tiny voltage arises between the other corners, green and white. Warmth changes all four alike and cancels out. If the numbers fall when you press, swap green and white."
+see = ["load-cell", "voltage-divider"]
+
+[[next]]
+id = "oled-burn"
+of = "OLED display"
+title = "A shadow that stays on an OLED"
+ask = "can it get burn in|does it burn in|why is there a shadow|how long does it live|does it wear out"
+say = "Yes, that happens. Each dot shines by itself, and grows dimmer by the hours it has shone. So a picture that stands for months stays behind as a shadow. Let the text move by a dot now and then, light few dots on a dark ground, and switch the display off when nobody looks. In a project of some weeks there is nothing to fear."
+see = ["how-screen", "slow-screen"]
+
+[[next]]
+id = "monitor-wifi"
+of = "Wi-Fi"
+title = "The serial monitor without a cable"
+ask = "can i see the serial monitor over it|how do i print over it|serial monitor without a cable|serial monitor over it|can i debug over it"
+say = "The Serial tab hears only what comes over the cable. Without one the board has to send by itself: it serves a page that shows its last lines, keeps a WebSocket open to that page, or hands each line to a broker by MQTT. Where two boards are near each other, ESP-NOW does it as well: the one on the cable prints what the other one sends."
+see = ["websocket", "web-server", "esp-now"]
+
+[[next]]
+id = "clock-other"
+of = "DS3231"
+title = "A DS1302 module"
+ask = "can i use a ds1302|ds1302 module|ds1302 code|does the ds1302 work|what is the difference to a ds1302"
+say = "A DS1302 is another chip, with three wires of its own, CLK, DAT and RST, and no I2C. The lines for a DS3231 do not read it, and the Liyab libraries have none for it. It also goes wrong by a minute or more in a month. A DS3231 costs about the same, takes two wires that other parts can share, and is off by seconds: take that one."
+see = ["rtc-steps", "clock-drifts"]
+
+[[next]]
+id = "obstacle-what"
+of = "IR obstacle sensor"
+title = "What an IR sensor notices"
+ask = "what does it notice|can it measure distance|can it detect motion|can it detect water|can it detect plastic|can it detect metal|can it detect temperature|can it detect black|how far does it see"
+say = "It notices that something throws its light back, a few centimeters away: a hand, paper, wood, metal. Black cloth, clear glass and water throw back little, so it overlooks them. It does not say how far away the thing is: for that take an ultrasonic sensor. For people who move there is the PIR sensor, and for warmth the MLX90614."
+see = ["threshold-modules", "how-distance", "pir"]
+
+[[next]]
+id = "hall-current"
+of = "hall sensor"
+title = "A hall sensor for current"
+ask = "can it measure current|can it measure dc current|does it work as a current sensor"
+say = "Around a wire with current there is a small magnetic field, so yes, in principle. A plain hall sensor only says yes or no, and feels far too little for that. A chip like the ACS712 has one built in, right over a thick path for the current, and gives a voltage that follows it. So take an ACS712, or an INA219 for small currents."
+see = ["how-measure-current", "reed-tilt"]
+
+[[next]]
+id = "transistor-hot"
+of = "transistor"
+title = "A transistor that gets hot"
+ask = "why does it get hot|it gets hot|it overheats|why is it so hot|it burns"
+say = "Either it carries too much, or it is only half on. A 2N2222 is good for half an ampere, and a MOSFET for much more. Half on is the usual fault: the resistor at the base is too large, or the MOSFET wants 10 volts at its gate and gets 3.3. An IRF540 is such a one, and an IRLZ44N or an AOD4184 opens at 3.3 volts."
+see = ["switch-choice", "gate-resistor"]
+
+[[next]]
+id = "card-tracked"
+of = "RC522|PN532"
+title = "How far a card can be followed"
+ask = "can it be tracked|can the tag be tracked|does the card know where it is|can i find a lost card|can somebody read it from far away"
+say = "Not at all from afar. A card has no battery and does not know where it is. It wakes only in the field of a reader, 2 to 5 centimeters before it, and tells its number there. So you can know which card was at which door and when, and that is all. To follow a thing on its way you need a GPS module and a radio, such as a SIM800L."
+see = ["rfid", "gps"]
+
+[[next]]
+id = "servo-both-ways"
+of = "servo"
+title = "A servo turns both ways"
+ask = "can it turn both ways|can it rotate in both directions|does it turn back|can it go backwards"
+say = "Yes. You do not tell it a direction, only the angle where it shall stand, from 0 to 180 degrees, and it goes there the shortest way. From 30 to 150 it turns one way, and from 150 to 30 the other. A servo that turns all the way round is another kind: there the middle value stands still, and the values on both sides are the two directions."
+see = ["servo", "how-servo-sweep"]
+
+[[next]]
+id = "color-255"
+of = "RGB LED|WS2812 strip"
+title = "Why a color goes from 0 to 255"
+ask = "why does it go from 0 to 255|what does 255 mean|why 255|what do the three numbers mean|how many colors can it show"
+say = "Each of the three colors is kept in one byte, and a byte has 256 steps, from 0 to 255. Nothing is dark, and 255 is as bright as it gets. Three bytes together make some 16 million mixtures. Our eyes see the lower steps far better than the upper ones: from 0 to 50 much happens, and from 200 to 255 nearly nothing."
+see = ["how-color", "bytes"]
+
+[[next]]
+id = "hall-metal"
+of = "hall sensor|reed switch"
+title = "A hall sensor and metal"
+ask = "can it detect metal|does it detect iron|can it detect steel|does it work without a magnet|can it find metal"
+say = "Not metal by itself, only a magnet. For something of iron there is a trick: glue a small magnet behind the sensor, and iron that comes near changes its field. To notice any metal take an inductive sensor, a thick bolt with a blue tip. It wants 6 volts or more, so its signal goes to the board through a divider."
+see = ["reed-tilt", "voltage-divider"]
+
+[[next]]
+id = "tilt-what"
+of = "MPU6050|ADXL345"
+title = "What a motion chip measures"
+ask = "can it measure speed|can it measure distance|can it measure vibration|can it measure the position|can it measure temperature|what can it measure"
+say = "It feels how fast it is turned and how hard it is pushed, along three axes, and so it knows how it is tilted. Shaking it knows as well: that is how much its numbers jump. Speed and place it does not know. They could be added up from the pushes, but the small errors add up too, and soon it is wrong. For speed take an encoder or a GPS."
+see = ["motor-encoder", "gps"]
+
+[[next]]
+id = "probe-dry"
+of = "DS18B20|LM35|TMP36|thermistor"
+title = "Humidity needs another sensor"
+ask = "can it measure humidity|does it measure humidity|humidity as well"
+say = "No, it feels warmth and nothing else. For the humidity of the air take a DHT22, an AHT20 or a BME280: each of them gives the temperature as well, so one part does both. This one stays the better choice for water and soil, where the others would drown."
+see = ["how-temperature", "first-sensors"]
+
+[[next]]
+id = "lcd-parallel"
+of = "LCD 1602"
+title = "An LCD without the I2C board"
+ask = "without i2c|how do i connect it without i2c module|without the i2c module|with 16 pins|how do i wire all the pins|in parallel mode"
+say = "Then it wants six pins of yours: RS, E and D4 to D7. RW goes to GND, and V0 to a knob for the contrast. The Liyab library speaks only to the one on I2C, and the crate hd44780-driver to the other. The small I2C board for its back costs little, needs two pins, and has the knob on it: that is the easier way."
+see = ["lcd-contrast", "add-library"]
+
+[[next]]
+id = "blue-kinds"
+of = "HC-05"
+title = "HC-05 or HC-06"
+ask = "what is the difference to an hc 06|hc 05 or hc 06|hc 05 and hc 06 difference|does it support ble|is it bluetooth low energy"
+say = "An HC-06 waits until somebody calls it, and an HC-05 can also call another one: so two boards can be joined by them. For a phone both do the same. An HC-05 has six pins and a small button for its commands, an HC-06 four pins. Neither speaks Bluetooth Low Energy, so an iPhone does not see them. For that there is the ESP32 itself."
+see = ["how-phone-switches", "bluetooth-start"]
+
+[[next]]
+id = "gsm-network"
+of = "SIM800L"
+title = "A SIM800L that finds no network"
+ask = "it does not register|it does not connect to the network|does it work with a 4g sim|does it work with a 5g sim|it says the sim is not inserted|which sim card does it need"
+say = "It speaks 2G and nothing newer. A SIM card of today works in it only where the company still runs 2G, so ask that first. Then switch off the PIN of the card in a phone, see that the antenna sits tight, and give it 4 volts that do not sink when it sends. A module for 4G, such as an A7670, is the choice for the years to come."
+see = ["how-sms", "brownout"]
+
+[[next]]
+id = "gsm-volts"
+of = "SIM800L"
+title = "The right voltage for a SIM800L"
+ask = "can i power it with 5v|can i power it with 3.3 volts|how do i power it|which voltage does it need|how much current does it need"
+say = "Between 3.4 and 4.4 volts: 5 are too many, and 3.3 are too few. A lithium cell is right as it is. From 5 volts take a small converter such as the LM2596, and set it to 4.0 with a multimeter before you join it. When it sends it wants 2 amperes for a moment, so a capacitor of 1,000 microfarads sits close to it. The grounds are joined."
+see = ["how-sms", "decoupling"]
+
+[[next]]
+id = "now-two-way"
+of = "ESP-NOW"
+title = "ESP-NOW in both directions"
+ask = "can both boards send|two way|in both directions|can it send and receive|how do i answer a message|can i build a mesh"
+say = "Yes. Every board can send and listen in the same loop, and each keeps the address of the other. So a hub asks, and a sensor answers. A mesh, where boards hand messages on, is not built in: you write it by giving each message a number, and letting every board pass on what it has not seen yet. For most rooms one hub in the middle will do."
+see = ["esp-now", "espnow-range"]
+
+[[next]]
+id = "knob-voltage"
+of = "potentiometer"
+title = "A knob that sets a voltage"
+ask = "can it control voltage|can it control the voltage|can i dim a motor with it|can i feed something with it|can it set the speed of a motor alone"
+say = "For a signal yes, and for power no. Its middle leg gives any voltage between nothing and the supply, and that is right for a pin that measures. But a motor or a strip pulls more current than the thin track inside can stand: it gets hot and burns out. So let the board read the knob, and set the power with PWM through a MOSFET."
+see = ["how-knob-sets", "voltage-divider"]
+
+[[next]]
+id = "pump-loud"
+of = "water pump"
+title = "A pump that is loud or clicks"
+ask = "it is loud|it makes a noise|it clicks|it turns on and off|why is it so noisy|it rattles"
+say = "Most often there is air in it: hold it under water, tilt it until the bubbles are out, and see that the tube has no kink. A hair or a stone in the wheel rattles as well, so rinse it. If it starts and stops by itself, the supply sinks each time it begins: give it one that carries a full ampere. A piece of foam under it takes the hum away."
+see = ["pump-silent", "brownout"]
+
+[[next]]
+id = "touch-alone"
+of = "touch sensor"
+title = "A touch sensor without a board"
+ask = "can i use it without arduino|how do i use it without arduino|does it work without a board|can it work alone|without a microcontroller"
+say = "Yes. The chip on it does the work, and SIG goes high as long as you touch. Through a transistor that switches an LED strip or a relay. On the small red module two spots of solder, A and B, change how it behaves: closed at B it keeps its state, so one touch switches on and the next one off. It runs on anything from 2 to 5.5 volts."
+see = ["switch-choice", "touch-pins"]
+
+[[next]]
+id = "body-warmth"
+of = "DS18B20|DHT22|LM35|TMP36|thermistor"
+title = "The temperature of a body"
+ask = "can it measure body temperature|can it measure fever|can i use it as a fever thermometer|can it measure the temperature of a person"
+say = "It can tell a warm hand from a cold one, and no more. A fever is a matter of some tenths of a degree, and this sensor is off by about half a degree. It also takes minutes until it is as warm as the skin. For a demonstration take an MLX90614, a centimeter or two before the forehead. For your health take a thermometer from the pharmacy."
+see = ["health-gadget", "sensor-exact"]
+
+[[next]]
+id = "solar-charges"
+of = "solar panel"
+title = "A panel that charges a battery"
+ask = "how does it charge a battery|can it charge a battery|can it charge a 12v battery|does it charge the battery|what do i need between the panel and the battery"
+say = "A charger stands between the two, for the voltage of a panel jumps with every cloud. For one lithium cell that is a small board with the CN3791, behind a panel of 6 volts. For a lead battery of 12 volts it is a charge controller with six screws, behind a panel of 18. It stops when the battery is full, and no current flows back at night."
+see = ["solar", "battery"]
+
+[[next]]
+id = "sensor-battery"
+of = "soil moisture sensor|DHT22|BME280|AHT20|SHT31|DS18B20|water level sensor|LDR|HC-SR04|BH1750"
+title = "A sensor that runs on a battery"
+ask = "on a battery|with a battery|battery powered|how long does it run on a battery|can it run from a battery|battery"
+say = "Let the board sleep between two readings: two seconds awake, and ten minutes in deep sleep. Give the sensor its plus from a pin, so that it takes nothing while the board sleeps. Then one lithium cell lasts for months, and with a board that stays awake a day or two. Wi-Fi takes most of all: collect some readings and send them at once."
+see = ["sleep", "battery-life", "wifi-power"]
+
+[[next]]
+id = "blue-or-esp"
+of = "HC-05"
+title = "An HC-05 or the Bluetooth of an ESP32"
+ask = "or an esp32|esp32 vs hc 05|do i need it with an esp32|esp32 or hc 05|hc 05 vs esp32"
+say = "An ESP32 has Bluetooth in the chip and needs no module: no wires, and it speaks to an iPhone as well. In Rust that is Bluetooth Low Energy, which wants an app made for it. An HC-05 is for boards without a radio, such as a Pico or an Uno. It has one thing for it: to your program it is a plain serial port, and many simple apps know it."
+see = ["bluetooth-start", "how-phone-switches"]
+
+[[next]]
+id = "motor-ac"
+of = "DC motor|water pump"
+title = "A DC motor and the wall socket"
+ask = "can it run on ac|can it run on ac supply|does it run on ac current|can i connect it to the wall socket|can it run on 220 volts"
+say = "No. Alternating current pulls it one way and back again fifty times in a second, so it only hums and gets hot. It wants direct current, from a battery or from a power adapter that gives the volts printed on it: the adapter makes direct current out of what the wall gives. Never join a small motor to the wall socket itself."
+see = ["power-12v", "safe-to-touch"]
+
+[[next]]
+id = "digit-resistors"
+of = "7 segment display|TM1637|LED matrix"
+title = "Resistors for a digit of seven bars"
+ask = "does it need resistors|do i need resistors|which resistor does it need|how many resistors does it need|does it need a resistor"
+say = "A bare digit yes: one for each of its seven bars and one for the dot, 220 to 330 ohms, between the pin and the leg. A single one at the shared leg is not enough, for then a one shines brighter than an eight. A module with a chip of its own, such as a TM1637 or a MAX7219, sets the current by itself and needs none."
+see = ["led-why-resistor", "multiplexing"]
+
+[[next]]
+id = "transistor-volts"
+of = "transistor|MOSFET"
+title = "A transistor makes no volts"
+ask = "can it increase voltage|can it increase the voltage|can it raise the voltage|can it step up the voltage|can it make 5 volts out of 3.3"
+say = "Not by itself: it only lets current through or holds it back. But it can switch a higher voltage than it is told with: a pin of 3.3 volts at its base switches a strip of 12. To make more volts out of fewer, take a boost converter such as the MT3608. In it a coil is switched some hundred thousand times a second, which lifts the voltage."
+see = ["transistor", "levels"]
+
+[[next]]
+id = "driver-no-servo"
+of = "L298N|DRV8833|TB6612"
+title = "A servo needs no motor driver"
+ask = "can it control a servo motor|can it drive a servo|can it control a servo|do i need it for a servo"
+say = "No, and a servo needs none. It has its own driver inside: the red wire goes to 5 volts, the brown one to GND, and the third straight to a pin. A motor driver gives full current one way or the other, and a servo wants short pulses that tell the angle. Both can stand in one project: then they share only the ground and a strong supply."
+see = ["servo", "motor-upsets"]
+
+[[next]]
+id = "card-play"
+of = "RC522|PN532"
+title = "A board that plays a card"
+ask = "can it act as a card|can it emulate a card|emulator|as an rfid emulator|can it pretend to be a card"
+say = "An RC522 reads cards and writes to them, and cannot be one. A PN532 can: it answers another reader or a phone with a short text or a link of its own. In Rust the crate for it reads cards, and that side of it you would write yourself. To open doors of others with such a thing is not what it is for, and often a crime."
+see = ["rfid", "rfid-key"]
+
+[[next]]
+of = "buzzer"
+ask = "how do i stop it with a button|how do i silence it with a button|how do i turn it off with a button|stop it when the button is pressed"
+note = "how-alarm"

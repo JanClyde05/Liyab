@@ -23,6 +23,15 @@ const THE_SAME: f32 = 0.93;
 const WORD_FOR_WORD: f32 = 0.985;
 /// A note that is surer than this keeps its question.
 const SURE_NOTE: f32 = 0.9;
+/// Round 26, for the rows with the name of their thing in them, searched by meaning. On 1,324 plain questions 14 of the 16 rows that
+/// came as near as this were right where no note was sure, and such a one is said as a best guess.
+pub(super) const SPELLED_GUESS: f32 = 0.84;
+/// From here on it is said without that word.
+pub(super) const SPELLED_SAID: f32 = 0.9;
+/// And here 13 of 23 were right: enough to stand among the choices, and not to be said.
+pub(super) const SPELLED_OFFER: f32 = 0.76;
+/// Nearer than this it goes before a note that is not quite sure.
+const SPELLED_THE_SAME: f32 = 0.955;
 
 #[derive(Deserialize)]
 struct File {
@@ -174,10 +183,12 @@ fn nearest(things: &[usize], question: &str) -> Option<(&'static Next, f32)> {
     let is_theirs = |at: &usize| things.iter().any(|thing| book.things[*thing].1.contains(at));
     // "Make it move" is a wish, and "it does not move" is a trouble, however near they come to each other.
     let is_a_wish = wants_a_deed(question) && !says_no(question);
+    let is_calm = !tells_of_a_trouble(question);
+    let says_without = wires::plain(question).iter().any(|word| wires::is_in(word, "without alone need needs no"));
     let (near, (at, _)) = each
         .into_iter()
         .zip(&book.ways)
-        .filter(|(_, (at, way))| is_theirs(at) && !(is_a_wish && says_no(way)))
+        .filter(|(_, (at, way))| is_theirs(at) && !(is_a_wish && says_no(way)) && !(is_calm && denies(way)) && (says_without || !is_without(way)))
         .max_by(|one, other| one.0.total_cmp(&other.0).then(other.1 .0.cmp(&one.1 .0)))?;
     Some((&book.entries[*at], near))
 }
@@ -186,6 +197,27 @@ fn nearest(things: &[usize], question: &str) -> Option<(&'static Next, f32)> {
 fn wants_a_deed(said: &str) -> bool {
     const DEEDS: &str = "make let turn switch move start stop open close show put set play blink rotate spin run drive light keep";
     wires::plain(said).first().is_some_and(|word| wires::is_in(word, DEEDS))
+}
+
+/// Whether they tell of a trouble in any words: "it stays dark", "why does it hum". Who writes "esp32 transistor switch" does not, and
+/// wants no row on one that does not switch.
+fn tells_of_a_trouble(said: &str) -> bool {
+    const TROUBLE: &str = "why dead dark dim stay stays stuck quiet silent problem problems error errors trouble troubles issue issues broken fault faulty weak slow strange \
+        weird jump jumps jumping jitter jitters shake shakes shaking hum hums humming hot hang hangs freeze freezes blinking flicker flickers fix repair help lost loses missing bad \
+        fail burnt burned dirty loose hard without instead off no low high late empty blank random";
+    says_no(said) || wires::plain(said).iter().any(|word| wires::is_in(word, TROUBLE))
+}
+
+/// Whether a row of the table is on something that does not happen: "it does not switch".
+fn denies(said: &str) -> bool {
+    const NOT: &str = "not dont doesnt wont cant isnt cannot never nothing fails failed";
+    wires::plain(said).iter().any(|word| wires::is_in(word, NOT))
+}
+
+/// "How do I use it without a board" and "how do I use it with a board" lie side by side in the numbers of the encoder, and mean the
+/// opposite.
+fn is_without(way: &str) -> bool {
+    wires::plain(way).iter().any(|word| word == "without")
 }
 
 /// Whether they say that something is not as it should be.
@@ -246,12 +278,49 @@ pub(super) fn after(about: &Answer, question: &str) -> Option<(&'static Next, f3
     }
 }
 
+/// The words without the board that stands beside them: "DHT11 not working with ESP32" asks what "DHT11 not working" does. "Without
+/// Arduino" keeps it, for that is what is asked.
+fn without_the_board(words: &[String]) -> Vec<String> {
+    const BOARDS: &str = "esp esp32 esp8266 arduino raspberry pico rp2040 stm32 nodemcu";
+    /// What belongs to a name of a board, and to nothing by itself.
+    const BEHIND: &str = "pi pico uno nano mega leonardo ide board c3 s3 c6 s2 wroom w 2 supermini super mini devkit v1 module";
+    const LEADS: &str = "with on to in using from by and the an a my";
+    let mut kept: Vec<String> = Vec::new();
+    let mut is_behind = false;
+    for (at, word) in words.iter().enumerate() {
+        // "ESP-NOW" and "ESP-IDF" are no boards.
+        let is_a_name = word == "esp" && words.get(at + 1).is_some_and(|next| matches!(next.as_str(), "now" | "idf" | "hal" | "01"));
+        let stays = is_a_name || kept.last().is_some_and(|last| matches!(last.as_str(), "without" | "no" | "or" | "vs" | "than"));
+        if !stays && (wires::is_in(word, BOARDS) || (is_behind && wires::is_in(word, BEHIND))) {
+            while kept.last().is_some_and(|last| wires::is_in(last, LEADS)) {
+                kept.pop();
+            }
+            is_behind = true;
+        } else {
+            kept.push(word.clone());
+            is_behind = false;
+        }
+    }
+    if kept.len() < 2 { words.to_vec() } else { kept }
+}
+
 /// The usual question that this one is, when it names the thing itself.
 fn named(question: &str) -> Option<(&'static Next, f32)> {
     let words = wires::plain(question);
-    if words.len() > 16 || is_only_a_name(&words) {
+    let bare = without_the_board(&words);
+    let as_it_is = named_by(&words);
+    if bare == words {
+        return as_it_is;
+    }
+    // Round 26: the board beside it says where, and not what.
+    [as_it_is, named_by(&bare)].into_iter().flatten().max_by(|one, other| one.1.total_cmp(&other.1))
+}
+
+fn named_by(words: &[String]) -> Option<(&'static Next, f32)> {
+    if words.len() > 16 || is_only_a_name(words) {
         return None;
     }
+    let words = words.to_vec();
     let once = named_once(&words);
     // "DHT11 vs DHT22" names the same card twice, and stands in the table with both names.
     let as_it_stands = once.iter().map(|(thing, _)| (*thing, words.join(" "))).filter(|_| named_in(&words).len() > once.len());
@@ -280,6 +349,96 @@ pub(super) fn rows_of(part: &str, most: usize) -> Vec<(String, String)> {
     entries.iter().map(|at| &book().entries[*at]).filter(|one| !one.title.is_empty()).take(most).map(|one| (one.title.clone(), one.title.clone())).collect()
 }
 
+/// How people write a thing: its name in the table, and the two plainest of its other names.
+fn names_in_use(thing: &str, others: &str) -> Vec<String> {
+    let main = thing.to_lowercase();
+    let mut more: Vec<&str> = others.split('|').filter(|way| !way.is_empty() && *way != main).collect();
+    more.sort_by_key(|way| (way.chars().any(|letter| letter.is_ascii_digit()), way.split(' ').count(), way.len()));
+    let more: Vec<String> = more.into_iter().take(2).map(str::to_string).collect();
+    std::iter::once(main).chain(more).collect()
+}
+
+/// A row with the name of its thing in the place of "it": "the ldr is always 4095", "how do i get ppm gas sensor".
+struct Spelled {
+    entry: usize,
+    /// The name that stands in it.
+    name: String,
+    text: String,
+}
+
+fn spelled_out() -> &'static [Spelled] {
+    static MADE: OnceLock<Vec<Spelled>> = OnceLock::new();
+    MADE.get_or_init(|| {
+        let File { thing, .. } = toml::from_str(include_str!("../../answers/next.toml")).unwrap_or_else(|problem| panic!("answers/next.toml: {problem}"));
+        let others = |name: &str| -> String {
+            let of_a_part = wires::parts().find(name).map(|part| part.names().skip(1).collect::<Vec<_>>().join("|"));
+            of_a_part.or_else(|| thing.iter().find(|one| one.name == name).map(|one| one.also.clone())).unwrap_or_default()
+        };
+        let mut made = Vec::new();
+        let mut seen = BTreeSet::new();
+        for (entry, one) in book().entries.iter().enumerate() {
+            for name in one.of.split('|').flat_map(|thing| names_in_use(thing, &others(thing))) {
+                for way in one.ask.split('|') {
+                    let words: Vec<&str> = way.split(' ').collect();
+                    let text = match words.iter().position(|word| *word == "it") {
+                        Some(at) => [&words[..at], &["the", name.as_str()], &words[at + 1..]].concat().join(" "),
+                        None => format!("{way} {name}"),
+                    };
+                    if seen.insert(text.clone()) {
+                        made.push(Spelled { entry, name: name.clone(), text });
+                    }
+                }
+            }
+        }
+        made
+    })
+}
+
+/// Whether a row stands under this heading.
+#[cfg(test)]
+pub(super) fn has_a_row(heading: &str) -> bool {
+    book().entries.iter().any(|one| one.heading() == heading)
+}
+
+/// Every row spelled out, with the place of its entry. `liyab-check spelled` works out their numbers.
+pub(super) fn spelled_questions() -> Vec<(String, String)> {
+    spelled_out().iter().map(|one| (one.entry.to_string(), one.text.clone())).collect()
+}
+
+/// The row that comes nearest to a question by what it means, and how near it comes. "How do I convert gas reading to ppm" names its
+/// thing by another word, and "why is my LDR reading always 4095" says more of it, so that the name alone does not lead there.
+pub(super) fn by_meaning(question: &str) -> Option<(&'static Next, f32)> {
+    let all = wires::plain(question);
+    let words = without_the_board(&all);
+    if words.len() < 3 || words.len() > 18 || is_only_a_name(&words) {
+        return None;
+    }
+    let (encoder, _) = sense_ready()?;
+    let rows = spelled_out();
+    let kept = sense::next_spelled().filter(|kept| kept.len() == rows.len())?;
+    let named = named_in(&words);
+    let said: Vec<&String> = named.iter().flat_map(|(_, from, length)| &words[*from..from + length]).collect();
+    let is_of_a_named_one = |row: &Spelled| named.iter().any(|(thing, ..)| book().things[*thing].1.contains(&row.entry));
+    // "The motor makes a noise" is asked of a motor, and not of a stepper motor, which has that word in its name as well.
+    let is_a_namesake = |row: &Spelled| row.name.split(' ').any(|word| said.iter().any(|one| *one == word)) && !is_of_a_named_one(row);
+    let is_a_wish = wants_a_deed(question) && !says_no(question);
+    let is_calm = !tells_of_a_trouble(question);
+    let says_without = all.iter().any(|word| wires::is_in(word, "without alone need needs no"));
+    let asked = if words == all { question.to_string() } else { words.join(" ") };
+    let (near, row) = kept
+        .nearness_of_each(&encoder.embed(&asked))
+        .into_iter()
+        .zip(rows)
+        .filter(|(near, row)| *near >= SPELLED_OFFER && !(is_a_wish && says_no(&row.text)) && !(is_calm && denies(&row.text)) && (says_without || !is_without(&row.text)) && !is_a_namesake(row))
+        .max_by(|one, other| one.0.total_cmp(&other.0).then(other.1.entry.cmp(&one.1.entry)))?;
+    Some((&book().entries[row.entry], near))
+}
+
+/// Whether a row that was found by its meaning goes before the best note. `helps` says how sure that is.
+pub(super) fn goes_before(near: f32, helps: f32, is_made: bool) -> bool {
+    !is_made && near >= SPELLED_THE_SAME && helps < 0.97
+}
+
 /// The answer to a question that names the thing. `helps` says how sure the best note is, `is_one` whether she would say that
 /// note, and `is_made` whether a program was put together for it.
 pub(super) fn answer(question: &str, helps: f32, is_one: bool, is_made: bool) -> Option<Answer> {
@@ -292,6 +451,11 @@ impl Next {
     /// The note it goes to, when it has no words of its own.
     pub(super) fn note(&self) -> Option<&'static Note> {
         answers::find(&self.note)
+    }
+
+    /// What stands over its answer.
+    pub(super) fn heading(&self) -> &str {
+        self.note().map_or(self.title.as_str(), |note| note.title.as_str())
     }
 
     /// The name it is remembered by, so that she does not say it twice.
@@ -364,6 +528,66 @@ pub(super) fn guess(question: &str, about: Option<&Answer>) -> Option<(&'static 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn the_rows_that_are_spelled_out_are_those_of_the_table() {
+        let texts = spelled_questions();
+        assert!(texts.len() > 10_000 && texts.iter().any(|(_, text)| text == "how many can i connect servo"), "{}", texts.len());
+        if sense::encoder().is_some() {
+            let kept = sense::next_spelled().expect("answers/next-spelled.bin reads: run liyab-check spelled");
+            assert_eq!(kept.texts, sense::texts_sha256(&texts), "run liyab-check spelled crates/liyab-core/answers/next-spelled.bin");
+        }
+    }
+
+    #[test]
+    fn the_board_beside_a_question_is_left_out() {
+        for (asked, wanted) in [
+            ("dht11 not working with esp32", "dht11 not working"),
+            ("esp32 servo motor not working", "servo motor not working"),
+            ("how to connect ir led to esp32 board", "how to connect ir led"),
+            ("hc-05 not connecting on arduino uno", "hc 05 not connecting"),
+            ("raspberry pi pico w servo jitters", "servo jitters"),
+            ("can i use a servo without arduino", "can i use a servo without arduino"),
+            ("does it need a board", "does it need a board"),
+            ("esp32 servo", "esp32 servo"),
+            ("how do i use esp now with 3 boards", "how do i use esp now with 3 boards"),
+        ] {
+            assert_eq!(without_the_board(&wires::plain(asked)).join(" "), wanted, "{asked}");
+        }
+    }
+
+    #[test]
+    fn with_a_board_is_not_without_one() {
+        if sense::encoder().is_none() {
+            return;
+        }
+        let row_of = |question: &str| [named(question), by_meaning(question)].into_iter().flatten().filter(|(_, near)| *near >= THE_SAME).map(|(one, _)| one.id.as_str()).collect::<Vec<_>>();
+        assert!(!row_of("how do i use rfid-rc522 with an arduino").contains(&"part-needs-board"));
+        assert!(row_of("how do i use the rc522 without an arduino").contains(&"part-needs-board"));
+        assert!(!row_of("esp32 transistor switch").contains(&"transistor-dead"));
+    }
+
+    #[test]
+    fn a_row_is_found_by_what_it_means() {
+        if sense::encoder().is_none() {
+            return;
+        }
+        for (question, wanted) in [
+            ("why is my ldr reading always 4095", "analog-still"),
+            ("how do i convert gas reading to ppm", "gas-ppm"),
+            ("can the relay turn on an electric fan", "relay-mains"),
+            ("how do i control 8 relays", "relay-many"),
+        ] {
+            let found = by_meaning(question).map(|(row, near)| (row.name(), near >= SPELLED_GUESS));
+            assert_eq!(found, Some((wanted, true)), "{question}");
+        }
+        // A stepper has the word motor in its name, and is not meant.
+        let motor = by_meaning("the motor makes a noise but does not move").map(|(row, _)| row.name());
+        assert_ne!(motor, Some("stepper-hums"));
+        for question in ["what is a variable", "servo", "how do i save my sketch"] {
+            assert!(by_meaning(question).is_none_or(|(_, near)| near < SPELLED_GUESS), "{question}: {:?}", by_meaning(question).map(|(row, near)| (row.name(), near)));
+        }
+    }
 
     #[test]
     fn every_entry_says_something_and_leads_somewhere() {

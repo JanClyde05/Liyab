@@ -234,7 +234,7 @@ const BESIDE: &str = "how do i we you can could should would shall to a an the m
     over via now too just also let lets add provide initialize init \
     esp esp32 c3 s3 c6 s2 devkit devkitc devkitm v1 v2 wroom wroom32 supermini super mini zero pico rp2040 raspberry pi blue black pill bluepill blackpill \
     stm32 stm32f103 stm32f411 f103 f411 arduino uno nano mega esp8266 nodemcu wemos red brown orange yellow white green \
-    ang ng sa ko mo ba paano naman";
+    5v shield demo analog grove keyes elegoo sunfounder adafruit sparkfun ang ng sa ko mo ba paano naman";
 /// Words for what is done with a part. They ask nothing by themselves.
 const DEEDS: &str = "use uses used using read reads reading control controls controlling drive drives driving run runs running test tests testing try \
     write make get gets getting set setup start turn move spin play detect measure value values data output basic sample full complete working minimal \
@@ -302,13 +302,40 @@ fn voice_of(part: &Part) -> String {
     format!("ask/{kind}-{}", plain(&part.name).join("-"))
 }
 
+/// The boards that stand before another part: "stepper motor code a4988" wants the card of the driver, which has the motor on it.
+const DRIVES: [(&str, &str); 8] = [
+    ("A4988", "stepper motor"),
+    ("L298N", "DC motor"),
+    ("DRV8833", "DC motor"),
+    ("TB6612", "DC motor"),
+    ("BTS7960", "DC motor"),
+    ("MAX98357", "speaker"),
+    ("PCA9685", "servo"),
+    ("TP4056", "18650 battery"),
+];
+
+/// Of two parts that belong together, the one that drives the other, and the words beside both.
+fn with_what_drives_it((part, rest, has_a_figure): (&'static Part, Vec<String>, bool)) -> (&'static Part, Vec<String>, bool) {
+    let Some((other, beside_both, other_has_one)) = parts().named_in(&rest) else {
+        return (part, rest, has_a_figure);
+    };
+    let drives = |one: &Part, two: &Part| DRIVES.iter().any(|(driver, driven)| *driver == one.name && *driven == two.name);
+    if drives(other, part) {
+        (other, beside_both, other_has_one)
+    } else if drives(part, other) {
+        (part, beside_both, has_a_figure)
+    } else {
+        (part, rest, has_a_figure)
+    }
+}
+
 /// The part of a question that asks for its wires or its code, and for nothing else.
 fn wanted(question: &str) -> Option<&'static Part> {
     if question.len() > 140 || question.contains(['`', '{', '(', '=', ';']) {
         return None;
     }
     let words = plain(question);
-    let (part, rest, has_a_figure) = parts().named_in(&words)?;
+    let (part, rest, has_a_figure) = with_what_drives_it(parts().named_in(&words)?);
     let says = |list: &str| rest.iter().any(|word| is_in(word, list));
     let of_the_board = rest.windows(2).any(|pair| matches!(pair[0].as_str(), "which" | "what") && matches!(pair[1].as_str(), "pin" | "pins"));
     let is_a_simple_one = ["LED", "button", "buzzer"].contains(&part.name.as_str());
@@ -372,7 +399,7 @@ pub(super) fn of_the_part(question: &str, chosen: &Board) -> Option<Answer> {
     }
     // "The servo library" is asked for by its words, and has a card of its own.
     let asks_for_the_library = |part: &Part| !part.kit.is_empty() && words.iter().any(|word| is_in(word, "library libraries"));
-    let (part, rest, _) = parts().named_in(&words).filter(|(part, ..)| !is_in_the_chip(part, &words) && !asks_for_the_library(part))?;
+    let (part, rest, _) = parts().named_in(&words).map(with_what_drives_it).filter(|(part, ..)| !is_in_the_chip(part, &words) && !asks_for_the_library(part))?;
     rest.iter().all(|word| may_stand_beside(word, part)).then(|| shown(part, question, chosen))
 }
 
@@ -394,12 +421,15 @@ pub(super) fn library_for(question: &str, chosen: &Board) -> Option<Answer> {
     const LIBRARY: &str = "library libraries crate crates";
     const AROUND: &str = "which what whats do does i we you need needs have to use for a an the my is are there any best good right should can could will with install add import include want get \
         one some liyab rust special it work make run sensor module part please";
+    const A_BOARD: &str = "esp esp32 c3 s3 c6 s2 esp8266 arduino uno nano mega ide pico w 2 rp2040 raspberry pi stm32 on in the";
     let words = plain(question);
     if question.len() > 140 || !words.iter().any(|word| is_in(word, LIBRARY)) || words.iter().any(|word| is_in(word, "without")) {
         return None;
     }
     let (part, rest, _) = parts().named_in(&words)?;
     let asks = rest.iter().any(|word| is_in(word, "for need needs which what there best use")) && rest.iter().all(|word| is_in(word, LIBRARY) || is_in(word, AROUND));
+    // Round 26: and as it is typed into a search box, "esp32 ds18b20 library".
+    let asks = asks || rest.iter().any(|word| is_in(word, "esp32 arduino pico esp8266 stm32")) && rest.iter().all(|word| is_in(word, LIBRARY) || is_in(word, A_BOARD));
     let kit = KIT_LIBRARIES.iter().position(|library| !part.kit.is_empty() && library.word == part.kit);
     asks.then(|| kit.map_or_else(|| shown(part, question, chosen), part_answer))
 }
@@ -585,6 +615,8 @@ mod tests {
             ("sg90 connection", "servo"),
             ("where does the red wire of my servo go", "servo"),
             ("DHT11 pinout", "DHT22"),
+            ("arduino stepper motor code a4988", "A4988"),
+            ("how to use l298n motor driver with dc motor", "L298N"),
             ("how to connect the HC-SR04 ultrasonic sensor to esp32", "HC-SR04"),
             ("l298n wiring diagram", "L298N"),
             ("How to connect relays", "relay module"),

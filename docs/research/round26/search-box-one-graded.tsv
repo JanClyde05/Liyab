@@ -1,0 +1,105 @@
+# Search box, list one: 100 questions out of the suggestions of a search box, dealt by a hash (search_box.py).
+# program: liyab-check 88b, first reading, graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	grade	what she said
+1	rust cast iron skillet	stopped	asks back: Soldering
+2	esp32 millis overflow	offered	guesses: When the program does not fit | When the millisecond counter starts again
+3	how to use passive buzzer esp32	right	Buzzer: wires and code
+4	esp32 breadboard simulator	offered	asks back: Testing on the computer, without the chip | Debug: a board in the window | Learning without a board
+5	arduino rain sensor code	right	Rain sensor: wires and code
+6	esp32 eeprom write cycles	right	Making flash and EEPROM last
+7	esp32 dc motor without driver	offered	asks back: Driving a motor | Not straight to a pin | Does the board need a driver? | lesson: A DC motor through an H-bridge
+8	rust esp32 s3	wrong	The ESP32 family: which is which
+9	arduino lcd code example	right	LCD 1602: wires and code
+10	connect keyboard to esp32	wrong	guesses: Wiring a keypad with Liyab | A board as a USB keyboard | A keyboard, a game pad or a MIDI box
+11	how to use transistors	right	Transistor: wires and code
+12	what is a water level probe	offered	asks back: How full a tank is | What the moisture number means | A debug probe | lesson: Soil moisture: a reading you calibrate yourself
+13	rain drop sensor arduino code	right	Rain sensor: wires and code
+14	why is my water pump leaking	stopped	asks back: A pump that does not run | Joining a small pump
+15	esp32 i2c pinout	right	I2C on the ESP32-C3 Super Mini
+16	tcs34725 color sensor arduino code	right	TCS34725: wires and code
+17	how to connect ultrasonic sensor to arduino	right	HC-SR04: wires and code
+18	raspberry pi pico adc input impedance	wrong	asks back: Reading a knob | ADC: measuring a voltage | lesson: Pico: blink, button, ADC
+19	mq2 gas sensor code	right	Gas sensor: wires and code
+20	rust print hello world	right	Saying hello to the computer
+21	how to connect solar panel to controller	right	Wiring: Solar panel
+22	esp32 bluetooth range	offered	asks back: How far Bluetooth reaches | How far ESP-NOW reaches | First steps with Bluetooth | lesson: ESP-NOW: long range mode
+23	what is soil moisture sensor	wrong	Soil moisture in percent
+24	esp32 vs raspberry pi pico	right	Raspberry Pi Pico and ESP32 DevKit V1
+25	servo motor not working properly	right	A servo that does not turn
+26	how to use beeper with imessage	stopped	asks back: Where a message ends
+27	why is the sperm cell small	stopped	asks back: nothing near
+28	what does a ultrasonic sensor detect	offered	asks back: Measuring distance by sound | What sends sound back | Measuring a distance | lesson: An ultrasonic distance sensor (HC-SR04)
+29	water pump not starting	right	A pump that does not run
+30	sensor hall no carro	stopped	asks back: When a sensor gives nothing | Reed, tilt and hall switches | Which library for which part?
+31	raspberry pi pico wifi module	offered	asks back: Wi-Fi on a Pico W | A Pico or a Pico W? | The lines that join Wi-Fi | lesson: Pico W: Wi-Fi
+32	esp32 com port driver	wrong	Choosing the port
+33	can ldr work out	spoke	The light in the Serial tab
+34	dht11 not responding	right	A DHT11 that will not read
+35	esp32 sim800l pinout	right	SIM800L: wires and code
+36	arduino stepper motor code a4988	wrong	A stepper motor
+37	load cell calibration arduino code	right	guesses: From a raw number to grams | Weighing with an HX711 | How full is the battery?
+38	keypad not showing on android	stopped	asks back: Wiring a keypad with Liyab | A keypad that types nothing | How a keypad is read | lesson: A keypad: rows and columns
+39	rust const vs mut pointer	wrong	asks back: const and static | static in Rust | mut: a value that may change | lesson: const and static: values that live for the whole program
+40	does hc 05 work with iphone	right	Pairing with an HC-05
+41	esp32 timer library	offered	asks back: Which library for which part? | Timers | A clock that keeps the time | lesson: Timers and tickers
+42	how to connect joystick to esp32	right	Joystick: wires and code
+43	rust array map	right	Map over an array in Rust
+44	what does a l298n do	wrong	Motor · a Liyab library
+45	rust async stream	wrong	asks back: async and await | Goroutines, and what Rust has for them | The first lines of Embassy | lesson: TCP: a connection, by hand
+46	4 channel relay module arduino code	right	Relay module: wires and code
+47	why is my ultrasonic fingerprint sensor not working	spoke	guesses: A fingerprint sensor | A fingerprint sensor that is not found | When a sensor gives nothing | Is my sensor broken?
+48	why is my lcd screen flickering iphone	spoke	A screen that flickers
+49	can dc motor spin both ways	right	Turning a motor the other way
+50	water pump not pumping water to house	spoke	A pump that does not run
+51	esp32 biometric sensor	offered	asks back: A fingerprint sensor | Analog pins and Wi-Fi
+52	16 channel relay module arduino code	offered	asks back: Wiring a relay module
+53	esp32 color detector	right	A project: color sorter
+54	why is my stepper motor skipping steps	wrong	asks back: A stepper motor | How fast a motor turns | lesson: A stepper motor
+55	esp32 embedded rust setup explained	offered	asks back: Coming from Arduino: setup and loop | Rust for a board without Liyab
+56	gsm module sim800l arduino code	right	SIM800L: wires and code
+57	how does a joystick module work	right	How a joystick works
+58	what is a water level transducer	offered	asks back: How full a tank is | Ultrasound and water | Measuring a distance
+59	rust thread sleep	right	delay in Rust
+60	load cell not returning to zero	wrong	guesses: A scale that shows nonsense | When a sensor gives nothing
+61	stepper motor not changing direction	right	A stepper that goes back
+62	esp32 oled display	right	OLED display: wires and code
+63	esp32 pwm fan	wrong	asks back: Which pins can do PWM
+64	how to use zmpt101b voltage sensor with esp32	wrong	asks back: Sensors that give a voltage
+65	how to run dc motor with arduino	right	DC motor: wires and code
+66	esp32 com port problem	right	Ports
+67	how to use l298n motor driver with arduino	right	L298N: wires and code
+68	how to test water level sensor with multimeter	wrong	guesses: A multimeter | How full a tank is | Seeing a signal: scope, logic analyzer
+69	how does a potentiometer look like	wrong	guesses: Reading a knob | ADC: measuring a voltage | Sensors that give a voltage
+70	rust while loop iterator	offered	asks back: Iterators: map, filter, sum | loop, while or for? | loop: again and again for ever | lesson: Iterators: going through things without counting
+71	esp32 esp now power consumption	right	guesses: How much current does it all draw? | Wi-Fi and the battery | Sleep and saving power
+72	esp32 com port not showing	right	Ports
+73	esp32 adc non linear	offered	asks back: When an analog reading is wrong | lesson: The ADC of an ESP32: attenuation, and why readings bend
+74	esp32 adc example	offered	asks back: Analog pins and Wi-Fi | ADC: measuring a voltage | Reading a knob | lesson: ADC: measuring a voltage
+75	how to use esp32 bluetooth	right	First steps with Bluetooth
+76	rust crate features	right	Features of a crate
+77	raspberry pi pico w captive portal	right	A captive portal
+78	arduino how to read analog input	right	Reading a knob
+79	install freertos on raspberry pi pico	wrong	asks back: Your first program on a Pico
+80	raspberry pi pico esp now	offered	asks back: ESP32, RP2040 or STM32: how they differ | ESP-NOW on other boards | A Raspberry Pi with Linux | lesson: Which chips Rust can program
+81	how to use watchdog timer in esp32	right	guesses: The watchdog | Where to feed the watchdog
+82	esp32 freertos tutorial	wrong	asks back: nothing near
+83	raspberry pi pico bluetooth audio	right	A project: Bluetooth speaker
+84	rust crate chrono	wrong	asks back: Which library for which part? | Crates and Cargo
+85	rust module vs crate	right	A module or a crate?
+86	raspberry pi pico timer interrupt c	right	guesses: An interrupt from a timer | Interrupts
+87	rust borrow checker example	right	When the borrow checker complains
+88	raspberry pi pico internal pull up resistor	right	Pull-up and pull-down
+89	rust error type	wrong	asks back: Mismatched types | A wall of red text | Reading a compiler error | lesson: The ten errors you will meet most
+90	esp32 pinout wroom	wrong	asks back: How many pins can I use?
+91	esp32 google sheets api	offered	asks back: Readings into a database | Readings into Excel
+92	esp32 captive portal example	right	A captive portal
+93	esp32 data logger google sheets	offered	asks back: A data logger | Holding, clearing, saving the monitor | Readings into Excel | lesson: An SD card as a data logger
+94	esp32 wifi board	offered	asks back: What an ESP32 is good for | The lines that join Wi-Fi | Which board for which project? | lesson: Boards that talk with no router: ESP-NOW
+95	rust panic abort vs unwind	offered	asks back: Can a panic be caught? | A panic: the program stops
+96	embedded rust jobs	offered	asks back: async and await | Who uses Rust | lesson: Operating systems in Rust: Tock, Hubris, Ariel OS
+97	rust hashmap get or default	wrong	asks back: nothing near
+98	rust generic function	right	Generics: one function, many types
+99	rust tuple into iter	wrong	guesses: Tuples: a few values together | A tuple or an array? | iter, iter_mut or into_iter?
+100	rust result example	right	Result: it worked, or why not

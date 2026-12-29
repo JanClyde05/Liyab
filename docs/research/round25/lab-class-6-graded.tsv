@@ -1,0 +1,103 @@
+# A lab class, list 6: 100 questions of a project week, sealed before they were asked (sha256 d2ff07a6faef9f80), with the program of commit 2f8de71.
+# program: liyab-check 87p, first reading. Graded again on 29 December 2026 by the AI assistant that develops Liyab, from the saved answers. No person graded.
+number	question	grade	what she said
+1	my code has 3 errors where do i start	offered	asks back: A wall of red text | Finding a mistake | Reading a compiler error | lesson: What a build says: Output and Problems
+2	it says cannot find function delay in this scope	offered	asks back: A name that Rust does not know | Doing two things without waiting | lesson: Two things at once
+3	what is wrong with digitalWrite(13, HIGH)	offered	asks back: Arduino words and their Liyab words | Setting a pin high or low
+4	how do i write analogRead in rust	right	analogRead in Rust
+5	what is the rust for if else if	right	if and else
+6	how do i make a variable that counts	offered	asks back: Counting up, and printing the count | Reading a list without a crash | A name for a value
+7	it says value moved here	right	A pin used twice
+8	what does borrow of moved value mean	right	Ownership: one owner for each value
+9	how do i make an array of pins	right	Several lights on together
+10	how do i loop through my leds	offered	asks back: Going through the colors | Several lights on together | A light that runs along a row | lesson: Colors: an RGB LED
+11	why does my loop run only once	right	When a loop does not do what you want
+12	how do i exit the loop when i press the button	right	Leaving a loop
+13	how do i make a timer of 30 seconds	offered	asks back: A timer for some minutes | Doing something every second | A Timer or a Ticker | lesson: Timers and tickers
+14	how do i show the remaining time on the lcd	offered	asks back: A timer for some minutes | lesson: A character LCD through an I2C backpack
+15	how do i turn on led for 10 seconds when button is pressed	right	When the button is pressed, the light goes on for 10 seconds
+16	how do i toggle with one button	right	A press that switches the light
+17	how do i use one button for three modes	offered	asks back: Several buttons | Modes that a press steps through | A menu on the display, with two buttons | lesson: Enums: one of several things
+18	how do i detect double click	right	One click or two?
+19	how do i read 3 buttons at once	right	guesses: Several buttons | Reading a button
+20	how do i store 10 readings	right	Keeping the last ten readings
+21	how do i get the highest reading	right	guesses: The highest and the lowest so far | Sum, highest and mean of a list
+22	how do i round to 2 decimal places	right	Rounding a number
+23	how do i add the degree symbol	right	The degree sign
+24	how do i send the temperature to my phone	right	Seeing it on the phone
+25	how do i log data with time	right	A data logger
+26	how do i put the time in the sd card	offered	asks back: A data logger | Setting the clock of a board | Writing to a memory card
+27	how do i know if the sd card is working	right	When the SD card is not found
+28	how do i set the baud rate	right	Strange characters in the Serial tab
+29	why are there weird symbols in serial monitor	right	Strange characters in the Serial tab
+30	how do i clear the serial monitor	right	Holding, clearing, saving the monitor
+31	how do i copy the output	offered	asks back: Copy and paste | The log of a build | Holding, clearing, saving the monitor | lesson: What a build says: Output and Problems
+32	the board is detected as com5 but upload fails	right	guesses: When an upload fails | Ports | Is my board broken?
+33	how do i hold the boot button	right	The BOOT button
+34	do i need to press reset after upload	offered	asks back: When an upload fails | The BOOT button | Upload and Verify | lesson: Your first upload, and what to do when it will not go
+35	the led on gpio8 is always on	right	guesses: A light that stays on | Lit when low
+36	which gpio are safe to use in esp32 c3	right	GPIO 2, 8 and 9 of an ESP32-C3
+37	how many pwm pins in esp32 c3	right	ESP32-C3 Super Mini
+38	what is the max current of esp32 pin	right	How much a pin can drive
+39	can i power 5 servos from the esp32	offered	guesses: How a servo is told its angle | More than one servo | Servos for a small robot arm
+40	what battery for 2 servos and esp32	wrong	asks back: Which chip for a battery? | How a servo is told its angle | Servos for a small robot arm
+41	can i connect 5v relay to 3.3v pin	right	3.3 volts and 5 volts
+42	why is my relay inverted	right	A relay that is on when it should be off
+43	how do i control 220v bulb safely	offered	asks back: A relay | An LED and its resistor
+44	what wire color should i use	right	What the colors of wires mean
+45	how do i connect many vcc to one 3.3v pin	offered	asks back: Where does this wire go? | A breadboard
+46	how do i use the breadboard rails	right	A breadboard
+47	what is the use of the resistor in the button	right	Does a button need a resistor?
+48	what value of resistor for ldr	right	Why it needs a second resistor
+49	why is my ldr reading always 4095	offered	asks back: A light sensor (LDR) | When an analog reading is wrong | Which resistors for a divider? | lesson: A light sensor (LDR)
+50	how do i convert ldr reading to lux	wrong	asks back: A light sensor (LDR) | Which resistors for a divider? | From the raw number to volts | lesson: I2C: two wires, many devices
+51	how do i calibrate the soil sensor	right	Soil moisture in percent
+52	how do i know if soil is wet	right	When the soil is wet, it tells the computer
+53	how do i stop the pump when the soil is wet	right	When the soil is wet, the pump stops
+54	how do i avoid the pump turning on and off quickly	wrong	asks back: Switching a motor, a pump or a fan | On for a while, and then off | A pump that does not run
+55	how do i measure water level with ultrasonic	right	How full a tank is
+56	why is the ultrasonic reading not stable	offered	asks back: Readings that jump about | Distances that are wrong | lesson: An ultrasonic distance sensor (HC-SR04)
+57	how far can ultrasonic measure	right	How far an ultrasonic sensor measures
+58	can ultrasonic detect glass	right	What sends sound back
+59	how do i count objects in a conveyor	offered	asks back: Counting people at a door | Iterators: map, filter, sum
+60	how do i measure rpm	right	A sensor for how fast something turns
+61	what is the difference of mq2 and mq135	wrong	asks back: Measuring the air
+62	how long to warm up the mq2	right	How long a gas sensor warms up
+63	how do i convert gas reading to ppm	wrong	asks back: From the raw number to volts
+64	how do i send an alert to my phone when there is gas	offered	asks back: A message to your phone | Notify: the board sends by itself | lesson: BLE: notifying a phone
+65	how do i make the alarm stop after 1 minute	right	It beeps for 1 minute
+66	how do i connect rfid to esp32 c3	right	Wiring: RC522
+67	how do i read the uid	offered	asks back: RFID: cards and tags | Which chip is on my board?
+68	how do i allow only one card	offered	asks back: RFID: cards and tags | lesson: An RFID reader (RC522): reading a card
+69	how do i save the attendance	wrong	asks back: Keeping a value without power
+70	how do i print the name of the card owner	wrong	asks back: Seeing what a value is
+71	how do i connect 16x2 lcd with i2c	right	LCD 1602: wires and code
+72	how do i find lcd address	right	The address of an LCD
+73	how do i print a variable on the lcd	right	A reading on a display
+74	how do i make the lcd backlight off	right	The light behind an LCD
+75	what is the difference of oled and lcd	right	LCD and OLED
+76	how do i draw a line on the oled	right	Drawing with embedded-graphics
+77	how do i show a graph on the oled	right	Drawing with embedded-graphics
+78	how do i make a menu on the oled	right	A menu on the display, with two buttons
+79	how do i connect esp32 to hotspot	offered	asks back: Joining Wi-Fi | The lines that join Wi-Fi | When it will not join
+80	why cant esp32 connect to 5ghz	right	When it will not join
+81	how do i make the esp32 reconnect	offered	asks back: When it will not join | Trying again, later and later | Power for the board | lesson: A WebSocket client
+82	how do i host a website on esp32	right	A web server on the board
+83	how do i control 4 relays in a web page	offered	asks back: A web server on the board | lesson: A web server: switching an LED from a phone
+84	how do i read sensor from another esp32	wrong	asks back: The code for a sensor | Analog pins and Wi-Fi | Talking to a sensor without a driver | lesson: The sensors: make it, read it, check it
+85	how do i use esp now with 3 boards	offered	asks back: ESP-NOW, Bluetooth or Wi-Fi? | ESP-NOW | ESP-NOW and the internet | lesson: ESP-NOW: many sensors, one receiver
+86	how do i put esp32 to sleep	right	Sleep and saving power
+87	how do i wake up every 10 minutes	right	Awake for a moment, then asleep for 10 minutes
+88	what is the use of mutex	right	A mutex: one at a time
+89	what is static mut	right	Sharing a value with an interrupt
+90	how do i use a library from github	offered	asks back: Adding a library
+91	ano ang pinagkaiba ng delay at millis	offered	asks back: Arduino words and their Liyab words | Blocking: waiting that holds everything up | Doing two things without waiting
+92	paano mag lagay ng dalawang sensor	right	Two sensors on one bus
+93	bakit nag restart ang esp32 pag umaandar ang motor	right	Power for the board
+94	paano malaman kung sira ang sensor	right	Is my sensor broken?
+95	magkano ang esp32	offered	guesses: What an ESP32 is good for | What a project costs | How much memory a chip has
+96	unsa ang gamit sa resistor	right	guesses: Why an LED needs a resistor | An LED and its resistor | Where a resistor belongs
+97	unsaon pag connect ang lcd sa esp32	right	LCD 1602: wires and code
+98	ngano blangko ang lcd	offered	asks back: A small screen that stays dark | An LCD with blocks or no letters | Writing on a small screen | lesson: A character LCD through an I2C backpack
+99	pila ka pin ang kailangan sa stepper	right	Stepper · a Liyab library
+100	ok ra ba magamit ang 12v adapter	offered	asks back: From 12 volts to a board | When the voltage is wrong

@@ -2192,6 +2192,9 @@ hours of packaging, certifying and verifying it.
 - **A new judge has to be allowed to say "not mine", and to mean it.** Its note was said at 0.46 where "none of these" stood at 0.53, for a question about baud rates. *Rule: compare with "none" first, and only then
   with the bar.*
 - **A search through the whole scratch folder took ten minutes, again.** *Rule: a log is read from the folder where logs go.*
+
+## From the twenty-fifth round, 28 and 29 December 2026: nobody asks one question
+
 - **Every test had one question in it, and nobody asks one question.** Lia had been measured with thousands of single questions, and ten talks of five minutes showed that every second question of a talk was
   lost. *Rule: measure a thing the way it is used. For a helper that answers, that is a talk.*
 - **A thousand notes are a worse place to look than a dozen.** "How far does it see" found the range of ESP-NOW and of LoRa before that of the motion sensor that was spoken of. *Rule: when the subject is known,
@@ -2226,3 +2229,20 @@ hours of packaging, certifying and verifying it.
   same function as the long one, or it is not a check.*
 - **A scene that disagrees asks both sides.** Two of thirteen scenes failed. One expected a question back where she knows the answer by now. The other had found that "yellow violet red gold resistor", behind a sum about a red LED, was
   read as the same sum for a yellow one. *Rule: find out who is right before one of them is changed. A scene that is made to pass without that hides a fault.*
+
+## From the twenty-sixth round, 29 December 2026: what people really type
+
+- **A list by one hand says what that hand knows.** The fifth lab class had been written by kinds of question, right after those kinds were made, and gave 84. The sixth gave 63. *Rule: when the lists and the program come from the same
+  hand, take the questions from somewhere else. The suggestions of a search box are free, short and typed by many.*
+- **Write the rule before the fetch.** What is left out, how the lists are dealt and how many questions one thing may have stood in the script before the first request. Nobody could pick. *Rule: a sample is only as honest as the moment
+  its rule was written.*
+- **Sort first, then write.** 1,600 unsure answers were read in about an hour, sorted into nine kinds, and seven of the kinds were mended by a rule or a table. *Rule: a gap that shows up three times is a kind. Mend the kind, and
+  ask again only what was unsure.*
+- **The newest guess went before the oldest knowledge.** The search by meaning took "esp32 servo motor" to a row on the power of a servo, and the card with its wires was not reached. *Rule: what a rule knows goes before what is only near.*
+- **A new name steals.** "Flash memory full" is a trouble and "how to test a state machine" asks for tests, but both have the name of a subject in them. Fourteen notes were no longer found by their own first question. *Rule: after every
+  new name, ask each note its own question again, and let the note go first.*
+- **"Not" in the answer, and none in the question.** "Esp32 transistor switch" got a transistor that does not switch, because the two are near in meaning. *Rule: a row on a trouble needs a sign of trouble in the question.*
+- **The name of a board was cut out of another name.** "ESP-NOW with 3 boards" lost its ESP. *Rule: before a word is left out, look at the word behind it.*
+- **Two makers of one list.** The rows are spelled out in Python for speed and in Rust for the program, and once the Python side still had the old names. The test that compares their sums said so. *Rule: where a thing is made twice, a
+  test compares both.*
+- **A source was edited while it was compiled.** The test run was stopped and begun again. *Rule: look whether cargo runs before a file is saved. It cost ten minutes this time, and could have cost a wrong result.*

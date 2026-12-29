@@ -175,3 +175,8 @@ dev	electronics	355008	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb
 final	electronics	1714	a45b0fd41d8db906714ccb012c1ed4f9b3910779a1054e04d22720a33eadf8d7	outside	helpful	nyyyy	How fast a small stepper turns
 dev	arduino	1534	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	91307	675b0a9ec29f7feac4ae13dad891d773bd15430698fbc372bd0fb31a6589dbf8	outside	helpful	nyyyy	The three legs of a transistor
+# Round 26: answers that changed with the candidate of Round 26 (liyab-check 88q, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	3688	20b53f89ef8fbdf654cbc88731d43141d460113a6bb163f6a7ec94809a2a5c88	outside	helpful	nyyyy	A 9 volt block for a board

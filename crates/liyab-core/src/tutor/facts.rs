@@ -104,7 +104,7 @@ const KINDS: &[Kind] = &[
     Kind { key: "volts", name: "5 volts on a pin", said: "5v tolerant|5 v tolerant|5 volt tolerant|5 volts tolerant|5v safe|5v compatible|5v logic|logic level|logic voltage|operating voltage|tolerant|5v|5 volts|5 volt|voltage", beside: "pins pin gpio gpios input inputs safe ok okay take takes handle run runs work 3v 3 3v 3v3 v volt volts level logic tolerant 5v put onto", is_a_size: true, see: &["levels"] },
     Kind { key: "led", name: "Light", said: "built in led|builtin led|onboard led|on board led|built in light|onboard light|led pin|status led|led|light", beside: "pin pins gpio number built in onboard connected to blue status which", is_a_size: true, see: &["active-low"] },
     Kind { key: "button", name: "Button", said: "built in button|boot button|user button|onboard button|button pin|button", beside: "pin pins gpio number built in onboard connected to boot user which", is_a_size: true, see: &["button"] },
-    Kind { key: "pinout", name: "Pinout", said: "pinout diagram|pin diagram|pins diagram|pin layout|pin map|pin mapping|pin configuration|pin out|pinouts|pinout|pin names", beside: "diagram map picture pin pins layout gpio full image drawing see where names", is_a_size: true, see: &["pin-map", "pins-by-name", "pin-check"] },
+    Kind { key: "pinout", name: "Pinout", said: "pinout diagram|pin diagram|pins diagram|pin layout|pin map|pin mapping|pin configuration|pin out|pinouts|pinout|pin names", beside: "diagram map picture pin pins layout gpio full image drawing see where names reference chart 30 36 38 40 44 devkit v1 wroom wroom32 guide", is_a_size: true, see: &["pin-map", "pins-by-name", "pin-check"] },
     Kind { key: "pins", name: "Pins", said: "how many pins|how many gpio pins|how many gpios|how many gpio|how many io pins|number of pins|number of gpio pins|number of gpio|gpio count|pin count", beside: "gpio pins io digital usable free input output", is_a_size: true, see: &["pin-check"] },
     Kind { key: "processor", name: "Processor", said: "what chip|which chip|what processor|what cpu|what microcontroller|kind of chip|type of chip|instruction set|processor|cpu|microprocessor|architecture|risc v|riscv|cortex m0|cortex m3|cortex m4|cortex|arm|xtensa|avr|32 bit|64 bit|8 bit|bits", beside: "chip arm risc v xtensa 32 64 8 bit cortex based use uses core kind type inside", is_a_size: true, see: &["which-chip"] },
     Kind { key: "specs", name: "", said: "technical specifications|technical specs|full specs|specifications|specification|spec sheet|specs|spec|features", beside: "full technical main all", is_a_size: true, see: &["which-chip"] },
@@ -411,6 +411,8 @@ fn read(question: &str, chosen: &'static Board) -> Option<Asked> {
         "pwm" | "uart" | "i2c" | "spi" => whether && !(says_any(&words, "use using") && !says_any(&words, "many")),
         "volts" => says_any(&words, "5v 5 tolerant") || says_any(&words, "voltage level") && says_any(&words, "pin pins logic safe max maximum"),
         "usb" => whether && !words.windows(2).any(|pair| pair[0] == "usb" && pair[1] == "chip"),
+        // Round 26: "what is EEPROM in Arduino" asks what that is, and "how much EEPROM has the Uno" for the number.
+        "eeprom" => !question.trim_start().to_lowercase().starts_with("what is") || says_any(&words, "size much many big large bytes kb"),
         _ => kind.is_a_size || whether,
     });
     // "What does PIO do on a Pico" asks for the thing, and "is this a Pico or a Nano" which one lies there.
@@ -841,6 +843,8 @@ mod tests {
             "is my esp32 or pico",
             "how much ram",
             "what is flash memory",
+            "what is eeprom in arduino",
+            "what is eeprom used for in arduino",
             "why is my esp32 so slow",
             "is the memory address valid for this chip",
             "esp32 memory map",

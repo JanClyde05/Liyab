@@ -170,3 +170,10 @@ final	stackoverflow	70883797	593b31294f6b16e420d4d886db50f1c26b2f38476e4a0c8d97b
 # stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
 # not evidence.
 final	arduino	736	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	I have no note on that yet
+# Round 26: answers that changed with the candidate of Round 26 (liyab-check 88q, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	14638	79dce6297778b5f651ead3edc1be00dacd387e388bc11b58ed002cf1e59e5be9	outside	helpful	ACS712: wires and code
+final	electronics	23591	c3372f04e46faa4b3a280c6fa487c110364bc0b93a8a7dc0a4a0a05962aad727	outside	helpful	SCT-013: wires and code
+final	stackoverflow	73052221	9ea8b6545212f9b3d4e453b0a4b9d910a57022599629927ac6d236da5eac22ae	outside	helpful	Starting work on the second core

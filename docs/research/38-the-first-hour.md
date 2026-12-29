@@ -34,6 +34,7 @@ So lists were written first and asked after that, a new one after every mending,
 | A lab class, 3 | 154 | 58 | 21 | 21 |
 | A lab class, 4, with the tables | 60 | 72 | 18 | 10 |
 | A lab class, 5: a robot, a page of the board, the window, and 30 in Taglish and Bisaya | 80 | 84 | 11 | 5 |
+| A lab class, 6: a week of projects, read after this study was written | 100 | 63 | 29 | 8 |
 
 *Offered* means that she asks which of two or three is meant, and the right one is among them. The grades of the fourth list of the first hour and of the five lab classes stand beside each answer in [the files of the
 round](round25/README.md). The first three lists and the forum titles were counted as they were read, and no grade was kept, so nobody can check them now. The lab classes had been counted the same way at first, as 51, 54 and 58, and were graded
@@ -90,4 +91,5 @@ others below it. Below that bar she was right about every second time, and there
 - She is not at 90 of 100 in a class, and the numbers above say how near she comes. Every new list still shows some that nobody had thought of.
 - Three parts in one question are seldom understood, and a stepper with a sensor gets half of its program: it takes four pins, and the boards here run out of names for them.
 - "It does not work" without the name of the part still needs a question back, and that is right.
+- The sixth class, read a day later, gave 63. So the 84 of the fifth said more about its list, which had been written by kinds, than about Lia. [Study 39](39-what-people-type.md) takes its questions from a search box instead, where nobody writes them.
 - A list of real questions from a real class would be worth more than all of these. Until then a new list is written after every change, read once, and counted.

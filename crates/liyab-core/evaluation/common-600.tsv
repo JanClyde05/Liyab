@@ -328,7 +328,7 @@
 26	why is my wire red	wire-colors
 26	why it not flash	upload-fails
 26	pico port not found	ports
-26	how to read serial	typed-lines
+26	how to read serial	typed-lines,how-read-typed
 26	my board not found what do	ports,board-broken
 26	Why is the screen flickering	screen-flickers
 26	make it run faster	rule:the-timing
@@ -394,7 +394,7 @@
 24	Why serial is empty	monitor-empty
 23	which pins are pwm	rule:pins-to-use,pwm-pins
 23	what is defmt and why is it better than print	rtt-defmt
-23	What is the I2C address	i2c
+23	What is the I2C address	i2c,i2c-scan
 23	paano mag save ng wifi password	wifi-credentials
 23	logic analyzer needed	see-signals,oscilloscope,debug-on-board
 23	Where do I put the resistor	led
@@ -453,7 +453,7 @@
 21	ano ang i2c	i2c
 21	read sensor i2c	sensor-register,sensor-nothing,i2c-wiring
 21	paano mag-async sa embassy	embassy-start
-21	pano po i-connect esp32 sa wifi	wifi
+21	pano po i-connect esp32 sa wifi	wifi,wifi-lines
 21	how do i save my work	save-sketch,unsaved-changes
 21	how do i make the light go fast	how-blink
 21	the light is not blinking why	blink-fails
@@ -495,7 +495,7 @@
 20	make it beep	how-beep
 20	embedded hal traits	traits-or-hal
 20	Is STM32 better than ESP32	stm32-first
-20	paano mag-debounce ng button	rule:coach-press
+20	paano mag-debounce ng button	rule:coach-press,debounce
 20	How to show the temp in the plotter	plotter,rule:wish-reading
 20	What is this buttons for	window-tour
 20	how to read the config file	settings-file
@@ -588,7 +588,7 @@
 18	how to change the speed	rule:the-timing
 18	what is the difference between digital and analog	digital-or-analog
 18	why is red line under my word	red-line
-18	how connect this sensor to pico	where-wires-go
+18	how connect this sensor to pico	where-wires-go,wire-a-sensor
 18	why voltage is 0	adc-off,pin-high-nothing,wrong-voltage
 18	i2c on pico	rule:pin-for-this
 18	The board is plugged in but nothing happens	builds-nothing,board-broken,ports

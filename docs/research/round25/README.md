@@ -17,6 +17,7 @@ The studies are [37. A question goes on](../37-a-question-goes-on.md) and [38. T
 | `plain-questions.tsv` | the lists of study 38, 1,384 questions with what she said at the first reading and the number of that program. "asks back" stands before the rows she offered, "guesses" before a best guess. Lists 1 to 3 of the first hour and the forum titles have no grades beside them: they were counted as they were read, and the grades were not kept |
 | `first-hour-4-graded.tsv` | the fourth list of the first hour, kept back until lists 1 to 3 were mended, with a grade for each answer at its first reading |
 | `lab-class-1-graded.tsv` to `lab-class-5-graded.tsv` | five lists of a lab class, each written before it was asked and read once with the program frozen, with a grade for each answer. Lists 1 to 3 were graded again on 29 December from the saved answers |
+| `lab-class-6-graded.tsv` | a sixth list, a week of projects, written and read after the round was committed, with the program of that commit (87p): 63 right at once, 29 offered, 8 wrong of 100 |
 | `two-parts-graded.tsv` | 110 questions that name two parts, "rfid and servo code", before `tutor/pairs.rs` and with it: whole, partly, both cards, a choice or nothing, wrong |
 
 A graded file has the first question, the second, what was wanted (or where it is from), the grade before the round with the title of the answer, and the same with it.

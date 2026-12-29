@@ -22,8 +22,8 @@ click
 wait 0.6
 expect ask Let the board ask on a page.
 shot scratch\shots\35-the-one-that-was-meant.png
-# None of them: she says that she has no note, and no longer offers anything.
-ask how do i stop the buzzer with a button
+# Of which bus, and to what? None of them: she says that she has no note, and no longer offers anything.
+ask is the wire too long
 wait 0.4
 expect ask Which of these do you mean?
 point-lia none

@@ -166,3 +166,8 @@ dev	arduino	179	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594
 # stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
 # not evidence.
 dev	electronics	44912	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	misleading	stop	Which of these do you mean?
+# Round 26: answers that changed with the candidate of Round 26 (liyab-check 88q, frozen on 29 December 2026), graded again by reading
+# with the Round 11 rubric, as the guide of each round requires before verification. A best guess is read as the question back it
+# stands for (tools/lia_round9.py, as_an_offer). The reader is the AI assistant that develops Liyab, and no person. Regression cases,
+# not evidence.
+final	arduino	26289	13d19823c8763c89288bf7594b8cc0a4317d58ff63fdea4505afaf6b22686fe1	helpful	helpful	Connection refused, or no answer

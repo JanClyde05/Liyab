@@ -1,0 +1,105 @@
+# Search box, list two: 100 questions out of the suggestions of a search box, dealt by a hash (search_box.py) and unread until the program was frozen.
+# before: liyab-check 87p, the program of Round 25. with: liyab-check 88i, frozen before the list was read. Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	arduino ultrasonic sensor code with buzzer	right	The distance sets how high the tone is	right	The distance sets how high the tone is
+2	can dht cause hair loss	stopped	asks back: A DHT22 that will not read	stopped	asks back: A DHT22 that will not read
+3	rfid not scanning	offered	asks back: When a sensor gives nothing | When a card cannot be read | lesson: Many parts on one bus	right	guesses: A reader that finds no card | When a sensor gives nothing | When a card cannot be read
+4	how to use sound sensor	right	Sound sensor: wires and code	right	Sound sensor: wires and code
+5	arduino pwm potentiometer code	right	The knob sets how bright the light is	right	The knob sets how bright the light is
+6	oled not worth it	stopped	asks back: A small screen that stays dark | Writing on a small screen | lesson: An OLED display (SSD1306): text	stopped	asks back: A small screen that stays dark | Is it broken? | Writing on a small screen | lesson: An OLED display (SSD1306): text
+7	how to use l298n motor driver with esp32	right	L298N: wires and code	right	L298N: wires and code
+8	rain sensor arduino servo motor code	right	When it rains, the servo turns	right	When it rains, the servo turns
+9	can ds18b20 measure body temperature	wrong	asks back: 1-Wire | The temperature of water, milk or dough | Measuring temperature | lesson: 1-Wire: a DS18B20 thermometer	wrong	asks back: 1-Wire | Holding a temperature | The temperature of water, milk or dough | lesson: 1-Wire: a DS18B20 thermometer
+10	how to use sd card module with arduino	right	Wiring: SD card module	right	Wiring: SD card module
+11	neo 6m gps module arduino code	right	GPS module: wires and code	right	GPS module: wires and code
+12	potentiometer not going to 0	wrong	An analog part that does not react	right	A knob that does not reach both ends
+13	can water pump cause no heat	stopped	asks back: A pump that does not run | A board that gets warm	stopped	asks back: A pump that does not run | A board that gets warm
+14	what is a gps module	wrong	Gps · a Liyab library	right	GPS module
+15	analog sound sensor arduino code	wrong	asks back: The code for a sensor | Reading a knob	wrong	asks back: The code for a sensor | Reading a knob
+16	esp32 micro sd card module	right	Wiring: SD card module	right	Wiring: SD card module
+17	why is my lcd not working	right	An LCD with blocks or no letters	right	An LCD with blocks or no letters
+18	how does a solar panel charge a battery	wrong	Charging a lithium cell	wrong	Charging a lithium cell
+19	can servo motor rotate more than 360	right	Can a servo turn all the way round?	right	Can a servo turn all the way round?
+20	esp32 soil moisture sensor battery	wrong	asks back: lesson: Soil moisture: a reading you calibrate yourself	wrong	asks back: lesson: Soil moisture: a reading you calibrate yourself
+21	8 channel relay module arduino code	offered	asks back: Wiring a relay module | A relay	right	Relay module: wires and code
+22	how does a fingerprint sensor work on a phone	stopped	asks back: A fingerprint sensor | Seeing it on the phone	stopped	asks back: A fingerprint sensor | Teaching it a finger | Seeing it on the phone
+23	how to use lcd 1602 with i2c module for arduino	right	LCD 1602: wires and code	right	LCD 1602: wires and code
+24	rfid not enough balance	stopped	asks back: Brownout: the power dips	stopped	asks back: Brownout: the power dips
+25	esp32 push button	right	Button: wires and code	right	Button: wires and code
+26	esp32 fingerprint sensor code	right	Wiring: Fingerprint sensor	right	Wiring: Fingerprint sensor
+27	how to connect hall sensor to esp32	right	Hall sensor: wires and code	right	Hall sensor: wires and code
+28	what is a pir sensor switch	right	guesses: A motion sensor (PIR) | A light that goes on when somebody moves	right	PIR sensor
+29	can proximity sensor detect metal	wrong	asks back: nothing near	right	What an IR sensor notices
+30	why is my push button start not working	spoke	A button that does nothing	spoke	A button that does nothing
+31	how to use oled with esp32	right	OLED display: wires and code	right	OLED display: wires and code
+32	esp32 solar panel tracker	right	A project: solar tracker	right	A project: solar tracker
+33	esp32 transistor switch	right	A transistor as a switch	wrong	A transistor that does not switch
+34	what is uart used for	right	UART: serial	right	UART: serial
+35	how to work with long distance relationship	stopped	asks back: nothing near	stopped	asks back: nothing near
+36	how to use flame sensor with arduino	right	Flame sensor: wires and code	right	Flame sensor: wires and code
+37	esp32 vs hc 05	wrong	asks back: nothing near	wrong	HC-05 or HC-06
+38	push button not working	right	A button that does nothing	right	A button that does nothing
+39	raspberry pi pico pinout 5v	right	Raspberry Pi Pico	right	Raspberry Pi Pico
+40	esp32 websocket server	right	guesses: WebSocket | A web server on the board	right	WebSocket
+41	how to connect soil moisture sensor to esp32	right	Soil moisture sensor: wires and code	right	Soil moisture sensor: wires and code
+42	esp32 led matrix	right	LED matrix: wires and code	right	LED matrix: wires and code
+43	what is a solenoid door lock	offered	asks back: Wiring an electric door lock | A lock that opens with a code | lesson: A mutex that waits	right	Solenoid lock
+44	esp32 pir sensor wiring	right	PIR sensor: wires and code	right	PIR sensor: wires and code
+45	esp32 solar panel project	wrong	asks back: Running from the sun | Which board for which project?	right	What people build with it
+46	door buzzer not working	offered	asks back: A buzzer that clicks or stays quiet | lesson: A buzzer, notes and a tune	right	guesses: A buzzer that clicks or stays quiet | Active and passive buzzers | A beep and a tune | PWM
+47	why is my lcd i2c not working	right	An LCD with blocks or no letters	right	An LCD with blocks or no letters
+48	servo motor not working arduino	wrong	guesses: How a servo is told its angle | A servo that does not stop | A robot that does not move	right	A servo that does not turn
+49	how to connect esp32 to arduino	wrong	asks back: Where does this wire go? | From the box to the first light | Joining Wi-Fi	offered	asks back: Where does this wire go? | Two boards that talk by wire | Joining Wi-Fi
+50	why is my oled screen flickering	right	A screen that flickers	right	A screen that flickers
+51	arduino proximity sensor code	right	IR obstacle sensor: wires and code	right	IR obstacle sensor: wires and code
+52	esp32 digital pin	offered	asks back: Reading whether a pin is high or low | Digital and analog	right	GPIO: the pins
+53	esp32 esp now protocol	right	guesses: ESP-NOW | ESP-NOW and the internet | ESP-NOW, Bluetooth or Wi-Fi?	right	ESP-NOW
+54	esp32 fingerprint reader	right	A fingerprint sensor	right	A fingerprint sensor
+55	capacitive touch sensor arduino code	right	Touch sensor: wires and code	right	Touch sensor: wires and code
+56	esp32 digital pin output voltage	offered	asks back: Setting a pin high or low | Is my pin an output or an input? | 3.3 volts and 5 volts | lesson: Modules with a threshold: flame, obstacle, line, sound and rain	offered	asks back: Setting a pin high or low | Is my pin an output or an input? | 3.3 volts and 5 volts | lesson: Modules with a threshold: flame, obstacle, line, sound and rain
+57	raspberry pi pico w send email	wrong	asks back: A Pico or a Pico W? | Wi-Fi on a Pico W	right	An e-mail from the board
+58	how to use ota esp32	wrong	asks back: nothing near	right	Updating over the air
+59	raspberry pi pico i2c example c	wrong	asks back: Your first program on a Pico | Using C code from Rust	right	Wiring a part on I2C
+60	does esp32 have eeprom	right	EEPROM	right	EEPROM
+61	raspberry pi pico low power	offered	asks back: Power for the board | How much current does it all draw? | Sleep and saving power	right	Sleep and saving power
+62	what is spi in arduino	right	SPI	right	SPI
+63	esp32 web server button	right	Seeing it on the phone	right	Seeing it on the phone
+64	raspberry pi pico wifi bluetooth	offered	asks back: First steps with Bluetooth | A Pico or a Pico W? | ESP-NOW, Bluetooth or Wi-Fi? | lesson: Pico W: Wi-Fi	offered	asks back: First steps with Bluetooth | A Pico or a Pico W? | ESP-NOW, Bluetooth or Wi-Fi? | lesson: Pico W: Wi-Fi
+65	esp32 pwm controller	offered	asks back: Which pins can do PWM | LEDC and MCPWM | What PWM is good for | lesson: LEDC: the ESP32's own PWM	right	PWM
+66	esp32 esp now tutorial	offered	asks back: From the box to the first light | ESP-NOW | ESP-NOW, Bluetooth or Wi-Fi? | lesson: ESP-NOW: many sensors, one receiver	right	ESP-NOW
+67	esp32 internal pull up resistor pins	right	Pull-up and pull-down	right	Pull-up and pull-down
+68	can you hear in deep sleep	spoke	Sleep and saving power	spoke	Sleep and saving power
+69	esp32 email server	offered	asks back: A web server on the board | A message to your phone	offered	asks back: An e-mail from the board | A web server on the board
+70	esp32 s3 port not found	right	Ports	right	Ports
+71	esp32 wifi not working	right	guesses: When it will not join | The numbers Wi-Fi gives as a reason | When the board gets no address	right	When it will not join
+72	raspberry pi pico pinout arduino	right	Raspberry Pi Pico	right	Raspberry Pi Pico
+73	esp32 ota update example	right	Updating over the air	right	Updating over the air
+74	esp32 low power mode	right	Awake for a moment, then asleep for 10 seconds	right	Sleep and saving power
+75	raspberry pi pico pinout voltage	offered	asks back: 3.3 volts and 5 volts | Setting a pin high or low | When the voltage is wrong | lesson: One sketch, two boards	offered	asks back: 3.3 volts and 5 volts | Setting a pin high or low | When the voltage is wrong | lesson: One sketch, two boards
+76	what is pwm output in arduino	offered	guesses: Frequency and steps of a PWM | What PWM is good for | PWM	right	PWM
+77	esp32 deep sleep timer	right	Sleep and saving power	right	Sleep and saving power
+78	esp32 low power core	wrong	asks back: The ESP32 family: which is which | Which chip for a battery? | Using the second core | lesson: The low-power core	wrong	asks back: The ESP32 family: which is which | Which chip for a battery? | Using the second core | lesson: The low-power core
+79	what is pulse width modulation in arduino	wrong	asks back: How a servo is told its angle | lesson: A servo: position from pulse width	right	PWM
+80	raspberry pi pico w bootloader	offered	guesses: Your first program on a Pico | The BOOT button | Do I have to write a bootloader?	right	Do I have to write a bootloader?
+81	rust overflow add	offered	guesses: When the program does not fit | When a number gets too big	offered	guesses: When the program does not fit | When a number gets too big
+82	rust loop keyword	right	loop: again and again for ever	right	loop: again and again for ever
+83	rust vec pop	wrong	asks back: Vec and Box on a chip | heapless: lists with a fixed room | #![no_std]: no operating system | lesson: Fixed-size collections: heapless Vec and String	right	Growing list in Rust
+84	embedded rust tutorial	offered	asks back: How to begin with Rust | How to learn this	wrong	Why Rust on a microcontroller?
+85	rust cargo toml	right	Cargo.toml and Cargo.lock	right	Cargo.toml and Cargo.lock
+86	rust u8 to hex string	offered	asks back: Binary and hexadecimal | A number as text, and back	right	Print in hex in Rust
+87	rust hashmap get or insert	wrong	asks back: nothing near	wrong	asks back: nothing near
+88	rust result to option	wrong	asks back: Option: a value, or nothing | Result: it worked, or why not | unwrap and expect | lesson: Option: a value that may not be there	wrong	Result: it worked, or why not
+89	embedded rust stm32	offered	asks back: Rust for a board without Liyab	right	Is an STM32 hard for a beginner?
+90	rust cast usize to i32	offered	asks back: Changing one number type to another | u8, u16, u32 or i32: which one?	offered	guesses: usize in Rust | Changing one number type to another | u8, u16, u32 or i32: which one?
+91	rust for loop reverse	right	Counting down from 10 to 0	right	Counting down from 10 to 0
+92	rust microcontroller support	offered	asks back: Which boards Liyab programs | What a microcontroller is | Why Rust on a microcontroller? | lesson: Which chips Rust can program	offered	asks back: Which boards Liyab programs | What a microcontroller is | Why Rust on a microcontroller? | lesson: Which chips Rust can program
+93	rust enum to string	wrong	asks back: Enums: one of several | An enum or a struct? | Errors of a driver of your own | lesson: Enums: one of several things	wrong	asks back: Enums: one of several | An enum or a struct? | Errors of a driver of your own | lesson: Enums: one of several things
+94	rust cannot borrow data in an arc as mutable	wrong	asks back: Borrowing: & and &mut | Changing a field of a struct | lesson: Borrowing: lending the light	wrong	asks back: Borrowing: & and &mut | Changing a field of a struct | lesson: Borrowing: lending the light
+95	rust slice type	offered	asks back: An array or a slice? | Slices: a view of part of a row | lesson: Generics: one function for many types	right	guesses: Slices: a view of part of a row | An array or a slice?
+96	rust function return type	offered	asks back: Functions | Mismatched types | Giving a value back | lesson: Result: a job that may fail, and the question mark	offered	asks back: Functions | Mismatched types | Giving a value back | lesson: Result: a job that may fail, and the question mark
+97	rust mut vs mut	right	mut: a value that may change	right	mut: a value that may change
+98	rust closure type	right	Closures: a function written in place	right	Fn, FnMut and FnOnce in Rust
+99	rust overflow error	wrong	When the program does not fit	wrong	When the program does not fit
+100	rust enum to int	wrong	An enum and a match	wrong	An enum and a match

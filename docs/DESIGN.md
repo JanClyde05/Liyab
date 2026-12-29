@@ -1104,12 +1104,25 @@ and not the question. ([Study 37](research/37-a-question-goes-on.md); `tutor/con
 Somebody with a part on the table types five words. The notes are written for whole questions, and on the first reading of three lists of a lab class she was right at once in 49, 51 and 58 of 100. So the usual kinds have ways of
 their own now: the part is taken out of the question, and what is left is one of a few dozen patterns. ([Study 38](research/38-the-first-hour.md).)
 
-- **What a part is** (`tutor/about_parts.rs`, `answers/about-parts.toml`): for 109 parts how it works in a few sentences, and a small table of its kind, supply, current, use, and what can stand in its place.
+- **What a part is** (`tutor/about_parts.rs`, `answers/about-parts.toml`): for 111 parts how it works in a few sentences, and a small table of its kind, supply, current, use, what it looks like, and what can stand in its place.
 - **What measures a thing** (`tutor/measures.rs`, `answers/measures.toml`): 47 things, from smoke to the turning of a wheel, and the parts that notice them.
 - **Two parts in one breath** (`tutor/pairs.rs`): "servo and button code". What one tells and what the other does are two short phrases, and `tutor/wishes.rs` makes the program of the wish they form. Where a note tells what two parts are
   mostly joined for, that is said. Else both cards are shown, and how two programs become one. A part and Wi-Fi are read the same way.
 - **My best guess.** A note that is nearly sure, from 0.65 on, is shown at once with an amber mark, and the others stand below it. Under that bar she asks which one is meant.
 - **The library and the pins of a part** by its name: "which library for a stepper", "which pins for the RFID" (`tutor/wires.rs`).
+
+## What people type (29 December)
+
+Most of what is typed into a search box is no sentence: "esp32 uart code", "raspberry pi pico interrupt pins", "dht11 not working with esp32". A search by meaning is weak there, so a rule reads it first.
+([Study 39](research/39-what-people-type.md).)
+
+- **A subject** (`tutor/subjects.rs`, `answers/subjects.toml`): 153 of them with some 800 names. Each has a note that says what it is, one that shows how it is used, and others for a word beside it: pins, not working, range, speed,
+  current, resolution, library. It answers only where every other word is one of asking, a board, or one of those. A note that declares the very question goes first.
+- **The board beside a question** says where and not what, so it is left out before a fault is compared (`without_the_board` in `tutor/next.rs`). "Without Arduino" keeps it.
+- **The rows of what is asked next, spelled out** (`answers/next-spelled.bin`, 11 MB): each with the names of its things, 14,700 short sentences, searched by what they mean. From 0.84 on such a row is her best guess, from 0.9 on she says it,
+  and from 0.76 on it stands among the choices. The card of a part, its letters and what measures a thing go before a guess.
+- **Who asks calmly gets no row on a trouble.** "Esp32 transistor switch" is not answered with a transistor that does not switch.
+- **A word of Rust and one more** ("rust closure move"): what she knows of the word is her best guess, where the word is not too wide.
 
 ## The serial monitor holds still (25 December)
 

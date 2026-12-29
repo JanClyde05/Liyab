@@ -41,12 +41,12 @@ const HELD_BY_THE_BOARD: &str = "special busy taken reserved blocked occupied in
 /// What a question for a wire of the supply is made of.
 const OF_POWER: &str = "where wheres is are the a my which what whats pin pins thing hole one ones for do does did i put connect connected plug plugged wire go goes can could you show me tell please find on this board of in to how know it locate see use sir say need want marked called pico esp32 esp stm32 c3 s3 blue black pill";
 /// What a question for the pins that may be used is made of.
-const OF_MANY: &str = "which what whats list show give me every all any the a an of my this that board boards on pin pins can could may should i we you use used using usable for to as is are safe free available allowed good okay ok best left not no only output outputs input inputs digital analog adc pwm avoid never reserved special taken strapping tell please sir there have has do does support supports measure voltage gpio esp32 esp pico rp2040 stm32 c3 c6 s2 s3 zero mini supermini blue black pill things anything your see how know possible work works read reads \
+const OF_MANY: &str = "raspberry pi arduino which what whats list show give me every all any the a an of my this that board boards on pin pins can could may should i we you use used using usable for to as is are safe free available allowed good okay ok best left not no only output outputs input inputs digital analog adc pwm avoid never reserved special taken strapping tell please sir there have has do does support supports measure voltage gpio esp32 esp pico rp2040 stm32 c3 c6 s2 s3 zero mini supermini blue black pill things anything your see how know possible work works read reads \
     gpios map number numbers channel channels where check one";
 /// What stands before the thing in "which pin for the pump".
 const OF_A_PART: &str = "which what whats pin pins is are the a an my for do does did i we you should can could use used using to connect plug put wire attach goes go on with of best good one it its this that board please sir tell me esp32 esp pico stm32 c3 s3 mini supermini blue black pill recommend want need into in be better";
 /// What a question for the two wires of the I2C bus is made of.
-const OF_THE_BUS: &str = "i2c i2c0 i2c1 sda scl bus pin pins pinout pinouts diagram map connection connections connect connecting port ports interface wire wires wiring setup set up please pls help sir where which what whats is are the for on of my to do i in how need want tell me show give use used using a an and r sensor sensors module board boards pico raspberry pi rp2040 rp2040zero esp32 esp c3 c6 s2 s3 zero mini supermini devkit stm32 blue black pill bluepill blackpill location here this that yes go goes put 2 two";
+const OF_THE_BUS: &str = "arduino i2c i2c0 i2c1 sda scl bus pin pins pinout pinouts diagram map connection connections connect connecting port ports interface wire wires wiring setup set up please pls help sir where which what whats is are the for on of my to do i in how need want tell me show give use used using a an and r sensor sensors module board boards pico raspberry pi rp2040 rp2040zero esp32 esp c3 c6 s2 s3 zero mini supermini devkit stm32 blue black pill bluepill blackpill location here this that yes go goes put 2 two";
 /// Words that tell of a fault or ask for something else than the pin.
 const OTHER_MATTERS: &str = "not nothing broken error errors why how work works working wrong fix help moved move code program sketch crash stuck when if after before without because but";
 
@@ -635,28 +635,63 @@ fn of_many(words: &[Word], board: &Board) -> Option<Answer> {
     Some(answer)
 }
 
+/// A bus of the board: its name, the words that mean it, its wires by their jobs, what there is to say of them, and its notes.
+struct Bus {
+    name: &'static str,
+    said: &'static str,
+    wires: &'static [&'static str],
+    told: &'static str,
+    notes: [&'static str; 2],
+}
+
+const BUSES: [Bus; 3] = [
+    Bus {
+        name: "I2C",
+        said: "i2c i2c0 i2c1 sda scl",
+        wires: &["SDA", "SCL"],
+        told: "VCC of the part goes to 3V3 and its GND to ground. In a sketch: let bus = board.i2c(SDA, SCL);",
+        notes: ["i2c-wiring", "i2c-scan"],
+    },
+    Bus {
+        name: "SPI",
+        said: "spi spi0 spi1 spi2 vspi hspi sck mosi miso",
+        wires: &["SCK", "MOSI", "MISO", "CS"],
+        told: "Several parts share the first three, and each has a CS of its own, on any free pin.",
+        notes: ["use-spi", "spi-many"],
+    },
+    Bus {
+        name: "The serial port",
+        said: "uart uart0 uart1 uart2 usart rx tx serial1 serial2",
+        wires: &["RX", "TX"],
+        told: "They cross: TX of the part goes to RX here, and RX of the part to TX. In a sketch: let mut module = board.serial(RX, TX, 9600);",
+        notes: ["how-serial-module", "uart"],
+    },
+];
+
 /// "Pico i2c pins", "where is sda and scl on this board": Round 22, 84 of the plainest questions there are, and
-/// she asked back which note was meant.
+/// she asked back which note was meant. Round 26: "esp32 spi pins" and "esp32 uart pinout" are the same question.
 fn of_the_bus(words: &[Word], board: &Board, is_named: bool) -> Option<Answer> {
     let plain: Vec<&str> = words.iter().map(|word| if let Word::Plain(word) = word { word.as_str() } else { "?" }).collect();
     let says = |known: &str| plain.iter().any(|word| is_one_of(word, known));
-    // "What is sda" asks for the thing, and "i2c setup" for the steps. Here a place is asked for.
-    let asks_for_a_place = is_named || says("pin pins pinout pinouts diagram map connection connections port ports where which location");
-    if !says("i2c i2c0 i2c1 sda scl") || !asks_for_a_place || plain.iter().any(|word| !is_one_of(word, OF_THE_BUS)) {
+    let mut named = BUSES.iter().filter(|bus| says(bus.said));
+    let bus = named.next().filter(|_| named.next().is_none())?;
+    // "What is sda" asks for the thing, and "i2c setup" for the steps. Here a place is asked for. "Esp32 spi" names the bus alone,
+    // and I2C has been answered by its pins since Round 22.
+    let of_a_place = "pin pins pinout pinouts diagram map connection connections where which location";
+    let asks_for_a_place = says(of_a_place) || (bus.name == "I2C" && (is_named || says("port ports")));
+    if !asks_for_a_place || plain.iter().any(|word| !is_one_of(word, OF_THE_BUS) && !is_one_of(word, bus.said)) {
         return None;
     }
-    let wires = board.wires()?;
-    let mut answer = begun(format!("I2C on the {}", board.name), "pin-for-this").in_the_manner(Manner::Wire);
-    answer.also = format!(
-        "SDA is {} and SCL is {}, as the Liyab libraries and every example wire it. VCC of the part goes to 3V3 and its GND to ground. In a sketch: let bus = board.i2c(SDA, SCL);",
-        wires.sda, wires.scl
-    );
+    let jobs = board.wires()?.list();
+    let pin_of = |job: &&str| jobs.iter().find(|(known, _)| known == job).map(|(_, pin)| *pin);
+    let pins: Vec<&str> = bus.wires.iter().filter_map(pin_of).collect();
+    let each: Vec<String> = bus.wires.iter().zip(&pins).map(|(job, pin)| format!("{job} is {pin}")).collect();
+    let mut answer = begun(format!("{} on the {}", bus.name, board.name), "pin-for-this").in_the_manner(Manner::Wire);
+    answer.also = format!("{}, as the Liyab libraries and every example wire it. {}", listed(&each), bus.told);
     answer.show_board = true;
-    answer.pins = known_names(board, &[wires.sda, wires.scl]);
-    for id in ["i2c-wiring", "i2c-scan"] {
-        if let Some(note) = answers::find(id) {
-            answer.related.push((note.title.clone(), note.title.clone()));
-        }
+    answer.pins = known_names(board, &pins);
+    for note in bus.notes.iter().filter_map(|id| answers::find(id)) {
+        answer.related.push((note.title.clone(), note.title.clone()));
     }
     Some(answer)
 }

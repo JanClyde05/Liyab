@@ -250,7 +250,7 @@ how do i use a dht22	help with it sensor and using get request	dht-reads
 how do i use a stepper motor	make it move	rule:next-stepper-steps
 how do i use a ds3231	how to set alarm on it sensor	how-at-a-time
 how do i use a pir sensor	output voltage of it	rule:next-motion-volts
-how do i use a transistor	it switching problem	rule:next-transistor-legs
+how do i use a transistor	it switching problem	rule:next-transistor-legs,rule:next-transistor-dead
 how do i use a buzzer	cant stop the 3 pin it	buzzer-stop
 how do i use an hc-sr04	it distance measuring without delay	how-distance
 how do i use an mpu6050	it doesnt work	rule:next-mpu-address
@@ -481,7 +481,7 @@ how do i power the esp32 with a battery	how do i know if it is empty	battery-lev
 how do i use deep sleep	how do i wake it with a button	rule:next-sleep-button
 how do i use deep sleep	does it keep my variables	kept-in-sleep
 how do i use deep sleep	how much current does it need then	rule:next-sleep-current
-how do i use deep sleep	can it wake up every hour	sleep
+how do i use deep sleep	can it wake up every hour	sleep,rule:in-there
 how do i use a button	it counts twice	debounce
 how do i use a button	do i need a resistor	rule:next-button-resistor
 how do i use a button	how do i detect a long press	how-long-press

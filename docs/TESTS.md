@@ -11,6 +11,36 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## What people really type, 29 December 2026
+
+What changed in the program: 153 subjects lead to their note when somebody types one and nothing more (`answers/subjects.toml`, `tutor/subjects.rs`), the entry of a part answers "what is it", "what does it do" and "what does it look like", the
+rows of what is asked next are searched by what they mean as well (`answers/next-spelled.bin`), and the board beside a question no longer hides it. 14 notes more, 1,012 in all, 70 rows, 32 words of Rust, two parts. The study is
+[39. What people really type](research/39-what-people-type.md).
+
+The questions are the suggestions of a search box, dealt by a hash into lists of 100. Lists two and three stayed sealed until the program was frozen, and each was read once. Questions that are none of her business are left out of the shares:
+
+| List | Program | hers | right at once, of 100 | offered | wrong or nothing |
+|---|---|---|---|---|---|
+| One, before the round | 88b | 90 | 52 | 23 | 24 |
+| Two | Round 25 | 92 | 51 | 24 | 25 |
+| | frozen for it (88i) | 92 | 75 | 10 | 15 |
+| Three | Round 25 | 88 | 57 | 20 | 23 |
+| | frozen for it (88k) | 88 | 72 | 9 | 19 |
+
+Every grade stands beside its answer in `docs/research/round26/`. What list three showed was mended after that, and is not measured. Of the 3,622 questions of the rest, which were read to find out what is missing, she said one thing to 1,690
+before, had a guess for 337 and asked back at 1,595. Now it is 2,485, 264 and 873, and many of those 873 are about phones, cars and games.
+
+An AI assistant wrote the script and the program, and graded the replies. No person did.
+
+- **Single questions stay as they were, or better.** The 600 common questions: 584 right, 16 offered, none lost. The 300 about Liyab: 256 right, 42 offered, 2 stopped, none lost. The 576 second questions, each behind its first: 568 right, 2 offered, 6 stopped, none lost. For seven questions a second
+  answer is accepted now, such as the note on debouncing for "paano mag-debounce ng button". Of the 1,324 plain questions of study 38 the program that read list two answers 16 differently, two of them for the worse, and both were mended.
+- **The contracts of Rounds 2 to 13 pass.** Seven field answers had changed and were graded again by reading: six are helpful where there was a stop, and one is a stop. Four others had become worse, and are mended: "How do I use RFID-RC522 with
+  an Arduino?" had got the row on using it without one.
+- **Every list of lines builds** for each of the ten boards, with 0 warnings: 2,209 of the notes, the cards, the words, the wishes and the table (`liyab-check recipes`).
+- **Tests:** 657 of the core, 9 of `liyab-sense`, 153 of the window, 76 of the verifier. All pass.
+- **A new scene,** `44-what-people-type`. It and the thirteen others with Ask in them pass at 1366 by 705, and their pictures were looked at. They found two things. "What can I use instead of a DHT11" got a best guess in the place of what she
+  knows outright: a guess waits for that now. And "how do I stop the buzzer with a button" got the note on a buzzer that does not stop: it has its own row now, an alarm that beeps until you press.
+
 ## A question goes on from the one before, 28 December 2026
 
 What changed in the program: a second question may leave out the name of the thing (`tutor/conversation.rs`), 27 wishes about the last answer are known by a small judge
@@ -37,6 +67,7 @@ And single questions in the words of somebody who has just begun. Each list was 
 | A lab class, three lists, before there were tables for it | 433 | 49, 51, 58 | 24, 20, 21 | 27, 29, 21 |
 | A lab class, a fourth list, with them | 60 | 72 | 18 | 10 |
 | And a fifth, 30 of its 80 in Taglish and Bisaya | 80 | 84 | 11 | 5 |
+| A sixth, a week of projects, read a day later with the same program | 100 | 63 | 29 | 8 |
 
 And 110 questions that name two parts, "rfid and servo code": before `tutor/pairs.rs` 46 got a whole program or the note for both, 3 part of one, and 61 a question back or nothing. With it 63, 18 and 4, and 25 get
 both cards with the words on how two programs become one (`docs/research/round25/two-parts-graded.tsv`).

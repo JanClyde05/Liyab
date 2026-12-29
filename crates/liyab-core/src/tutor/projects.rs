@@ -92,14 +92,15 @@ pub(super) fn ideas_with(names: &[&str]) -> Option<Answer> {
     (!rows.is_empty()).then(|| Answer { related: rows, ..begun("What people build with it", "projects-with-it").in_the_manner(Manner::Idea) })
 }
 
-/// "What can I build with a servo", "projects with an ultrasonic sensor".
+/// "What can I build with a servo", "projects with an ultrasonic sensor", and as it is typed into a search box, "esp32 rfid project".
 pub(super) fn wants_ideas_with_a_part(question: &str) -> Option<Answer> {
     let words = plain(question);
     let says = |list: &str| words.iter().any(|word| is_in(word, list));
     let asks = says("what") && says("can could should") && says("build make create do") || says("project projects idea ideas");
     let (part, rest, _) = wires::parts().named_in(&words)?;
     let is_beside = |word: &String| is_in(word, BESIDE) || is_in(word, MAKES) || is_in(word, WANTS) || is_in(word, "do any with use uses");
-    if words.len() > 14 || !asks || !says("with using use uses for") || says(TROUBLE) || !rest.iter().all(is_beside) {
+    let is_typed_short = words.last().is_some_and(|word| is_in(word, "project projects idea ideas"));
+    if words.len() > 14 || !asks || !(is_typed_short || says("with using use uses for")) || says(TROUBLE) || !rest.iter().all(is_beside) {
         return None;
     }
     ideas_with(&[part.name.as_str()])

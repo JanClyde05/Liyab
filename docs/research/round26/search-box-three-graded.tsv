@@ -1,0 +1,105 @@
+# Search box, list three: 100 questions out of the suggestions of a search box, dealt by a hash (search_box.py) and unread until the program was frozen again.
+# before: liyab-check 87p, the program of Round 25. with: liyab-check 88k, frozen before the list was read. Graded by the AI assistant that develops Liyab. No person graded.
+# right: said at once, or as her best guess. offered: the right one stands among the choices. wrong: neither.
+# stopped and spoke: the question has nothing to do with her, and she rightly said nothing sure, or wrongly answered it.
+number	question	before	she said before	with	she says with it
+1	dht11 arduino code with lcd	right	The temperature and the humidity on the LCD	right	The temperature and the humidity on the LCD
+2	esp32 lcd display	right	LCD 1602: wires and code	right	LCD 1602: wires and code
+3	ds18b20 not working	right	A probe that does not answer	right	A probe that does not answer
+4	l298n arduino uno code	right	L298N: wires and code	right	L298N: wires and code
+5	touch sensor not working macbook	stopped	asks back: When a sensor gives nothing | A fingerprint sensor | Is my sensor broken? | lesson: A thermometer that does not touch (MLX90614)	spoke	guesses: A touch sensor that does not react | When a sensor gives nothing | A fingerprint sensor | Is my sensor broken?
+6	arduino rtc code	right	DS3231: wires and code	right	DS3231: wires and code
+7	srp2 load cell not working	stopped	asks back: nothing near	stopped	asks back: A scale that shows nonsense
+8	esp32 technical specifications	right	ESP32-C3 Super Mini	right	ESP32-C3 Super Mini
+9	how does a water pump work in a car	stopped	asks back: Joining a small pump | From 12 volts to a board	stopped	asks back: Joining a small pump | From 12 volts to a board
+10	how to use dht11	right	DHT11: wires and code	right	DHT11: wires and code
+11	rtc not connecting	wrong	guesses: Using a clock module: DS3231 | A clock that keeps the time	right	guesses: Finding a part on the bus | Using a clock module: DS3231 | Ports
+12	can dc motor run on ac supply	wrong	asks back: Driving a motor | Power for the board | lesson: A DC motor through an H-bridge	wrong	asks back: Driving a motor | Power for the board | lesson: A DC motor through an H-bridge
+13	do 7 segment display need resistors	wrong	asks back: nothing near	wrong	asks back: Lights without a board
+14	what is a fingerprint sensor lock	wrong	A card that opens a door	wrong	A card that opens a door
+15	esp32 mpu6050 arduino	right	MPU6050: wires and code	right	MPU6050: wires and code
+16	esp32 transistor output	wrong	Transistor, in short	wrong	Transistor, in short
+17	what does a soil moisture sensor do	wrong	Soil moisture in percent	right	Soil moisture sensor
+18	can a transistor increase voltage	wrong	asks back: A transistor as a switch | A transistor, a MOSFET or a relay	wrong	asks back: A transistor as a switch | A transistor, a MOSFET or a relay
+19	how does a battery charger work	right	How a TP4056 works	right	How a TP4056 works
+20	esp32 push button code	right	Button: wires and code	right	Button: wires and code
+21	relay module no nc	right	guesses: Wiring a relay module | A relay that does not click	right	Wiring a relay module
+22	how does a ldr work gcse physics	right	guesses: A light sensor (LDR) | Which resistors for a divider?	right	guesses: A light sensor (LDR) | Which resistors for a divider?
+23	can stepper motor rotate 360	right	guesses: A stepper motor | How fast a motor turns	right	guesses: A stepper motor | How fast a motor turns
+24	esp32 dc motor	right	DC motor: wires and code	right	DC motor: wires and code
+25	can solar panel support refrigerator	stopped	asks back: Running from the sun | A board outdoors	stopped	asks back: Running from the sun | A board outdoors
+26	how to use buzzer with raspberry pi	right	Buzzer: wires and code	right	Buzzer: wires and code
+27	why is my push button toilet running	stopped	asks back: A button that does nothing	stopped	asks back: A button that does nothing
+28	how to use a switch with a router	stopped	asks back: A transistor as a switch | A relay	stopped	asks back: A transistor as a switch | A relay
+29	how to use servo motor with arduino nano	right	Servo: wires and code	right	Servo: wires and code
+30	what is a pir sensor alarm	right	A motion sensor (PIR)	right	A motion sensor (PIR)
+31	proximity sensor not working	right	Always on, or never	right	Always on, or never
+32	what is voltage sensor	wrong	Sensors that give a voltage	right	Voltage sensor
+33	why is my chime app not working	stopped	asks back: Tell me what you see | When a sensor gives nothing	stopped	asks back: Tell me what you see | When a sensor gives nothing
+34	water level indicator using arduino and ultrasonic sensor code	right	A project: water level monitor	wrong	Water level sensor and HC-SR04
+35	how to use oled display with arduino	right	OLED display: wires and code	right	OLED display: wires and code
+36	can l298n control servo motor	wrong	L298N and servo	wrong	L298N and servo
+37	why is my relay module not working	right	A relay that does not click	right	A relay that does not click
+38	how to connect battery to esp32 s3	offered	asks back: Where the battery goes | From 12 volts to a board | Using a clock module: DS3231 | lesson: Bluetooth LE: what it is, GAP and GATT	right	Where the battery goes
+39	can controlled relay module	wrong	asks back: A relay | Wiring a relay module | How much a pin can drive | lesson: A relay, and the diode across its coil	wrong	asks back: A relay | Wiring a relay module | How much a pin can drive | lesson: A relay, and the diode across its coil
+40	dc motor not spinning continuously	right	guesses: A robot that does not move | Knowing that a motor has stopped | How a servo is told its angle	right	guesses: A robot that does not move | Stopping a motor at once | Knowing that a motor has stopped | How a servo is told its angle
+41	how much is a fingerprint scanner	offered	asks back: A fingerprint sensor | What a project costs	right	What a project costs
+42	how does a breadboard work diagram	offered	asks back: A breadboard | A drawing of the wires	offered	asks back: A breadboard | A drawing of the wires
+43	how does a lcd writing tablet work	stopped	asks back: Writing on a small screen | Large letters on the OLED	stopped	asks back: Writing on a small screen | Large letters on the OLED
+44	can led light help plants grow	stopped	asks back: Several lights on together	stopped	asks back: Several lights on together
+45	sensor hall no distribuidor	stopped	asks back: Reed, tilt and hall switches | When a sensor gives nothing	stopped	asks back: Reed, tilt and hall switches | When a sensor gives nothing
+46	how does water level sensor work	right	How a water level sensor works	right	How a water level sensor works
+47	grove sound sensor arduino code	wrong	asks back: The code for a sensor	wrong	asks back: The code for a sensor
+48	esp32 rfid emulator	wrong	asks back: RFID: cards and tags	wrong	asks back: RFID: cards and tags
+49	why is my buzzer not working	right	A buzzer that clicks or stays quiet	right	A buzzer that clicks or stays quiet
+50	why is my battery health draining so fast	stopped	asks back: Wi-Fi and the battery | Sleep and saving power | Running from a battery	spoke	guesses: Sleep and saving power | Wi-Fi and the battery | Running from a battery
+51	esp32 watchdog arduino example	offered	asks back: The watchdog | Where to feed the watchdog | lesson: The watchdog: a timer that restarts a stuck chip	right	Where to feed the watchdog
+52	esp32 ble not working	right	guesses: When the phone does not find the board | Pairing and bonding	right	When the phone does not find the board
+53	raspberry pi pico interrupt handler	right	guesses: Writing an interrupt handler | Firing an interrupt from the program | Interrupts	right	Writing an interrupt handler
+54	what is the purpose of delay in arduino	right	guesses: Blocking: waiting that holds everything up | Waiting | Doing two things without waiting	right	delay in Rust
+55	esp32 s3 uart not working	offered	asks back: Ports | A module on a serial port	wrong	Strange characters in the Serial tab
+56	esp32 spi slave	wrong	asks back: SpiBus and SpiDevice | Several parts on one SPI bus | The steps to use SPI	wrong	Answering on I2C instead of asking
+57	esp32 spi speed	offered	asks back: The steps to use SPI | Making the chip run faster or slower | When SPI gives wrong bytes | lesson: SPI: four wires, fast	offered	asks back: The steps to use SPI | Making the chip run faster or slower | When SPI gives wrong bytes | lesson: SPI: four wires, fast
+58	esp32 serial monitor not showing anything	right	When the serial monitor stays empty	right	When the serial monitor stays empty
+59	raspberry pi pico timer c	offered	asks back: Timers | Doing something every second	right	Timers
+60	esp32 mqtt callback not working	offered	asks back: When MQTT does not work | Seeing it on the phone	offered	asks back: When MQTT does not work | Seeing it on the phone
+61	raspberry pi pico mqtt broker	offered	asks back: The first steps with MQTT | MQTT | Reaching it from outside your home | lesson: MQTT: a sensor that reports	right	MQTT
+62	what is usb port in arduino	offered	asks back: Choosing the port | Ports | The board as a USB device | lesson: The bar at the top	right	USB on these boards
+63	esp32 low power mode arduino	right	Awake for a moment, then asleep for 10 seconds	right	Sleep and saving power
+64	esp32 bluetooth not connecting	right	When the phone does not find the board	right	When the phone does not find the board
+65	esp32 ntp server pps	wrong	asks back: The time of day | lesson: The time, from the internet (SNTP)	wrong	asks back: The time of day | lesson: The time, from the internet (SNTP)
+66	esp32 cam google sheets	wrong	asks back: nothing near	offered	asks back: Readings into a Google sheet | Readings into a database
+67	how to use esp32 as access point	offered	asks back: The board as its own network | Keeping the Wi-Fi password on the board | lesson: The board as an access point	right	The board as its own network
+68	how to update esp32 firmware	right	Updating over the air	right	Updating over the air
+69	how to use i2c lcd with esp32 on arduino ide	right	LCD 1602: wires and code	right	LCD 1602: wires and code
+70	how many pins does arduino have	right	Arduino Uno (ATmega328P)	right	Arduino Uno (ATmega328P)
+71	esp32 pwm pins	right	Pins you may use on the ESP32-C3 Super Mini	right	Pins you may use on the ESP32-C3 Super Mini
+72	does arduino have i2c	right	Arduino Uno (ATmega328P)	right	Arduino Uno (ATmega328P)
+73	esp32 wifi development board	offered	asks back: Which board for which project? | Which board to buy first | ESP32, RP2040 or STM32: how they differ | lesson: Choosing a board: what the chips are and what they cost	offered	asks back: Which board for which project? | Which board to buy first | ESP32, RP2040 or STM32: how they differ | lesson: Choosing a board: what the chips are and what they cost
+74	esp32 access point code	offered	asks back: The board as its own network | Keeping the Wi-Fi password on the board | lesson: The board as an access point	right	The board as its own network
+75	raspberry pi pico freertos example	wrong	asks back: Your first program on a Pico | PIO: tiny programs beside the processor	right	FreeRTOS, and what Rust has for it
+76	how to use esp32 wifi	right	The lines that join Wi-Fi	right	The lines that join Wi-Fi
+77	raspberry pi pico timer interrupt	right	An interrupt from a timer	right	An interrupt from a timer
+78	raspberry pi pico analog read	right	Reading a knob	right	analogRead in Rust
+79	pull up resistor in arduino uno	right	Pull-up and pull-down	right	Pull-up and pull-down
+80	esp32 digital pin current	offered	asks back: How much a pin can drive | How much current does it all draw? | lesson: More pins over I2C (PCF8574)	offered	asks back: How much a pin can drive | How much current does it all draw? | lesson: More pins over I2C (PCF8574)
+81	rust slice string	right	Substring in Rust	right	Substring in Rust
+82	rust async trait	wrong	asks back: async and await | A blocking or an async driver | lesson: Traits: what different things have in common	wrong	asks back: async and await | A blocking or an async driver | lesson: Traits: what different things have in common
+83	rust borrow checker explained	right	When the borrow checker complains	right	When the borrow checker complains
+84	rust cast and crew	stopped	asks back: nothing near	stopped	asks back: nothing near
+85	rust variable number of arguments	right	Function overloading in Rust	right	Function overloading in Rust
+86	rust lifetime tutorial	offered	asks back: Lifetimes | A driver inside your own struct | lesson: Lifetimes, as much as a driver needs	right	Lifetimes
+87	rust match syntax	right	match: one arm for each case	right	match: one arm for each case
+88	rust enum default	wrong	asks back: Enums: one of several | Errors of a driver of your own | An enum or a struct? | lesson: Enums: one of several things	wrong	guesses: A struct without every field | Enums: one of several | Errors of a driver of your own | An enum or a struct?
+89	rust lifetime syntax	right	Lifetimes	right	Lifetimes
+90	rust macro export	wrong	asks back: What a macro writes | println on a chip | Macros: the words with a !	wrong	guesses: Macros: the words with a ! | What a macro writes | println on a chip
+91	rust string to int	right	atoi in Rust	right	atoi in Rust
+92	rust for loop vector	right	A list of 5 numbers, printed one by one	right	A list of 5 numbers, printed one by one
+93	different rust types	right	Types: what kind of value	right	Types: what kind of value
+94	rust for loop increment by 2	right	2 more in every round	right	2 more in every round
+95	rust arc mutex example	offered	asks back: A mutex: one at a time | Sharing a value with an interrupt | Why Mutex, RefCell and Option together | lesson: A mutex that waits	right	Rc and Arc in Rust
+96	rust mut keyword	right	mut: a value that may change	right	mut: a value that may change
+97	rust error codes	offered	asks back: Reading a compiler error | A wall of red text | Exit code 101 | lesson: The ten errors you will meet most	offered	asks back: Reading a compiler error | A wall of red text | Exit code 101 | lesson: The ten errors you will meet most
+98	rust unsafe trait	wrong	asks back: When the compiler asks for unsafe | unsafe | When unsafe is right | lesson: unsafe: what it allows, and what you promise when you write it	wrong	guesses: unsafe | When the compiler asks for unsafe | When unsafe is right
+99	rust if statement	right	if and else	right	if and else
+100	rust esp32 p4	offered	asks back: Rust for a board without Liyab | Which boards Liyab programs	offered	asks back: Rust for a board without Liyab | Which boards Liyab programs

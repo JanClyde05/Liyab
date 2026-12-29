@@ -1347,3 +1347,7 @@ fn lines(duty: u8) {
 [[lines]]
 note = "i2c-speed"
 for = "kit"
+
+[[lines]]
+note = "raw-pointer"
+for = "kit"

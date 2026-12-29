@@ -86,7 +86,7 @@ const ASKS: &str = "how do i we you to can could should would use using used wri
     defining do does work works working syntax example examples sample code form whats what is are in on for of with this that rust embedded liyab arduino \
     c cpp python micropython circuitpython javascript java like equivalent equivalents version instead replace replacement translate alternative same as please show me tell give explain help let know \
     want need learn simple basic way correct right proper get function functions keyword statement command operator expression there any have has exist \
-    exists sketch program ide value values and it be done";
+    exists sketch program ide value values and it be done esp32 esp8266 pico raspberry pi uno nano stm32 purpose used explained tutorial";
 /// Signs that the language is meant, and no thing on the table.
 const OF_THE_LANGUAGE: &str = "rust syntax arduino cpp python micropython circuitpython javascript java equivalent equivalents";
 /// Single words of everyday that mean something else on most days: they need such a sign beside them.
@@ -197,22 +197,45 @@ pub(super) fn answer(question: &str, board: &Board) -> Option<Answer> {
         answer.also = figures_shown(note, &words_of(question), board);
         return Some(answer);
     }
-    let word = wanted(question).filter(|word| !belongs_to_another(question, &word.note, &word.see))?;
+    wanted(question).filter(|word| !belongs_to_another(question, &word.note, &word.see)).map(|word| told(word, question, board))
+}
+
+/// Round 26: "rust closure return type" names a word of Rust, and one or two more that she has nothing on. What she knows of the word
+/// is her best guess, and no more than that.
+pub(super) fn near_by(question: &str, board: &Board) -> Option<Answer> {
+    let said = plain(question);
+    // What she knows of these says little of the word beside them: "rust crate clap", "rust trait solver".
+    const TOO_WIDE: &str = "crate crates cargo cast casting trait traits function functions reference references string strings mod module modules static";
+    let is_of_rust = said.first().is_some_and(|word| word == "rust") || said.ends_with(&["in".to_string(), "rust".to_string()]);
+    if !is_of_rust || said.len() > 6 || said.iter().any(|word| is_in(word, "vs or versus error errors code cannot why")) {
+        return None;
+    }
+    let (word, length, from) = names().iter().find_map(|(name, at)| said.windows(name.len()).position(|window| window == name.as_slice()).map(|from| (&words()[*at], name.len(), from)))?;
+    let unknown = said[..from].iter().chain(&said[from + length..]).filter(|word| !is_in(word, ASKS)).count();
+    if !(1..=2).contains(&unknown) || word.arduino || said[from..from + length].iter().all(|word| is_in(word, TOO_WIDE)) {
+        return None;
+    }
+    let mut answer = told(word, question, board);
+    answer.guess = true;
+    Some(answer)
+}
+
+fn told(word: &'static Word, question: &str, board: &Board) -> Answer {
     if let Some(part) = wires::parts().find(&word.part) {
-        return Some(wires::shown(part, question, board));
+        return wires::shown(part, question, board);
     }
     if let Some(note) = answers::find(&word.note) {
         let mut answer = note_answer(note);
         answer.also = figures_shown(note, &words_of(question), board);
-        return Some(answer);
+        return answer;
     }
-    Some(Answer {
+    Answer {
         more: word.lines.trim_matches('\n').to_string(),
         put: !word.lines.is_empty(),
         lesson: word.see.iter().find_map(|id| answers::find(id)?.lesson.as_deref()),
         related: word.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone())).collect(),
         ..Answer::new(format!("{} in Rust", word.name), &word.say).said_as(voice_of(word)).in_the_manner(Manner::Code)
-    })
+    }
 }
 
 /// The note that goes on from a word that has none of its own.
