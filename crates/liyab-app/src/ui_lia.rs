@@ -968,6 +968,12 @@ impl App {
             return;
         }
         self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
+        // Round 27: "how to use an IGBT with ESP32" has no note, and what an IGBT is stands in her own list. That comes before what
+        // is only near to the question, and is no longer looked for below it.
+        let is_of_the_part = reply.manner == Manner::Unknown && !reply.rows.is_empty();
+        if is_of_the_part {
+            self.answer_table(ui, &reply);
+        }
         if reply.manner == Manner::Unknown && !(reply.related.is_empty() && reply.lessons.is_empty()) {
             ui.add_space(8.0);
             ui.label(egui::RichText::new("Nearest to it").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
@@ -979,11 +985,8 @@ impl App {
             ui.add_space(6.0);
             widgets::paragraphs(ui, &reply.also, theme::body(12.5), theme::TEXT);
         }
-        if !reply.rows.is_empty() {
-            // Round 22: what a chip has, or a calculation: the number first, then the way to it.
-            ui.add_space(8.0);
-            let drawn = crate::table::draw(ui, &reply.rows, &reply.bands, self.settings.reduced_motion);
-            self.places.insert("answer.rows", drawn);
+        if !reply.rows.is_empty() && !is_of_the_part {
+            self.answer_table(ui, &reply);
         }
         if !reply.wires.is_empty() {
             // Round 22: each leg of the part with its wire, and the pin it goes to.
@@ -1118,6 +1121,13 @@ impl App {
                 self.ask_lia(&asks);
             }
         }
+    }
+
+    /// Round 22: what a chip has, or a calculation: the number first, then the way to it.
+    fn answer_table(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) {
+        ui.add_space(8.0);
+        let drawn = crate::table::draw(ui, &reply.rows, &reply.bands, self.settings.reduced_motion);
+        self.places.insert("answer.rows", drawn);
     }
 
     /// What she is not sure of, or has only something near to: each note as a row that says by its

@@ -44,7 +44,7 @@ expect ask Number to enum in Rust
 expect ask (these lines can be put in)
 shot scratch\shots\44-a-word-of-rust.png
 # What she knows of the word is her best guess, and is called so.
-ask rust closure move
+ask rust iterator windows overlap
 wait 1.2
 expect ask (my best guess
 shot scratch\shots\44-a-word-and-one-more.png
