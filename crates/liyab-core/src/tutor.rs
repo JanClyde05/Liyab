@@ -2092,9 +2092,16 @@ fn offered(found: &[decide::Weighed], most: usize) -> Vec<(String, String)> {
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     // Round 25: "make it sweep" after a servo, and "give me the full code", go on from the question before.
-    let mut answer = conversation::goes_on(question, &cx, previous).unwrap_or_else(|| answered(question, cx, previous));
+    let without_manners = small_talk::without_manners(question);
+    let asked = taglish::in_english(&without_manners);
+    let mut answer = conversation::goes_on(question, &cx, previous).unwrap_or_else(|| {
+        let answer = answered(question, cx, previous);
+        // Round 27: "what is a MAX31865" is not answered by what a MAX7219 is. "What resistors for it" goes on from the question before,
+        // and has been answered above.
+        beside::in_place_of(&answer, &asked).unwrap_or(answer)
+    });
     // Round 22: "what is SPI" gets its note, and what the letters stand for below it.
-    letters::below(&mut answer, &taglish::in_english(&small_talk::without_manners(question)));
+    letters::below(&mut answer, &asked);
     with_the_sensor_that_is_named(&mut answer, question);
     conversation::remember(&mut answer, question, previous);
     answer
@@ -2638,6 +2645,16 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
             return answer;
         }
         if !is_about_what_is_open {
+            // Round 27: "Rc vs Arc" sets two words of a program against each other. Where no note speaks of both, they stand side by side.
+            let (is_open, near) = match &decided {
+                decide::Reply::Say(note) => (beside::leaves_one_out(question, note), vec![*note]),
+                decide::Reply::AskBack(near) | decide::Reply::Stop(near) => (true, near.clone()),
+            };
+            if let Some(mut answer) = Some(()).filter(|()| is_open).and_then(|()| beside::of_code(question)) {
+                answer.related = titles(&near);
+                answer.related.truncate(3);
+                return answer;
+            }
             // Round 25: "rfid and servo code" names two parts and nothing else.
             if let Some(answer) = Some(()).filter(|()| !matches!(decided, decide::Reply::Say(_))).and_then(|()| pairs::answer(question, cx.board)) {
                 return answer;
@@ -2652,6 +2669,12 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                     let more: Vec<_> = titles(near).into_iter().filter(|note| !answer.related.contains(note)).collect();
                     answer.related.extend(more);
                     answer.related.truncate(room);
+                    return answer;
+                }
+                // Round 27: "what is an IGBT" has no note and no card, and one line on what it is stands on the list of things.
+                if let Some(mut answer) = beside::alone(question) {
+                    answer.related = titles(near);
+                    answer.related.truncate(3);
                     return answer;
                 }
                 if let Some((row, how_near)) = by_meaning.filter(|(_, how_near)| *how_near >= next::SPELLED_GUESS && !says_little) {
@@ -2787,11 +2810,14 @@ fn answered(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answe
                     };
                 }
                 let rows = with_the_row(titles(&notes), 0);
-                let name = if rows.is_empty() { "nothing-near" } else { "unknown" };
+                // Round 27: "tb6600 wiring" has no answer, and what a TB6600 is and when to take it may be of use all the same.
+                let told = beside::in_passing(question);
+                let name = if rows.is_empty() && told.is_empty() { "nothing-near" } else { "unknown" };
                 return Answer {
                     lesson: of_a_note(&notes),
                     lessons: first_named(),
                     related: rows,
+                    rows: told,
                     ..begun("I have no note on that yet", name).in_the_manner(Manner::Unknown)
                 };
             }

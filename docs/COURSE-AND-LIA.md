@@ -627,7 +627,7 @@ The assistant that develops Liyab graded all of them. See the [round 26 study](r
 
 **The same box, asked with other beginnings.** 1,166 of them gave 5,334 questions that were not in the first pool. Of these Lia said one answer to 49 of 100, and the round before had ended at 69 on its own pool. So most of what had been learned were those questions, and little of what is behind them.
 
-**Kinds that no note can hold got tables.** Two things against each other, 282 of them, each with when to take it. How to find out whether a part is broken, for 136 parts. What a board can be fed with, how long it lasts on a battery, whether Linux runs on it. 418 words of Rust instead of 289, and a question about Rust is read in its plainest form, so that "rust add item to vector" and "how to append to a vector in rust" are one question.
+**Kinds that no note can hold got tables.** A list of 1,173 things, each with what it is and mostly when to take it: 966 parts, boards, tools and terms of the trade, and 207 words of a program. It answers "A or B", and "what is an IGBT" where no note does. How to find out whether a part is broken, for 136 parts. What a board can be fed with, how long it lasts on a battery, whether Linux runs on it. 418 words of Rust instead of 289, and a question about Rust is read in its plainest form, so that "rust add item to vector" and "how to append to a vector in rust" are one question.
 
 **Measured on four lists that stayed sealed until the program was frozen,** 371 questions that are about her subjects:
 

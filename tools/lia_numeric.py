@@ -191,7 +191,7 @@ NEGATIVES = [
     'How many degrees in a triangle?', 'I want to translate this text to French',
     'What is the voltage in this wall outlet?',
 ]
-KINDS = dict(program=103, explain=34, clarify=60, unknown=13)
+KINDS = dict(program=102, explain=35, clarify=60, unknown=13)
 
 
 def contracts():
@@ -204,13 +204,16 @@ def contracts():
         ('history', 'Average the current and previous four samples', 'explain', ['5 samples']),
         ('gap', 'Repeat five pulses with a half second gap', 'clarify', ['500 ms', 'off']),
         ('duration', 'Make the LED blink at half hertz', 'clarify', ['0.5 Hz', '1000 ms']),
-        # Read again in Round 27: half of forty cycles is 12.5 ms, and "every quarter second" is a program since the rates are read in words.
+        # Read again in Round 27: half of forty cycles is 12.5 ms, and "every quarter second" is answered since the rates are read in words,
+        # with lines that go into a program and none that is whole.
         ('cycles', 'Flash the lamp for 5 seconds at forty cycles per second', 'clarify',
          ['whole-millisecond half periods', 'finer timing']),
-        ('socket', 'Send readings every quarter second via web sockets', 'program', ['every 250 ms']),
+        ('socket', 'Send readings every quarter second via web sockets', 'explain', ['every 250 ms']),
         ('digits', 'What is 0.004 mA expressed in microamps?', 'explain', ['0.004 mA = 4 uA.']),
     ]:
-        yield study.case('words-' + name, query, kind, exact='', says=phrases)
+        # The lines beside a network are shown whole, and no button puts them in.
+        lines = dict(code=('Every::ms(250)',)) if name == 'socket' else dict(exact='')
+        yield study.case('words-' + name, query, kind, says=phrases, **lines)
     for i, text in enumerate(NEGATIVES):
         yield study.case(f'negative-{i}', text, 'unknown', exact='')
     yield study.case('camera-count', 'Can you count cars with my camera?', 'clarify',

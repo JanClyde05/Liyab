@@ -13,7 +13,7 @@ All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel C
 
 ## A harder search box, 29 December 2026
 
-What changed in the program: two things are put side by side out of a list of 282 (`answers/beside.toml`, `tutor/beside.rs`), 136 parts have a line on how to test them, a board is asked what it can bear (`tutor/boards_asked.rs`), 418 words of Rust instead of 289, a question about Rust is read in its plainest form, 231 subjects instead of 153, and a part with a word beside it that she does not know gets a best guess. The study is
+What changed in the program: two things are put side by side out of a list (`answers/beside.toml`, `tutor/beside.rs`; it had 282 entries when the lists were asked and has 1,173 now, and it answers "what is an IGBT" as well), 136 parts have a line on how to test them, a board is asked what it can bear (`tutor/boards_asked.rs`), 418 words of Rust instead of 289, a question about Rust is read in its plainest form, 231 subjects instead of 153, and a part with a word beside it that she does not know gets a best guess. The study is
 [40. A harder search box](research/40-a-harder-search-box.md).
 
 Four lists of 100 questions out of the suggestions of a search box stayed sealed until the program was frozen, two for 90l and two for 90s, and each was read once. Of the 371 questions that are hers, of 100:

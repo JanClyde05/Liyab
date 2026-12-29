@@ -185,3 +185,4 @@ dev	arduino	9390	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a0
 final	arduino	1265	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	arduino	9850	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	745319	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	outside	off-target	nyyny	Smoothing a reading by its average
+dev	electronics	64706	ed08d1ecb9d83120013ce690e3c19cdce504d91dedadd0d4f7f4f7312a2bc914	outside	helpful	nyyyy	Detent

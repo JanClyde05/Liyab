@@ -1050,7 +1050,7 @@ see = ["if-let", "option"]
 
 [[word]]
 name = "HashMap"
-also = "hash map|hashmaps|dictionary|dict|map of keys and values|btreemap|lookup table with names|hashset|hash set|python set|set of values|python dictionary|key value pairs|std map|hashmap get or default|hashmap entry|hashmap from|hashmap macro|hashmap get|hashmap insert|hashmap iter|hashmap remove|hashmap contains key|hashmap new|hashmap vs btreemap|hashmap update value|iterate over a hashmap|hashmap get or insert|hashmap or insert|or_insert|or_insert_with|entry api|hashmap with capacity|hashmap collect|hashmap sort|import hashmap|heapless indexmap|indexmap|std collections hashmap|no std hashmap|no_std hashmap|static hashmap"
+also = "hash map|hashmaps|dictionary|dict|map of keys and values|btreemap|lookup table with names|hashset|hash set|python set|set of values|python dictionary|key value pairs|std map|hashmap get or default|hashmap entry|hashmap from|hashmap macro|hashmap get|hashmap insert|hashmap iter|hashmap remove|hashmap contains key|hashmap new|hashmap update value|iterate over a hashmap|hashmap get or insert|hashmap or insert|or_insert|or_insert_with|entry api|hashmap with capacity|hashmap collect|hashmap sort|import hashmap|heapless indexmap|indexmap|std collections hashmap|no std hashmap|no_std hashmap|static hashmap"
 say = "The one of the standard library needs a heap, and a chip has none. For a few pairs, a list of them is as quick: go through it and take the one whose name fits. For more there is the library heapless with a FnvIndexMap of a fixed size."
 lines = '''
 const PITCHES: [(&str, u32); 3] = [("do", 262), ("re", 294), ("mi", 330)];
@@ -3654,7 +3654,7 @@ see = ["match", "slices"]
 
 [[word]]
 name = "Value of a match"
-also = "match return value|return value from match|value from match|assign match to variable|match to variable|match as expression|let match|let if|assign if to variable|if as expression|block expression|rust expression|rust expressions|statement vs expression|expression vs statement|match expression vs statement|match assign"
+also = "match return value|return value from match|value from match|assign match to variable|match to variable|match as expression|let match|let if|assign if to variable|if as expression|block expression|rust expression|rust expressions|match expression vs statement|match assign"
 say = "match and if have a value themselves. Put let, a name and an equals sign before it, a value at the end of each arm, and a semicolon only behind the last brace. Every arm has to give the same type. An arm that leaves with return, break or continue gives none and is allowed."
 lines = '''
 let level = 42;

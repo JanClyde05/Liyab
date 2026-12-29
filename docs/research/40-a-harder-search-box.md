@@ -96,7 +96,7 @@ The checker builds such lines for ten boards, and a wrong number behind the slas
 - **"One I do not know" was said of plain words.** "Active vs passive buzzer" got "Buzzer, and one I do not know". A word that is English is no name of a part.
 - **A small word is a big one.** "What is an Arduino used for" was answered with the `for` of Rust, "where is Arduino used" with its `where`, and "rust analyzer not running" with a new word called `not`. The last one was only seen on a sealed list.
 - **A limit that is met by a hair.** A row that came within 0.841 of a question came within 0.840 when its numbers were worked out by the program and no longer by a script. The limit was 0.84.
-- **The verifier would have stopped at its first stage.** Two answers had been read again and one of them counts as a program now. The self-test of the verifier still had the old sum in it. It is run by hand after each change of the tools now, and not only by the long run.
+- **The verifier would have stopped at its first stage.** Two answers had been read again, and one of them was counted among the programs. The self-test of the verifier still had the old sum in it. It is run by hand after each change of the tools now, and not only by the long run. And the count itself was wrong, which was seen a night later: lines that stand beside a network are shown, and they are no whole program. One of 210 numeric checks had failed all the while, and only the 25 changed field answers had been looked at.
 
 ## 8. On sealed lists
 
@@ -115,6 +115,18 @@ The interval of 95 percent reaches from 70.0 to 78.8, before it was 48.8 to 58.9
 Lists six and seven came after the work on the forms of Rust, and they are no better than four and five. What was added in between is good for whoever writes Rust, and people who type into a search box ask for parts and boards.
 
 What the lists showed was mended after they had been graded, some fifty things in all. So they are used up, and the next number needs another pool.
+
+The list of things grew after that as well, from 282 to 1,173. Two kinds were added: 207 words of a program that stand only beside each other ("Rc vs Arc", "u8 vs i8", "mod vs use"), and parts, boards, tools, buses and terms of the trade out of what shops, lessons and textbooks name. It was tried in the plainest ways there are:
+
+| Asked, after the measurement | Questions | Sure before | Sure now |
+|---|---:|---:|---:|
+| "A vs B", pairs that came to mind while the list was written | 346 | 216 | 339 |
+| "What is a ...", for each of the 884 things that stood on the list of pairs by then | 884 | 577 | 884 |
+| "What is ...", for 675 terms from *voltage* to *infill*, written from memory | 675 | 423 | 666 |
+
+The second row held the surprise. Of the 577 answers 116 spoke of another thing. "What is a MAX31865", a chip for a PT100, came to a light matrix with a MAX7219, and "what is a BMP280" to a card on three sensors in one, with the humidity that a BMP280 does not measure. A sentence encoder finds names alike that are spelled alike, and nothing told it that the name is the whole question. So there is a rule for it now: where somebody asks what a thing is, and its name stands neither in the answer nor among the questions that the note calls its own, the line from the list is said and the answer stands below it.
+
+These are lists that were worked off and no measure, and none of it is in the numbers above.
 
 ## 9. What is left
 

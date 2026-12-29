@@ -784,7 +784,7 @@ class Guardrails(unittest.TestCase):
         self.assertEqual(v.release_state(info)['finite_checks'], 'Unmet')
         scores = dict(answers=dict(matches=60, total=60, required=36, correct_answers=36,
                                    necessary_stops=24, correct_stops=24, unexpected_code=0),
-                      routing=dict(matches=185, total=185), compiled=168,
+                      routing=dict(matches=185, total=185), compiled=167,
                       boundary=dict(matches=40, total=40, missed=[], complete_pairs={'rust': 20}),
                       novel=dict(matches=51, total=51, missed=[]),
                       exposure=dict(total=51, minimum_failed=[], detail_missing=[]),

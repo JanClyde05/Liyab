@@ -1131,7 +1131,11 @@ Most of what is typed into a search box is no sentence: "esp32 uart code", "rasp
 
 A second pool of such questions showed kinds that no note can hold, because each of them has thousands of pairs. ([Study 40](research/40-a-harder-search-box.md).)
 
-- **Two things side by side** (`tutor/beside.rs`, `answers/beside.toml`): 282 things, each with one line on what it is and one on when to take it. Both sides of the question have to be names of the list, or one of them a name she has never heard, which she says.
+- **A list of things** (`tutor/beside.rs`, `answers/beside.toml`): 1,173 entries, each with one line on what it is and mostly one on when to take it. 966 are parts, boards, tools, buses, languages and terms of the trade (torque, aliasing, a Schmitt trigger), and 207 are words of a program, with `code = true`. Four kinds of question are answered from it.
+  - *Two things against each other:* "BME280 vs DHT22", "should I take a relay or a MOSFET for a pump". Both sides have to be names of the list, or one of them a name she has never heard, which she says. A side may lend a word to the other one ("analog vs digital servo"), and what it is for may stand behind it.
+  - *Two words of a program:* "Rc vs Arc", "u8 vs i8". Many of them are everyday words ("box", "some", "match"), so they are read only among themselves, and only where no note speaks of both.
+  - *One thing alone:* "what is an IGBT", "varistor". This is asked where no note is sure and there is no card of the part. And when she has an answer that names another thing than the one that was asked for, the line from the list takes its place and the answer stands below it: "what is a MAX31865" had come to a light matrix with a MAX7219.
+  - *Below a refusal:* "how do I use a TB6600" has no answer, and what a TB6600 is and when to take it is shown under "I have no note on that yet".
   A language or a board beside the name is left out: "Arduino Rust vs C++". A note that was written for the very pair goes first.
 - **Does it work at all** (`test` in `answers/about-parts.toml`): how to find out whether a part is broken, for 136 parts, mostly with a multimeter. "Relay not working" and nothing more gets it as her best guess.
 - **What a board can bear** (`tutor/boards_asked.rs`): 19 facts more for each chip in `answers/chips.toml`, such as what it may be fed with, how long it lasts on a battery and whether Linux runs on it, and 23 forms of question that lead to a note and show the facts of the board below it.

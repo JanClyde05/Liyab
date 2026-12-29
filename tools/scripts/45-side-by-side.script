@@ -1,0 +1,74 @@
+# Round 27: two things side by side, one thing alone, a part that is tested, what a board can bear, a word of Rust out of the table,
+# and the Rust she does not mean. Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+ask bme280 vs dht22
+wait 1.4
+expect ask BME280 or DHT22?
+expect ask Take it when
+shot scratch\shots\45-two-things.png
+ask a4988 vs drv8825 vs tmc2208 which is better
+wait 1.2
+expect ask A4988 or DRV8825 or TMC2208 and TMC2209?
+shot scratch\shots\45-three-things.png
+# Two words of a program. Alone they are everyday words, and beside each other they are not.
+ask box vs rc in rust
+wait 1.4
+expect ask Box or Rc?
+expect ask Take it when
+shot scratch\shots\45-two-words.png
+# One of the two is on no list, and she says so.
+ask vl53l0x vs xyz1234
+wait 1.2
+expect ask VL53L0X, and one I do not know
+expect ask Not on my list: xyz1234.
+shot scratch\shots\45-one-she-does-not-know.png
+ask how to test a relay with a multimeter
+wait 1.2
+expect ask Testing a relay module
+expect ask Kind:
+shot scratch\shots\45-a-test.png
+# Not working, and nothing more: how to find out is her best guess, and is called so.
+ask peltier module not working
+wait 1.2
+expect ask (my best guess
+expect ask Testing a Peltier module
+shot scratch\shots\45-not-working.png
+ask can arduino run on 9v
+wait 1.2
+expect ask Arduino Uno
+expect ask Supply:
+shot scratch\shots\45-what-a-board-bears.png
+ask does esp32 support rust
+wait 1.2
+expect ask These boards in Liyab
+shot scratch\shots\45-a-family.png
+ask how does a capacitor work
+wait 1.2
+expect ask How a capacitor works
+shot scratch\shots\45-how-it-works.png
+ask rust vec remove by value
+wait 1.4
+expect ask Removing from a list in Rust
+expect ask (these lines can be put in)
+shot scratch\shots\45-a-word-of-the-table.png
+# One thing alone. She had taken this chip for a light matrix.
+ask what is a max31865
+wait 1.2
+expect ask MAX31865: Reads a PT100
+shot scratch\shots\45-what-it-is.png
+# No answer, and still what she knows of the part.
+ask how to use an igbt with esp32
+wait 1.2
+expect ask I have no note on that yet
+expect ask IGBT:
+shot scratch\shots\45-below-a-refusal.png
+ask how to clone hemp in rust
+wait 1.2
+expect ask Another Rust?
+shot scratch\shots\45-another-rust.png
+quit
