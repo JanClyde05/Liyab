@@ -25,7 +25,9 @@ Four lists of 100 questions out of the suggestions of a search box stayed sealed
 
 Every grade stands beside its answer in `docs/research/round27/`. What the lists showed was mended after they had been graded, and that is not measured.
 
-- **The tests of the core:** 674 of 674 with everything that is mended, and 7 more beside them.
+- **The tests of the core:** 679 of 679 with everything that is mended, and 7 more beside them.
+- **Her voice:** 329 new lines were recorded on this computer and heard by a speech recognizer. Of all 5,693 recordings none is left to look at. One of the new ones, on the crates of embedded-hal, was judged by reading: the recognizer writes `SpiDevice` as "spy device". Whether a line sounds right only a person can say.
+- **Her own list, asked back:** "what is a ..." for each of the 884 things that stood on it by then. 307 had no sure answer, and 116 were answered with something else. Now all of them get their own line, and an answer that does not name what was asked gives way to it.
 - **The guard set** of 1,476 questions with known answers: 1,408 right at once, 60 offered, 8 rightly refused, none lost.
 - **The lines she offers:** 2,340 for each of the ten boards, 0 warnings (`liyab-check recipes`).
 - **New: the lines of 216 words of Rust run on a computer** (`tools/run_words.py`), and 167 comments that promise a value are held against what is printed. It found an example that did not build where it stands, and it is part of the first stage of the verification from now on.

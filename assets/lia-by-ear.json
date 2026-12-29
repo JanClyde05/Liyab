@@ -8,5 +8,10 @@
   "mark": "6525ef06597700d92084",
   "why": "Both sentences are in the recording. Heard from its beginning, the recogniser stops after the first; heard from the third second on, it writes the second one whole, word for word. Judged by what the recogniser wrote of the two parts, not by listening.",
   "heard_in": "2024c1c2e8cd6877d15f"
+ },
+ "ask/rust-embedded-hal-crates": {
+  "mark": "19a376dcb7163792763d",
+  "why": "Every word was heard. The caption has names of Rust that are written together (OutputPin, SpiDevice, SetDutyCycle, DelayNs) and the recogniser writes them as words of English, and it wrote \"DO\" for \"io\", \"DC\" for \"adc\", \"a wait\" for \"await\" and \"MOC\" for \"mock\", which sound the same. Judged by reading what the recogniser wrote, not by listening.",
+  "heard_in": "8c87631ec7fed45f5600"
  }
 }

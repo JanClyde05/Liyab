@@ -36433,5 +36433,2308 @@
   "by": "small.en",
   "alike": 0.993,
   "heard_in": "b4475eeaee8aac4ef61b"
+ },
+ "ask/another-rust": {
+  "mark": "34e35726ef2ff5ada512",
+  "heard": "That sounds like the game Rust or like the Rust on Iron. I only know Rust, the language. Ask me how something is written in it or what a part on your board needs.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "23e879723fc3af41ce0f"
+ },
+ "ask/another-ide": {
+  "mark": "2b80e20ddd00c67a6dc3",
+  "heard": "That is asked of the Arduino IDE, which is another program, and I know little of its insides. What mostly helps there? Start it again, close a second window of it, and take out the library or the board package that came last. Here the sketch is written in Rust, and with that, I can help you.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ac0b64f8f7874fb1009f"
+ },
+ "ask/side-by-side": {
+  "mark": "b1f86a8115da0f3c156d",
+  "heard": "Here they stand side by side, under each you read when to take it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8ab18b6848a848288d40"
+ },
+ "ask/board-and-chip": {
+  "mark": "2bd533c010d7086b9257",
+  "heard": "It is a board and the small computer is the black chip on it. A microcontroller with its memory and its pins inside, that runs one program. A microprocessor is only the part that computes, as in a PC.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "eee6b6ea2ce95abba5d6"
+ },
+ "ask/stm32-family": {
+  "mark": "5d5d8827766bb9a7233b",
+  "heard": "ST-M32 is a family of chips of ST micro-electronics. Small computers with 32 bits and an ARM core, some slow and thrifty, some very fast. They sit in printers, drones, and machines. Students mostly buy one of two boards with such a chip, and Liab builds for both.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9078445228a7024a4fbc"
+ },
+ "ask/parts-of-a-board": {
+  "mark": "97e047be691138db997e",
+  "heard": "Every board has the same parts. The chip in the middle, a regulator that makes its voltage, a crystal for the beat, a plug for USB, often with a second small chip behind it, one or two buttons, a light, and the pins at the edges.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "58ce5c0c4df045d73689"
+ },
+ "ask/one-and-the-same": {
+  "mark": "d0fe246aaa24184c9815",
+  "heard": "Those are two names of one thing or two of one family. This is what there is to know.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "dbcf61efbeb141b50d23"
+ },
+ "ask/one-of-the-two": {
+  "mark": "4fa68bdb17f40e000e1f",
+  "heard": "I know only one of the two, so I cannot choose for you. This is what I know of it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6a72502e33cebafd04f3"
+ },
+ "ask/term-clock-speed": {
+  "mark": "f66094eeba3b64393ef7",
+  "heard": "The clock speed is how many ticks a second a processor lives by. An Arduino Uno has 16 million of them, and an ESP32C3160 million. Each tick does one small step, so more ticks mean more work in the same time, and more current and heat as well.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c53d36c0bc5767dd98f7"
+ },
+ "ask/term-oscillator": {
+  "mark": "4ba885792535338b2c69",
+  "heard": "An oscillator gives the chip its beat. It is a crystal that swings millions of times a second, or a small circuit inside the chip. With a crystal, the time is right to a second or two a day, and a radio or USB needs that. Without one a chip still runs, only less exactly.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b9c9e8c32e76ad0f6765"
+ },
+ "ask/term-series-circuit": {
+  "mark": "789cae164bed0a37bd24",
+  "heard": "In series the parts share one way, so the same current flows through each of them. Resisters add up, 100 and 220 ohms make 320. LEDs in series each keep their two volts for themselves, so three red ones want more than six volts.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "4a96ee8e84f4c3eaebec"
+ },
+ "ask/term-parallel-circuit": {
+  "mark": "167a869e872dd227956b",
+  "heard": "In parallel, each part has a way of its own, so all have the full voltage and the currents add up. Two equal resistors side by side are half of one, two of 220 ohms make 110. Parts on a board are mostly wired so, each between plus and ground.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "496c6ac946bab3bc1794"
+ },
+ "ask/term-fpu": {
+  "mark": "cde137f02ebf11a990e3",
+  "heard": "An FPU is the part of a processor that reckons with fractions, without when a library does it, many times slower. The first ESP32, the S3 and the STM32 F411 have one for F32. The C3, the C6, the RP2040 and the Blue Pill have none, so whole numbers are quicker there.",
+  "by": "small.en",
+  "alike": 0.988,
+  "heard_in": "3ae59486ad36bb839a46"
+ },
+ "ask/term-alu": {
+  "mark": "6d2f9d4f78ee283dada1",
+  "heard": "The LU is the part of a processor that reckons. It adds, subtracts, compares, and puts bits together, mostly two numbers at a time, which the registers hand to it. Everything else that a program does is built out of such steps.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "c6b0b6e773da1f74368b"
+ },
+ "ask/term-touch-screen": {
+  "mark": "91cd5c72a5f1182b620d",
+  "heard": "A touchscreen is a display with a part on top that feels a finger. On the cheap ones, that is a chip named XPT 2046. It shares the SPI wires of the display, has a CS of its own, and gives two raw numbers that you bring to the size of the picture.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "42205c7193de4086b841"
+ },
+ "ask/term-capacitor-code": {
+  "mark": "6b203ff6da9fa6f1471b",
+  "heard": "Three digits on a small capacitor are its size in picofarads. Two digits and then the number of zeros. So 104 is 100,000 picofarads, which is 100 nanofarads, the usual one beside a chip. 103 is 10 nanofarads and 22 alone is 22 picofarads.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6b9a2524881b925cbd34"
+ },
+ "ask/term-sensor-wire-colors": {
+  "mark": "3a5dc6056c6d0e960ad3",
+  "heard": "On small modules, red is plus, black is ground, and the third one is the signal. A servo has brown for ground and orange for its signal. Industrial sensors on a cable are another matter. Brown is plus, blue is minus, and black is the signal. Read the label first.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "3cefbb2af558dba18e05"
+ },
+ "ask/term-stm32cube": {
+  "mark": "778269093710beca7eac",
+  "heard": "SDM32 Cube is the set of free programs of ST. Cube MX shows the chip, lets you choose what each pin does, and writes the beginning of a program in C. Cube IDE is where you write and debug it, and Cube programmer puts a finished file on the chip. For Rust, you need none of the three.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "b3d9d38c8a53ae2d4af9"
+ },
+ "ask/term-modbus": {
+  "mark": "8a057d735ab5f28de26b",
+  "heard": "Modbus is an old and simple language of machines. One asks for the numbers in another one's table, and that one answers. It mostly runs over two wires of our S-485 and has Modbus TCP over a network. Meters for power, pumps and heaters speak it. In Rust, the crate are a Modbus knows it.",
+  "by": "small.en",
+  "alike": 0.92,
+  "heard_in": "72ad6d8a6b0937643e20"
+ },
+ "ask/term-rs485": {
+  "mark": "bf6725b3d2e4641b2df5",
+  "heard": "RS-485 is a serial port made for long wires. What counts is the voltage between two of them, so it reaches a kilometer and bears noise. A small module such as the MAX-485 stands between the board and the wires, and one pin says whether it speaks or listens. Take one for 3.3 volts.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e3ada10804f44d6ad5e7"
+ },
+ "ask/term-rs232": {
+  "mark": "4c6be9f1b5574368e937",
+  "heard": "RS232 is the serial port of old computers and of many machines, with 3 to 15 volts both ways and turned round. It destroys a pin of a board, so a module such as the MAX3232 has to stand between them. After that it is an ordinary serial port.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4dfba2b02725ccaccd1e"
+ },
+ "ask/term-ethernet-module": {
+  "mark": "1b7647f2b3df7d782755",
+  "heard": "An Ethernet module joins a board to the network with a cable, which is steadier than Wi-Fi. The W5500 speaks SPI and does most of the work itself, and in Rust the crate embassy net whiznet drives it. After that it is a network like the one over Wi-Fi.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "bec99bca5fcbd5396e77"
+ },
+ "ask/term-sensor-fusion": {
+  "mark": "fd19de9da068d6c856fe",
+  "heard": "Sensor Fusion puts two sensors together so that each covers the weakness of the other. A gyroscope is quick and drifts. An accelerometer is steady and shakes. Mixed, they give a good angle. The simplest way takes 98 parts of the one and two of the other in each round.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "dcedf15db047ab4a669e"
+ },
+ "ask/term-wled": {
+  "mark": "063d3a93c6eb96f113c8",
+  "heard": "WLED is a finished program for the ESP32 that lights LED strips and is steered from a phone. You put it on the board from a webpage and write no line. What you write here would take its place on the board, and it can be put back the same way.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "3ac509d5643af5ac381e"
+ },
+ "ask/term-nucleo-board": {
+  "mark": "72bc16445f819dc0e5d3",
+  "heard": "A Nucleo is a board of ST with an STM32 on it and the programmer built in, so it needs only a USB cable. There are dozens, one for nearly each chip. Liab knows the blue pill and the black pill, and no Nucleo by its name yet.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ac35154bbcc9032f3dd0"
+ },
+ "ask/term-arduino-cloud": {
+  "mark": "14034e606961871d2eca",
+  "heard": "Arduino Cloud is a service of Arduino. A board sends its values there, and you see them on a page or your phone. It is made for sketches in C++. From a sketch in here, MQTT or a page of its own does the same.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0cc2b33de276a0735c03"
+ },
+ "ask/term-optiboot": {
+  "mark": "f75e8f142f9ed31e7155",
+  "heard": "Optiboot is the bootloader of the Arduino Uno, half a kilobyte that waits a moment after each start for a new sketch over the serial port. When nobody sends one, it starts yours.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0cae1a700f491a373168"
+ },
+ "ask/term-monitor-mode": {
+  "mark": "94082619c199fc91c132",
+  "heard": "In monitor mode, a radio hears everything that is sent on its channel and not only what is meant for it. It shows who talks and not what, for that is encrypted. Use it on your own network only. Listening to others is forbidden in most countries.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5b9ea0f80efb25d592ae"
+ },
+ "ask/term-klipper": {
+  "mark": "5c0cf1eb68e160ff4e0a",
+  "heard": "Clipper is a program for 3D printers. It runs on a Raspberry Pi with Linux and works out all movements there, and a small board such as a Pico only makes the steps. So the Pico gets the part of Clipper for chips and no sketch.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "4add96a14dbb5f952bd3"
+ },
+ "ask/term-arduino-uno-arduino-uno-r3": {
+  "mark": "e9fd666feb71a6a499ad",
+  "heard": "they are the same board. R3 is its third version of 2011 and nearly every UNO you meet is one. The R4 of 2023 is another board. Its chip is faster and has 32 bits.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "59ec93dba34324335b5a"
+ },
+ "ask/term-arduino-arduino-uno": {
+  "mark": "08183bccd360ae4322d5",
+  "heard": "Arduino is a company, it's boards, and the program they are written in. The UNO is one of these boards, the best known one. So who says an Arduino mostly means the UNO?",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e49d45dc079a225a28e1"
+ },
+ "ask/term-sensor-censor": {
+  "mark": "8e95318cd348831af785",
+  "heard": "With an S, it is a part that measures. A sensor tells a program how warm, how bright, or how near something is. With a C, a sensor is a person who strikes out what others may not read. The two only sound alike.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "4c93be8476638e427683"
+ },
+ "ask/term-npn-sensor-pnp-sensor": {
+  "mark": "f6f85eb4d245f3329a00",
+  "heard": "An NPN sensor joins its signal wire to ground when it sees something, so an input with a pull-up reads it. A PNP sensor puts its supply on that wire, often 12 or 24 volts, and that would destroy a pin. Two resistors or an optocoupler have to stand between. For a board, take the NPN.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "457381cde770b319d372"
+ },
+ "ask/wire-vibration-motor": {
+  "mark": "46b76c7996d3468e9abf",
+  "heard": "A small one takes some 80 milliamps, more than a pin gives, so a transistor switches it, with a diode across the motor. A module with three pins has both on it already, then its signal pin goes to the board. PWM sets how strong it shakes. It works only when it is pressed firmly against its case.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ee1d8c506e0ac3f499b3"
+ },
+ "ask/wire-flex-sensor": {
+  "mark": "dee6c2008bb7dfdfee0d",
+  "heard": "It has no right way round. With the resistor it makes a divider and the pin between the two reads the bend. Note the number when it lies flat and the one when it is bent all the way for no two of them are alike.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "00290ddc16bd2165c115"
+ },
+ "ask/wire-force-sensor": {
+  "mark": "5b9c932db84ff7ae235a",
+  "heard": "It has no right way round. With the resistor it makes a divider, and the pin between the two reads how hard it is pressed. Near zero with nothing on it, and more the harder you press. It tells more or less and no grams, so take a load cell for a scale.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7dda7220340ce6b87d93"
+ },
+ "ask/wire-emg-sensor": {
+  "mark": "2e7e96027e17d12af3c5",
+  "heard": "Two pads go along the muscle and the third over a bone nearby. While they are on the skin, run the board from a battery or from a laptop that is not on its charger. The number climbs when the muscle is tightened. It is for learning and no medical device.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4ca8653a2dc93572bc26"
+ },
+ "ask/wire-wind-vane": {
+  "mark": "43d6f36a47990e7a7bdb",
+  "heard": "Each direction has a resistor of its own inside, so each gives another number. Turn it to North, East, South, and West, note the four numbers, and let a match with ranges turn a number into its name.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e36debb3307a57f4cbfc"
+ },
+ "ask/wire-can-module": {
+  "mark": "bd36c964b4bccedd3f3b",
+  "heard": "These are the wires of an SN65HVD230, which is all an ESP32 needs, for its chip has can inside. H goes to H and L to L, with 120 ohms between them at both ends. An MCP2515 is for boards without can. It takes SPI and 5 volts, so its SO pin needs a divider.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5a350f697b35e9bd4356"
+ },
+ "ask/wire-linear-actuator": {
+  "mark": "c0374987adc9419caeeb",
+  "heard": "It is a motor with a screw, so it wants a motor driver that bears its amps, such as a BT-S7960. One pin high moves it out, the other one moves it in, and both lows stop it. It stops by itself at both ends.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "d889397bcabdf4c3e34a"
+ },
+ "ask/wire-peltier-module": {
+  "mark": "e6a28d9778d3a7f8f38a",
+  "heard": "It takes up to 6 amps, so it has a supply of its own and a logic-level MOSFET. First fix a large heat sink with a fan to its hot side, with paste between them. Without it, the plate is broken in less than a minute. If the wrong side gets cold, change the two wires.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d0951b426197a8adc491"
+ },
+ "ask/wire-tilt-switch": {
+  "mark": "41b775a9096563e86421",
+  "heard": "There is no right way round. The pin holds itself high, and the ball inside pulls it low while it lies on the two contacts. It rattles on the way, so believe it only when it stays the same for a moment. For an angle take an MPU6050.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "508c3752df60322f45c0"
+ },
+ "ask/works-flex-sensor": {
+  "mark": "239392c82a08826a6b4d",
+  "heard": "It is a strip with a layer of carbon. When it bends, tiny cracks open in that layer and its resistance grows from about 25,000 to 100,000 ohms. A second resistor beside it turns that into a voltage for an analog pin. It feels a bend one way only.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "90ca8ec992e8b59026cc"
+ },
+ "ask/works-force-sensor": {
+  "mark": "65d42db5d883221f28ba",
+  "heard": "Two thin films lie on each other with a little air between them. The harder you press, the more they touch, and the resistance falls from nearly endless to a few hundred ohms. A second resistor beside it turns that into a voltage for an analog pin.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c6668a2882942ce5d0ad"
+ },
+ "ask/works-emg-sensor": {
+  "mark": "ab3895b661e667eefd0b",
+  "heard": "A muscle makes a tiny voltage when it is tightened, some thousandths of a volt. Three pads on the skin pick it up, two over the muscle, and one over a bone. The board makes it a thousand times larger and smooths it, so that an analog pin sees it climb.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8ec09462b4279dfe76ec"
+ },
+ "ask/works-anemometer": {
+  "mark": "cc3f7541ec586d54140d",
+  "heard": "Three cups catch the wind and turn a small magnet past a reed switch or a hall sensor. Each turn gives one pulse or some more. Count the pulses of a few seconds and multiply by the number from its sheet. For the common one, one pulse a second stands for 2.4 kilometers an hour.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e1215eef5670b47dcb71"
+ },
+ "ask/works-wind-vane": {
+  "mark": "182cae6e7cc02964f51a",
+  "heard": "The arrow turns a magnet over eight small switches in a circle. Each switch has another resistor behind it, so every direction gives a voltage of its own at an analog pin. A table in the program turns the voltage into north, east, south, or west. Thanks for watching!",
+  "by": "small.en",
+  "alike": 0.968,
+  "heard_in": "cef46552bfc674080aed"
+ },
+ "ask/works-can-module": {
+  "mark": "dc54fd9e2a2606c8183f",
+  "heard": "On a can bus, all share two wires, and what counts is the voltage between the two, so noise harms it little. A brain packs the messages and checks them. The MCP2515 is one, and most ESP32 chips have one inside. A second chip, such as the SN65HVD230, puts them on the wires.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "081635e45843e2bc9ac9"
+ },
+ "ask/works-linear-actuator": {
+  "mark": "b63634480a2f694f4fed",
+  "heard": "A small motor turns a long screw inside a tube, and a nut on the screw pushes a rod out or pulls it in. Change plus and minus, and it goes the other way. Two switches inside stop it at both ends. Without power it stays where it is, for the screw holds it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b0aca5cef238d1c48cd7"
+ },
+ "ask/works-peltier-module": {
+  "mark": "8485c094d01bb3e95817",
+  "heard": "Many small blocks of two materials sit between two white plates. A current through them carries heat from one side to the other, so one side gets cold and the other hot. It gives off all the power it takes as heat as well, so the hot side needs a large heat sink with a fan always.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "239bcac66933d04cff30"
+ },
+ "ask/works-tilt-switch": {
+  "mark": "918bb71ac344597fc4ea",
+  "heard": "A small metal ball rolls in a tube. When the tube stands upright, the ball lies on two contacts and joins them, and when it is tilted, the ball rolls away. It says yes or no, and no angle. For an angle, take an MPU6050.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a7acc3ee6513345608a2"
+ },
+ "ask/works-pzem-004t": {
+  "mark": "2f23be7a9fe52a08791a",
+  "heard": "It measures the voltage and the current of the mains many times a second, works out the power and adds up the energy, and answers over a serial port when it is asked. A ring round one wire feels the current. Light carries the answers over, so your board does not touch the mains.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7dcc0cb1406237526ac3"
+ },
+ "ask/works-dfplayer-mini": {
+  "mark": "afb4382e499a1a8dcacc",
+  "heard": "It reads MP3 files from a memory card, turns them into sound, and drives a small speaker by itself. A program only tells it which file to play, over a serial port. The files want names such as 0001.mp3 in a folder named MP3.",
+  "by": "small.en",
+  "alike": 0.986,
+  "heard_in": "bb683e65a7d9b86bf62c"
+ },
+ "ask/works-laser-module": {
+  "mark": "e0d322a0783d9ea437fd",
+  "heard": "A tiny crystal gives light of one color only, in step, and a lens bundles it to a thin beam. Any pin can switch it. With an LDR on the other side, it is a barrier. When somebody walks through, the LDR goes dark.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e24b2c98fb08ef6e9f48"
+ },
+ "ask/works-max98357": {
+  "mark": "4a0a6c33a9e9ca3f7931",
+  "heard": "It takes the sound, as numbers over three wires of I2S turns them into a strong wave and drives a speaker with up to three watts. So the sound stays clean on its way, and the board needs no analog pin.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c0f0d32e8ae7ab921c6a"
+ },
+ "ask/works-12-volt-led-strip": {
+  "mark": "19a2ab276cc61115c860",
+  "heard": "3 LEDS and a resistor stand in a row in each piece, and all the pieces beside each other between plus and minus. So the whole strip shows one color. A MOSFET in the minus wire switches it for a pin and dims it with PWM.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "93a974d5c3d58b8edc55"
+ },
+ "ask/works-bts7960": {
+  "mark": "76a0290f79dacdb1ee2e",
+  "heard": "Two strong half-bridges put the voltage on the motor one way or the other, and PWM on RPWM or LPWM sets the speed. It loses far less than an L298N and bears many amps with the heat sink on its back.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "283baa6efd4d8bf7695e"
+ },
+ "ask/works-heating-pad": {
+  "mark": "7dd7e8e783ddbd256da0",
+  "heard": "It is a long, thin wire in rubber that gets warm when current flows. A MOSFET or a relay switches it, and a thermometer beside it tells the program when it is warm enough. Without that, it goes on getting hotter.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ffd6a1e6cf52dfadf7df"
+ },
+ "ask/works-mist-maker": {
+  "mark": "6202155a742150556715",
+  "heard": "A thin disc trembles more than a hundred thousand times a second and throws tiny drops out of the water on it. Its driver makes that beat by itself, so a pin only switches it on and off.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "ef321beae2a96c29bbf4"
+ },
+ "ask/works-eeprom-module": {
+  "mark": "d83c853091e7a0a0da95",
+  "heard": "It keeps bytes without any power for a hundred years. A program writes to an address and reads it back over I2C. Each place can be written about a million times and each write takes five thousandths of a second.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4d5aa0ae404fe2c92d73"
+ },
+ "ask/works-esp-01": {
+  "mark": "ac7f9a899228a2594227",
+  "heard": "It is a whole small ESP8266 with Wi-Fi. Fresh from the shop, it waits for a T-commands on its serial port and does the network for another board. With an ESP32, you do not need it, for that has the radio inside.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0dd343b1ac38a5cc399d"
+ },
+ "ask/works-usb-to-ttl-adapter": {
+  "mark": "1cdae38595578f476de1",
+  "heard": "It takes what a PC sends over USB and gives it on two pins as a serial port, and the other way. TX goes to the RX of the board and RX to its TX. It is how boards without a USB plug are programmed and heard.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "999f8e42ae30256d6ca8"
+ },
+ "ask/works-st-link": {
+  "mark": "bf330184a0040391337d",
+  "heard": "It talks to an STM32 over two wires, SWDIO and SWCLK, and can stop it, read its memory and write a program into it. It does that even when the program on the chip has hung.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "21121269888f3155b251"
+ },
+ "ask/works-resistor": {
+  "mark": "b9e4a7fd310e88f9bae1",
+  "heard": "Its material lets electrons through only with effort, and that effort becomes heat, so it holds the current back. At 5 volts, a resistor of 1000 ohms lets five-thousandths of an amp through. In a row, their ohms add up, and side by side, the current has more ways and the hole is smaller.",
+  "by": "small.en",
+  "alike": 0.982,
+  "heard_in": "e4fed1c5a1c046611324"
+ },
+ "ask/works-capacitor": {
+  "mark": "0babe5a7e12930de2d51",
+  "heard": "Two plates lie close together with something between them that does not lead. Charge gathers on them until they have the voltage of the supply and flows back when that falls. So it calms a voltage, steady current it stops, and a change it lets through.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "392335c7c466d8918626"
+ },
+ "ask/works-vibration-motor": {
+  "mark": "911e6fe11ee9694e3c94",
+  "heard": "It is a tiny motor with a weight on one side of its axle, so it never runs smoothly and shakes everything it is fixed to. In a flat one the weight turns inside the coin. The more voltage it gets, the faster and stronger it shakes.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "64ce527fb6204b2ff1a3"
+ },
+ "ask/works-switch": {
+  "mark": "585dce515c00aca6f7be",
+  "heard": "inside two pieces of metal touch or do not touch. Pressed over, it stays as it is where a button springs back. With three legs, the middle one is joined to one side or to the other. To a board, it is one wire to a pin and one to ground, read like a button.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "794e20e0579fae4e7cb4"
+ },
+ "ask/works-buck-boost-converter": {
+  "mark": "b7f08147676fa79cfad2",
+  "heard": "A coil is filled from the supply many thousand times a second and emptied into the output, and for how long each time decides the voltage. So it makes 5 volts out of 3 as well as out of 12. That is of use with a battery, whose voltage falls while it empties.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "697e16091f8abbbf19c1"
+ },
+ "ask/works-diode": {
+  "mark": "92fe0359037b53d2c030",
+  "heard": "Two layers of silicon meet in it. One way the voltage pushes charges to the border and they cross, and that costs about 0.7 volts. The other way it pulls them apart and nothing flows. So it is a one-way street, and four of them make direct current out of alternating.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f82cf81870ecadac1e00"
+ },
+ "ask/works-digital-potentiometer": {
+  "mark": "783face57157507bd7ca",
+  "heard": "It is a row of many small resistors with electronic switches between them, 100 or 256 steps. The program picks the step, over SPI or by counting pulses, and the middle leg is there as if somebody had turned a knob. It bears only a few milliamps.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8d3a365952718524d1f5"
+ },
+ "ask/test-hc-sr04": {
+  "mark": "48d20ae3348fb3cfc58a",
+  "heard": "A multimeter cannot hear it. Give it five volts and let a program print the distance of your hand. Always nothing. Change trig and echo and check that it truly has five volts. Held to the ear, it ticks faintly while it sends.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8caa03f5d37981184600"
+ },
+ "ask/test-pir-sensor": {
+  "mark": "29792cbae9f5939fcc93",
+  "heard": "Give it 5 volts and wait a minute, for it has to get used to the room. Then measure its middle pin, about 3 volts while you wave, and zero some seconds after you stand still. Turn the screw for the time all the way down first.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6614c32a25b715ecbf2e"
+ },
+ "ask/test-ir-obstacle-sensor": {
+  "mark": "94641e9d86ebfec4ce59",
+  "heard": "Give it power, one small light is on. Hold your hand in front and the second one comes on and its out pin goes to zero volts. If not, turn the blue screw. The infrared light itself shows faintly through the camera of a phone.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "df5e70eff72f7b443b28"
+ },
+ "ask/test-line-sensor": {
+  "mark": "36f87951060715d688b6",
+  "heard": "Give it power and hold it a finger's width over white paper, then over a black line. Its light changes. If it does not, turn the blue screw while it is over the edge. The infrared light shows faintly through the camera of a phone.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "55e006222cf9b4cd9372"
+ },
+ "ask/test-vl53l0x": {
+  "mark": "a24965d5252a98e376c1",
+  "heard": "An I2C scan finds it at 29. Take off the thin film on its eye, then let a program print the distance of your hand. Values about 8,000 only mean that nothing is in reach.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "70f51f6e591bebb27f48"
+ },
+ "ask/test-vibration-sensor": {
+  "mark": "f4d33db0ea326d90b99f",
+  "heard": "Give it power and tap the table. It's small, light blinks. If it is always on or never, turn the blue screw until it just goes out in peace. The plane tube, without a board, beeps on a multimeter when you shake it.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "3f5a9894720b0ae5e3bc"
+ },
+ "ask/test-reed-switch": {
+  "mark": "f38bde62859700891c1f",
+  "heard": "Set the multimeter to the beep sign and hold a magnet along the glass. It beeps and stops when the magnet goes. No power is needed. If it always beeps, its two tongues have stuck together.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d89005a320a6caafde52"
+ },
+ "ask/test-hall-sensor": {
+  "mark": "ba5663eae9ca9fe540ab",
+  "heard": "Give it its voltage and measure its output while a magnet comes near. A switching one jumps between zero and plus for one side of the magnet only. Without a board of its own, it needs 10,000 ohms from the output to plus. Without power, there is nothing to measure.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "64565c07103dd0e267c9"
+ },
+ "ask/test-touch-sensor": {
+  "mark": "015744dda8d996ba595b",
+  "heard": "Give it power without touching it, for it learns the empty air at its start. Then lay a finger on it, the light comes on, and its output goes to plus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8039098c32b8091525f3"
+ },
+ "ask/test-limit-switch": {
+  "mark": "388102bbca73a4be3b24",
+  "heard": "Set the multimeter to the beep sign. Between calm and no, it beeps while you press the lever, and between calm and NC, while you do not. A click without a change means that the contacts inside are burnt.",
+  "by": "small.en",
+  "alike": 0.981,
+  "heard_in": "ea878a9f89b091a85c34"
+ },
+ "ask/test-dht22": {
+  "mark": "7b910be3565b7a1ad25d",
+  "heard": "A multimeter cannot read it. Give it 3.3 volts, 10,000 ohms from its data leg to plus, unless it sits on a board, and let a program ask it every two seconds. Breathe on it. The humidity climbs at once.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8eff328210dc79431401"
+ },
+ "ask/test-ds18b20": {
+  "mark": "ff7f062cec137509211c",
+  "heard": "Let a program look for it, and a dress means that it is alive. Always 85 degrees means read too early or too little power, and nothing at all a wire or the missing resistor of 4,700 ohms. Hot to the touch means that plus and minus are changed.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "366b4a6ef6493ec21443"
+ },
+ "ask/test-lm35": {
+  "mark": "96e8db09a46cc5168bee",
+  "heard": "Give it 5 volts and measure its middle leg. 0.25 volts or 25 degrees. Between two fingers it climbs. Hot to the touch means that it stands the wrong way round. Pull it out at once.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "997b1e06a0de67e57f95"
+ },
+ "ask/test-tmp36": {
+  "mark": "e193699594dab7515575",
+  "heard": "Give it 3.3 volts and measure its middle leg. 0.75 volts or 25 degrees. Between two fingers it climbs. Hot to the touch means that it stands the wrong way round. Pull it out at once.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "723d64a6c0a3c899e688"
+ },
+ "ask/test-thermistor": {
+  "mark": "1be6fae89ea4752a76b2",
+  "heard": "Measure its ohms with nothing joined, about 10,000 at 25 degrees for the usual kind. Between your fingers the number falls, and in cold water it climbs. It has no plus and no minus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c47c6eb6e131ed8f148e"
+ },
+ "ask/test-thermocouple": {
+  "mark": "a6b5e2c0d3086b098299",
+  "heard": "A multimeter on the beep sign beeps through its two wires, for it is one wire in the end. Hold its tip into boiling water. Its chip should show nearly 100 degrees. If the value falls while the tip gets hot, change the two wires.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "20df7fde71bcda2606b4"
+ },
+ "ask/test-bme280": {
+  "mark": "06583ee2c27d5ba1ebef",
+  "heard": "An I2C scan finds it at 76 or 77. The pressure should be about 1,000 hectopascals near the sea. If its number says 58 and not 60, it is a BMP-280 without humidity, which many shops send instead.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b8a94d01a9fa7c08708d"
+ },
+ "ask/test-sht31": {
+  "mark": "3ca3bd52e6bda5068e30",
+  "heard": "An I2C scan finds it at 44 or at 45. Breathe on it. The humidity climbs at once and is back after a minute or two. In a closed box with wet salt, it should show about 75% after a night.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "960693b6d01daf374d52"
+ },
+ "ask/test-aht20": {
+  "mark": "0121c16c649fd7c993e5",
+  "heard": "An I2C scan finds it at 38. Breathe on it, the humidity climbs at once and falls again within a minute or two.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "24d38973bee565bf4a42"
+ },
+ "ask/test-mlx90614": {
+  "mark": "fd0e43c195f9883a8dd6",
+  "heard": "An I2C scan finds it at 5 amps. Hold your palm close in front of it, about 32 to 35 degrees. A shiny metal shows far too little, and that is no fault.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "29bb864a79b7f75c1681"
+ },
+ "ask/test-bh1750": {
+  "mark": "ad63c2d9ab5bfa58f69f",
+  "heard": "An I2C scan finds it at 23 or at 5C when it's a DDR pin is at plus. Cover it with a hand near zero lux. A desk has some hundred and the sun more than 50,000.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0b1fe35c60aade4f0a35"
+ },
+ "ask/test-ldr": {
+  "mark": "2a6c13b81be4794ac45c",
+  "heard": "Take it out of the circuit and measure its ohms, a few thousand or less in the light and a hundred times as much under your thumb. A value that does not move means it is broken. It has no plus and no minus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a1fc662816a27a01fddd"
+ },
+ "ask/test-gas-sensor": {
+  "mark": "665bb5c67ae609d20104",
+  "heard": "Give it five volts and feel it after a minute. It should be warm. Cold means that its heater has no power. After some minutes hold a cloth with alcohol near it, the value climbs and falls again. Never let gas out for a test.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2015ba6b70b85c02eed7"
+ },
+ "ask/test-scd40": {
+  "mark": "2faf0cf3e24f2346844a",
+  "heard": "An I2C scan finds it at 62. Outside, or at an open window, it shows about 420, and breathing on, it brings some thousands. It needs a few minutes in the fresh air, and its first values come after five seconds.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "00e7982901573e918b95"
+ },
+ "ask/test-mh-z19": {
+  "mark": "0442df69d3a1199aec75",
+  "heard": "Give it five volts and three minutes to warm up. At an open window, it shows about 420, and breathing on it brings some thousands. Always 400 or 5,000, with nothing between, means that it is still warming up or was never in fresh air.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ad0c6272d054f65a3262"
+ },
+ "ask/test-dust-sensor": {
+  "mark": "8e01849eff917175a1c6",
+  "heard": "Clap a dusty cloth near it. The value jumps and falls again within a minute. If it has a fan, you should hear it. A value that never moves means a dirty eye. Blow it out gently.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e19899214c2c38347c0c"
+ },
+ "ask/test-soil-moisture-sensor": {
+  "mark": "d9b974a68980fecadc8f",
+  "heard": "No soil is needed. Read it in the air and in a glass of water up to its line and note both numbers. They should be far apart and they calibrate it too. The same number twice means no power or the wrong pin. Keep its top dry.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ee84014f7c249f5b00e8"
+ },
+ "ask/test-rain-sensor": {
+  "mark": "fa1270bb2486ac19a666",
+  "heard": "Lay a drop of water across its lines with a finger. The light of its small board comes on and the value falls. Wipe it off and it climbs again. If nothing changes, turn the blue screw and check the two wires between the plate and the board.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4ba1100dce6d8ce7b7ce"
+ },
+ "ask/test-water-level-sensor": {
+  "mark": "d13ea0fd37afc1bf1067",
+  "heard": "Dip it slowly into a glass of water, no farther than its parts at the top. The value climbs with the water. Give it power only while you read, or its lines are eaten away in weeks.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f324164b11fde3a9c9c2"
+ },
+ "ask/test-water-flow-sensor": {
+  "mark": "9561e7b660d4ab2c74a9",
+  "heard": "Give it power and blow through it along its arrow. The wheel spins and the output jumps between 0 and plus. A multimeter shows about half the voltage while it turns. Something stuck in the wheel is the usual fault.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "48c4506eea19f4d15267"
+ },
+ "ask/test-turbidity-sensor": {
+  "mark": "d301d99dc7715c426fb9",
+  "heard": "Hold it into clear water and note the value, then stir in a drop of milk. The value has to move clearly. Keep its plug and its board dry, for only the clear end may get wet.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8b90c60955e32b83474d"
+ },
+ "ask/test-ph-sensor": {
+  "mark": "f6636c09b1dcc6952832",
+  "heard": "Hold it into the liquid for 7 and then into the one for 4. The value has to move within a minute. With its plug pulled off and the socket shorted, the board shows the middle, 7. A probe that was stored dry may recover in its liquid for a day.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e16836cf7716586d173c"
+ },
+ "ask/test-tds-sensor": {
+  "mark": "c1b84c32293c854bcdf9",
+  "heard": "In bottled water, it shows some 100 ppm at most, and with a pinch of salt, much more. In the air, it shows nearly nothing. Take the pH probe out of the glass while you try it, for the two disturb each other.",
+  "by": "small.en",
+  "alike": 0.977,
+  "heard_in": "7c7071014076d065fa90"
+ },
+ "ask/test-flame-sensor": {
+  "mark": "310a6cfb192f20177a72",
+  "heard": "Give it power and hold a lighter a hand's width in front. Its light comes on and D-O goes to zero volts. If it never does, turn the blue screw. The sun and lamps set it off too. The flame rod and a gas heater is another thing and work for a technician.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "054c948368d3bc7bb6e6"
+ },
+ "ask/test-sound-sensor": {
+  "mark": "95b6e8f8ee1465a1b8bb",
+  "heard": "Give it power and clap, it's small light blinks. If it is always on or always off, turn the blue screw until it just goes out while the room is quiet and clap again.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2d68963ffe7f84d30136"
+ },
+ "ask/test-mpu6050": {
+  "mark": "97b867250031ec9d8880",
+  "heard": "An I2C scan finds it at 68, or at 69 with a D0 at plus. Lying flat, it shows about 1G on one axis and nearly nothing on the others. Lay it on its side, and the 1G moves to another axis.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c21fee0b9f5106eec72a"
+ },
+ "ask/test-adxl345": {
+  "mark": "085caa0e9a28bd2a61a2",
+  "heard": "An I2C scan finds it at 53 or at 1D. Lying flat, it shows about 1G on one axis and nearly nothing on the others. Lay it on its side and the 1G moves to another axis.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "eed5dd06adae54b5729e"
+ },
+ "ask/test-compass": {
+  "mark": "e9ae2e364e17b164445f",
+  "heard": "An I2C scan tells which one you have. One E is an HMC 5883L and zero D a QMC 5883L which wants another program. Turn it slowly in a circle. Two of its values swing up and down. Keep it away from motors, speakers and screws.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "20fbfe39c8fb24c2cce1"
+ },
+ "ask/test-tcs34725": {
+  "mark": "a8d0774524e9eb84644a",
+  "heard": "An I2C scan finds it at 29. Its white light should be on. Hold red, green, and blue, paper a finger's width in front. The largest of the three numbers has to follow the color.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "30f1cea47dc384110e5f"
+ },
+ "ask/test-tcs3200": {
+  "mark": "dd74a0ad559fec29c84c",
+  "heard": "Its four white lights should be on. Hold white paper and then black paper in front. The beat on out is much quicker for white. If it never changes, look whether S0 and S1 have a level and OE is at ground.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "56d017c900e335d53704"
+ },
+ "ask/test-apds9960": {
+  "mark": "9e8562f27df32248462a",
+  "heard": "An I2C scan finds it at 39. Bring a hand slowly closer, the value for near climbs. Try that before the gestures, for these need a hand that moves quickly and straight.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "91eed2785d44f7fffc5e"
+ },
+ "ask/test-ina219": {
+  "mark": "5e476a53311805b81f86",
+  "heard": "An I2C scan finds it at 40. With nothing on it, it shows zero amps and the voltage of the supply. Then let an LED with 330 ohms run through it, some milliamps. Minus means that in plus and in are changed.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "0696c67538270b222c8a"
+ },
+ "ask/test-acs712": {
+  "mark": "f188863cb9dc5dbcc565",
+  "heard": "Give it 5 volts and no current. Its output has 2.5 volts. Then let a known current through, such as a lamp of 12 volts and 5 watts, which takes 0.42 amps. If its output never moves, the current goes another way.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "bcd3cad4ca7354d7f4f2"
+ },
+ "ask/test-sct-013": {
+  "mark": "67056ef1f3ec55049b37",
+  "heard": "Clip it round one wire of a cable, never round both, for then the two cancel out. With a kettle on that wire, it shows a clear wave and nothing when it is off. The clamp has to close with a click.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "674e79c7c49f4506f975"
+ },
+ "ask/test-hx711": {
+  "mark": "90a7d2559591a6e7f30b",
+  "heard": "With nothing joined, red and black of the load cell have about 1000 ohms, white and green too, and each other pair about 750. Large cells have 350. A pair that shows nothing is broken. Then join the HX711 and press with a finger. The number has to move. Always zero means a wrong wire.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1e19371a8081b8006f9d"
+ },
+ "ask/test-max30102": {
+  "mark": "ad728b2eea538d28e4ea",
+  "heard": "An I2C scan finds it at 57, and its red light shines while it measures. Lay a finger on it without pressing. The value jumps, and a small wave rides on it with each beat.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6289ca3a2e18d58dba81"
+ },
+ "ask/test-pulse-sensor": {
+  "mark": "688ba8687d94937cc346",
+  "heard": "Its green light should be on. Lay a finger on it lightly and watch the value in the plotter. A small wave comes with each beat. Pressing hard stops the blood, and then nothing is to be seen.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6b0b6adf54f526ca3208"
+ },
+ "ask/test-button": {
+  "mark": "bbbf735f5f654ef398ce",
+  "heard": "Set the multimeter to the beep sign. It beeps while you press. On the small square ones, the legs of one side are always joined, so take two that stand across. Without a multimeter of battery, an LED and a resistor in a row with it show the same. Thanks for watching!",
+  "by": "small.en",
+  "alike": 0.95,
+  "heard_in": "a9c7fc9c0b0e168a52fc"
+ },
+ "ask/test-potentiometer": {
+  "mark": "bb8284bc300db388b3ed",
+  "heard": "Between the outer legs is the whole value, such as 10,000 ohms, and it stays. Between the middle leg and an outer one, it moves evenly from nearly nothing to the whole as you turn. Jumps on the way mean a worn track.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ce3a76dc134656c5c8da"
+ },
+ "ask/test-joystick": {
+  "mark": "1f48385ac0574521ba69",
+  "heard": "It is two knobs and a button. Give it 3.3 volts and measure VRX and VRY, about half when you let go and zero up to all of it when you push. When the rest wanders, that is called drift. Note the middle in the program or clean it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f76ef98bedfa5ff03949"
+ },
+ "ask/test-rotary-encoder": {
+  "mark": "221da3a8ba3508974a70",
+  "heard": "Set the multimeter to the beep sign, one probe on the middle leg, and one on a leg beside it. Turn slowly. It beeps on and off with the clicks. The two legs on the other side are the push button.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1a06247e9a0c7f11c099"
+ },
+ "ask/test-keypad": {
+  "mark": "46a2235c539c89a8bd3b",
+  "heard": "Set the multimeter to the beep sign and hold one key. Exactly one pair of its wires beeps then, the row and the column of that key. Do it for one key in each row and column and you have the order of the wires as well.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "17040bf9f3fbe42ecb57"
+ },
+ "ask/test-ir-receiver": {
+  "mark": "6c4f44528508bb870c0b",
+  "heard": "point the remote of a television at it and press a key. The small light of its board flickers or a multimeter on its output twitches down from 3.3 volts. Whether the remote works you see through the camera of a phone, it's light glows.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "11e95ba145e71e7bb94d"
+ },
+ "ask/test-led": {
+  "mark": "be9fda6b0ce33f0e36fe",
+  "heard": "The long leg is plus. On the diode sign of a multimeter, it glows a little red probe on the long leg. With a battery, put a resistor of about 330 ohms in the way, with 9 volts too, without when it flashes once and is gone.",
+  "by": "small.en",
+  "alike": 0.985,
+  "heard_in": "3828c3d276fc166ed82e"
+ },
+ "ask/test-rgb-led": {
+  "mark": "767ba2ed89175a75c66c",
+  "heard": "Set the multimeter to the diode sign and hold the black probe on the longest leg. The red probe lights red, green, and blue on the others. If nothing lights, change the probes, then the longest leg is the plus of all three.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "48e679ce5c74e64a9550"
+ },
+ "ask/test-ws2812-strip": {
+  "mark": "e94d4d92b1ddad5ec1ca",
+  "heard": "Power alone lights nothing, so a battery tells you little. Give it five volts, join the grounds, and send one color to the end marked DIN. If the lights go out from one place on, the first dark one or its wire is broken. Each hands the colors to the next.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "3bbbe1a1e21c7468e873"
+ },
+ "ask/test-buzzer": {
+  "mark": "7286419bb081c3a2c032",
+  "heard": "Hold it to 3 to 5 volts for a moment, plus on the longer leg. An active one beeps and a passive one only clicks, so a click is fine as well. To hear a passive one you need a program that plays a tone.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "94e16cd25f626499eb17"
+ },
+ "ask/test-speaker": {
+  "mark": "04e55af72df7636b3866",
+  "heard": "Touch its two contacts within a battery for a moment, it crackles. A multimeter shows about the ohms that are written on it, mostly four or eight. Endless ohms mean a broken wire at the cone.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "d489bf1353cc44cf6456"
+ },
+ "ask/test-inmp441": {
+  "mark": "37765e46f18f97e0e625",
+  "heard": "Clap near it and watch the numbers. They jump. Always zero mostly means that LR is not joined to ground or that the program listens to the other side. A steady loud hiss means that SCK and WS are changed.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9fd1e914a4f2f6e94a2d"
+ },
+ "ask/test-microphone": {
+  "mark": "b4c222f1a7a5b5b4ca38",
+  "heard": "Clap near it and watch the value in the plotter. It jumps to both sides of its middle. A flat line means no power or the wrong pin. Many have a small screw on the back that makes them louder.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "171fd85eecc088714bd7"
+ },
+ "ask/test-oled-display": {
+  "mark": "9a35935eaf2be7d3d2b8",
+  "heard": "It shows nothing by itself, not even a light, so a dark one may be fine. Let an I2C scan look for it. An answer at 3C or 3D means that its chip is alive. Then write one word on it. No answer means a wire, the power, or a dead screen.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9885b25964d018ba001e"
+ },
+ "ask/test-lcd-1602": {
+  "mark": "649ea8adebf52247daa8",
+  "heard": "Give it 5 volts and turn the small screw on its back slowly. One row of dark blocks means that the screen lives and has heard nothing yet. No blocks at any turn, check plus and minus. Blocks and no letters, a wire of I2C or the address.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d2dc33bf71131922bf53"
+ },
+ "ask/test-tft-display": {
+  "mark": "9be7c6f3f42785f820f7",
+  "heard": "Give it power. The light behind the glass comes on, white or gray. That only says that the light works. Then fill it with one color from a program. It stays white when an SPI wire is wrong or the program is for another chip.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ed901389afdbd865e499"
+ },
+ "ask/test-e-paper-display": {
+  "mark": "46aea577422cf6902cce",
+  "heard": "Without a program, it keeps its last picture, so an old picture proves nothing. Let a program clear it. It flickers black and white for some seconds. No flicker means the busy wire, the wrong type in the program, or a torn ribbon.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0ce49828902ffcdc57e9"
+ },
+ "ask/test-tm1637": {
+  "mark": "1cfe42dd783a8c598469",
+  "heard": "It has no light of its own, so let a program show 8,888 on it. All bars should shine. If it stays dark, change CLK and DIO and measure whether it has 3.3 or 5 volts between VCC and ground.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "582ddb1741b3ff031c73"
+ },
+ "ask/test-7-segment-display": {
+  "mark": "db555851a56bbe43b03e",
+  "heard": "Set the multimeter to the diode sign. Put the black probe on the common leg and touch the others with the red one. Each lights its bar a little. Nothing at all, then the common leg wants the red probe. A single dark bar is broken.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "69ccc323ee1e30fa0da0"
+ },
+ "ask/test-led-matrix": {
+  "mark": "a17a13fe4d8faf204937",
+  "heard": "Send at the test command of its chip. Every dot shines at full. If only one row or column is dark, the matrix is broken there. If all stay dark, look for five volts and whether DIN is on the side marked in.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "94320d43afd7dd7d0541"
+ },
+ "ask/test-servo": {
+  "mark": "8b72609ab00ef97f7d9b",
+  "heard": "Give it 5 volts from a supply that can do 1 amp and send it to 0, 90, and 180 degrees. It hums and turns. A battery alone does not move it, for it waits for a signal. Trembling mostly means weak power and a grinding sound broken teeth.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "559d450a98f122505fb9"
+ },
+ "ask/test-stepper-motor": {
+  "mark": "eb3ed40098b811c8b1e4",
+  "heard": "Turn it by hand, then join the two wires of one coil and turn again. Now it goes harder. That finds the pairs, too. On a multimeter, each coil has a few ohms. And between the two coils, there is nothing. A battery only makes it jump one step.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "87ecb9e7b20e5986f520"
+ },
+ "ask/test-a4988": {
+  "mark": "a302d3139210e3633193",
+  "heard": "Give it power for the motor and for its logic, and join SLEP with reset. The motor should hold still with force, and each pulse on STEP moves it by one step. Set its current first. Never unplug the motor while there is power. That kills the driver.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "84a4a5c2c75c62563808"
+ },
+ "ask/test-l298n": {
+  "mark": "a797062007abab21a944",
+  "heard": "Give it 7 to 12 volts and leave the caps on EN and 5 volts. Join in 1 to its 5 volts and in 2 to ground. The motor turns, and the other way when you change the 2. Between out 1 and out 2, there are about 2 volts less than you gave it.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "7f2299240a97b29279f8"
+ },
+ "ask/test-drv8833": {
+  "mark": "bf83514f311780d6030e",
+  "heard": "Give it 3 to 9 volts for the motor and join SLP or EEP with plus, then in 1 to plus and in 2 to ground. The motor turns, and the other way when you change the 2. Without SLP, it sleeps and does nothing.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f657bf184292d138c0af"
+ },
+ "ask/test-tb6612": {
+  "mark": "4d295e0ddb72bc4525af",
+  "heard": "Give it its two supplies and join Standby and PWM with plus. Then an IN1 to plus and an IN2 to ground. The motor turns, and the other way when you change the two. Without Standby, nothing moves at all.",
+  "by": "small.en",
+  "alike": 0.99,
+  "heard_in": "675ccae25b86ce692505"
+ },
+ "ask/test-dc-motor": {
+  "mark": "93072a8a4346c3d05e20",
+  "heard": "hold its two wires to a battery of about its voltage, or to 9 volts for a moment. It turns, and the other way when you change the wires. A multimeter shows a few ohms between them. Nothing at all means a broken wire or a worn brush.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f535450b45b807722f5e"
+ },
+ "ask/test-water-pump": {
+  "mark": "7681202cdb8a2fc9ba9c",
+  "heard": "Put it into water first, for dry it soon breaks. Then give it the voltage written on it from a supply that can do an amp. It hums and pushes water. Humming without water means air or dirt at its wheel. Silent means no power or a broken coil.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5872b421d6cb34fb072e"
+ },
+ "ask/test-brushless-motor": {
+  "mark": "baa0e565fe68693e9948",
+  "heard": "Turn it by hand. It moves in small jumps from magnet to magnet. Between each two of its three wires, a multimeter shows nearly no ohms, all alike. Join any two and it turns harder. A battery does not turn it. That takes its controller.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5ef2a0eabd4f2d8cf358"
+ },
+ "ask/test-relay-module": {
+  "mark": "236e30a3c995499e9454",
+  "heard": "Give it power and join its input to ground with a wire. Most modules click and light an LED and some want the input at plus. Then measure between calm and no. It beeps while the relay is on. No click means no power or a dead coil.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "64fb0889b3b4be2d2a53"
+ },
+ "ask/test-solid-state-relay": {
+  "mark": "d9c832efb8f1bad1f930",
+  "heard": "Give its input 3 to 5 volts. The small light comes on. Then let it switch a real lamp, for with nothing on it, a multimeter shows a voltage even when it is off. That is the little that always leaks through.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "927e942c27290a71fb68"
+ },
+ "ask/test-mosfet": {
+  "mark": "75b94b8b0cf49afcc035",
+  "heard": "Set the multimeter to the diode sign. On an n-channel type, black on the drain and red on the source shows about 0.5 volts. Touch the gate with red, and drain and source lead both ways until you short gate and source. A beep at the gate means broken.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "db849b24a36cf6dfc0c9"
+ },
+ "ask/test-transistor": {
+  "mark": "ec653604336ca45df070",
+  "heard": "Set the multimeter to the diode sign. For an NPN type, red on the base and black on each other leg shows about 0.6 or 0.7 volts. The other way around it shows nothing. A beep anywhere means it is broken. A PNP is the same with the probes changed.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "3d65ceabeef55deb43ee"
+ },
+ "ask/test-optocoupler": {
+  "mark": "3d08d0afe2258e0ee0b4",
+  "heard": "Give its light side 3.3 volts through 330 ohms, plus on the leg beside the dot. While it is on, a multimeter shows a way through between the two legs on the other side, and none while it is off.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "63821b334983949e4906"
+ },
+ "ask/test-solenoid-lock": {
+  "mark": "61773241ee15279b53df",
+  "heard": "Hold it to its voltage, mostly 12 volts, for one second. The bolt jumps in with a clack. Not longer, or it gets hot. Only a twitch means that the supply is too weak. On a multimeter, the coil has some 10 ohms.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f9970733c69318c8b236"
+ },
+ "ask/test-sd-card-module": {
+  "mark": "a185b79cbef1d3fba6fc",
+  "heard": "Try the card in a PC first. It has to be FAT32 and up to 32 GB is the safe size. Then let a program make one small file. If that fails, give the module 5 volts when it has a regulator and check MISO and MOSI.",
+  "by": "small.en",
+  "alike": 0.972,
+  "heard_in": "d1d479c7b95a34350b11"
+ },
+ "ask/test-ds3231": {
+  "mark": "4f00162a0e93af2dbde4",
+  "heard": "An I2C scan finds it at 68. Set the time, pull the plug for a minute, and read it again. When the time went on, its battery is fine. The battery should have three volts.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d5014316420d36babcbf"
+ },
+ "ask/test-ads1115": {
+  "mark": "f5f8e8597c0fa96e1727",
+  "heard": "An I2C scan finds it at 48. Join a zero with its ground near zero. Join a zero with its 3.3 volts. That is the most it should show. An input with nothing on it shows any number, and that is no fault.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c8233c568ac0a1bbf659"
+ },
+ "ask/test-mcp3008": {
+  "mark": "9f49f06c5484664c1d6c",
+  "heard": "Join its input CH0 with ground, then with 3.3 volts. The number should be 0 and then 1023. If it is 0 or 1023 at all times, look for changed DIN and DOUT wires.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f49984838408cf409429"
+ },
+ "ask/test-shift-register": {
+  "mark": "d7d2987e3e97498489b7",
+  "heard": "Give it power, join OE with ground and MR with plus, and put an LED with a resistor on each output. Send 255, all light up. Lights that flicker by themselves mean that OE or MR hangs in the air.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9804d2d2b72f8aa59cf8"
+ },
+ "ask/test-pcf8574": {
+  "mark": "6bc6f1336158ba342bff",
+  "heard": "An I2C scan finds it between 20 and 27, and one within a IN its name between 38 and 3F. On the back of an LCD it is mostly 27 or 3F. Then switch one pin, with an LED from plus to that pin.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "0b506fff07cbc3c096f5"
+ },
+ "ask/test-mcp23017": {
+  "mark": "55033df09b95ff31964a",
+  "heard": "An I2C scan finds it at 20 when a zero, I1 and I2 are at ground. Its reset leg has to be at plus, or it never answers. Then switch one pin with an LED on it.",
+  "by": "small.en",
+  "alike": 0.973,
+  "heard_in": "9bc99ba2e0fe9b4aaa06"
+ },
+ "ask/test-pca9685": {
+  "mark": "57aed7d7c70638af07a2",
+  "heard": "An I2C scan finds it at 40 and mostly at 70 as well. That is the same board. Turn one channel to half with an LED on it. For servos, it needs its own 5 volts at V+.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4c5eef3b95b3761be3c2"
+ },
+ "ask/test-level-shifter": {
+  "mark": "7314958bda0f63117eb7",
+  "heard": "Give LV 3.3 volts and HV 5 volts and join both grounds. With nothing on them, each pin of a pair has the voltage of its side. Pull one side to ground. The other has to follow to nearly zero.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0b55a0f16fb0c6766d9b"
+ },
+ "ask/test-rc522": {
+  "mark": "f30fc22543eaf0c79cae",
+  "heard": "Let a program ask for its version. 91 or 92 means that it is alive, 00 or FF that a wire is wrong. Give it 3.3 volts and never 5. Then hold the white card on it. The card of a bank is no test, for it speaks another way.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5ce29d3e7efc75c7bd24"
+ },
+ "ask/test-pn532": {
+  "mark": "83224c8b0e80fd4a3bb5",
+  "heard": "Set its two small switches for I2C and a scan finds it at 24. Then hold a card on it and a phone with NFC on. If it does not answer, unplug it once. It reads its switches only when it starts.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5e55c17811d8c1a48ec5"
+ },
+ "ask/test-fingerprint-sensor": {
+  "mark": "b5653a6401d025b51096",
+  "heard": "Give it 3.3 volts, most of them flash once. Then let a program ask whether it is there. No answer, change its TX and RX and try 57,600 baud. A picture that fails each time wants a dry, clean finger.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4e814d932b140c1405ec"
+ },
+ "ask/test-gps-module": {
+  "mark": "14c26f36767c282622ce",
+  "heard": "Take it outside and wait up to 10 minutes the first time. Its small light blinks once a second as soon as it knows where it is. Lines that begin with a dollar sign say that it talks, even while it knows no place.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0cc6291a5a40f90c7369"
+ },
+ "ask/test-sim800l": {
+  "mark": "ba3ee08fcffc6f676adf",
+  "heard": "Its light blinks once a second while it looks for a network, and once in three seconds when it has won. If it starts again and again, its supply is too weak. It wants 3.7 to 4.2 volts and 2 amps for a moment. Ask it a T, and it says OK.",
+  "by": "small.en",
+  "alike": 0.988,
+  "heard_in": "437b653d994e3c1858ec"
+ },
+ "ask/test-hc-05": {
+  "mark": "de2e91c3a35a62eb496c",
+  "heard": "Its light blinks fast while it waits. Look for it with an Android phone. The code is 1234 or 0000. An iPhone never shows it. With its button held while the power comes on, it blinks very slowly and takes a T-commands at 38,400 baud.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d09cfa662a0349772903"
+ },
+ "ask/test-nrf24l01": {
+  "mark": "1edb6500801cb978e9dc",
+  "heard": "Let a program write a value into it and read it back. The same one means that it is alive and wired right, then set two of them a meter apart. If they lose much, solder a capacitor of 10 to 100 microfarads to its power.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "87bf99256bb51bdc4fdb"
+ },
+ "ask/test-lora-module": {
+  "mark": "51e3c218f9dc22f66d2c",
+  "heard": "Let a program ask for its version. 12 means that an SX1278 is alive. Screw its antenna on before it sends, or the sender may break. Then set two of them in two rooms with the same settings.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b696e15fe6081484fad7"
+ },
+ "ask/test-camera-module": {
+  "mark": "ccddcb8cab2b35ee7ee1",
+  "heard": "Lift the black flap, slide the ribbon in straight with its gold side down, and close it. Then start the camera example. If it says that no camera is there, that ribbon is the reason most of the time, and a weak supply comes next.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "77d78fa6f526962220b7"
+ },
+ "ask/test-tp4056": {
+  "mark": "48ff180ddee75c75b0e6",
+  "heard": "Give it USB power with no cell. Its blue light is on. With an empty cell the red one is on while it fills, and the blue one comes back when it is full. Between B plus and B, there should be 4.2 volts then.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "766e40375e0eecf554c8"
+ },
+ "ask/test-18650-battery": {
+  "mark": "92f7e5baac96275a2346",
+  "heard": "Measure it at rest. 4.2 volts are full, 3.7 about half, 3.0 empty. Below 2.5, do not charge it anymore. Measure again while it feeds something. If it falls by more than half a volt, it is old. A swollen or hot one goes to where batteries are collected.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7da58224d6855ecb0291"
+ },
+ "ask/test-power-bank": {
+  "mark": "3b6b6dbfb3905987363e",
+  "heard": "Many switch themselves off when a board takes less than about 50 milliamps, and that is no fault. Try it with a phone first. Then let the board blink, and look whether it still runs after five minutes.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "954fcbeabd5c156fbc16"
+ },
+ "ask/test-lm2596": {
+  "mark": "50cdb282b698c64cafe7",
+  "heard": "Join only the supply and a multimeter. Turn it screw to the left until the voltage it out falls to what you want. It may take 10 turns before anything moves. Join your board only then.",
+  "by": "small.en",
+  "alike": 0.99,
+  "heard_in": "6e07131ceb560982c85d"
+ },
+ "ask/test-mt3608": {
+  "mark": "225bd667bdce1645359c",
+  "heard": "Join only a supply of 3 to 5 volts and a multimeter. Turn its screw to the left. For the first 10 turns or more nothing may happen, then the voltage climbs. Set it before anything is joined, for it can reach 28 volts.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "699a4ae1a9e056f1fd65"
+ },
+ "ask/test-ams1117": {
+  "mark": "b2d49deabc6a8f1d4d37",
+  "heard": "Measure its input and its output against ground. The output should have the voltage of its name. The same as the input means that it is burnt through, unplug everything behind it. Too hot to touch means too much current or a short.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4b2df2023855561657fb"
+ },
+ "ask/test-solar-panel": {
+  "mark": "af9f6e32be5241e1ebda",
+  "heard": "In full sun, measure the volts with nothing joined, a little more than is written on it. Then the amps, with the red probe in the 10-amp socket. Under a lamp or behind a window, it is far less. No volts in the sun means a broken wire or cell.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "eae3ff791e7486a1cbe2"
+ },
+ "ask/test-voltage-sensor": {
+  "mark": "c6d2f3b7d671242f633c",
+  "heard": "It is only two resistors. Give it a battery you have measured. Its output has a fifth of that voltage. If it has none, the ground of the battery is not joined with the ground of the board.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "278c100b673ecf687418"
+ },
+ "ask/test-flex-sensor": {
+  "mark": "aeae9019d15812465a4f",
+  "heard": "Measure its ohms, about 25,000 when it lies flat, and up to four times as much when it is bent to a right angle. Bend it over a pencil and never at its legs, for there it breaks.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b2bc266bbf6868803f83"
+ },
+ "ask/test-force-sensor": {
+  "mark": "ccff78390af53ad50a97",
+  "heard": "Measure its ohms, nearly endless when nothing touches it, and some thousand or less when you press hard. Lay it on something flat and firm, or it feels its own bend.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "659677c799aec72182b4"
+ },
+ "ask/test-emg-sensor": {
+  "mark": "3263bbb3a247af930ed3",
+  "heard": "Put two pads along the muscle of the forearm and the third over the elbow. Make a fist. The value climbs and falls when you let go. Dry or old pads are the usual fault. Run it from a battery and not from the mains.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "70a1df48dd3285157c11"
+ },
+ "ask/test-anemometer": {
+  "mark": "49a8f0434b60f845d0d9",
+  "heard": "Set the multimeter to the beep sign on its two wires and turn the cup slowly by hand. It beeps once or sometimes in each turn. One with three wires has to have its supply first. In a program, the count must not move while the cup stands still.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "d2eba9701251409def6a"
+ },
+ "ask/test-wind-vane": {
+  "mark": "cd83cc21e792d93a1e64",
+  "heard": "Turn the arrow slowly once round and watch the value. It stands still and then jumps eight times or 16. If two directions give the same number, one of its switches is stuck.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f37b835d6599a6514dea"
+ },
+ "ask/test-can-module": {
+  "mark": "f4df388ee474e8800dad",
+  "heard": "Switch the power off and measure between H and L, 60 ohms, for a resistor of 120 stands at each end. Then, let the module send to itself, which its loop back setting does. One alone on the wires always reports errors, for nobody answers it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "078dea457b0ed42290e6"
+ },
+ "ask/test-linear-actuator": {
+  "mark": "1293381215c5be030147",
+  "heard": "hold its two wires to its voltage. It moves out and in when you change them. At its end, it stops with a click and takes no more current. If it hums and does not move, it is overloaded or the supply is too weak.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f9baa7169cf7ef9d49aa"
+ },
+ "ask/test-peltier-module": {
+  "mark": "c46fb253303e7467d962",
+  "heard": "Hold it to one a battery and lay a finger on each side. One gets cool and one warm within seconds. Never give it 12 volts without a heat sink or it is broken in less than a minute.",
+  "by": "small.en",
+  "alike": 0.996,
+  "heard_in": "c138ef503bafb5e5403c"
+ },
+ "ask/test-tilt-switch": {
+  "mark": "c0054c0982c7a6e5eb40",
+  "heard": "Set the multimeter to the beep sign and turn it over slowly. It beeps on one side and is silent on the other. It flutters on the way, so a program should wait a moment before it believes it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a787c9a8d31decebdbd1"
+ },
+ "ask/test-pzem-004t": {
+  "mark": "1d5e0f50dc1c7c373483",
+  "heard": "Give its small plug five volts and let a program ask it. Without the mains, it does not answer at all for its other half lives from the mains. Let somebody who may do it connect that side and never touch it while it is on.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c8cbe72cc4678e4642c5"
+ },
+ "ask/test-dfplayer-mini": {
+  "mark": "853322ce1e6a6e4729bc",
+  "heard": "Put in a card with one file, join a speaker to SPK1 and SPK2, and touch I02 with ground for a moment. It plays. So the module, the card, and the speaker are fine, and what is left is the wire to RX, which wants 1000 ohms in it.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "bdb386840c9ffb15d769"
+ },
+ "ask/test-laser-module": {
+  "mark": "ad7585ea4ac7c32dcdf4",
+  "heard": "Give it power and point it at a wall, a red dot. Never look into it and never point it at an eye or a mirror, also not one that seems weak. No dot means that S and minus are changed.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a041bec11b799e707436"
+ },
+ "ask/test-max98357": {
+  "mark": "b4eca73e76aaa0478d69",
+  "heard": "let a program send it a plain tone of 440 Hertz. Silence. Look whether SD hangs free or is at plus, for at ground it sleeps. A crackle means that BCLK and LRC are changed or the speaker takes more than the supply gives.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e971b81899c47978cb20"
+ },
+ "ask/test-12-volt-led-strip": {
+  "mark": "aa2afc6eb686d6e97a96",
+  "heard": "Hold plus and minus to 12 volts. It shines. With four wires, join plus with 12 volts and touch ground with R, G, and B one after the other. Five volts are too little to see anything. Cut it only at the lines with the copper dots.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ff0fd35d09ff5eb7f821"
+ },
+ "ask/test-bts7960": {
+  "mark": "450d3b01e5d5de7b51ff",
+  "heard": "Join VCC, REN, and LEN with 5 volts and ground with ground. Then hold RPWM to 5 volts. The motor turns, and with LPWM the other way. Never both at once. If it stays still, one of the two EN pins is open.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a824b7160dc2f2b5ea41"
+ },
+ "ask/test-heating-pad": {
+  "mark": "df2a80fd59f510c0da0f",
+  "heard": "Measure its ohms, some few or some ten, then give it its voltage for a minute and feel it carefully. Never leave it alone without a thermometer beside it that switches it off.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d53ec59bad2a281538e1"
+ },
+ "ask/test-mist-maker": {
+  "mark": "7fddb907750e93327d9e",
+  "heard": "Lay the disc on a wet cotton stick and give it five volts. After some seconds fog rises. Dry it breaks in a minute. No fog means that its tiny holes are full of lime. A drop of vinegar for some minutes helps.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "d99e0d01b12ff0aca348"
+ },
+ "ask/test-eeprom-module": {
+  "mark": "861d96e4c7434325e51b",
+  "heard": "An I2C scan finds it at 50. Write a number to it, pull the plug, and read it again. Always 255 means that it was never written or that its WP leg is at plus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "01360e85aa1b033375d3"
+ },
+ "ask/test-esp-01": {
+  "mark": "22c4836509e38b9f3b3e",
+  "heard": "Give it 3.3 volts from a strong supply, join EN with plus, and send it a T. It answers OK. Strange letters mean another speed, 9600 or 115200. If it starts again and again, the supply is too weak.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e9458e634c79b5f19e00"
+ },
+ "ask/test-usb-to-ttl-adapter": {
+  "mark": "b28515b0c038a86159d9",
+  "heard": "Join its own TX and RX with a wire and open a serial monitor on its port. What you type comes back. No port at all means the driver, a CH340 or a CP2102, or a cable without data.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "71a8b79a50b4aa7cdbf4"
+ },
+ "ask/test-st-link": {
+  "mark": "12025ae34bbfaeafd617",
+  "heard": "It's light turns steady when the PC knows it. Join four wires, 3.3 volts, ground, SWDIO and SWCLK, and let the tool of ST ask for the chip. If it finds none, hold reset while it asks, or look whether the order of the pins is that on its case.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5f260c6dd6494c93bccf"
+ },
+ "ask/test-resistor": {
+  "mark": "a7841b54864af210c751",
+  "heard": "Take one leg out of the circuit, or you measure everything around it as well. Then the ohm range shows its value, within the 1 or 5 percent that its last ring promises. It has no plus and no minus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "076ed0065978be5e9727"
+ },
+ "ask/test-capacitor": {
+  "mark": "eb2f0a5e761c6272d73b",
+  "heard": "Let it go empty through a resistor and take it out. On the ohm range, the number climbs from low to endless. It fills. A beep that stays means a short. A top that is swollen means that it is done. The leg beside the stripe is minus.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "934cf6307bf05a6cfc35"
+ },
+ "ask/test-vibration-motor": {
+  "mark": "336f1f1ce8006eca77b4",
+  "heard": "hold its two wires to one or two batteries. It buzzes at once, either way round. If it only twitches, the weight rubs on something. If it does nothing, look at its thin wires, which tear off easily.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "b9456e7f32feaaf59364"
+ },
+ "ask/test-switch": {
+  "mark": "a12f85592ce3ae171d9e",
+  "heard": "On the beep mode of a multimeter, hold the tips to two legs. It beeps in one position and is silent in the other. With three legs, the middle one belongs to both sides. Without a meter, a battery, an LED, and its resistor in line with the switch tell the same.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ba2f92ebebb4ce6fb3ed"
+ },
+ "ask/test-buck-boost-converter": {
+  "mark": "73576429b1563ca20f2d",
+  "heard": "Give it its input and measure the output before anything else is joined. Turn its small screw slowly until the meter shows what you want. Then try it with the load on. The voltage should hardly move.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "dfd373d79b98ba47a0d9"
+ },
+ "ask/test-diode": {
+  "mark": "061743630e22dc9594ad",
+  "heard": "On the diode sign of a multimeter, it shows about 0.6 volts with red on the side without the ring and nothing the other way. A Skocki diode shows about 0.3. The same both ways means that it is broken.",
+  "by": "small.en",
+  "alike": 0.975,
+  "heard_in": "a6d854d80eb54eb30c28"
+ },
+ "ask/test-digital-potentiometer": {
+  "mark": "b827f4b3141cf911c2c2",
+  "heard": "Measure between the middle leg and an outer one while a program goes through all the steps. The ohms climb evenly. It keeps to its supply. No leg may be higher than plus or lower than ground.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "335d4f46247b154c9ae8"
+ },
+ "ask/rust-size-of-number-type": {
+  "mark": "a5370327bbd3ac2e589f",
+  "heard": "The name says it. U8 and I8 take 1 byte, U16 and I16-2, U32, I32, F32 and Char4 and U64 and F64-8. A bool takes 1, and U size 4 on these chips. A U8 goes from 0 to 255, and an I32 to about 2 billion either way. M-I-N and MAX give the ends of each type.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e96fcd0b82fdc22276d0"
+ },
+ "ask/rust-sorting-by-field": {
+  "mark": "c73706bed930dbbf9e86",
+  "heard": "Sort unstable sorts numbers and text from small to large. With sort unstable by key, you name the field that counts, and with sort unstable by you compare two of them yourself. Swap the two for the largest first and take total CMP for floats, which cannot be sorted otherwise. They need no memory of their own, so they work on a chip.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "27b35fa3875975e81269"
+ },
+ "ask/rust-width-and-padding": {
+  "mark": "72e041b35014b4b8a1fe",
+  "heard": "Behind the colon stands how wide it shall be. A number gives the width, a small sign before at the side, and a zero fills up with zeros. A point and a number give the digits after the point. Two braces side by side print one brace.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "bd82ca8cfc7c350b83fa"
+ },
+ "ask/rust-trait-for-type-of-your-own": {
+  "mark": "ec4242a5e332f812acab",
+  "heard": "Right imple, the trait for, and the type, struct or enum, it is the same. Either the trait or the type has to be yours, or two crates could both do it, and nobody would know which counts. For type of others, put it into a small struct of your own. A single variant of an enum is no type, so match on it inside.",
+  "by": "small.en",
+  "alike": 0.932,
+  "heard_in": "774b091c19218d108eb4"
+ },
+ "ask/rust-debug-and-display": {
+  "mark": "1945068ddbf5a2a8f041",
+  "heard": "Debug is the form for you, with a colon and a question mark in the braces, and the compiler writes it when you put derive over the type. Display is the form for everybody, with empty braces, and you write it yourself. With a hash sign before the question mark, each field gets its own line. Arrays have debug already.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2d55eb3ccf7414e5873d"
+ },
+ "ask/rust-send-and-sync": {
+  "mark": "fc3234098ef3b796e122",
+  "heard": "they are two promises about a type. Send, it may be handed to another task or interrupt. Sync, several may look at it at the same time. The compiler gives them by itself where all the fields have them. A cell or a raw pointer has no sync and then it wants a mutex round it before it can be static.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8fd185832cdd5a5857ed"
+ },
+ "ask/rust-constant-string": {
+  "mark": "e36847f507abc7b64488",
+  "heard": "A text that never changes is a const of the type ampersand stir and a list one with its length in the type. They stand in the flash and take no memory while the program runs. The macro concat puts written texts together while you build.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "bed32a4db4dfa610ecf5"
+ },
+ "ask/rust-hex-string-to-int": {
+  "mark": "225cc02ce6e9b13106f4",
+  "heard": "from STIR radix reads a number that is written in another base 16 for hexadecimal 2 for binary. The text must hold only the digits so take a 0x at its beginning off first. It gives a result for a text need not be a number.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "749ddb30a13f18282e25"
+ },
+ "ask/rust-slice-to-array": {
+  "mark": "b2f9b67610c1c41e9584",
+  "heard": "A slice has a length that is only known while the program runs, and an array one that is in its type. Try and to makes the one from the other, and says so when the lengths differ. So four bytes of a message become an array, and from b e bytes makes a number of them.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "3f7805c656e826b0458a"
+ },
+ "ask/rust-const-fn": {
+  "mark": "d9d14d617deb6847b9fb",
+  "heard": "A const fn can also be worked out while you build, so its result may stand in a const or in the length of an array. Called while the program runs, it is a function like any other. It may not do what only a running chip can do, such as reading a pin.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8d67d1d63e029bbc9378"
+ },
+ "ask/rust-rename-import": {
+  "mark": "1e5c5bcf9ea13a0fa6db",
+  "heard": "with as you give a thing another name where you bring it in, which helps when two crates have the same word. A long type gets a short name with type.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a46f18ac57fab53c92d5"
+ },
+ "ask/rust-super-and-self": {
+  "mark": "a9c3a6e22aa18bdba57c",
+  "heard": "Each file is a module, and mod with its name in main. Our rest brings it in once. From then on, crate stands for the top of your program, super for the module above and self for this one. So a file beside yours is crate, its name, and the thing which has to be pub.",
+  "by": "small.en",
+  "alike": 0.987,
+  "heard_in": "a2c9a25b4dde0ff3c78b"
+ },
+ "ask/rust-debug-assert": {
+  "mark": "e610a72ac4da559876a3",
+  "heard": "Debug Assert checks something only while you build without release, and is gone from the finished program. DBG prints a value and where it stands, and gives it back, but it needs a computer. On a chip, print it with print on, and the name in the braces.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "1865793acbdce1baecc9"
+ },
+ "ask/rust-generic-array-of-values": {
+  "mark": "8c7204d40a84d6d29f9f",
+  "heard": "Write the value, a semicolon, and how many, all in square brackets. That fills the whole array. From fn asks a closure for each place, and fill sets every place of an array that is there already. The length belongs to the type, so it has to be known when you build.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "13f515191b0c51a9fbc1"
+ },
+ "ask/rust-random-number-in-range": {
+  "mark": "73c40353fd3d4a14e6e6",
+  "heard": "Random gives a number from 0 up to 1 below what you name, so add where it shall begin. For a share between 0 and 1, divide by the whole. The crate rand is for computers and wants more. Here the chip makes the numbers.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f7f52f6a64d421fe745f"
+ },
+ "ask/rust-macro-for-others": {
+  "mark": "31c534078f95479d2559",
+  "heard": "A macro of your own is seen only below the place where it stands, in the same file. With macro export over it, it belongs to the top of the crate, and others bring it in with use. Inside your own program there is a shorter way, a line with use and its name, right behind the macro.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "83ba7fe28de084485103"
+ },
+ "ask/rust-moved-in-loop": {
+  "mark": "6db43a12a1bb6c833f3c",
+  "heard": "The first round takes the value, and the second one finds it gone. Let the function borrow it with an ampersand, or hand in a clone, or make the thing anew inside the loop. With a match or an if, let on a field put ref or an ampersand there, or only that field moves out.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d21e14688109f46e21ee"
+ },
+ "ask/rust-cannot-move-out-of": {
+  "mark": "aba470459187a5e28efd",
+  "heard": "You hold only a loan, and a loan cannot be given away. Look at the value with an ampersand, copy it with clone, or put something else in its place. Take leaves and none in an option, and replace leaves what you hand in. From a row, take the reference, or a copy when it is a number.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "0f813d9506392687fe68"
+ },
+ "ask/rust-log-crate": {
+  "mark": "5422bcedde7edc12ea8f",
+  "heard": "The crate log gives words with a weight. Error, warn, info, debug, and trace. Something else has to show them, on an ESP32 that is s-printlin, and with a probe it is defint. In a sketch of the Liab libraries, printlin does it, and a const switches the small talk off.",
+  "by": "small.en",
+  "alike": 0.925,
+  "heard_in": "c2904ba2c09941b56b26"
+ },
+ "ask/rust-link-exe-not-found": {
+  "mark": "bfca94cfa7a9b12228c2",
+  "heard": "The linker puts the finished pieces together. For a program of the PC, it is Link. EXE, which comes with the C++ tools of Visual Studio or CC on Linux. A sketch for a chip needs neither. Rust brings its own linker for that and Liab uses it. So something is being built for the PC here or a crate is missing.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "18f4fbfeebef48b38c4b"
+ },
+ "ask/rust-cortex-m-crate": {
+  "mark": "9cf7d57b97c4e3b58cf5",
+  "heard": "An RP2040 and an STM32 have an ARM processor called Cortex-M. The crate Cortex-M knows it's inside, waiting for an interrupt, the small timer, sections that nothing may break into. Cortex-MRT starts the program and holds the table of interrupts. An M0 is the smallest, an M4 counts with floats. An ESP32 has other processors.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ceac587f3caff8827b26"
+ },
+ "ask/rust-embassy-crates": {
+  "mark": "fb7cd39315fb65c9b402",
+  "heard": "Embassy is a family. Embassy executor runs the tasks, Embassy time waits, Embassy sync has channels and signals, Embassy net does the network, and Embassy USB the USB. The pins, buses, and PWM come from the crate of the chip, Embassy RP, Embassy SDM32, or Embassy NRF. On an ESP32 SPAL has them, and SBAR TOS joins the two.",
+  "by": "small.en",
+  "alike": 0.927,
+  "heard_in": "7bc21e06774758f82692"
+ },
+ "ask/rust-embedded-hal-crates": {
+  "mark": "19a376dcb7163792763d",
+  "heard": "Embedded HAL holds only words that every chip can fill. Output pin, I2C, spy device, set duty cycle, delay NS. Embedded DO has the ones for a serial port, and for the DC, there are none since version one. Embedded HAL Async is the same with a wait. Embedded HAL bus shares a bus, and Embedded HAL MOC tests a driver on the PC.",
+  "by": "small.en",
+  "alike": 0.803,
+  "heard_in": "8c87631ec7fed45f5600"
+ },
+ "ask/rust-rust-on-raspberry-pi": {
+  "mark": "e0a41b243da222f00718",
+  "heard": "A Raspberry Pi with Linux is a computer, so a program for it is an ordinary Rust program with files and threads. The Crate RP PAL switches its pins and speaks I2C and SPI, and GPOC Dev does it the way of Linux. Liab writes programs for chips without Linux. The Small Pico is one of those.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "1a5f15a21df4cf8cf468"
+ },
+ "ask/rust-debugging-in-vs-code": {
+  "mark": "aad54def73d7d950881a",
+  "heard": "On a chip, the program can be stopped through a probe or the USB of an ESP32C3. The tool is ProBarS, and its extension for VS code shows the lines and the variables. GDB does it in a terminal. In here, Debug plays your sketch line by line without any board, and Printland tells what a value is on a real one.",
+  "by": "small.en",
+  "alike": 0.987,
+  "heard_in": "609c90db39d9e8ac8400"
+ },
+ "ask/rust-rust-analyzer-does-not-work": {
+  "mark": "e838de557163d3bcd544",
+  "heard": "Open the folder that has Cargo, Toml in it and not one above. Then see whether it is there. Rust up component, add Rust Analyzer. For a chip, its settings need the target and all targets off or it looks for tests and underlines everything. It formats only when Rust FMT is there too. In here, nothing of that is needed.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9b5372befb8b9a8548e2"
+ },
+ "ask/rust-unused-imports": {
+  "mark": "3a577daba5532d1096aa",
+  "heard": "It is a warning and no error. Something was brought in or made, and nobody uses it. Take the line out or put a low line before the name of a variable that is to stay. Cargo fix takes the unused imports out by itself. Over a function that waits for later, you may write a loud dead code.",
+  "by": "small.en",
+  "alike": 0.986,
+  "heard_in": "32e10a6cbf0c3d4e459e"
+ },
+ "ask/rust-traits-type-should-have": {
+  "mark": "89909106ebb58c577012",
+  "heard": "Put derive over the type and name them. Clone gives it a copy when you ask. Copy makes a copy by itself and is only for small plane values. Partial EQ lets two be compared and debug prints it. Each field has to have them too. A type that holds a pin or a string cannot be copy.",
+  "by": "small.en",
+  "alike": 0.991,
+  "heard_in": "a73932bebc77fe603696"
+ },
+ "ask/rust-adding-at-front": {
+  "mark": "1c9ec2f48cecd7780ab0",
+  "heard": "Insert takes the place and the value, and everything behind moves on by one, so zero is the front. That moving costs time in a long list. When you often add at one end and take from the other, a deck of heap lists is made for it. Push front and pop back.",
+  "by": "small.en",
+  "alike": 0.979,
+  "heard_in": "6abe8efc54261967feff"
+ },
+ "ask/rust-string-methods": {
+  "mark": "b07b0ef647c879d372ac",
+  "heard": "A text can tell its length, find a piece, cut its edges, split itself, and be read as a number. These give a look at the text and copy nothing, so they work on every chip. What makes a new text, such as replace or to uppercase, needs memory that grows.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "11498eca19b8a4bc7145"
+ },
+ "ask/rust-array-methods": {
+  "mark": "4be9368ce5079ae31f3b",
+  "heard": "An array and a list know their length, their first and last value, and whether something is in them. They sort and turn round in place, and Ider goes through them, with sum, max, min, and position at its end. All of that works on a chip without any memory that grows.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "91890d5601d3f189ce9c"
+ },
+ "ask/rust-heapless": {
+  "mark": "cb44103c8ce078e2bc91",
+  "heard": "Heapless has lists, texts, maps, and queues whose room is written in their type, so they need no memory that grows. Vek and String are the ones you use most, FNV index map finds by a name, and SBSC hands values from an interrupt to the main loop. When one is full, push gives the value back as an error.",
+  "by": "small.en",
+  "alike": 0.991,
+  "heard_in": "5ae401af0261d270cc69"
+ },
+ "ask/rust-defmt": {
+  "mark": "641b3e3e071c809f83bc",
+  "heard": "Defint prints with very little work for the chip. The text stays on the PC and only a number and the values go over. Defint RTT sends them through the probe and S-Printland through the serial port. A type of your own needs derive with Defint format over it. Without a probe, Printland is simpler.",
+  "by": "small.en",
+  "alike": 0.893,
+  "heard_in": "2893b51f3fa8a4f2b8f1"
+ },
+ "ask/rust-probe-rs": {
+  "mark": "38569cf9f36a4936b65c",
+  "heard": "Probe RS writes a program into a chip through a debug probe, starts it, and shows what it prints. An ST-Link, a J-Link or a Pico as a probe works, and the USB plug of an ESP32C3, C6 or S3. On Windows, an ST-Link or a J-Link may need another driver first. The chip is named with chip, and the list of them is long.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5e67f4df3965d56d067d"
+ },
+ "ask/rust-esp-hal": {
+  "mark": "b8a39ac2a28b59695aec",
+  "heard": "Espal is the library of espresso for its chips in plain rust, and the Liab libraries stand on it. It has the pins, I2C, SPI, serial, PWM, and the timers. Wi-Fi and Bluetooth are in ESP radio, which needs memory that grows and a small scheduler. The examples of this list with Wi-Fi in their name are written with them.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "1820ee5d0dd38ac1c287"
+ },
+ "ask/rust-rtic": {
+  "mark": "6dcb5c137d32bbd11934",
+  "heard": "RTIC lets the interrupts of the chip do the ordering. Each task has a priority, and the hardware starts the most important one. What two tasks share is locked, and the compiler proves that they cannot block each other. It is for ARM chips such as the STM32 and the RP2040, and partly for the ESP32C3.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c957d49a73703c7af856"
+ },
+ "ask/rust-version-of-rust": {
+  "mark": "abd3e091cd7fd9732587",
+  "heard": "In a terminal, Rusk with version behind two dashes tells it, and RustUp update brings the newest. A file named rusttoolchain, Toml in a project says which one it wants, and RustUp fetches that by itself. Liab brings its own Rust and keeps it apart, so nothing you have is changed.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "83560cb398f0a98b252f"
+ },
+ "ask/rust-expected-this-found-that": {
+  "mark": "9d45b03f341e7055c0c5",
+  "heard": "The first word is what the place wants, and the second what you gave. Value instruct. A name of a type stands where a thing is needed, so make one with braces or with new. Trait instruct. After imple and before for only a trait may stand. A type parameter, the caller chooses that type, so you cannot give one of your own back.",
+  "by": "small.en",
+  "alike": 0.98,
+  "heard_in": "a3550fd0177b3e64c2b3"
+ },
+ "ask/rust-what-rust-is-used-for": {
+  "mark": "6ca807bf2ecf22ce0590",
+  "heard": "Rust can do nearly everything. Servers on the web are written with Axum or Actix and pages with WebAssembly. Programs with a window use Eggwy, Slint or Tori, and GamesBevy. Tools for the terminal, parts of Linux and Windows, and chips are written in it as well. Liab itself is, and here you learn the part for chips.",
+  "by": "small.en",
+  "alike": 0.952,
+  "heard_in": "270837f68f9225d0279e"
+ },
+ "ask/rust-constant-in-type": {
+  "mark": "06880cb4382ea2f51e41",
+  "heard": "A struct has fields and no constants, but its imple block may have them. Write const with a name in capital letters there, and reach it with the name of the type and two colons. All values of that type share it, and it takes no memory in them. A trait may ask for one as well.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "00bd4b6990d5f68c9d90"
+ },
+ "ask/rust-changing-string": {
+  "mark": "dc7395926d3161783bc0",
+  "heard": "A text between quotes never changes, but a string of heap-less does. Push puts a letter at its end and push-stir a text, pop takes the last letter away, truncate cuts it to a length, and clear empties it. Its room is fixed, so what adds to it says whether it fitted?",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e166430fb8bd85e2ccda"
+ },
+ "ask/rust-repeating-text": {
+  "mark": "9a8d92d71d23a916913e",
+  "heard": "To print it, no new text is needed. A loop without a line end does it. A line of dashes is shorter still. Behind the colon stand the sign to fill with, the side, and how many. The word repeat makes a new text, and that needs memory that grows.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "97da236c3a380e74a62c"
+ },
+ "ask/rust-ignoring-upper-and-lower-case": {
+  "mark": "aa9149ea9fea8f9aefea",
+  "heard": "EQ ignore ASCII case compares two texts as if all their letters were small. It makes no new text, so it needs no memory. For what comes over a serial line take trim first, or the line end makes them different.",
+  "by": "small.en",
+  "alike": 0.981,
+  "heard_in": "1fb1fed807a5a2545e97"
+ },
+ "ask/rust-number-in-text": {
+  "mark": "9bafa3aa999a9f0b1419",
+  "heard": "Try to read it. Parse gives OK with the number or an error, and is OK makes true or false of that. This way a minus sign and a limit count as well, so minus one is no U8 and neither is 300. To allow figures only, ask every letter.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "0c69a168cddefe7c7716"
+ },
+ "ask/rust-text-to-list-of-letters": {
+  "mark": "7e8a399b614f913a4b51",
+  "heard": "Collect puts the letters that Chars hands out into a vech of heapless, whose room stands in its type. More letters than that stop the program. Mostly no list is needed. A loop goes through Chars, and as Bytes looks at the same text as a row of Bytes without a copy.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "854d31f2a86302bfce7f"
+ },
+ "ask/rust-removing-from-list": {
+  "mark": "72d79b105a6bd6ea6e6b",
+  "heard": "Retain keeps only the values for which you say true, so it also removes a value that you name. Remove takes out the one at a place and moves the rest up. Swap remove puts the last one there instead, which is quicker. Trunkate cuts the end off and Clear takes everything out. The room stays the same.",
+  "by": "small.en",
+  "alike": 0.996,
+  "heard_in": "7b0dfecbdccb1dfb0e16"
+ },
+ "ask/rust-removing-duplicates": {
+  "mark": "3351e5988b0be618c02d",
+  "heard": "put each value into a second list only when it is not in there yet. That keeps the order and needs no sorting. On a computer, a vec has the word dedup, which drops equal neighbors only, so the row is sorted before.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ba406517a62ea575ed74"
+ },
+ "ask/rust-part-of-list": {
+  "mark": "227c2629bd4a062d2808",
+  "heard": "A range in square brackets cuts a piece out. The first number belongs to it and the second does not. Left open, it goes from the beginning or to the end. It is a view, so nothing is copied. Split at gives you both halves and get in place of the brackets gives none when the row is too short.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "db1c3009e31a19a5471a"
+ },
+ "ask/rust-joining-two-lists": {
+  "mark": "1194b679950484827993",
+  "heard": "Two arrays do not grow into one by themselves. Take a vec of heapless with room for both and put one after the other into it with extend from slice. It says so when they do not fit. To go through both without a new list, chain one behind the other.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "13ae8b660e02fce39537"
+ },
+ "ask/rust-comparing-two-lists": {
+  "mark": "fb850376371752eb5ab6",
+  "heard": "Two equal signs compare every place and the lengths as well. To find where they differ, go through both at once with zip. An array, a slice, and a vec can be compared with one another as long as the values are of one type.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "bd63cb1b1903132d219b"
+ },
+ "ask/rust-vec-with-values": {
+  "mark": "299ebaece78d7439f4af",
+  "heard": "The macro vec makes a vec with values in it, and such a vec needs a heap. The one of heap list does without. From array fills it from a row, and resize makes it longer or shorter, with the value for the new places. When the number of values never changes, an array is simpler.",
+  "by": "small.en",
+  "alike": 0.986,
+  "heard_in": "ab81dd60a5bcd34297f7"
+ },
+ "ask/rust-rotating-row": {
+  "mark": "2ef02e0555f0f413febf",
+  "heard": "Rotate left moves every value to the front by as many places as you say, and what falls out comes in again at the end. Rotate right goes the other way. That makes a running light out of a row of colors. To let the values fall out instead, rotate and then right over the end.",
+  "by": "small.en",
+  "alike": 0.982,
+  "heard_in": "5c2749ea7b35ab234b97"
+ },
+ "ask/rust-binary-search": {
+  "mark": "bb5c8432f2f8e7c6177c",
+  "heard": "In a row that is sorted, binary search finds a value by having. A thousand places take ten looks. It gives okay with the place or error with the place where the value would belong. In a row that is not sorted, the answer is worthless. For a short row position is as quick.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "93140d76f211aafdb160"
+ },
+ "ask/rust-returning-array": {
+  "mark": "4b27095f2a36304dbccf",
+  "heard": "An array is a value like any other. Write its type behind the arrow and give it back. The length belongs to the type. When it is only known while the program runs, give back a vec of heapless. A reference to an array that was made inside the function is refused, for it is gone at the end.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "43ed7b54598a6e5b3aad"
+ },
+ "ask/rust-number-to-bytes": {
+  "mark": "f59cc661a36310f8d879",
+  "heard": "To be bytes makes an array of the bytes of a number, the highest first, and to l e bytes the lowest first. A u32 gives 4, a u16 2, and a fraction does it as well. From b e bytes and from l e bytes are the way back. Both ends have to agree on the order.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "299e9633675ebdf5beb1"
+ },
+ "ask/rust-looking-into-option": {
+  "mark": "30612bb237a187bf7a0d",
+  "heard": "unwrap and match take the value out, and then the option is used up. As ref lends you what is inside and leaves it there, and as mute lends it to be changed. If let with the and sign before the name does the same. Copid makes a value of its own again for numbers and other small things.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "97c2fa575e7b8ff2e0ac"
+ },
+ "ask/rust-comparing-option": {
+  "mark": "c0b885f3daa276c6620b",
+  "heard": "Two equal signs compare it with some of a value, or with none, as long as what is inside can be compared. Is some and is none ask only whether there is something, and is some and asks about the value as well? To print an option, put a colon and a question mark between the braces.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a32ed4c34abbd4433c1c"
+ },
+ "ask/rust-taking-out-of-option": {
+  "mark": "6879b9fd900f83ee5060",
+  "heard": "Take hands you what is inside and leaves none in its place, so an owner can give away a part of itself. Replace puts a new value in and gives you the old one, and Get or Insert fills an empty one first. For a value that is no option, Core has Mem Replace and Mem Take, which do the same.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b01ec55b6daa63f30032"
+ },
+ "ask/rust-result-methods": {
+  "mark": "3adbf84f0c8733b97ce0",
+  "heard": "Map changes the value and map air the error, and each leaves the other alone, and then goes on with a step that can fail as well. Unwrap, or takes the value, with one to fall back on. Is OK asks only whether it went well, OK makes an option of it, and let with an underscore throws it away on purpose.",
+  "by": "small.en",
+  "alike": 0.991,
+  "heard_in": "6a84cb6944d4834d8f37"
+ },
+ "ask/rust-result-from-main": {
+  "mark": "8f52a037eb763058a8c2",
+  "heard": "On a computer, main may hand back a result, and the system prints the error. On a chip, main never ends, so nobody would get it. Put the work into a function that returns a result, use the question mark in there, and let main decide what happens when it fails. A light, a line, another try.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2f66a36782349fbbddd7"
+ },
+ "ask/rust-error-type-of-your-own": {
+  "mark": "e080672920bb3c7b01a4",
+  "heard": "Write an enum with one line for each thing that can go wrong, derive debug, and return it in the error. With from written once for each error below it, the question mark turns them into yours by itself. Whoever calls can tell the cases apart with match. The crate Thycera writes the same for you.",
+  "by": "small.en",
+  "alike": 0.938,
+  "heard_in": "7ffdee575d94b7cbe373"
+ },
+ "ask/rust-early-return": {
+  "mark": "8bdf8f98cecaa3ee806d",
+  "heard": "Return leaves the function at once, also from the middle of a loop and gives back what stands behind it. In a function that gives nothing, it stands alone. Asked at the beginning, what is wrong is out of the way and the rest needs no deep nesting. Let With Else does the same for an option.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2905fa7028d0f8a032f9"
+ },
+ "ask/rust-patterns-in-match": {
+  "mark": "4dcccb316ae222796602",
+  "heard": "A pattern can do more than name one value. A bar means or, two dots with an equal sign a range, and an underscore anything at all. A name catches the value, and with the at sign it catches one that also fits. Brackets look into a pair or a struct, and two dots in there skip the rest.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "c3b6d176b23e70fb9f8e"
+ },
+ "ask/rust-slice-pattern": {
+  "mark": "9d8ca9a6a983cba00d5c",
+  "heard": "A row can be taken apart by its shape. Square brackets in the pattern stand for the row, a name for one value, and two dots for as many as there are between. A name with the at sign before the two dots keeps them as a slice. That reads a message by its first byte and its length at once.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d84a2a1416485e24b851"
+ },
+ "ask/rust-value-of-match": {
+  "mark": "71ff657bbe0bedc771f3",
+  "heard": "Match and if have a value themselves. Put let, a name and an equal sign before it, a value at the end of each arm, and a semicolon only behind the last brace. Every arm has to give the same type. An arm that leaves with return, break, or continue gives none and is allowed.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "09bd69491223f2bd760b"
+ },
+ "ask/rust-methods-on-enum": {
+  "mark": "100180a8f3afa015362f",
+  "heard": "An enum gets methods as a struct does, an impl block with its name, and functions that take self. Inside, match looks which one it is. So the rule for the next state stands in one place, and the main loop only asks for it.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "ada66f7ecd4f6d7cece0"
+ },
+ "ask/rust-all-values-of-enum": {
+  "mark": "12d8ab7fb7f34ca66f98",
+  "heard": "An enum does not list its values by itself. Write a const with all of them in its imple block. Then a loop goes through it, and its length is how many there are. With asUSize, a value is its number from zero on, so it can stand in the square brackets of an array. The crate strum writes such a list for you.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "55eb7be8ce8d77114477"
+ },
+ "ask/rust-struct-in-struct": {
+  "mark": "20cbcb2237b4d9ec10fb",
+  "heard": "A field can be a struct or an enum itself. Its type stands behind the colon as any other. Each one is made with its own name, and dots lead down to a field inside. That is how big things are built of small ones, where other languages would inherit.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "8271fc002f0f4f928b70"
+ },
+ "ask/rust-struct-with-reference": {
+  "mark": "f4aba27ef1eadf454965",
+  "heard": "A struct that only borrows something must not live longer than it, so its name gets a lifetime in angle brackets, and the reference inside carries the same one. It is a mark for the compiler and costs nothing. When the struct should live on by itself, let it own the value or take a static text.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ebee57831d46519f9b8f"
+ },
+ "ask/rust-generic-struct": {
+  "mark": "4a39c2fd099aa318f023",
+  "heard": "Behind the name of the struct stands a letter for a type that is chosen later and a field uses it. The imple block names the letter twice, once to bring it in, once as part of the struct. What the type must be able to do stands behind a colon. That is how a driver takes a pin of any chip.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6dd5f7c8115fd3d200a3"
+ },
+ "ask/rust-getter-and-setter": {
+  "mark": "3d0cf89ba614bbaa11a7",
+  "heard": "Keep the field private and write two methods, one that gives the value named as the field itself and one that sets it with a set in its name. The second may refuse what makes no sense. Where every value is fine, just put pub before the field and save both.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "122a315e7082b564271e"
+ },
+ "ask/rust-pass-struct-to-function": {
+  "mark": "06f49cbe1273e2f5502b",
+  "heard": "With the inside before it, the function only looks at the struct, and you keep it. With mute behind the sign, it may change the fields. With neither, the struct moves in and is gone for the caller. When a function works on one struct only, write it as a method in its imple block.",
+  "by": "small.en",
+  "alike": 0.973,
+  "heard_in": "bc7e67bb4dada37bf707"
+ },
+ "ask/rust-optional-field": {
+  "mark": "cba999ada560dbd65a87",
+  "heard": "Give the field the type option of what it holds. Then none stands for not there, and you cannot use it without asking first. A sensor that was not found at the start is such a field. The rest of the program runs on without it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6fd19b593179e17db0e6"
+ },
+ "ask/rust-closure-in-struct": {
+  "mark": "652845e9e06ec0f77718",
+  "heard": "A plane function, or a closure that catches nothing, fits into a field of the type FN. One that catches something has a type of its own, so the struct takes a letter for it and says what it can do. To call it, put the field in round brackets, or Rust looks for a method of that name.",
+  "by": "small.en",
+  "alike": 0.991,
+  "heard_in": "90edb7891e33aa5a7206"
+ },
+ "ask/rust-static-struct": {
+  "mark": "1f1fb454ee2badc4e986",
+  "heard": "A struct whose values are all known beforehand can be a const or a static, and lies in the flash. Its new function must be a const fn, or you name the fields yourself. A global one that changes needs a mutex with a cell in it, or atomics for the fields that are plain numbers.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d292996ec67adde63333"
+ },
+ "ask/rust-builder-pattern": {
+  "mark": "26fa9d3fb68b0ffdd63e",
+  "heard": "Each method takes self, changes one thing and gives self back, so the calls hang together by dots. New sets what is usual, and you only name what differs. Many crates set up a bus or a screen this way. For a few fields, default with two dots does it without any method.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "39277a75b763fb1dcffa"
+ },
+ "ask/rust-supertrait": {
+  "mark": "1c60b0a486479beb4340",
+  "heard": "Put a colon and another trait behind the name of yours. Whoever takes it on has to have the other one too, and your default methods may use it. Nothing is inherited, it is only asked for. So a trait that wants to print asks for display.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0644d5387409dd688fd2"
+ },
+ "ask/rust-partial-move": {
+  "mark": "428d30941ed44ffe9dc3",
+  "heard": "When you take one field out of a struct, the struct is no longer whole. The other fields are still yours, but the struct as such cannot be used. Lend the field with the and sign, clone it, or take it last. With let and the names of the fields, you take it apart into all its parts at once.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e29cb61aea0eda2ec352"
+ },
+ "ask/rust-not": {
+  "mark": "2e8b1c621218a4e8f639",
+  "heard": "An exclamation mark before a condition turns it round. True becomes false. Before a longer condition, it needs brackets around it. For two values that should differ there is the exclamation mark with an equal sign. On a whole number, it turns every single bit round.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "e00d3890af884c6b56f7"
+ },
+ "ask/rust-number-in-range": {
+  "mark": "b32630e80792810a7364",
+  "heard": "Two comparisons with a double and sign in between say it, from the lower end on and up to the upper one. Arrange says it in one piece, put it in round brackets and ask whether it contains the value. With an equal sign, the upper end belongs to it. To force a value into a range, there is clamp.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "0b91816311df9fbb2f02"
+ },
+ "ask/rust-variable-without-value-yet": {
+  "mark": "2ee1082c199e5f552b11",
+  "heard": "let with a name and no value is allowed, as long as every way through the program gives it one before it is read. The compiler checks that, so there is never rubbish in it, and no mute is needed. When it may really stay empty, make it an option that begins with none.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c3e2d5276e0217aee76c"
+ },
+ "ask/rust-subtracting-below-zero": {
+  "mark": "ff9d86b62f11f818b15d",
+  "heard": "A number without a sign cannot go below zero. Three minus five stops the program in a build for testing and wraps around to a huge number in a fast one. Saturating sub stops at zero, checked sub gives none, and abs diff says how far the two are apart. When a result may be negative, turn both into an I32 first.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "211453fa47312336a1d0"
+ },
+ "ask/rust-division-rounded-up": {
+  "mark": "008253af0cb916a9f409",
+  "heard": "A division of whole numbers drops the rest. DivSeal rounds up instead. Ten things in boxes of four need three boxes. To round to the nearest, add half of the divisor first. Next multiple of goes up to the next number that can be divided. These are for numbers without a sign.",
+  "by": "small.en",
+  "alike": 0.986,
+  "heard_in": "110b34068e5c9f03997d"
+ },
+ "ask/rust-modulo-of-negative-number": {
+  "mark": "035be34259701c086675",
+  "heard": "The remainder of a negative number is negative in Rust. Minus one divided by eight leaves minus one. For a place in a ring of eight, you want seven. REM Euclid gives that. Its answer is never below zero. The index of an array is a U size, so turn it into one only after that.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "37fe2e9e7c5b3101f145"
+ },
+ "ask/rust-sine-cosine-and-pi": {
+  "mark": "15d1aafb5e040db1a24b",
+  "heard": "Angles are in radians. To radians turns degrees into them, and the number pi stands in core, under F32 and constants. Sin and cos themselves come from a small library, micromath, because a chip has no system that brings them. They are a little less exact than on a computer, which no servo notices.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "bc00968d6feac01e0829"
+ },
+ "ask/rust-sign-of-number": {
+  "mark": "5bd44d2186ebfc32275e",
+  "heard": "Signum gives 1, 0, or minus 1, and is negative gives true or false. A minus before the name turns the sign round. All of this is for types with a sign, such as I32 and F32. A U32 is never below zero, so Rust does not even offer it there.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2e7281839e5b0eac088c"
+ },
+ "ask/rust-nan-and-infinity": {
+  "mark": "2c62e7699615230a4f35",
+  "heard": "0 divided by 0 is not a number, NaN for short, and 1 divided by 0 is infinity. Both belong to F32, and the program runs on with them. NaN is equal to nothing, not even to itself, so ask with ISNAN. For a reading that is missing an option is better, nobody can reckon on with it by mistake.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "36f4f92482a9895a5b08"
+ },
+ "ask/rust-comparing-floats": {
+  "mark": "4c372c0c1dd0f40981c5",
+  "heard": "Two results that should be equal mostly differ in the last digit, so ask whether they lie close together. And because of NaN, a fraction has no full order. Max on a row of them does not build, and total Cmp does it. For 2 alone, each number has the words min and max itself.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ecfc711699ad0035d882"
+ },
+ "ask/rust-counting-bits": {
+  "mark": "7614c9f46633c7bf752a",
+  "heard": "Count one says how many bits of a number are set. Eight switches in one byte, and you know how many are on. Trailing zeros gives the place of the lowest bit that is set. When the count is even, the parity is even, and that is how a serial line finds a byte that was broken on its way. you",
+  "by": "small.en",
+  "alike": 0.981,
+  "heard_in": "c5b9b05c06f5476b217d"
+ },
+ "ask/rust-rotating-and-reversing-bits": {
+  "mark": "6fce484738bfcf471b38",
+  "heard": "Reverse bits turns the order round, so that the last bit becomes the first. That helps when a part wants the lowest bit first. Rotate left pushes the bits along, and what falls out comes in at the other end. Swap bytes changes the two bytes of a U16. A row has a rotate left as well.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7304692a020f2930af56"
+ },
+ "ask/rust-bitflags": {
+  "mark": "048db58ce0a67b520e90",
+  "heard": "Several yes or no values fit into one byte, each with a bit of its own. Name the bits as constants, put them together with a bar, and ask with a and sign whether one is set. The crate bit flags makes a type of them, so that nobody mixes them up with a plain number. It works on a chip too.",
+  "by": "small.en",
+  "alike": 0.991,
+  "heard_in": "b5361f0221b55ae85a39"
+ },
+ "ask/rust-what-closure-catches": {
+  "mark": "49f946055331099c2e0a",
+  "heard": "A closure may use the names around it. It borrows them only as far as it has to, to look or to change, and then it wants mute before its own name. With move it takes them over, and it must when it lives longer than they do, as in a task or an interrupt. A number is copied then, so the old name stays.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "3f05e12c874f9998fa39"
+ },
+ "ask/rust-associated-type": {
+  "mark": "d95ebc4fed9b2929d4c1",
+  "heard": "A trait can leave a type open in two ways. With a letter and angle brackets, a type may take the trait on several times, as from does for many sources. With an associated type, it does so once and names the type inside—the item of an iterator or the error of a bus. Take that when only one answer is right.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "b83b6df2b307804b418e"
+ },
+ "ask/rust-function-without-self": {
+  "mark": "081bde4a0bdf6f414ffc",
+  "heard": "a function in an imple block that does not take self-belongs to the type and not to one value. Call it with the name of the type and two colons. New is the best known of them. A trait can ask for one as well, and then each type answers for itself.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e943919a4d2ed7ea702b"
+ },
+ "ask/rust-from-and-into": {
+  "mark": "3c899cacac8aeb648d44",
+  "heard": "Write from once and you can turn the one type into the other in two ways, with the name of the target and from, or with into behind the value. A function whose argument is impol into takes both. When a conversion can fail, write try from instead. It gives a result.",
+  "by": "small.en",
+  "alike": 0.99,
+  "heard_in": "9ce0530a1fdab6d7096c"
+ },
+ "ask/rust-tryfrom": {
+  "mark": "a1709fc32b4709f1875e",
+  "heard": "It is from for what can go wrong. It gives a result with your type or with an error that you choose. Numbers have it, so 300 into a U8 is an error and no wrong number. Write it for a type of your own and a number from outside becomes that type only when it fits.",
+  "by": "small.en",
+  "alike": 0.995,
+  "heard_in": "4b2e2c44d849b7a723a0"
+ },
+ "ask/rust-iterator-of-your-own": {
+  "mark": "cbd4d8408ca929865693",
+  "heard": "One function is enough. Next, give some with the following value or none at the end. Write it in an Impel of iterator with the type of its items, and for map, take, and all the rest work on it. A function can also hand out an iterator. Its return type is Impel iterator with the item in angle brackets.",
+  "by": "small.en",
+  "alike": 0.981,
+  "heard_in": "4d9ee825735df0130809"
+ },
+ "ask/rust-deref": {
+  "mark": "ba418bd5484556dc9c00",
+  "heard": "DREF lets a type behave like a reference to what is inside it. That is why a string can be handed to a function that wants a stir, and why the dot finds the methods of a slice on a vec. Write it for a wrapper of your own only when it is little more than what it holds.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "d793aeca5b206e410b02"
+ },
+ "ask/rust-index-trait": {
+  "mark": "d9548043a5a22ea02bec",
+  "heard": "Write index for the type, and square brackets work on it. Index mutt lets them change what stands there too. What goes between the brackets is yours to choose. With an enum as the place, nobody can ask for one that is not there.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "d487403638848ace19b0"
+ },
+ "ask/rust-two-mutable-references": {
+  "mark": "e30bba724438335c7b52",
+  "heard": "Only one name at a time may change a value, so two of them never disagree. Mostly, it helps to finish with the first before you make the second, or to put the first into a block of its own. For two places of one array, split at mute gives two halves that do not overlap and swap changes two places at once.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "eefdbe3e136b843e5617"
+ },
+ "ask/rust-unreachable": {
+  "mark": "a90197a6e2b11f278f67",
+  "heard": "The macro unreachable stands where the program can never get to, by your own reckoning, in an arm of a match, for one. Should it get there all the same, it stops with a panic and the text you gave it. Better still is a type that does not allow the case, and then no such arm is needed.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d5e00b305e8468f3a3d6"
+ },
+ "ask/rust-asking-iterator": {
+  "mark": "323a9a98bc276c26b902",
+  "heard": "Something at the end of the chain asks for the values, and that gives the answer. Count, sum, product, min and max, last and nth, any and all. Find gives the first value that fits and position its place. Where the row may be empty, you get an option.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7d4e92416b90d50bc10c"
+ },
+ "ask/rust-take-and-skip": {
+  "mark": "643f758079f6134e609e",
+  "heard": "Take lets through as many values as you say and then ends, and skip leaves out the first ones. TakeWhile goes on as long as a condition holds and stops for good at the first value that fails. Together, they cut a piece out of any row, even one that never ends.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "66edffd963adee9af9f4"
+ },
+ "ask/rust-fold": {
+  "mark": "32f16569a1beda240724",
+  "heard": "Fold carries a value along, you say what it begins with, and a closure makes the next one of it and each item. A checksum is such a thing. Reduce begins with the first item itself, so it gives none for an empty row. Scan gives every step in between, such as a running total.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "096b1794893df875ef4c"
+ },
+ "ask/rust-chain-and-cycle": {
+  "mark": "ff3771202d77dbacdc2b",
+  "heard": "Chain puts one row behind another, and you go through both as if they were one. Cycle begins again at the front each time it comes to the end, so it never stops by itself. Put take behind it, or ask it for the next value once in each turn of your loop.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4a5f2462d4815d53b9d2"
+ },
+ "ask/rust-collect": {
+  "mark": "6354c3e0ff65f06fe8c2",
+  "heard": "Collect puts what an iterator gives into a list, and the type you write says which. On a chip take the vec or the string of heap lists, with room enough, too many values stop the program, so put take before it. Often it is not needed at all, because a for loop or a sum can take the values directly.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "1aa8a7011fa5478fc6e9"
+ },
+ "ask/rust-peekable": {
+  "mark": "89a278f296ade369317b",
+  "heard": "Peekable lets you look at the next value without taking it. That is how a text is read piece by piece, where one letter decides who goes on. It also tells you inside a loop whether this was the last one so that no comma stands behind it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0e435b4c5331d737b826"
+ },
+ "ask/rust-flatten-and-filter-map": {
+  "mark": "6d52e3bc182aaecb0a1e",
+  "heard": "Flatten goes through the rows inside a row one after the other, and it also drops every none and opens every sum. Filter map does two steps in one. Your closure gives some for what shall go on, and none for what shall not. So a line of numbers is read, and what is no number is left out.",
+  "by": "small.en",
+  "alike": 0.988,
+  "heard_in": "35bce8e9d045277f6de9"
+ },
+ "ask/rust-largest-by-field": {
+  "mark": "fae699e9a83b357068ed",
+  "heard": "Max by key asks a closure for the number that counts and gives you the whole thing with the largest. For the place of the largest value, number the row first, with enumerate, and let the value count. Min by key does the same for the smallest. Of two equal ones, max takes the last and min the first.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9ff9dd44927d6d6f91b0"
+ },
+ "ask/rust-starting-with-async": {
+  "mark": "033cbaf6c64097803103",
+  "heard": "Embassy brings a macro for it. Write it over in a sync main that gets a spawner, and the executor starts by itself. Every task is given to the spawner, and main may go on a waiting. And a sync function called without a wait does nothing at all. From a plain function block on runs one to its end and holds up the rest.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "8a0a5545bececd8a1a8f"
+ },
+ "ask/rust-attributes-of-test": {
+  "mark": "11d534c4472ae868b287",
+  "heard": "What should panic under the word test when stopping is what the function ought to do with the words you expect in its message. Ignore leaves a slow test out until you ask for it. Cargo test with a part of a name runs only the tests whose names have it. All of this runs on the computer, not on the chip.",
+  "by": "small.en",
+  "alike": 0.989,
+  "heard_in": "f7df0b70e2485407fbc2"
+ },
+ "ask/rust-duration": {
+  "mark": "e875952d3cf93f5a2ab4",
+  "heard": "A duration is a length of time. Make it from seconds or milliseconds and read it in either, so nobody mixes up the units. Core has it on every chip. Instant, the present moment, belongs to the computer. On the board, Milsec tells you how long it has been running, and embassy time brings an instant of its own.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a09e231be6f374c02f3d"
+ },
+ "ask/rust-linked-list-and-tree": {
+  "mark": "965c2927b0752c2e5ab6",
+  "heard": "A struct cannot hold itself. It would have no end. On a computer, a box goes in between. On a chip, put all the nodes into one array and let each name the place of the next one as a number. Such a list or tree needs no heap and cannot leak. Mostly a plain array is quicker still.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1f98503aabdf4f971d53"
+ },
+ "ask/rust-priority-queue": {
+  "mark": "40d456d35243bf45e5fc",
+  "heard": "A binary heap always hands you the largest value first, however they came in or the smallest if you say min in its type. Push and pop are quick even when it is full. The one of heapless has a fixed room. Put a pair in it, with the priority first and the job behind.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a48be8f97d1672c0fda9"
+ },
+ "ask/rust-transmute": {
+  "mark": "f118fd710c0f49402269",
+  "heard": "Transmute takes the bits of one type for another and trusts you with everything, so it is unsafe and rarely the right word. For a float, there are to bits and from bits, for bytes from L e bytes, and for a number as. For a struct out of bytes that creates xericope and bytemukcheck that it can be done.",
+  "by": "small.en",
+  "alike": 0.924,
+  "heard_in": "7478389a971fe1f27c77"
+ },
+ "ask/rust-command-line-arguments": {
+  "mark": "a3770182d8d56270d39e",
+  "heard": "Nobody starts a program on a chip with words behind its name, so there are none. What you would give it there stands as a constant at the top, or you send it over the serial monitor and read the line. On a computer, it is SDDNVARGS, or the crate clap.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "9ea343c90ef206efa01d"
+ },
+ "ask/rust-environment-variable": {
+  "mark": "ff41b9b0a3d567fa4fca",
+  "heard": "It exists only while you build. The macro option env reads it there and puts its text into the program or gives none when it was not set. So a password need not stand in the code, but whoever reads the flash of the chip can still find it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "63c432f3d6899ce0c1b3"
+ },
+ "ask/rust-percentage": {
+  "mark": "126db9115f3cb19a0058",
+  "heard": "Multiply by 100 first and divide after. Whole numbers drop the rest of a division, so the other way around a small part gives zero. For large values, take a U64 or the product does not fit. To take 15% of something, multiply by 15 and divide by 100.",
+  "by": "small.en",
+  "alike": 0.979,
+  "heard_in": "d6a88ecc7936a019e71b"
+ },
+ "ask/rust-number-to-letter": {
+  "mark": "d1859f14f246b11c4772",
+  "heard": "A U8 becomes a letter with its char, and a letter gives its number with as U32 or as U8 when it is plain English. From a U32, there is from U32, and it gives an option, because not every number is a letter. For a figure between zero and nine, there are from digit and to digit.",
+  "by": "small.en",
+  "alike": 0.993,
+  "heard_in": "fdd76e2e5e8154177797"
+ },
+ "ask/rust-pub-crate": {
+  "mark": "f0c19c5673afd45bc8b7",
+  "heard": "It lies between private and public. Your whole program may use the thing and nobody who takes your crate as a library. A plain pub opens it to everybody. With super in the brackets, only the module above may see it. In a sketch of one file, you hardly need it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c0344a0ac031fabc324c"
+ },
+ "ask/rust-doc-comments": {
+  "mark": "fa2c7cde36069efca006",
+  "heard": "Three slashes explain what stands below them. A function, a struct, a field. Two slashes with an exclamation mark explain the file or the module that they stand in and belong at its top. Cargo doc makes pages out of both and the editor shows them when you point at the name.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "41c63d3d4377c2baffca"
+ },
+ "ask/rust-procedural-macro": {
+  "mark": "412469bd3c83ab97fcc7",
+  "heard": "It is a small program that the compiler runs. It gets your code and gives back more code, as derive and entry do. It has to live in a crate of its own that is marked as a proc macro and mostly uses the crate's sin and quote. For lines that repeat, macro rules is enough and far quicker to write.",
+  "by": "small.en",
+  "alike": 0.996,
+  "heard_in": "c636d25d5a7a576dedad"
+ },
+ "ask/rust-borrow-or-reference": {
+  "mark": "2071d65dd955dcba90e1",
+  "heard": "They are two sides of one thing. The inside makes a reference, which is a value that points at another one. As long as that reference is in use, the other value is borrowed. It may be read and it may not be moved or changed. With mute, the borrow is for one name alone.",
+  "by": "small.en",
+  "alike": 0.982,
+  "heard_in": "1b71d6850d456da48630"
  }
 }
