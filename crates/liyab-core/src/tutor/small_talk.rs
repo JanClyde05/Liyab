@@ -98,6 +98,14 @@ const TALK: &[Talk] = &[
         next: &[],
     },
     Talk {
+        id: "alarm",
+        title: "When an alarm goes off",
+        manner: Manner::Warn,
+        heard: "my co detector goes off|my co detector is beeping|the carbon monoxide alarm goes off|my smoke detector goes off|the smoke alarm is beeping|i smell gas|it smells of gas",
+        says: &["Go outside first, and take everybody with you. Carbon monoxide has no smell, and gas burns at one spark, so touch no switch on the way. Call the emergency number from there. One chirp a minute is only an empty battery."],
+        next: &[],
+    },
+    Talk {
         id: "bye",
         title: "See you!",
         manner: Manner::Hello,
@@ -506,6 +514,16 @@ fn is_thanks(said: &str, words: &[String]) -> bool {
         && !words.iter().any(|word| ASKS.split_ascii_whitespace().any(|known| known == word) && !(is_all && word == "need"))
 }
 
+/// Round 28: "what should I do if my co detector goes off" came near to a board whose voltage drops. Such an alarm is no matter of
+/// electronics, and it cannot wait. An alarm somebody builds is one: "how do I make a gas alarm", "my MQ-2 beeps all the time".
+fn is_an_alarm(words: &[String]) -> bool {
+    let says = |any: &[&str]| words.iter().any(|word| any.contains(&word.as_str()));
+    let of_the_house = says(&["co", "monoxide", "smoke"]) && says(&["detector", "detectors", "alarm", "alarms"]);
+    let sounds = says(&["goes", "going", "went", "beeping", "beeps", "beep", "ringing", "rings", "sounds", "sounding", "chirping", "chirps"]);
+    let is_built = says(&["make", "build", "code", "program", "arduino", "esp32", "pico", "sensor", "mq2", "mq7", "mq135", "led", "buzzer", "project", "read"]);
+    of_the_house && sounds && !is_built
+}
+
 /// Round 22: help that is asked for without a word about what: "can you help me with my rust code".
 fn is_for_help(words: &[String]) -> bool {
     const WITH_IT: &str = "i we a me my our us with the this some rust code program sketch project need want can could would \
@@ -524,8 +542,8 @@ pub(super) fn is_a_cry_for_help(said: &str) -> bool {
 
 /// Which talk this is, when it is any.
 fn meant(said: &str) -> Option<&'static Talk> {
-    // `Ok(5)` is a value of Rust, and "what does -> ! mean" asks about a mark of it.
-    let said = said.replace("<3", "");
+    // `Ok(5)` is a value of Rust, and "what does -> ! mean" asks about a mark of it. "Thank you; it works now" has no code in it.
+    let said = said.replace("<3", "").replace("; ", ", ");
     if said.contains(['(', '{', '[', '<', '>', '`', ';', '=', '&', '*', '#', '|', '/', '_']) || said.len() > 160 {
         return None;
     }
@@ -533,6 +551,7 @@ fn meant(said: &str) -> Option<&'static Talk> {
     let words = plain_form(said);
     let at = match meanings().get(&words) {
         Some(at) => *at,
+        None if is_an_alarm(&words) => TALK.iter().position(|talk| talk.id == "alarm")?,
         None if is_thanks(said, &words) => TALK.iter().position(|talk| talk.id == "thanks")?,
         None if is_for_help(&words) => TALK.iter().position(|talk| talk.id == "help")?,
         None => return None,
@@ -663,6 +682,10 @@ mod tests {
             ("Good morning, Lia :)", "morning"),
             ("THANK YOU SO MUCH!!!", "thanks"),
             ("thank you for helping me with my light", "thanks"),
+            ("Thank you for your help; the remote now controls my fan!", "thanks"),
+            ("what should i do if my co detector goes off", "alarm"),
+            ("why is my smoke alarm beeping?", "alarm"),
+            ("I smell gas", "alarm"),
             ("salamat po", "thanks"),
             ("You're so cute", "nice"),
             ("youre the best", "nice"),
@@ -701,6 +724,9 @@ mod tests {
             "test",
             "error",
             "i need a display",
+            "how do I make a smoke alarm that beeps with an esp32",
+            "my mq2 smoke alarm goes off all the time",
+            "gas alarm project",
         ] {
             assert_eq!(id(said), None, "{said}");
         }

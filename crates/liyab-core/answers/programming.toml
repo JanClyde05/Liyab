@@ -265,7 +265,7 @@ see = ["who-is-lia", "debugging"]
 [[note]]
 id = "project-ideas"
 title = "Ideas for a first project"
-ask = "project ideas|what can i build|what should i make|beginner project|mini project|what should i build|what should i build first|build first|first project|what to make"
+ask = "project ideas|what can i build|what should i make|beginner project|mini project|what should i build|what should i build first|build first|first project|what to make|things to do with esp32|what can i make with an esp32"
 points = [
     "What is a good first project?",
     "What can I build with a microcontroller?",

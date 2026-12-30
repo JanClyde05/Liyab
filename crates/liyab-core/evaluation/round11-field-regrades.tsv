@@ -237,3 +237,16 @@ final	arduino	32017	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74a
 final	electronics	179431	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	arduino	84500	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	key	off-target	nyyny	Smoothing a reading by its average
 final	electronics	110478	836a1123c8d0f74354bbc1de898f3a223cb76c92a27dbd6f72314d7061314d2b	outside	helpful	nyyyy	UART or RS-232?
+final	electronics	23645	023e39065560bb5ccc3089cd54f4287415626f8a7a88b6baea102e4ace527adb	outside	helpful	nyyyy	Choosing a pull-up resistor value
+final	arduino	22898	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	20167	c8480d6e54b96add036521472d90be9ab524c01d9f785956c7e50caa32c38c5b	outside	helpful	nyyyy	Potentiometer current limits
+final	electronics	11048	3adf95de854365a796cdf5498f55483caed35492530ff7978c840f78c755fdf3	outside	helpful	nyyyy	Potentiometer or rheostat
+final	electronics	374040	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	106718	aab1a83ded06a872feb0ea814d35ca9498b62c7d5f73a6f1c5a2fe5de07e64e0	outside	helpful	nyyyy	Voltage divider vs regulator
+dev	arduino	13136	1b9d123c1e860258e48856fa298d1f58a92466818876c9e2f30430ac98b432cf	outside	helpful	nyyyy	All lights together, through the colors
+final	arduino	29701	39d623c51bcde030dc774216103ca17dc060e0d130c1bdd20054a36dddaac6bd	outside	helpful	nyyyy	WS2812 strip: wires and code
+final	electronics	232631	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	16767	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	60659065	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	55521365	a96d79b49b9cb6427e8cd25c728de3d4c66baa53d75f0b740730e215d11cb9c0	outside	helpful	nyyyy	Using staticlib for Rust
+final	arduino	77221	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

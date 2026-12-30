@@ -41,12 +41,13 @@ const GIVES_OUT: [(&str, &[Job]); 8] = [
     ("i2c", &[Job::Drives, Job::Drives]),
 ];
 /// The same for parts that are made from one pin.
-const PART_DOES: [(&str, Job); 6] = [
+const PART_DOES: [(&str, Job); 7] = [
     ("Light::at(", Job::Drives),
     ("Pwm::at(", Job::Drives),
     ("Servo::new(", Job::Drives),
     ("Buzzer::new(", Job::Drives),
     ("Dht::new(", Job::Drives),
+    ("Strip::new(", Job::Drives),
     ("Button::at(", Job::HeldHigh),
 ];
 /// Words that let time pass, or wait for something: a loop that has one is no race.
@@ -80,6 +81,7 @@ pub fn of(text: &str, board: &Board) -> Vec<Diagnostic> {
     found.extend(more_than_all(&sheet, board));
     found.extend(minus_behind_equals(&sheet));
     found.extend(too_fast(&sheet));
+    found.extend(never_shown(&sheet));
     found.sort_by_key(|tip| (tip.line, tip.column));
     // One line, one tip: the first thing that stops it is what counts.
     found.dedup_by_key(|tip| tip.line);
@@ -325,10 +327,11 @@ fn no_serial_port(sheet: &Sheet, board: &Board) -> Vec<Diagnostic> {
 /// `lamp.percent(255)`: Arduino counts to 255, MicroPython to 1023 or 65535, and here 100 is all of
 /// it. The libraries take a larger number as 100, so a light that was to be dim is simply on.
 fn more_than_all(sheet: &Sheet, board: &Board) -> Vec<Diagnostic> {
-    const SHARES: [(&str, &str, i64); 5] = [
+    const SHARES: [(&str, &str, i64); 6] = [
         ("Pwm", "percent", 100),
         ("Pwm", "kilo", 1000),
         ("Light", "brightness", 100),
+        ("Strip", "brightness", 100),
         ("Motor", "speed", 100),
         ("Motor", "ramp_to", 100),
     ];
@@ -568,6 +571,37 @@ fn too_fast(sheet: &Sheet) -> Vec<Diagnostic> {
             let message = "The loop has no wait, so the light changes thousands of times a second.".to_string();
             found.push(tip(sheet, place, message, words::TOO_FAST_TO_SEE, Some(fix)));
         }
+    }
+    found
+}
+
+// ------------------------------------------------------------------------------ told, and not shown
+
+/// `strip.color(0, 0, 60, 0);` in a sketch that never says `strip.show();`: the strip stays dark.
+fn never_shown(sheet: &Sheet) -> Vec<Diagnostic> {
+    // Whatever is shown may be the strip, under another name in a function it was lent to.
+    if (1..=sheet.count()).any(|line| sheet.bare(line).contains(".show(")) {
+        return Vec::new();
+    }
+    let Some((first, last)) = sheet.main() else { return Vec::new() };
+    let mut found = Vec::new();
+    // At the last bracket of main all that was made in it has ended.
+    for (name, _) in sheet.things_of("Strip", last.saturating_sub(1).max(first)) {
+        let asks = ["color", "fill", "turn"].map(|word| format!("{name}.{word}("));
+        let told = |line: &usize| asks.iter().any(|asks| sheet.bare(*line).contains(asks));
+        let (Some(line), Some(end)) = ((first..=last).find(told), (first..=last).rev().find(told)) else {
+            continue;
+        };
+        let set_in: String = sheet.line(end).chars().take_while(|letter| letter.is_whitespace()).collect();
+        let fix = Fix {
+            changes: vec![sheet.before_line(end + 1, &format!("{set_in}{name}.show();"))],
+            says: "Sends the colors down the wire.".to_string(),
+            by: By::Lia,
+        };
+        let from = sheet.line(line).chars().take_while(|letter| letter.is_whitespace()).count() + 1;
+        let place = (line, from, sheet.line(line).trim_end().chars().count() + 1);
+        let message = format!("`{name}` is told its colors and never asked to show them, so it stays dark.");
+        found.push(tip(sheet, place, message, words::NEVER_SHOWN, Some(fix)));
     }
     found
 }
@@ -820,5 +854,29 @@ mod tests {
         let race = sketch("", "        board.led.toggle();");
         assert_eq!(titles(&race, small()), [(11, words::TOO_FAST_TO_SEE.title)]);
         assert!(titles(&mended(&race), small()).is_empty());
+    }
+
+    #[test]
+    fn a_strip_that_is_told_its_colors_and_never_shown_is_told() {
+        let above = "    let mut strip = Strip::new(PIN_A, 8);\n    strip.brightness(20);";
+        let dark = sketch(above, "        for light in 0..8 {\n            strip.color(light, 0, 60, 0);\n            wait_ms(100);\n        }");
+        assert_eq!(titles(&dark, small()), [(13, words::NEVER_SHOWN.title)]);
+        let after = mended(&dark);
+        assert!(after.contains("            strip.color(light, 0, 60, 0);\n            strip.show();\n"), "{after}");
+        assert!(titles(&after, small()).is_empty(), "{after}");
+        // It comes behind the last of them.
+        let two = sketch(above, "        strip.fill(0, 0, 0);\n        strip.color(0, 0, 60, 0);\n        wait_ms(100);");
+        assert!(mended(&two).contains("strip.color(0, 0, 60, 0);\n        strip.show();"), "{}", mended(&two));
+        // One that was lent to a function may be shown there, and one that is only made is dark on purpose.
+        let lent = format!("{}\nfn paint(lights: &mut Strip) {{\n    lights.fill(9, 0, 0);\n    lights.show();\n}}\n", sketch(above, "        paint(&mut strip);\n        wait_ms(100);"));
+        assert!(titles(&lent, small()).is_empty());
+        assert!(titles(&sketch(above, "        wait_ms(100);"), small()).is_empty());
+        // Arduino counts how bright from 0 to 255.
+        let bright = sketch("    let mut strip = Strip::new(PIN_A, 8);\n    strip.brightness(128);", "        strip.show();\n        wait_ms(100);");
+        assert_eq!(titles(&bright, small()), [(10, words::ALL_IS_A_HUNDRED.title)]);
+        assert!(mended(&bright).contains("strip.brightness(50);"));
+        // A pin that can only listen lights nothing.
+        let listens = sketch("    let mut strip = Strip::new(34, 8);", "        strip.show();\n        wait_ms(100);");
+        assert_eq!(titles(&listens, boards::find("esp32-devkit-v1").unwrap()), [(9, words::ONLY_LISTENS.title)]);
     }
 }

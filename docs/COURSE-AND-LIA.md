@@ -4,22 +4,22 @@ Created by Jan Clyde T. Talosig
 
 ## What a student gets
 
-All 401 titles in the original plan now have teaching content. The original 167 lessons
-are joined by 234 short workshops. They are not 234 new hardware drivers. Each workshop
+All 401 titles in the original plan have teaching content, and seven lessons came later. The
+174 full lessons are joined by 234 short workshops. They are not 234 new hardware drivers. Each workshop
 has an explanation, a worked example, a prediction with three choices and feedback, and
 a transfer exercise. 62 include a runnable calculation or state model, explicitly labeled
 as such. These measure no physical signals. The remaining workshops use diagrams, reading,
-reasoning, design or bench-planning exercises. In total: 2,402 steps and 384 quizzes.
+reasoning, design or bench-planning exercises. In total: 408 lessons, 2,488 steps and 391 quizzes.
 
-| Shelf | Original | Workshops | New Rust models | Quizzes in all |
+| Shelf | Full lessons | Workshops | Rust models in them | Quizzes in all |
 |---|---:|---:|---:|---:|
 | Start here | 5 | 5 | 1 | 10 |
-| The window, part by part | 20 | 1 | 0 | 9 |
-| The Liyab libraries | 15 | 3 | 3 | 13 |
+| The window, part by part | 21 | 1 | 0 | 10 |
+| The Liyab libraries | 18 | 3 | 3 | 16 |
 | Rust from nothing, on a chip | 27 | 8 | 5 | 35 |
 | How a microcontroller works | 5 | 25 | 10 | 30 |
 | Pins, buses and parts, one by one | 59 | 12 | 4 | 71 |
-| The ESP32 and the internet of things | 21 | 64 | 22 | 85 |
+| The ESP32 and the internet of things | 24 | 64 | 22 | 88 |
 | Async and Embassy | 9 | 16 | 0 | 25 |
 | Board by board | 6 | 37 | 9 | 43 |
 | Tools, and finding what is wrong | 0 | 22 | 1 | 22 |
@@ -49,7 +49,7 @@ reasoning, design or bench-planning exercises. In total: 2,402 steps and 384 qui
 
 ### What is voiced
 
-The course has 2,402 narrated steps, including 936 workshop steps. The 3,055 clips in the
+The course has 2,488 narrated steps, including 936 workshop steps. The 3,055 clips in the
 local bank also include 613 Ask lines and 40 short reactions. The UI still says Read if
 an installation lacks a recording. A rendering check includes decoding, matching the
 captions and checking the measured recognition records. That is not a human listening test.
@@ -640,6 +640,29 @@ The assistant that develops Liyab graded all of them. See the [round 26 study](r
 **What the examples promise is run.** The lines of 216 words of Rust run on a computer in each verification, and what the comments beside them say is compared with what is printed.
 
 The assistant that develops Liyab graded all of them. See the [round 27 study](research/40-a-harder-search-box.md).
+
+## Round 28: why she misses
+
+**First the misses were read, all 142 of the lists of Round 27.** For 72 nothing was written that answers, 38 times she had it and only asked back, 21 times she picked another one, and 11 times a rule took the question. So perfect finding alone would have given 87 of 100.
+
+**A new note got no chance.** The judge that says whether a note may be said had learned from notes with a history. A new note got 0.04 where it helps and an old one 0.61. A second judge for new notes gives them 0.62.
+
+**The teacher writes answers now, and is not only asked for a verdict.** What people type and no note covers gets a short answer from a large language model, is read twice more with a strict eye, and goes into a bank: some 57,000 answers, asked in some 92,000 ways. She says one where no note of hers answers, and calls it what it is: something out of her notebook.
+
+**A whole sentence is read by its heart,** and where she is not sure she shows her best guess, called one, with the others below it, in the place of a question back. A sentence with nothing of her world in it still gets none.
+
+**Measured on lists that stayed sealed until the program was frozen,** right at once or as the best guess, of 100 questions that are about her subjects:
+
+| List | Hers | Before | After |
+|---|---:|---:|---:|
+| Search words, four lists | 332 | 47 | **57** |
+| Whole questions that people typed, two lists | 126 | 40 | **67** |
+| The same with new beginnings and new things, two lists | 101 | 22 | **41** |
+| Sentences of a class that a language model played | 100 | 41 | **63** |
+
+It costs something: at 173 questions of the same lists that are none of hers she spoke 15 times before and 40 times now, mostly as a guess.
+
+The assistant that develops Liyab graded all of them. See the [round 28 study](research/41-why-she-misses.md).
 
 ## Improvement loop
 

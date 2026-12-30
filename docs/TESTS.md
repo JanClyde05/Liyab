@@ -11,6 +11,35 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## Why she misses, 29 to 31 December 2026
+
+What changed in the program: a bank of 57,509 short answers, asked in 91,880 ways (`answers/known.tsv`, `tutor/known.rs`), a second judge for notes that are new, a long question is read by its heart and a sentence of her world gets a best guess in the place of a question back (`tutor/heart.rs`, `tutor.rs`), more to say after a dot, a library for LED strips, 92 kinds of question about a part, 408 lessons, 1,044 notes and an answer for a gas or a smoke alarm that goes off. The study is
+[41. Why she misses](research/41-why-she-misses.md).
+
+The lists stayed sealed until the program was frozen, and the program before the change and the one after it got the same questions. "Right" is what is said at once or shown as her best guess, of 100 questions that are hers:
+
+| List | Program | Hers | Right, before | after | Wrong or nothing, before | after |
+|---|---|---:|---:|---:|---:|---:|
+| Search words, twelve and thirteen | 93s | 180 | 50.6 | 57.2 | 38.9 | 34.4 |
+| Search words, fourteen, most of its pool is in the bank | 93u | 92 | 47.8 | 65.2 | 39.1 | 29.3 |
+| Search words, sixteen, another pool | 93u | 60 | 33.3 | 43.3 | 46.7 | 38.3 |
+| Whole questions that people typed, eighteen and nineteen | 93y, 94a | 126 | 39.7 | 66.7 | 50.0 | 27.0 |
+| The same with new beginnings and new things, twenty and twenty-one | 93y, 94a | 101 | 21.8 | 40.6 | 58.4 | 50.5 |
+| Sentences of a class that a language model played, class eight | 93y | 100 | 41 | 63 | 20 | 17 |
+
+What it costs: at 173 questions of lists eighteen to twenty-one that are none of hers she spoke 15 times before and 40 times now, most of these as a guess.
+
+Every grade stands beside its answer in `docs/research/round28/`. An AI assistant wrote the scripts and the program, and graded the replies. No person did.
+
+- **The tests of the core:** 715 of 715. **Of all parts together** 903 pass and one does not, on purpose: it says that a sentence of a lesson has no recording yet, and the recordings of this round come next.
+- **The verifier's own tests:** 80 of 80. New: an answer out of the bank is known by its title.
+- **The guard set** of 1,476 questions with known answers: 1,428 right at once, 40 offered, 8 rightly refused, none lost. For eleven of them a second answer is accepted now, six of these out of the bank.
+- **The contracts of Rounds 2 to 13:** all pass. 41 answers to old public questions had changed and were graded again by reading: 20 are helpful, 20 ask back or stop, and one is about something else (a bare ultrasonic transducer got the words for a HC-SR04). For five of them the bank had said something thin or beside the question, and that is mended. One contract was exchanged: "Explain quantum entanglement" stood among the questions she has to turn away, and the bank has an answer to it now. "Explain the French Revolution" stands in its place.
+- **The same question behind another one:** of 201 questions 4 get another answer behind one that has nothing to do with them, and 6 are allowed (`tools/behind_another.py`). Asked of 94b, the program before the last eight answers were mended.
+- **The motion of her pictures:** 27 of 27.
+- **The bank was read three times.** The third reading, with the two best examples of what is wrong, took 257 of 45,039 answers out and mended 863. 3,266 of 95,142 second ways of asking had asked for something else and are gone. Of 62 answers to whole questions, drawn by chance, the assistant found 56 right, 3 half right and 3 wrong (`docs/research/round28/bank-sample-two-graded.tsv`).
+- **Not run with this program yet:** the window in all its sizes, the ten boards, the package and the test without a network. They belong to the verification before a release.
+
 ## A harder search box, 29 December 2026
 
 What changed in the program: two things are put side by side out of a list (`answers/beside.toml`, `tutor/beside.rs`; it had 282 entries when the lists were asked and has 1,173 now, and it answers "what is an IGBT" as well), 136 parts have a line on how to test them, a board is asked what it can bear (`tutor/boards_asked.rs`), 418 words of Rust instead of 289, a question about Rust is read in its plainest form, 231 subjects instead of 153, and a part with a word beside it that she does not know gets a best guess. The study is

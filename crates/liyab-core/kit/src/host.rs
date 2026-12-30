@@ -134,6 +134,34 @@ impl RawPwm {
     }
 }
 
+/// For the tests: what each strip was sent last, by the number of its pin.
+static WIRES: Mutex<Vec<(u8, Vec<[u8; 3]>)>> = Mutex::new(Vec::new());
+
+/// A strip of lights that nobody sees.
+pub struct RawStrip {
+    number: u8,
+}
+
+impl RawStrip {
+    pub fn take(number: u8) -> Result<RawStrip, &'static str> {
+        Ok(RawStrip { number })
+    }
+
+    pub fn send(&mut self, lights: impl Iterator<Item = [u8; 3]>) {
+        let sent: Vec<[u8; 3]> = lights.collect();
+        let mut wires = WIRES.lock().unwrap();
+        wires.retain(|(number, _)| *number != self.number);
+        wires.push((self.number, sent));
+    }
+}
+
+/// For the tests: what the strip on a pin was sent last.
+#[cfg(test)]
+pub fn on_the_wire(number: u8) -> Vec<[u8; 3]> {
+    let wires = WIRES.lock().unwrap();
+    wires.iter().find(|(pin, _)| *pin == number).map(|(_, sent)| sent.clone()).unwrap_or_default()
+}
+
 /// One for each test that wants one.
 pub const SERIAL_PORTS: usize = 4;
 

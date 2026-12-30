@@ -134,7 +134,7 @@ see = ["tcp-udp", "ip-address"]
 [[note]]
 id = "http"
 title = "HTTP"
-ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client|send data to a server|post sensor data|http request from esp32|raw http get request|get request by hand|get request without a library"
+ask = "http|get request|post request|rest|rest api|api|fetch a page|web request|status code|404|200|call an api|http client|send data to a server|post sensor data|http request from esp32|raw http get request|get request by hand|get request without a library|arduino send http request"
 points = [
     "What is HTTP?",
     "What is the difference between GET and POST?",
@@ -250,7 +250,7 @@ see = ["mqtt", "http", "format"]
 [[note]]
 id = "ntp"
 title = "The time of day"
-ask = "ntp|time|real time|clock time|date and time|get current time|sntp|what time is it|timestamp|rtc"
+ask = "ntp|time|real time|clock time|date and time|get current time|sntp|what time is it|timestamp|rtc|how to get current time on esp32|get the current time from the internet"
 points = [
     "How do I get the time of day on my board?",
     "What is NTP?",
@@ -264,7 +264,7 @@ see = ["timers", "wifi"]
 [[note]]
 id = "esp-now"
 title = "ESP-NOW"
-ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link|esp-now with wifi|esp-now and wifi at the same time"
+ask = "esp-now|espnow|esp now|without router|board to board|peer to peer|direct|two esp32 talk|mac address peer|no wifi network|link boards wirelessly|wireless between microcontrollers|boards talk without wifi|cheap wireless link|esp-now with wifi|esp-now and wifi at the same time|esp32 to esp32 communication|connect two esp32 with wifi|esp32 to esp32 without internet|two esp32 talk to each other|esp32 to esp32 wifi communication"
 points = [
     "What is ESP-NOW?",
     "How do two ESP32 boards talk without a router?",
@@ -383,7 +383,7 @@ see = ["ssid-password", "https", "outside"]
 [[note]]
 id = "iot"
 title = "The internet of things"
-ask = "iot|internet of things|what is iot|smart home|connected device|iot project|how do i start with iot|send data to the internet"
+ask = "iot|internet of things|what is iot|smart home|connected device|iot project|how do i start with iot|send data to the internet|what is iot network|what is iot based|what is iot in computer"
 points = [
     "What is the internet of things?",
     "What are the steps of an IoT project?",

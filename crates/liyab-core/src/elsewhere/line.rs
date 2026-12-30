@@ -1562,7 +1562,7 @@ impl Reading<'_> {
         if let Some(part) = part_of(&kind.text) {
             self.name(&kind.text);
             self.shaped(help_of_part(&kind.text, part));
-            let made = maker_of(part.here).filter(|_| !self.outside && part.here != "Light");
+            let made = maker_of(part.here).filter(|_| !self.outside);
             let Some(maker) = made else {
                 self.stop(help_of_part(&kind.text, part));
                 return Some(None);
@@ -1575,7 +1575,13 @@ impl Reading<'_> {
                 .get(1..rest.len().saturating_sub(1))
                 .map(arguments)
                 .unwrap_or_default();
-            if let Some([pin]) = given.first() {
+            // `Adafruit_NeoPixel strip(8, 5);`: there the lights come first, and the pin after them.
+            let mut pin_at = 0;
+            if let ("Strip", [[lights], _, ..]) = (part.here, given.as_slice()) {
+                pin_at = 1;
+                value = value.replace(", 8)", &format!(", {})", lights.text));
+            }
+            if let Some([pin]) = given.get(pin_at) {
                 let is_a_pin = matches!(pin.sort, Sort::Number | Sort::Name) && word_of(&pin.text).is_none();
                 if is_a_pin && value.contains("PIN_A") && !value.contains("PIN_B") {
                     value = value.replace("PIN_A", &pin.text);
@@ -3335,6 +3341,14 @@ mod tests {
                 ("Wire.begin(8, 9);", "let bus = board.i2c(8, 9);"),
                 ("Servo servo;", "let mut servo = Servo::new(board.pin(PIN_A));"),
                 ("DHT dht(4, DHT11);", "let mut dht = Dht::dht11(board.pin(4));"),
+                (
+                    "Adafruit_NeoPixel pixels(16, 5, NEO_GRB + NEO_KHZ800);",
+                    "let mut pixels = Strip::new(board.pin(5), 16);",
+                ),
+                (
+                    "Adafruit_NeoPixel strip(NUMPIXELS, PIXEL_PIN);",
+                    "let mut strip = Strip::new(board.pin(PIXEL_PIN), NUMPIXELS);",
+                ),
                 ("while (!Serial);", ""),
                 ("bitSet(flags, 3);", "flags |= 1 << 3;"),
                 ("if (bitRead(flags, 3) == 1) {", "if ((flags >> 3) & 1) == 1 {"),

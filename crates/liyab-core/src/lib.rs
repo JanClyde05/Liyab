@@ -26,6 +26,7 @@ pub mod note_lines;
 pub mod paths;
 pub mod peek;
 pub mod placeholders;
+pub mod plain;
 pub mod ports;
 pub mod project;
 pub mod room;

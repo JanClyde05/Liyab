@@ -1199,6 +1199,86 @@ impl Coarse {
     }
 }
 
+/// Round 28: the numbers of many short texts, two of them in a byte ([`Coarse`]): the ways the bank of answers is asked. Which
+/// text a row belongs to is told by its place.
+pub struct Lines {
+    /// The SHA-256 of the weights of the encoder that made them.
+    pub model: String,
+    /// The SHA-256 of the texts: see [`lines_sha256`].
+    pub texts: String,
+    rows: Coarse,
+}
+
+#[derive(Deserialize, serde::Serialize)]
+struct LinesHeader {
+    model: String,
+    texts: String,
+}
+
+/// The SHA-256 of texts, in order, each on a line of its own.
+pub fn lines_sha256(texts: &[&str]) -> String {
+    let mut hash = Sha256::new();
+    for text in texts {
+        hash.update(text.as_bytes());
+        hash.update(b"\n");
+    }
+    format!("{:x}", hash.finalize())
+}
+
+impl Lines {
+    pub fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LROW0001") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: LinesHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let rows = bytes.get(12 + length..)?;
+        (rows.len() % Coarse::BYTES == 0).then(|| Self { model: header.model, texts: header.texts, rows: Coarse::read(rows) })
+    }
+
+    /// The file for these texts, as `encoder` reads them. There are tens of thousands, so every core of the computer takes a share.
+    pub fn write(encoder: &Encoder, texts: &[&str]) -> Vec<u8> {
+        let header = LinesHeader { model: encoder.weights_sha256.clone(), texts: lines_sha256(texts) };
+        let encoded = serde_json::to_vec(&header).expect("a header is JSON");
+        let mut file = b"LROW0001".to_vec();
+        file.extend_from_slice(&u32::try_from(encoded.len()).unwrap().to_le_bytes());
+        file.extend_from_slice(&encoded);
+        let cores = std::thread::available_parallelism().map_or(1, std::num::NonZeroUsize::get);
+        let share = texts.len().div_ceil(cores).max(1);
+        let parts: Vec<Vec<u8>> = std::thread::scope(|scope| {
+            let working: Vec<_> = texts
+                .chunks(share)
+                .map(|texts| {
+                    scope.spawn(move || {
+                        let mut part = Vec::with_capacity(texts.len() * Coarse::BYTES);
+                        for text in texts {
+                            Coarse::write(&encoder.embed(text), &mut part);
+                        }
+                        part
+                    })
+                })
+                .collect();
+            working.into_iter().map(|part| part.join().expect("a text is read")).collect()
+        });
+        file.extend(parts.concat());
+        file
+    }
+
+    /// How many texts there are.
+    pub fn len(&self) -> usize {
+        self.rows.len()
+    }
+
+    pub fn is_empty(&self) -> bool {
+        self.len() == 0
+    }
+
+    /// How near each text is to the one whose numbers are given, in order.
+    pub fn nearness(&self, asked: &[f32]) -> Vec<f32> {
+        self.rows.nearness(asked)
+    }
+}
+
 /// One question of a study, and the notes it was graded with.
 #[derive(Clone, Debug, PartialEq)]
 pub struct Graded {

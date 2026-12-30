@@ -1,0 +1,101 @@
+number	question	grade	what she said
+1	water pump schematic	right	SAYS Water pump: wires and code: A pump is a motor, so no pin feeds it: a relay or a MOSFET switches it, and it has a supply of 
+2	how accurate is an anemometer	wrong	ASKS How exact a sensor is | When an analog reading is wrong
+3	how to wire vibration sensor	right	SAYS Vibration sensor: wires and code: Inside, a tiny spring touches its case when it is shaken. So DO flickers and does not stay. Wai
+4	how to connect lcd with mobile	spoke	guesses: LCD 1602: wires and code | An LCD with blocks or no letters | 3.3 volts and 5 volts | The second line of an LCD
+5	how to wire level shifter	right	SAYS Wiring: Level shifter: The low side is your board, and the high side the part with 5 volts. Both sides need their volt
+6	can i use buzzer as speaker	wrong	SAYS Buzzer and speaker: I have no program ready for these two together, but one for each. Set both up above the loop, g
+7	how accurate are hall sensors	wrong	ASKS How exact a sensor is | Reed, tilt and hall switches | Speed of a wheel or a bike
+8	linear actuator ideas	wrong	STOPS 
+9	do drones use dc motors	wrong	guesses: DC motor: wires and code | Driving a motor | The diode across a coil | How fast a motor turns
+10	why is my coros heart rate monitor not working	stopped	ASKS When the serial monitor stays empt | The serial monitor | When a sensor gives nothing
+11	ir receiver wiring	right	SAYS IR receiver: wires and code: Seen from the front, with the bulge towards you and the legs down, they are output, ground and 
+12	how to program perun mosfet	spoke	guesses: MOSFET: wires and code | A transistor as a switch | A transistor, a MOSFET or a relay | A resistor at the gate of a MOSFET
+13	how many transistors in a gpu	wrong	STOPS 
+14	how to install diode on alternator	stopped	ASKS The diode across a coil | A transistor, a MOSFET or a relay
+15	can i use rgb led strip without controller	offered	ASKS Power and wiring for an LED strip | Going through the colors
+16	npn resistor pinout	right	guesses: Transistor: wires and code | A transistor as a switch | The diode across a coil | The three legs of a transistor
+17	resistive touch sensor example	right	guesses: Touch sensor: wires and code | Touch pins | A button that reads the wrong way round | A touch sensor that does not react
+18	nrf24l01 pinout diagram	right	SAYS Wiring: nRF24L01: 3.3 volts only. Put a capacitor of 10 to 100 microfarads right between its VCC and GND: a weak 
+19	how to program e ink display	right	SAYS Wiring: E-paper display: It takes some seconds to draw a page, and then keeps it without any power. BUSY tells you when 
+20	how accurate is the button on a turkey	stopped	STOPS Reading a button
+21	how to wire mosfets in parallel	wrong	guesses: MOSFET: wires and code | A transistor as a switch | A transistor, a MOSFET or a relay | A resistor at the gate of a MOSFET
+22	ldr pinout diagram	right	SAYS LDR: wires and code: An LDR has no plus and no minus. With the resistor it makes a divider, and the pin between the 
+23	how much lcd replacement	stopped	STOPS 
+24	soil moisture sensor raspberry pi pico	right	SAYS Soil moisture sensor: wires and code: Write down the number in dry air and the number in a glass of water, only up to the line on the
+25	control servo motor with raspberry pi pico	right	SAYS Servo: wires and code: One small servo may run from the 5 volts of the board. A larger one, or more than one, needs a 
+26	is it safe to eat watermelon seeds	stopped	STOPS 
+27	how accurate is mpu6050	wrong	STOPS What a motion chip measures | A robot that balances on two wheel | How exact a sensor is
+28	esp32c6 rgb led example	right	guesses: RGB LED: wires and code | Giving the light a color | Why an LED needs a resistor | Making colored lights less bright
+29	do teslas use dc motors	spoke	guesses: DC motor: wires and code | Driving a motor | The diode across a coil | How fast a motor turns
+30	ldr circuit example	right	SAYS LDR: wires and code: An LDR has no plus and no minus. With the resistor it makes a divider, and the pin between the 
+31	how to connect gps module with arduino	right	SAYS GPS module: wires and code: Put it at a window or outside. The first time it takes some minutes until it knows where it is,
+32	tantalum capacitor pinout	wrong	STOPS The small capacitor by a chip
+33	how to use an oled display with raspberry pi pico	right	SAYS OLED display: wires and code: Read the print, for some have VCC and GND the other way round. Nearly all answer at 0x3C. If it
+34	how to code oled display esp32	right	SAYS OLED display: wires and code: Read the print, for some have VCC and GND the other way round. Nearly all answer at 0x3C. If it
+35	how to code photoresistor	right	SAYS LDR: wires and code: An LDR has no plus and no minus. With the resistor it makes a divider, and the pin between the 
+36	acs712 current sensor pinout	right	SAYS ACS712: wires and code: With no current it gives 2.5 volts, and goes up or down from there. That can pass 3.3: put 10,0
+37	how much ir sensor cost	right	SAYS What a project costs: I know no shop and no price of today, so take this as a feeling. A board with Wi-Fi costs about
+38	can i use ups as voltage regulator	spoke	guesses: Wiring: AMS1117 | Power for the board | Voltage drop: volts that get lost on the way
+39	neo6m gps module pinout	right	SAYS GPS module: wires and code: Put it at a window or outside. The first time it takes some minutes until it knows where it is,
+40	how to install rotary switch	wrong	STOPS 
+41	ads1115 example code c	right	guesses: ADS1115: wires and code | Fewer or more bits from an ADC
+42	how many led lights on a 15 amp circuit	stopped	ASKS How much current does it all draw? | Many LEDs at once
+43	how many rpm stepper motor	right	SAYS How fast a small stepper turns: The 28BYJ-48 is a slow one: about 15 turns a minute is all it has. step takes the time for one 
+44	soil moisture sensor diagram	right	SAYS Soil moisture sensor: wires and code: Write down the number in dry air and the number in a glass of water, only up to the line on the
+45	why use cochran formula	stopped	STOPS 
+46	best sensor for mouse	stopped	ASKS Sensors to begin with | Which library for which part?
+47	how to make a load cell	right	SAYS HX711: wires and code: If the number falls when you put something on it, swap the white and the green wire. Set it to 
+48	photoresistor module pinout	right	SAYS LDR: wires and code: An LDR has no plus and no minus. With the resistor it makes a divider, and the pin between the 
+49	arduino power pins	right	SAYS Arduino Uno: That stands in the datasheet of the chip. Here is what it says.
+50	what is adc in mri	spoke	guesses: ADC: measuring a voltage | What the bits of an ADC mean
+51	what is iot technology	offered	ASKS The internet of things | MQTT
+52	when should i use azelaic acid	stopped	STOPS 
+53	esp32 motor control wifi	right	SAYS A web server on the board: A board can be the server: it listens on port 80, and when a browser connects it sends back a p
+54	pico pins layout	wrong	ASKS A drawing of the wires | Reading a pin map | Which pins are safe to use
+55	belly button always wet and smelly	stopped	ASKS Smoke, a burnt smell, or a hot par | A case against dust, water and hea
+56	what is gpio in raspberry pi	right	SAYS GPIO: the pins: A GPIO is a pin the program controls. As an output it drives its wire high, which is 3.3 volts 
+57	rust f32 to u32	right	SAYS Float to int in Rust: Write as i32 behind it. What comes after the point is cut off and not rounded, so 2.9 becomes 2
+58	esp32 getting started	right	SAYS From the box to the first light: Join the board to the computer with a USB cable that carries data. At the top of the window, ch
+59	led clock always ingenious	stopped	STOPS The clock tree of a chip
+60	led always and forever	spoke	SAYS A light that stays on: To keep it on, say on once before the loop, and nothing about it inside. If it will not go off,
+61	rust if let ok	wrong	SAYS Result: it worked, or why not: A Result is either Ok with the value, or Err with what went wrong. Anything that can fail gives
+62	how to reset arduino ide	wrong	SAYS The same board with Arduino again: Yes, and nothing has to be undone. An upload puts one program in the place of the other, and on
+63	rust refcell rc	wrong	guesses: Why Mutex, RefCell and Option together | Two drivers on one bus
+64	how to use time in arduino	wrong	SAYS Which boards Liyab programs: Liyab builds today for the ESP32 family, the RP2040 boards and the STM32 blue and black pills. 
+65	display not working on pc	spoke	SAYS A small screen that stays dark: A small screen that stays dark is usually one of four things. Its power or its ground is missin
+66	rust iterator trait	right	SAYS Iterator of your own in Rust: One function is enough: next gives Some with the following value, or None at the end. Write it 
+67	how to display text in arduino	right	SAYS A text on the OLED: Here is a program for that: read the sensor, show the number, wait a little, and begin again. W
+68	esp32 stuck on hard resetting	wrong	ASKS Power for the board | When an upload fails | Why a board restarts
+69	sensor not detected nest thermostat	spoke	guesses: When a sensor gives nothing | When a part does not start
+70	how to install rust in vscode	right	SAYS Rust for a board without Liyab: Four things. rustup, which installs Rust. The target of your chip, added with rustup target add
+71	rust u8 max value	right	SAYS Size of a number type in Rust: The name says it. u8 and i8 take one byte, u16 and i16 two, u32, i32, f32 and char four, and u6
+72	rust arduino hal	wrong	ASKS Can I use an Arduino library? | Bringing an Arduino sketch over | HAL, PAC and board crates
+73	how to connect two arduino	right	guesses: Two boards that talk by wire | Two boards at the same time
+74	how to make a digital thermometer using arduino	right	SAYS A project: thermometer: A sensor for the air and a small screen. Print the numbers in the serial monitor first, and bri
+75	esp32 failed to connect with the device	wrong	ASKS Ports | Does the board need a driver? | When it will not join
+76	how to control ac motor speed with arduino	wrong	SAYS The speed of a motor: speed takes percent, from minus 100 to 100. A small motor only begins to turn at 30 or so: belo
+77	how to connect 2 arduino uno	right	guesses: Two boards that talk by wire | Two boards at the same time
+78	rust how to make cream	stopped	STOPS 
+79	serial monitor not showing anything arduino	right	SAYS When the serial monitor stays empty: Go through four things. Is the monitor open? The button says Close when it is. Is the port at t
+80	how to store data in arduino uno	offered	ASKS Readings into Excel | Holding, clearing, saving the moni | Keeping a value without power
+81	how to turn on and off led arduino	right	guesses: Switching the light of the board | An LED of your own on a pin
+82	rust module declaration missing	right	guesses: Modules and use | It says that a library is missing | A module or a crate? | What takes the place of include
+83	how to reset esp32 s3	right	SAYS The EN pin and its button: EN stands for enable, and it is the main switch of an ESP32. While it is low the chip is off, a
+84	rust format args	right	guesses: Printing values: {} and {:?} | Tidying a sketch: Auto format
+85	rust format macro	wrong	SAYS Width and padding in Rust: Behind the colon stands how wide it shall be. A number gives the width, a small sign before it 
+86	rust let mut meaning	right	SAYS mut: a value that may change: With let alone a name keeps its value for good. With let mut the value may be changed later, as
+87	how to use esp32 as wifi adapter	wrong	ASKS The lines that join Wi-Fi | Joining Wi-Fi | ESP-NOW, Bluetooth or Wi-Fi?
+88	raspberry pi pico not connected arduino ide	right	SAYS Ports: A board on a USB cable shows up as a port, with a name like COM7. Liyab lists the ports at the 
+89	how to read if a button is pressed arduino	right	SAYS Several buttons: Give each button a pin and a name of its own, and ask each of them in every round of the loop. 
+90	upload failed nbi clearance	stopped	ASKS When an upload fails | The same board with Arduino again
+91	esp32 won t connect to arduino ide	offered	ASKS The same board with Arduino again | Ports | When it will not join
+92	how to connect current sensor to esp32	right	SAYS ACS712: wires and code: With no current it gives 2.5 volts, and goes up or down from there. That can pass 3.3: put 10,0
+93	how to read sensor data in arduino	right	SAYS The sensor in the Serial tab: Here is a program for that: read the sensor, show the number, wait a little, and begin again. W
+94	how to control speed of servo motor arduino	offered	guesses: Changing a speed little by little | How fast a motor turns | Sweeping a servo
+95	rust usize to u32	right	SAYS usize in Rust: usize is the whole number that counts places and lengths. It is as wide as an address of the ch
+96	rust expected an item	wrong	STOPS Mismatched types | Giving a value back
+97	how to blink an led using esp32	right	SAYS Blinking the light: A blink is a loop with two things in it: change the light, and wait. toggle changes it to the o
+98	rust let vs mut	right	SAYS let or mut?: Here they stand side by side. Under each you read when to take it.
+99	how to measure current esp32	right	SAYS Measure small currents with an INA219: The INA219 sits in the plus wire, between the supply and what it feeds, and bears up to 26 volt
+100	how to connect wifi module to arduino	wrong	SAYS The lines that join Wi-Fi: Take them from the example, for there are many and they belong together: Examples, The internet

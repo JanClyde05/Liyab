@@ -1,0 +1,463 @@
+# Which pin does what, on boards and chips that Liyab has no map of: "arduino uno pinout", "555 timer pinout", "2n2222 pin configuration".
+#
+# Round 28, 30 December 2026. "Pinout" is the word that is typed most of all: 553 of 12,821 real questions have it. The boards that Liyab
+# builds for have their map, and the parts have their wires. The Uno, the board of most classes, had nothing, and neither had the chips
+# with legs that lie in every kit. Written by the AI assistant that develops Liyab, from the sheets of the makers.
+#
+#   names    how it is written, with a bar between
+#   title    over the answer
+#   pins     each as "pin or pins | what it does"
+#   alone    true where its name alone asks for the table: "esp32 cyd"
+#   also     one sentence more under the table
+#   see      notes that go on from here
+
+[[pinout]]
+names = "arduino uno|uno|uno r3|arduino uno r3|arduino|atmega328p|atmega328"
+title = "The pins of an Arduino Uno"
+pins = [
+    "0 and 1 | RX and TX of the serial port. Leave them free, for a sketch is uploaded over them.",
+    "2 to 13 | Digital: made high or low, or read.",
+    "3, 5, 6, 9, 10, 11 | PWM, marked with a ~: how bright, how fast.",
+    "2 and 3 | Can call an interrupt.",
+    "10 to 13 | SPI: SS, MOSI, MISO and SCK.",
+    "13 | The light of the board hangs here too.",
+    "A0 to A5 | Analog: 0 to 5 V become 0 to 1023. They work as digital pins too.",
+    "A4 and A5 | I2C: SDA and SCL.",
+    "5V, 3.3V, GND | The supply for parts. 3.3 V gives only 50 mA.",
+    "VIN | 7 to 12 V from outside.",
+    "RESET, AREF, IOREF | Starts anew, the top of the analog range, and the voltage of the pins.",
+]
+also = "Its pins work at 5 V and give 20 mA each. Liyab does not build for it yet."
+see = ["how-from-arduino"]
+
+[[pinout]]
+names = "arduino nano|nano|nano v3"
+title = "The pins of an Arduino Nano"
+pins = [
+    "0 and 1 | RX and TX of the serial port.",
+    "2 to 13 | Digital, as on the Uno. The light hangs on 13.",
+    "3, 5, 6, 9, 10, 11 | PWM.",
+    "2 and 3 | Can call an interrupt.",
+    "10 to 13 | SPI: SS, MOSI, MISO and SCK.",
+    "A0 to A5 | Analog, 0 to 5 V. A4 is SDA and A5 is SCL.",
+    "A6 and A7 | Only analog.",
+    "5V, 3V3, GND, VIN | The supply. VIN takes 7 to 12 V.",
+]
+also = "It has the chip of the Uno. Liyab does not build for it yet."
+
+[[pinout]]
+names = "arduino mega|mega|mega 2560|arduino mega 2560|atmega2560"
+title = "The pins of an Arduino Mega"
+pins = [
+    "0 to 53 | Digital. The light hangs on 13.",
+    "2 to 13, 44 to 46 | PWM.",
+    "A0 to A15 | Analog, 0 to 5 V.",
+    "0 and 1 | The serial port of the USB plug.",
+    "19 and 18, 17 and 16, 15 and 14 | RX and TX of three more serial ports.",
+    "20 and 21 | I2C: SDA and SCL.",
+    "50 to 53 | SPI: MISO, MOSI, SCK and SS. Another order than on the Uno.",
+    "2, 3, 18 to 21 | Can call an interrupt.",
+    "5V, 3.3V, GND, VIN | The supply. VIN takes 7 to 12 V.",
+]
+also = "Liyab does not build for it yet."
+
+[[pinout]]
+names = "arduino leonardo|leonardo|pro micro|arduino pro micro|atmega32u4"
+title = "The pins of a Leonardo and a Pro Micro"
+pins = [
+    "0 and 1 | RX and TX, and free, for the USB has its own way.",
+    "2 and 3 | I2C: SDA and SCL.",
+    "3, 5, 6, 9, 10, 11, 13 | PWM. The Pro Micro has no 11 and no 13.",
+    "A0 to A5 | Analog, 0 to 5 V. The Pro Micro brings out A0 to A3.",
+    "14, 15, 16 | On the Pro Micro: MISO, SCK and MOSI.",
+]
+
+[[pinout]]
+names = "nodemcu|esp8266|nodemcu esp8266|esp8266 nodemcu|d1 mini|wemos d1 mini|wemos d1|esp 12e|esp12e"
+title = "The pins of a NodeMCU and a D1 mini"
+pins = [
+    "D1 and D2 | GPIO5 and GPIO4: SCL and SDA. The best two for anything.",
+    "D5, D6, D7 | GPIO14, 12 and 13: SCK, MISO and MOSI. Free for anything too.",
+    "D8 | GPIO15: has to be low while it starts.",
+    "D3 | GPIO0: low at the start, and it waits for a program.",
+    "D4 | GPIO2: the light, which shines when it is low. High at the start.",
+    "D0 | GPIO16: no interrupt and no PWM. To RST for deep sleep.",
+    "RX and TX | GPIO3 and GPIO1: the serial port of the USB.",
+    "A0 | The only analog one: 0 to 3.3 V on these boards, 0 to 1 V on the bare chip.",
+]
+also = "All pins work at 3.3 V. Liyab does not build for the ESP8266."
+
+[[pinout]]
+names = "esp32 cam|esp32cam|ai thinker esp32 cam|esp cam|esp32 camera|esp32 camera module"
+title = "The pins of an ESP32-CAM"
+pins = [
+    "5V, GND | Its supply. Give it 5 V and half an ampere, or it restarts.",
+    "U0R and U0T | GPIO3 and GPIO1: to TX and RX of a USB adapter, for it has no USB plug.",
+    "IO0 | To GND while it starts: then it waits for a program.",
+    "IO4 | The bright light in front, and a line of the SD card.",
+    "IO2, IO12 to IO15 | Free, as long as no SD card is used.",
+    "IO16 | Used by its memory. Leave it.",
+    "IO33 | The small red light behind, which shines when it is low.",
+]
+see = ["esp32-kinds"]
+
+[[pinout]]
+names = "attiny85|attiny|attiny 85|digispark"
+title = "The pins of an ATtiny85"
+pins = [
+    "1, PB5 | Reset, and an analog pin that is hardly ever used.",
+    "2, PB3 | Digital, and analog A3.",
+    "3, PB4 | Digital, PWM, and analog A2.",
+    "4 | GND.",
+    "5, PB0 | Digital, PWM, MOSI and SDA.",
+    "6, PB1 | Digital, PWM and MISO. The light of a Digispark.",
+    "7, PB2 | Digital, SCK and SCL, and analog A1.",
+    "8 | 2.7 to 5.5 V.",
+]
+also = "Pin 1 is beside the dot. Liyab does not build for it yet."
+
+[[pinout]]
+names = "raspberry pi|raspberry pi 4|raspberry pi 5|raspberry pi 3|raspberry pi zero|rpi|rpi 4"
+title = "The 40 pins of a Raspberry Pi"
+pins = [
+    "1 and 17 | 3.3 V.",
+    "2 and 4 | 5 V.",
+    "6, 9, 14, 20, 25, 30, 34, 39 | GND.",
+    "3 and 5 | I2C: GPIO2 is SDA, GPIO3 is SCL.",
+    "8 and 10 | Serial: GPIO14 is TX, GPIO15 is RX.",
+    "19, 21, 23, 24 | SPI: MOSI, MISO, SCLK and CE0.",
+    "12, 32, 33, 35 | PWM: GPIO18, 12, 13 and 19.",
+    "7 | GPIO4: the usual one for 1-Wire.",
+]
+also = "The number of the place is not the number of the GPIO. All of them work at 3.3 V, and none is analog. It runs Linux, and Liyab is for the Pico."
+
+[[pinout]]
+names = "555|555 timer|ne555|ne555 timer|timer 555|lm555"
+title = "The legs of a 555"
+pins = [
+    "1 | GND.",
+    "2, trigger | Below a third of the supply it begins: the output goes high.",
+    "3, output | High and low, up to 200 mA.",
+    "4, reset | Low stops it. To plus when it is not used.",
+    "5, control | Moves both limits. 10 nF to ground when it is not used.",
+    "6, threshold | Above two thirds of the supply it ends: the output goes low.",
+    "7, discharge | Empties the capacitor while the output is low.",
+    "8 | 4.5 to 15 V.",
+]
+
+[[pinout]]
+names = "7805|lm7805|l7805|7812|7809|78xx|7805 voltage regulator"
+title = "The legs of a 7805"
+pins = [
+    "Left | Input: 7 to 25 V.",
+    "Middle | Ground, and so is its metal back.",
+    "Right | Output: 5 V. A 7812 gives 12.",
+]
+also = "Seen from the side with the letters, its legs down."
+see = ["regulator"]
+
+[[pinout]]
+names = "lm317|lm317t|lm317 voltage regulator"
+title = "The legs of an LM317"
+pins = [
+    "Left | Adjust: to the middle of two resistors.",
+    "Middle | Output, and so is its metal back.",
+    "Right | Input: 3 V more than the output, or higher.",
+]
+also = "Seen from the side with the letters, its legs down. With 240 ohms from output to adjust and R from there to ground it gives 1.25 V times 1 + R / 240."
+
+[[pinout]]
+names = "2n2222|2n2222a|pn2222|p2n2222"
+title = "The legs of a 2N2222"
+pins = [
+    "Left | Emitter: to ground.",
+    "Middle | Base: over 1,000 ohms to the pin.",
+    "Right | Collector: to the load.",
+]
+also = "Seen from the flat side, its legs down. With a P in front, P2N2222, emitter and collector have changed sides: look at the sheet of yours."
+see = ["transistor"]
+
+[[pinout]]
+names = "bc547|bc337|bc548|bc549|bc557|bc327|bc558"
+title = "The legs of a BC547"
+pins = [
+    "Left | Collector: to the load.",
+    "Middle | Base: over 1,000 ohms to the pin.",
+    "Right | Emitter: to ground.",
+]
+also = "Seen from the flat side, its legs down. The BC557 and the BC327 have them in the same order, and are PNP: their emitter goes to plus."
+see = ["transistor"]
+
+[[pinout]]
+names = "2n3904|2n3906"
+title = "The legs of a 2N3904"
+pins = [
+    "Left | Emitter: to ground.",
+    "Middle | Base: over 1,000 ohms to the pin.",
+    "Right | Collector: to the load.",
+]
+also = "Seen from the flat side, its legs down. The 2N3906 has the same order, and is PNP: its emitter goes to plus."
+
+[[pinout]]
+names = "irfz44n|irlz44n|irf520|irf540|irf540n|irlb8721|irf3205|power mosfet"
+title = "The legs of an IRLZ44N"
+pins = [
+    "Left | Gate: to the pin, with 10,000 ohms to ground.",
+    "Middle | Drain: to the minus of the load. The metal back is the same.",
+    "Right | Source: to ground.",
+]
+also = "Seen from the side with the letters, its legs down. IRFZ44N, IRF520 and IRF540N are the same, but want 10 V at the gate."
+see = ["switch-choice", "gate-resistor"]
+
+[[pinout]]
+names = "tip120|tip122|tip31|tip41"
+title = "The legs of a TIP120"
+pins = [
+    "Left | Base: over 1,000 ohms to the pin.",
+    "Middle | Collector: to the load. The metal back is the same.",
+    "Right | Emitter: to ground.",
+]
+also = "Seen from the side with the letters, its legs down."
+
+[[pinout]]
+names = "lm358|lm358n|lm358 op amp|lm393|lm2904|ne5532|tl072|tl082|lm833|jrc4558|rc4558"
+title = "The legs of an LM358"
+pins = [
+    "1 | Output of the first.",
+    "2 and 3 | Its minus and its plus input.",
+    "4 | GND.",
+    "5 and 6 | Plus and minus input of the second.",
+    "7 | Output of the second.",
+    "8 | 3 to 32 V.",
+]
+also = "Pin 1 is beside the dot. The LM393 has the same order, and its outputs only pull low."
+
+[[pinout]]
+names = "uln2003|uln2003a|uln2003 driver"
+title = "The legs of a ULN2003"
+pins = [
+    "1 to 7 | The seven inputs, from the pins of the board.",
+    "8 | GND.",
+    "9, COM | To the plus of the motor: the diodes inside end here.",
+    "16 to 10 | The seven outputs, each across from its input. They pull to ground.",
+]
+
+[[pinout]]
+names = "l293d|l293"
+title = "The legs of an L293D"
+pins = [
+    "1 and 9 | On and off for each half, or PWM for the speed.",
+    "2 and 7 | Inputs of the first motor.",
+    "3 and 6 | The first motor.",
+    "10 and 15 | Inputs of the second motor.",
+    "11 and 14 | The second motor.",
+    "4, 5, 12, 13 | GND.",
+    "8 | The supply of the motors: 4.5 to 36 V.",
+    "16 | 5 V for the chip itself.",
+]
+see = ["motor"]
+
+[[pinout]]
+names = "4017|cd4017"
+title = "The legs of a CD4017"
+pins = [
+    "3, 2, 4, 7, 10, 1, 5, 6, 9, 11 | The ten outputs from 0 to 9, one high at a time.",
+    "14 | Clock: each rise goes one on.",
+    "13 | Low to count.",
+    "15 | High begins at 0 again.",
+    "12 | High for the first five of ten.",
+    "8 and 16 | GND, and 3 to 15 V.",
+]
+
+[[pinout]]
+names = "74hc08|7408|74ls08|7432|7400|74hc00|74hc32|7486|74hc86"
+title = "The legs of a chip with four gates"
+pins = [
+    "1 and 2 | Inputs of the first gate, and 3 is its output.",
+    "4 and 5 | Inputs of the second, and 6 is its output.",
+    "7 | GND.",
+    "9 and 10 | Inputs of the third, and 8 is its output.",
+    "12 and 13 | Inputs of the fourth, and 11 is its output.",
+    "14 | Plus: 5 V.",
+]
+also = "The same for 7400, 7408, 7432 and 7486. Only the 7402 has its outputs first. An input that hangs in the air counts as anything: put it to ground."
+
+[[pinout]]
+names = "usb|usb a|usb cable|usb plug|usb wires"
+title = "The four wires of USB"
+pins = [
+    "1, red | 5 V.",
+    "2, white | D minus.",
+    "3, green | D plus.",
+    "4, black | GND.",
+]
+also = "A cable that only charges has just the red and the black one. No computer sees a board through it."
+
+[[pinout]]
+names = "breadboard|mini breadboard"
+title = "Which holes of a breadboard are one"
+pins = [
+    "Rows of five | A to E are one, and F to J are one. The gap in the middle parts them.",
+    "The long rails | Red for plus and blue for ground, all the way down. On long boards they are often parted in the middle.",
+    "A chip | Sits across the gap, so that each leg has holes of its own.",
+]
+see = ["breadboard"]
+
+# ---- Round 28, second reading
+
+[[pinout]]
+names = "cyd|cheap yellow display|esp32 cyd|esp32 2432s028|esp32 2432s028r|2432s028|2432s028r|esp32 display 2.8|esp32 display 2.8 inch|esp32 2.8 display|esp32 2.8 inch display"
+title = "The pins of the Cheap Yellow Display"
+alone = true
+pins = [
+    "SCK 14, MOSI 13, MISO 12, CS 15, DC 2 | The display, an ILI9341 on SPI.",
+    "21 | The light behind the display: high is on.",
+    "CLK 25, MOSI 32, MISO 39, CS 33, IRQ 36 | The touch chip, an XPT2046, on wires of its own.",
+    "SCK 18, MISO 19, MOSI 23, CS 5 | The memory card.",
+    "4, 16 and 17 | The colored light: red, green and blue. Each is on while its pin is low.",
+    "34 | The light sensor.",
+    "26 | The speaker.",
+    "22 and 27 | Free, on its plugs. 35 is free too, and can only be read.",
+]
+also = "It is an ESP32 with a display on its front, sold as ESP32-2432S028R. In Liyab choose ESP32 DevKit V1 for it."
+see = ["which-screen"]
+
+[[pinout]]
+names = "esp01|esp 01|esp 01s|esp01s|esp8266 01|esp8266 esp 01"
+title = "The pins of an ESP-01"
+pins = [
+    "VCC | 3.3 V, and up to 300 mA. 5 V destroys it.",
+    "GND | Ground.",
+    "TX and RX | To RX and TX of a USB adapter for 3.3 V.",
+    "CH_PD or EN | To 3.3 V, or it sleeps.",
+    "GPIO0 | To ground while it starts: then it waits for a program.",
+    "GPIO2 | Free, but high while it starts.",
+    "RST | To ground for a moment: it starts anew.",
+]
+also = "It has an ESP8266, which Liyab does not build for."
+
+[[pinout]]
+names = "7 segment display|seven segment display|7 segment|seven segment|led 7 segment|7 segment led|7 segment led display|5161as|5161bs|5011as|5611as"
+title = "The legs of a 7 segment display"
+pins = [
+    "1 and 2 | Below, from the left: the strokes e and d.",
+    "3 and 8 | The leg they all share, in the middle. To ground with a common cathode, to 3.3 V with a common anode.",
+    "4 and 5 | Below: stroke c, and the dot.",
+    "6 and 7 | Above, from the right: the strokes b and a.",
+    "9 and 10 | Above: the strokes f and g.",
+]
+also = "Hold it with the dot at the lower right: leg 1 is at the lower left, and they are counted against the clock. Each stroke wants a resistor of its own."
+
+[[pinout]]
+names = "2n7000"
+title = "The legs of a 2N7000"
+pins = [
+    "Left | Source: to ground.",
+    "Middle | Gate: to the pin.",
+    "Right | Drain: to the load, up to 200 mA.",
+]
+also = "Seen from its flat side, legs down. A BS170 has source and drain the other way round."
+see = ["switch-choice"]
+
+[[pinout]]
+names = "ao3400|ao3401|si2302|si2301|sot23 mosfet|mosfet sot23|sot 23 mosfet|mosfet sot 23"
+title = "The legs of a tiny MOSFET, SOT-23"
+pins = [
+    "1, lower left | Gate: to the pin.",
+    "2, lower right | Source: to ground with an AO3400, to plus with an AO3401.",
+    "3, alone above | Drain: to the load.",
+]
+also = "Seen from above, with the single leg on top. The AO3400 and the SI2302 are N channel, the AO3401 and the SI2301 P channel."
+see = ["switch-choice", "plus-side"]
+
+[[pinout]]
+names = "diode|1n4007|1n4001|1n4148|1n5819|1n5822|1n5408|m7|rectifier diode|schottky diode|zener diode"
+title = "The two ends of a diode"
+pins = [
+    "The end with the ring | Cathode, minus: the current comes out here.",
+    "The other end | Anode, plus: the current goes in here.",
+    "M7, small and flat | The line across one end is the ring.",
+]
+also = "Across a motor or a relay the ring points to plus. With a Zener diode it does so too."
+see = ["flyback"]
+
+[[pinout]]
+names = "audio jack|3.5 mm jack|3.5mm jack|3.5mm audio jack|3.5 mm audio jack|headphone jack|aux jack|aux cable|aux plug|headphone plug|trs|trrs|breadboard audio jack"
+title = "The contacts of an audio plug"
+pins = [
+    "Tip | The left side.",
+    "First ring | The right side.",
+    "Second ring | Ground, on a plug with a microphone.",
+    "Sleeve, by the cable | Ground, or the microphone where there is a second ring.",
+]
+also = "Three contacts are sound alone, TRS, and four are sound with a microphone, TRRS."
+
+[[pinout]]
+names = "barrel jack|dc jack|dc barrel jack|power jack|dc power jack|dc plug|barrel plug|dc connector|breadboard jack"
+title = "The contacts of a round power plug"
+pins = [
+    "The pin inside | Plus, with nearly every adapter. A small drawing on yours says so.",
+    "The outside | Minus.",
+    "The third tab | Touches minus while no plug is in it. Leave it free.",
+]
+also = "The usual one is 5.5 mm wide with a pin of 2.1. Measure an adapter that you do not know before it goes into anything."
+see = ["regulator"]
+
+[[pinout]]
+names = "resistor network|resistor array|resistor pack|network resistor|sip resistor|a103j|a102j|a331j"
+title = "The legs of a resistor network"
+pins = [
+    "1, at the dot | The leg they all share.",
+    "2 to 9 | The other end of one resistor each.",
+    "Its number | 331 is 330 ohms, 102 is 1,000 and 103 is 10,000.",
+]
+also = "Handy for eight LEDs or eight buttons at once: the shared leg goes to ground, or to 3.3 V."
+
+[[pinout]]
+names = "stepper motor|stepper|nema 17|nema17|nema 23|nema23|nema 17 stepper motor|nema 17 stepper|bipolar stepper motor|unipolar stepper motor"
+title = "The wires of a stepper motor"
+pins = [
+    "4 wires | Two coils. Two wires that show some ohms between them on a multimeter are one coil.",
+    "First coil | To 1A and 1B of the driver. Mostly black and green on a NEMA 17.",
+    "Second coil | To 2A and 2B. Mostly red and blue.",
+    "6 wires | The same two coils, and one more wire out of the middle of each. Leave these two free.",
+    "5 wires | As on a 28BYJ-48: its plug goes onto the small board with the ULN2003.",
+]
+also = "If it trembles and does not turn, the two coils are mixed up."
+see = ["stepper"]
+
+[[pinout]]
+names = "lm324|lm324n|lm324 op amp|tl074|tl084"
+title = "The legs of an LM324"
+pins = [
+    "1, 7, 8 and 14 | The outputs of its four op amps.",
+    "2, 6, 9 and 13 | Their minus inputs.",
+    "3, 5, 10 and 12 | Their plus inputs.",
+    "4 | Plus of the supply.",
+    "11 | Ground, or minus of the supply.",
+]
+also = "Hold it with the notch above: leg 1 is at the upper left, and they are counted against the clock."
+
+[[pinout]]
+names = "7447|74ls47|74ls48|7448|4511|cd4511"
+title = "The legs of a 7447 and a CD4511"
+pins = [
+    "7, 1, 2 and 6 | The digit as four bits: A, B, C and D, with A for the ones.",
+    "13, 12, 11, 10, 9, 15 and 14 | The strokes a, b, c, d, e, f and g, each through a resistor.",
+    "3 | Low: all strokes are on, for a test. Leave it at plus.",
+    "4 | Low: dark. Leave it at plus.",
+    "5 | On a 4511 high holds the digit, so join it to ground. On a 7447 leave it at plus.",
+    "8 and 16 | GND, and plus.",
+]
+also = "The 7447 is for a display with a common anode, the 4511 for one with a common cathode."
+
+[[pinout]]
+names = "7404|74hc04|74ls04|74hc14|cd4069|hex inverter"
+title = "The legs of a 74HC04"
+pins = [
+    "1, 3, 5, 9, 11 and 13 | The inputs of its six gates.",
+    "2, 4, 6, 8, 10 and 12 | Their outputs, each the opposite of its input.",
+    "7 | GND.",
+    "14 | Plus.",
+]
+also = "Join the inputs that you do not use to ground."

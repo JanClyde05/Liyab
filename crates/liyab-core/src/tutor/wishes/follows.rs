@@ -98,13 +98,18 @@ pub(super) fn follows_in(question: &str) -> Option<(&'static Input, &'static Out
     if input.name == "the sensor" && is_loose {
         return None;
     }
+    // "Make a sound with the buzzer": the sound is what comes out of it. A buzzer that listened would hear itself.
+    if input.name == "the sound" && has("buzzer speaker tone tones", &words) {
+        return None;
+    }
     let output = pieces.output.iter().find(|output| {
         // What the input is called says nothing of the output: a light sensor is no light.
         let rest: Vec<String> = words.iter().filter(|word| !belongs(word, &input.ways, &input.beside)).cloned().collect();
         is_said(&output.ways, &rest)
             && words.iter().all(|word| is_in(word, ASK) || is_in(word, JOINS) || belongs(word, &input.ways, &input.beside) || belongs(word, &output.ways, &output.beside))
     })?;
-    Some((input, output))
+    // "Flash an LED to music" wants a light in time with the music, and no light that blinks faster the louder it is.
+    (input.name != "the sound" || output.name != "how fast the light blinks").then_some((input, output))
 }
 
 /// The words of a wish that is no "when", has no times in it and complains of nothing.

@@ -1707,7 +1707,8 @@ fn called_otherwise_here(slip: &Slip, name: &str) -> Option<Found> {
     let fitting: Vec<&KitLibrary> = KIT_LIBRARIES
         .iter()
         .filter(is_a_part)
-        .filter(|library| library.known_as(&small))
+        // One `Led` is a Light. A Strip is searched for as "led strip", and has many of them.
+        .filter(|library| library.known_as(&small) && !(library.word == "Strip" && small == "led"))
         .collect();
     let library = match fitting.as_slice() {
         [] => return None,

@@ -183,3 +183,11 @@ final	stackoverflow	73052221	9ea8b6545212f9b3d4e453b0a4b9d910a57022599629927ac6d
 final	arduino	17453	bd03794b9a0613ef1b8e2d29bdf79296657db083eeab50130cd39ed0c2bd2a06	key	helpful	Debouncing
 final	electronics	429485	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	key	off-target	Smoothing a reading by its average
 final	arduino	45927	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	336377	db6d69130735cca4b2bf3d7201b9d343241abc40017b28caa404e625cf55d826	outside	helpful	Build a LED flash circuit
+final	electronics	430983	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	36529	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	93464	79dce6297778b5f651ead3edc1be00dacd387e388bc11b58ed002cf1e59e5be9	outside	helpful	ACS712: wires and code
+dev	arduino	19665	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	electronics	249162	3575718ddd74c194b184c62e925ec07bd4faacd10dc5da021ec54f724512fd9d	key	helpful	Colored lights on one wire
+final	electronics	11790	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	stackoverflow	60626086	7b55fa197fd5f83a85a28e2af4c630244d28ebd2089467f3fb503a591d6f799e	outside	helpful	Embedded UART communication

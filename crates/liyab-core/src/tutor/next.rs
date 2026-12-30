@@ -498,6 +498,9 @@ impl Next {
         }
         let mut answer = Answer::new(&self.title, &self.say).said_as(format!("ask/next-{}", self.id)).in_the_manner(self.manner());
         answer.more = self.lines.trim_matches('\n').to_string();
+        // What the lines do to a strip can be seen as well.
+        const SHOWS: [(&str, &str); 3] = [("strip-rainbow", "rainbow"), ("strip-effects", "running light"), ("strip-bright", "how bright")];
+        answer.on_a_strip = SHOWS.iter().find(|(id, _)| *id == self.id).and_then(|(_, effect)| wishes::strips::show_of(effect));
         answer.put = !answer.more.is_empty();
         answer.lesson = self.lesson();
         answer.related = self.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone())).collect();

@@ -38,7 +38,7 @@ at the top of a sketch brings all of them in, as an include does in the Arduino 
 
     use liyab::prelude::*;
 
-There are 38 of them: 11 for the board itself and 27 for parts you wire to it. The
+There are 39 of them: 11 for the board itself and 28 for parts you wire to it. The
 same sketch builds for an ESP32, an RP2040 or an STM32, because what differs between the
 chips is inside the libraries and not in the sketch.
 
@@ -871,6 +871,34 @@ A MAX7219 with a square of 8 by 8 lights, or eight digits of seven segments.
 | `max7219.brightness(level: u8)` | How bright, from 0 to 15. |
 | `max7219.clear()` | Switches every light off. |
 
+#### Strip (`Strip`)
+
+A row of colored lights on one wire.
+
+- Wiring: one pin.
+- Example: **A strip of colored lights** (`kit-strip`), in the Examples list.
+
+Lights that share one wire and still have a color each: a strip, a ring or a panel of WS2812, also sold as NeoPixel. Follow the arrows on it: DIN goes to the pin, best through 330 ohms, and GND to GND. Up to ten lights can live on the 5V pin of the board, and more want a supply of 5 volts of their own.
+
+What a light is told is kept here first. `show` sends all of it down the wire at once.
+
+    let mut strip = Strip::new(board.pin(PIN_A), 8);
+    strip.color(0, 0, 60, 0);
+    strip.show();
+
+| Written | What it does |
+|---|---|
+| `rainbow(degrees: u32) -> (u8, u8, u8)` | A color of the rainbow by its place on the circle of colors, in degrees: 0 is red, 60 yellow, 120 green, 240 blue, and at 360 it is red again. Gives how much red, green and blue. |
+| `Strip::new(pin: Pin, lights: usize) -> Strip` | Lights on a pin, and how many there are, up to 300. All of them are dark to begin with. |
+| `strip.color(light: usize, red: u8, green: u8, blue: u8)` | Gives one light a color: how much red, green and blue, each from 0 to 255. Counting begins at 0, so the first light is 0. It is seen at the next `show`. |
+| `strip.fill(red: u8, green: u8, blue: u8)` | Gives every light the same color. |
+| `strip.clear()` | Makes every light dark, at the next `show`. |
+| `strip.turn()` | Moves every color one light on, and the last one to the front. In a loop with a short wait the colors run along the strip. |
+| `strip.brightness(percent: u32)` | How bright all of them are, from 0 to 100, from the next `show` on. They are strong lights: 20 is plenty on a table, and a white one at 100 takes 60 milliamps. |
+| `strip.len() -> usize` | How many lights it has. |
+| `strip.red_first() -> Strip` | For lights that want their red first. Most want green first, and with the wrong one red and green change places: `Strip::new(PIN_A, 8).red_first()`. |
+| `strip.show()` | Sends the colors down the wire. Only now they are seen. |
+
 #### Buzzer (`Buzzer`)
 
 A tone of a pitch, for a time.
@@ -1204,13 +1232,14 @@ The shelf **The Liyab libraries** in the Lessons list, in order:
 | A sensor in three lines | 7 | A DHT22 read with the kit: one line to make the part, one to read it, and an honest answer when there is no reading. |
 | Many parts on one bus | 7 | The I2C bus with the kit: finding what is on the two wires, and lending the bus to a sensor and a screen at once. |
 | The sensors: make it, read it, check it | 8 | The sixteen sensor libraries read the same way. Read temperature and current, then check the other sensors on their cards. |
-| Displays, sound and motion | 6 | The ten libraries that make something happen: screens, a buzzer, a servo, motors and more pins, and the one rule about power. |
+| Displays, sound and motion | 6 | The eleven libraries that make something happen: screens, colored lights, a buzzer, a servo, motors and more pins, and the one rule about power. |
 | What the kit does for you, and what it costs | 6 | The kit taken apart: the file for your board, the file for your chip, and what short words cost in speed. |
 | A part of your own | 6 | A struct, a way to make it from its pins, and a method that says what it does: how every Liyab library is written, and how to write one like them. |
 | Two things at once: Every | 6 | A light that blinks to its own rhythm while a button is watched: the loop asks whether it is time yet, and waits nowhere. |
 | The board listens: heard | 6 | What you type in the serial monitor reaches the sketch a whole line at a time. The sketch compares it with a word, or reads it as a number, and answers. |
 | Part of the time: Pwm | 6 | A pin that the chip switches on and off by itself, a thousand times a second. How bright a light is and how fast a motor turns, in one word each. |
 | A part that talks: Serial | 7 | GPS, Bluetooth and GSM modules talk over two wires, whenever they want to. How a sketch hears them a line at a time, and tells them things. |
+| A strip of lights: Strip | 6 | Colored lights that share one wire: a strip, a ring or a panel. Each gets its own color, all of them change at once, and a rainbow runs along them. |
 | The sound of a buzzer: notes, tunes and silence | 5 | A passive buzzer needs a changing signal. Frequency sets the pitch and duration sets how long it lasts. An active buzzer already has an oscillator. |
 | Numbers on a display: four digits and a square of lights | 5 | A segmented digit selects strokes. A matrix selects dots. The same byte can mean a number, a pattern of strokes, or one row of an image. |
 | Weight, current and the finer converter | 5 | A load cell needs a zero and a reference mass. A current sensor needs the shunt value. A voltage converter needs its selected range. |

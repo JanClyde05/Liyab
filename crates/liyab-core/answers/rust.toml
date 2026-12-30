@@ -153,7 +153,7 @@ see = ["integers", "floats", "casting"]
 [[note]]
 id = "integers"
 title = "Whole numbers and their sizes"
-ask = "u8|u16|u32|u64|i8|i16|i32|integer|integers|unsigned|signed|how big can a number be|number range|usize|whole number"
+ask = "u8|u16|u32|u64|i8|i16|i32|integer|integers|unsigned|signed|how big can a number be|number range|usize|whole number|arduino variable sizes|how many bytes is an int"
 points = [
     "How big can a u8 be?",
     "What is usize?",
@@ -1434,7 +1434,7 @@ see = ["async", "blocking", "channels"]
 [[note]]
 id = "blocking"
 title = "Blocking: waiting that holds everything up"
-ask = "blocking|block|delay in async|busy wait|blocking delay|why does my task stop|other task does not run"
+ask = "blocking|block|delay in async|busy wait|blocking delay|why does my task stop|other task does not run|arduino millis delay|millis or delay|delay vs millis"
 find = "freeze|hang"
 points = [
     "What is a blocking wait?",

@@ -17,6 +17,7 @@
 use crate::edit::{self, Region};
 use crate::kit_guide;
 use crate::peek::{self, Index, Place};
+use crate::plain;
 
 /// What a word that is offered is.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -278,6 +279,19 @@ fn of_the_sketch(definition: &peek::Definition) -> Suggestion {
     }
 }
 
+/// A word that a text, a list or a number can be asked.
+fn of_plain_rust(word: &plain::Word) -> Suggestion {
+    Suggestion {
+        kind: Kind::Does,
+        name: word.name.to_string(),
+        written: word.written.to_string(),
+        says: word.says.to_string(),
+        put: word.put.replacen('~', "", 1),
+        cursor: word.put.find('~').unwrap_or(word.put.len()),
+        near: false,
+    }
+}
+
 /// The words that could be written at a byte of the sketch, where a word is being typed
 /// or a dot was just typed. `asked` is whether the student asked for them, with
 /// Ctrl+Space: then a place where nothing is typed yet is offered everything that can
@@ -310,7 +324,18 @@ pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
     let place = index.place(from);
     let mut of = String::new();
     let mut all: Vec<Suggestion> = Vec::new();
+    let mut of_rust: Vec<&'static plain::Word> = Vec::new();
+    if matches!(place, Place::Of(_)) {
+        // A text, a list, a number, and an `Option` with a part in it: that has words of its own, and the part has none yet.
+        let sort = plain::before_the_dot(index, from);
+        of_rust = sort.words(source.contains("F32Ext"));
+        if !of_rust.is_empty() {
+            of = sort.name().to_string();
+            all.extend(of_rust.iter().map(|word| of_plain_rust(word)));
+        }
+    }
     match &place {
+        Place::Of(_) if !of_rust.is_empty() => {}
         Place::Of(part) => {
             if part.is_empty() {
                 return None;
@@ -461,7 +486,9 @@ pub fn suggest(index: &Index, byte: usize, asked: bool) -> Option<Suggested> {
             .filter(|one| !matches!(one.kind, Kind::Word | Kind::Shape))
             .filter_map(|one| {
                 let name = one.name.to_ascii_lowercase();
-                let far = if theirs.as_deref().is_some_and(|theirs| name.starts_with(theirs)) {
+                // `length` is `len` here, and `append` is `push`.
+                let is_called_so = of_rust.iter().any(|word| word.name == one.name && word.is_called(&lower));
+                let far = if is_called_so || theirs.as_deref().is_some_and(|theirs| name.starts_with(theirs)) {
                     0
                 } else if name.contains(&lower) {
                     1
@@ -685,6 +712,22 @@ mod tests {
         let found = at(&text, "        Servo::", false).unwrap();
         assert_eq!(found.of, "Servo");
         assert!(names(&found).contains(&"new"));
+        // A text, a list and a number have words of their own.
+        let text = SKETCH.replace("        wa\n", "        let name = \"Lia\";\n        name.\n");
+        let found = at(&text, "        name.", false).unwrap();
+        assert_eq!(found.of, "text (&str)");
+        let trim = found.items.iter().find(|one| one.name == "trim").unwrap();
+        assert_eq!((trim.put.as_str(), trim.cursor, trim.kind), ("trim()", 6, Kind::Does));
+        let contains = found.items.iter().find(|one| one.name == "contains").unwrap();
+        assert_eq!((contains.put.as_str(), contains.cursor), ("contains(\"\")", 10));
+        // `length` is what it is called elsewhere, and what may be there is asked whether it is.
+        let text = SKETCH.replace("        wa\n", "        let name = \"Lia\";\n        name.length\n");
+        let found = at(&text, "        name.length", false).unwrap();
+        assert_eq!((names(&found), found.items[0].near), (vec!["len"], true));
+        let text = SKETCH.replace("        wa\n", "        let line = heard();\n        line.\n");
+        let found = at(&text, "        line.", false).unwrap();
+        assert_eq!(found.of, "Option");
+        assert!(names(&found).contains(&"unwrap_or") && !names(&found).contains(&"text"));
         // A dot after something whose part cannot be worked out offers nothing: no guess.
         let text = SKETCH.replace("        wa\n", "        mystery.\n");
         assert!(at(&text, "        mystery.", false).is_none());

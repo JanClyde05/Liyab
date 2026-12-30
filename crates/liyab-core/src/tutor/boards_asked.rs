@@ -288,7 +288,8 @@ const FORMS: &[Form] = &[
     Form {
         words: "why is my not working work turning on turn lighting up light starting start powering power does wont isnt responding dead damaged broken how to know if do i burnt burned tell find out check test whether bricked it anymore led",
         needs: "working work turning turn lighting starting start powering responding dead damaged broken burnt burned bricked test check",
-        with: "",
+        // "How to turn on an led arduino" tells of no fault.
+        with: "not why wont doesnt isnt dead damaged broken burnt burned bricked know tell find check test whether if anymore",
         notes: ["board-broken", "board-broken", "board-broken", "board-broken", "board-broken"],
         keys: &["supply"],
     },
@@ -639,6 +640,8 @@ mod tests {
             ("how does esp32 work", "microcontroller"),
             ("how to power esp32", "regulator"),
             ("how to know if arduino uno is damaged", "board-broken"),
+            ("why is my arduino not turning on", "board-broken"),
+            ("esp32 led not turning on anymore", "board-broken"),
             ("how much is esp32 cam", "project-cost"),
             ("which arduino uno do i have", "board-info"),
             ("how to program microcontroller", "first-steps"),
@@ -661,7 +664,7 @@ mod tests {
         }
         assert_eq!(titled("what is arduino uno"), "Arduino Uno");
         // A part beside the board, a deed, and two boards belong to others.
-        for question in ["how to connect servo to arduino uno", "esp32 vs arduino", "how do i use wifi on the esp32", "how to make esp32 led blink", "raspberry pi pico web server", "how to use arduino to control a relay", "how does arduino ide work"] {
+        for question in ["how to turn on an led arduino", "how to connect servo to arduino uno", "esp32 vs arduino", "how do i use wifi on the esp32", "how to make esp32 led blink", "raspberry pi pico web server", "how to use arduino to control a relay", "how does arduino ide work"] {
             assert!(answer(question, boards::find("esp32-c3-supermini").unwrap()).is_none(), "{question}: {}", told(question));
         }
     }

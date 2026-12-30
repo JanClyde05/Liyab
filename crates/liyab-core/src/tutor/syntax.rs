@@ -136,6 +136,10 @@ fn wanted(question: &str) -> Option<&'static Word> {
         if matches!(name.as_slice(), [one] if one == "for") && is_the_end_of_it {
             return None;
         }
+        // Rust has a map of its own, and it does another thing than the one of Arduino.
+        if matches!(name.as_slice(), [one] if one == "map") && said.iter().any(|word| word == "rust") && !said.iter().any(|word| is_in(word, "arduino range ranges scale")) {
+            return None;
+        }
         // "Where is Arduino used" asks for a place.
         if matches!(name.as_slice(), [one] if one == "where") && from == 0 && !said.iter().any(|word| word == "rust") {
             return None;
@@ -244,6 +248,17 @@ fn by_its_plain_form(question: &str) -> Option<&'static Word> {
         return None;
     }
     let form = plain_form(question);
+    // "How to power arduino" wants volts, "rust map" is asked by somebody who never heard of the one of Arduino, and "rust on windows" is
+    // about a computer. Each of them is a word of a program only beside one of these.
+    const ONLY_BESIDE: [(&str, &str); 3] = [
+        ("power", "rust function operator number"),
+        ("map", "arduino function range ranges scale"),
+        ("windows", "function method slice slices array arrays vec vector iterator"),
+    ];
+    let is_another_thing = |(name, beside): &(&str, &str)| form.len() == 1 && form[0] == *name && !plain(question).iter().any(|word| is_in(word, beside));
+    if ONLY_BESIDE.iter().any(is_another_thing) {
+        return None;
+    }
     // "Rust it to number" leans on what was said before, and names little by itself.
     if form.len() == 1 && plain(question).iter().any(|word| matches!(word.as_str(), "it" | "this" | "that" | "them")) {
         return None;
@@ -412,6 +427,18 @@ mod tests {
             ("ternary operator rust", "rust-ternary-operator"),
             ("PROGMEM", "rust-progmem"),
         ] {
+            assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
+        }
+    }
+
+    /// Round 28: whoever wants to power a board was told how to raise a number to a power.
+    #[test]
+    fn a_plain_question_is_no_word_of_a_program() {
+        for question in ["how to power arduino", "how do i power my esp32", "arduino how to power", "rust map", "rust on windows", "rust programming windows"] {
+            let said = voice(question).unwrap_or_default();
+            assert!(!["rust-pow", "rust-map", "rust-windows-and-chunks"].contains(&said.as_str()), "{question}: {said}");
+        }
+        for (question, wanted) in [("arduino map function", "rust-map"), ("rust slice windows", "rust-windows-and-chunks"), ("rust power function", "rust-pow")] {
             assert_eq!(voice(question).unwrap_or_default(), wanted, "{question}");
         }
     }

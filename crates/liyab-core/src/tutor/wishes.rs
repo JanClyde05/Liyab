@@ -24,6 +24,7 @@ mod reworded;
 mod several;
 mod sleeps;
 mod slips;
+pub(crate) mod strips;
 mod trials;
 mod waits;
 
@@ -314,6 +315,11 @@ fn words_in(question: &str) -> Vec<String> {
         (" send a signal to the ", " trigger the "),
         (" very ", " "),
         (" really ", " "),
+        // "Each press of the button changes the color": the button does it.
+        (" each press of the button ", " button "),
+        (" every press of the button ", " button "),
+        (" each button press ", " button "),
+        (" every button press ", " button "),
         (" one quick press ", " a press "),
         (" one press ", " a press "),
         (" one click ", " a click "),
@@ -593,7 +599,7 @@ fn take_times(words: &mut Vec<String>) -> Option<Times> {
                 }
             };
             // "A second led" counts lights, and no time.
-            const GOES_ON: &str = "when while then and with on if to for by at every after delay pause using in from turn switch blink beep";
+            const GOES_ON: &str = "when while then and with on if to for by at every after delay pause using in from turn switch blink beep countdown timer";
             if words[at] == "second" && before != "one" && words.get(at + 1).is_some_and(|next| !is_in(next, GOES_ON)) {
                 return None;
             }
@@ -845,7 +851,9 @@ enum Thing {
     /// "The light turns red": by its place among the colors.
     Color { at: usize },
     /// "Change the color when i press the button": the next one in a row of them, or any.
-    NextColor { is_random: bool },
+    NextColor { is_random: bool, is_of_a_strip: bool },
+    /// A strip of colored lights in one color, by its place among the colors, or one that blinks.
+    Strip { color: usize, blinks: Option<Pace> },
     /// "Spin the motor slowly when it is bright": a driver gives the speed, and a relay cannot.
     Speed { is_a_fan: bool, percent: i32 },
     /// "Log the time when the gate opens".
@@ -939,9 +947,13 @@ fn deed_of(words: &[String], may_be_a_name: bool) -> Option<Deed> {
     // "Change the color when i press the button": the next one of some, or any.
     const CHANGES: &str = "change changes changing cycle cycles cycling switch switches next another different step steps";
     let is_random = said("random randomly");
-    let of_colors = [CHANGES, LIGHT, A_LIGHT, "color colors through other new all turn turns show shine glow go goes random randomly rgb strip neopixel"];
+    let of_colors = [CHANGES, LIGHT, A_LIGHT, "color colors through other new all turn turns show shine glow go goes random randomly rgb strip neopixel of to"];
     if said("color colors") && !said(COLOR) && (is_random || said(CHANGES)) && knows(&of_colors) {
-        return Some(Deed::of(Thing::NextColor { is_random }, Act::Once));
+        return Some(Deed::of(Thing::NextColor { is_random, is_of_a_strip: strips::is_named_in(words) }, Act::Once));
+    }
+    // "Light the strip up in red when the door opens."
+    if let Some(deed) = strips::deed_of(words) {
+        return Some(deed);
     }
     // "Show a warning on the screen when it rains."
     // "Send a signal when it gets warm": a pin goes high.
@@ -1244,7 +1256,7 @@ fn wish_in(question: &str) -> Option<Wish> {
             }
         }
         // "The motion sensor turns on the relay".
-        for (at, _) in words.iter().enumerate().filter(|(at, word)| *at > 0 && is_in(word, "controls control turns turn switches switch triggers trigger activates starts opens makes to then and")) {
+        for (at, _) in words.iter().enumerate().filter(|(at, word)| *at > 0 && is_in(word, "controls control turns turn switches switch triggers trigger activates starts opens makes toggles toggle changes change blinks flashes beeps lights plays to then and")) {
             // "Can you put a button to sound the alarm": what leads to the button says nothing of it.
             const LEADS: &str = "how do i can we you would will could to use using make set setup code for a an the please put add have want need give me help build create write program \
                 that which some this my connect with take";
@@ -1332,7 +1344,7 @@ fn wish_in(question: &str) -> Option<Wish> {
     let is_only_a_name = matches!(words.iter().filter(|word| !is_in(word, ASK)).collect::<Vec<_>>().as_slice(), [name] if is_in(name, NAMES_A_SOUND));
     let wants_a_cause = has("alarm alarms doorbell", &words) && !has("sound sounds noise beep beeps ring rings buzz siren loud tone play buzzer speaker", &words);
     let is_quieter = has("quiet quieter silent", &words);
-    let is_a_sound = is_one(|thing| matches!(thing, Thing::Buzzer | Thing::Tune | Thing::NextColor { is_random: true }))
+    let is_a_sound = is_one(|thing| matches!(thing, Thing::Buzzer | Thing::Tune | Thing::NextColor { is_random: true, .. }))
         && !is_only_a_name
         && !wants_a_cause
         && !is_quieter;
@@ -1488,6 +1500,8 @@ struct Draft {
     hears_lines: bool,
     /// The notes that say the rest of it, as rows below the answer.
     notes: Vec<&'static str>,
+    /// What a strip of colored lights will look like.
+    on_a_strip: Option<strips::Show>,
 }
 
 impl Draft {
@@ -1627,6 +1641,9 @@ fn joined(lines: &[String]) -> String {
     lines.iter().filter(|line| !line.is_empty()).cloned().collect::<Vec<_>>().join("\n")
 }
 
+/// The colors that a press goes through, one after another.
+const ROW_OF_COLORS: &str = "const COLORS: [(u8, u8, u8); 4] = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 200, 0)];  // red, green, blue, yellow\nlet mut next = 0;";
+
 /// How long a flash is lit, and dark: 200 ms, or as much as fits into the time from one to the next. Four flashes do not
 /// fit into 100 ms.
 fn half_of(pace: Pace, times: &Times) -> Option<u32> {
@@ -1711,14 +1728,19 @@ fn lines_of(deed: &Deed, times: &Times, what_it_was: &str, draft: &mut Draft) ->
                 is_slow: false,
             }
         }
-        Thing::NextColor { is_random } => {
+        Thing::Strip { color, blinks } => {
+            let half = blinks.map(|pace| half_of(pace, times).unwrap_or(200));
+            let as_long_as_that = half.and_then(|half| times.lasts.map(|lasts| (lasts / (2 * half)).max(1)));
+            strips::lines_of(*color, half, count.or(as_long_as_that).unwrap_or(1), is_off, deed.pin, draft)
+        }
+        Thing::NextColor { is_random, is_of_a_strip: true } => strips::next_color(*is_random, deed.pin, draft),
+        Thing::NextColor { is_random, .. } => {
             draft.say("The light is the one on the board. Where it has no colors, it only goes on.");
             if *is_random {
                 let any = "board.led.color(random(256) as u8, random(256) as u8, random(256) as u8);  // red, green, blue, each from 0 to 255";
                 return once(any.into(), "the light takes any color");
             }
-            const ROW: &str = "const COLORS: [(u8, u8, u8); 4] = [(255, 0, 0), (0, 255, 0), (0, 0, 255), (255, 200, 0)];  // red, green, blue, yellow\nlet mut next = 0;";
-            draft.setup.push(ROW.into());
+            draft.setup.push(ROW_OF_COLORS.into());
             once("let (red, green, blue) = COLORS[next];\nboard.led.color(red, green, blue);\nnext = (next + 1) % COLORS.len();  // behind the last comes the first".into(), "the light takes its next color")
         }
         Thing::Speed { is_a_fan, percent } => {
@@ -1895,7 +1917,7 @@ struct Made {
 
 /// What goes on and off, and so can do it several times.
 fn runs_in_rounds(deed: &Deed) -> bool {
-    let is_so = matches!(deed.thing, Thing::Switched(_) | Thing::Light { .. } | Thing::Servo { .. } | Thing::Pin { .. } | Thing::Speed { .. } | Thing::Color { .. });
+    let is_so = matches!(deed.thing, Thing::Switched(_) | Thing::Light { .. } | Thing::Servo { .. } | Thing::Pin { .. } | Thing::Speed { .. } | Thing::Color { .. } | Thing::Strip { .. });
     is_so && deed.act == Act::On
 }
 
@@ -1916,7 +1938,11 @@ fn made(wish: &Wish, draft: &mut Draft) -> Option<Made> {
         // "The trigger pin of a sonar": a pin without its number is one of the sensor.
         || (caused.is_some() && deeds.iter().any(|deed| deed.thing == Thing::Pin { is_output: false } && deed.pin.is_none()));
     // What the flashes take of the time from one to the next. In ten seconds it makes no difference any more.
-    let pace = deeds.iter().find_map(|deed| if let Thing::Blink { pace, .. } = deed.thing { Some(pace) } else { None });
+    let pace = deeds.iter().find_map(|deed| match deed.thing {
+        Thing::Blink { pace, .. } => Some(pace),
+        Thing::Strip { blinks, .. } => blinks,
+        _ => None,
+    });
     let taken = match pace {
         Some(pace) => 2 * half_of(pace, times)? * times.count.unwrap_or(1),
         None => 0,
@@ -2503,6 +2529,11 @@ pub(super) fn answer(question: &str, chosen: &Board) -> Option<Answer> {
     })
 }
 
+/// Whether a question is a wish for a strip of lights, every word of it known.
+pub(super) fn is_for_a_strip(question: &str, board: &Board) -> bool {
+    strips::strip_in(question, board).is_some()
+}
+
 /// The first of the kinds of wishes that understands the whole sentence, and its program.
 fn put_together(question: &str, words: &[String], board: &Board, draft: &mut Draft) -> Option<Made> {
     // "Turn on the light when i type on": the word comes before the line that brings it.
@@ -2511,6 +2542,9 @@ fn put_together(question: &str, words: &[String], board: &Board, draft: &mut Dra
     }
     if let Some(asleep) = sleeps::sleep_in(question) {
         return Some(sleeps::sleep_made(&asleep, draft));
+    }
+    if let Some(wished) = strips::strip_in(question, board) {
+        return Some(strips::strip_made(&wished, draft));
     }
     if let Some(fade) = Some(question).filter(|_| fades::rises(words)).and_then(fades::fade_in) {
         return Some(fades::fade_made(&fade, draft));
@@ -2617,6 +2651,7 @@ fn told(made: Made, draft: Draft, board: &Board) -> Answer {
     }
     also.extend(draft.told);
     answer.also = also.join(" ");
+    answer.on_a_strip = draft.on_a_strip;
     answer.wires = wires;
     answer.more = made.code;
     answer.put = true;
@@ -2640,7 +2675,7 @@ fn every_kind() -> Vec<(String, String)> {
     let lasting = |lasts: u32| Times { lasts: Some(lasts), ..Times::default() };
     let blink = Thing::Blink { is_own: true, pace: Pace::Quick };
     let display = |name: &str| own(Thing::Shown { place: pieces().place.iter().position(|place| place.name == name).unwrap_or(0) }, Act::On);
-    let kinds: [(&str, Vec<Deed>, Times); 22] = [
+    let kinds: [(&str, Vec<Deed>, Times); 26] = [
         ("light", vec![own(Thing::Light { is_own: false }, Act::On)], Times::default()),
         ("no light", vec![own(Thing::Light { is_own: true }, Act::Off)], Times::default()),
         ("pump for a while", vec![own(Thing::Switched("pump".into()), Act::On)], lasting(10_000)),
@@ -2660,7 +2695,11 @@ fn every_kind() -> Vec<(String, String)> {
         ("a color", vec![own(Thing::Color { at: 0 }, Act::On)], Times::default()),
         ("a dimmer light", vec![own(Thing::Dim { is_own: true, is_more: false }, Act::On)], Times::default()),
         ("a signal", vec![own(Thing::Pin { is_output: true }, Act::On)], Times::default()),
-        ("the next color", vec![own(Thing::NextColor { is_random: false }, Act::Once)], Times::default()),
+        ("the next color", vec![own(Thing::NextColor { is_random: false, is_of_a_strip: false }, Act::Once)], Times::default()),
+        ("the next color of a strip", vec![own(Thing::NextColor { is_random: false, is_of_a_strip: true }, Act::Once)], Times::default()),
+        ("any color of a strip", vec![own(Thing::NextColor { is_random: true, is_of_a_strip: true }, Act::Once)], Times::default()),
+        ("a strip", vec![own(Thing::Strip { color: 0, blinks: None }, Act::On)], Times::default()),
+        ("a strip that blinks", vec![own(Thing::Strip { color: 1, blinks: Some(Pace::Usual) }, Act::Once)], some(3)),
         ("a slow motor", vec![own(Thing::Speed { is_a_fan: false, percent: 35 }, Act::On)], Times::default()),
         ("the time", vec![own(Thing::Stamp, Act::Once)], Times::default()),
     ];
@@ -2743,6 +2782,7 @@ fn every_kind() -> Vec<(String, String)> {
     programs.extend(several::every_kind());
     programs.extend(commands::every_kind());
     programs.extend(sleeps::every_kind());
+    programs.extend(strips::every_kind());
     programs.extend(pieces::every_kind());
     programs
 }

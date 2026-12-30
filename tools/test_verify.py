@@ -24,6 +24,7 @@ import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
 import lia_pieces as pieces
+import lia_strips as strips
 import behind_another as behind
 import run_words as words
 import verify as v
@@ -85,6 +86,10 @@ def perfect_formulas():
 
 def perfect_pieces():
     return dict(total=pieces.FEWEST, right=pieces.FEWEST, wrong=[])
+
+
+def perfect_strips():
+    return dict(total=strips.FEWEST, right=strips.FEWEST, wrong=[])
 
 
 def perfect_round13():
@@ -664,9 +669,12 @@ class Guardrails(unittest.TestCase):
         self.assertTrue(all(('\t' in question) == (at >= common.OFTEN + common.ABOUT) for at, (_, question, _) in enumerate(rows)))
         by_title = common.titles(v.CORE)
         notes = set(by_title.values())
+        bank = {'bank:' + title for title in common.bank_titles(v.CORE)}
+        self.assertGreater(len(bank), 50_000)
         for _, question, accepted in rows:
             with self.subTest(question=question):
-                self.assertTrue(accepted and all(one in notes or one == 'stop' or one.startswith('rule:') for one in accepted))
+                self.assertTrue(accepted and all(one in notes or one in bank or one == 'stop' or one.startswith('rule:')
+                                                 for one in accepted))
         with tempfile.TemporaryDirectory() as folder:
             core = Path(folder)
             (core / 'evaluation').mkdir()
@@ -687,6 +695,11 @@ class Guardrails(unittest.TestCase):
         self.assertEqual(grade(['how-wait'], dict(voice='ask/timers', related=[['Waiting', 'Waiting']]), by_title), 'lost')
         self.assertEqual(grade(['how-wait', 'stop'], dict(voice='ask/unknown', related=[]), by_title), 'stopped')
         self.assertEqual(grade(['how-wait'], dict(voice='ask/unknown', related=[]), by_title), 'lost')
+        # An answer out of the bank is known by its title, and only where it is the one that was said.
+        known = dict(voice='ask/known-2', title='LED burn out causes', related=[['Waiting', 'Waiting']])
+        self.assertEqual(grade(['how-wait', 'bank:LED burn out causes'], known, by_title), 'right')
+        self.assertEqual(grade(['how-wait', 'bank:Cost of an ESP32'], known, by_title), 'lost')
+        self.assertEqual(grade(['bank:LED burn out causes'], dict(known, voice='ask/timers'), by_title), 'lost')
 
     def test_refusing_every_common_question_fails(self):
         records = common.evaluate(lambda *_: dict(voice='ask/unknown', related=[]), v.CORE)
@@ -731,6 +744,29 @@ class Guardrails(unittest.TestCase):
         self.assertEqual(pieces.score(listed, '')['right'], 0)
         self.assertTrue(pieces.engineering(pieces.score(listed, printed)))  # two are too few
         self.assertEqual(pieces.engineering(perfect_pieces()), [])
+
+    def test_a_running_light_that_stands_still_is_seen(self):
+        kit = strips.KIT.read_text(encoding='utf-8')
+        effects = [dict(name='running light', lines='strip.turn();'), dict(name='dark', lines='strip.clear();')]
+        made = strips.program(effects, kit)
+        self.assertIn('pub struct Strip {', made)
+        self.assertIn('pub fn rainbow(degrees: u32)', made)
+        self.assertIn('fn effect_1()', made)
+        lights = 4
+        rows = [' '.join('000033' if at == turn % lights else '000000' for at in range(lights)) for turn in range(9)]
+        wire = ''.join(f'{80 * turn} {row}\r\n' for turn, row in enumerate(rows))
+        # Each strip begins with a dark picture, and that one alone is a strip that is dark.
+        dark = '0 ' + ' '.join(['000000'] * lights) + '\r\n'
+        printed = f'{strips.MARK}0\r\n{dark}{wire}{strips.MARK}1\r\n{dark}'
+        self.assertEqual(strips.score(effects, printed), dict(total=2, right=2, wrong=[]))
+        still = printed.replace(rows[2], rows[1])
+        self.assertEqual(strips.score(effects, still)['right'], 1)
+        self.assertEqual(strips.score(effects, printed.replace(rows[3], '000033 000033 000000 000000'))['right'], 1)
+        self.assertEqual(strips.score(effects, printed + 'it stopped with an error\n')['right'], 1)
+        self.assertEqual(strips.score(effects, '')['right'], 0)
+        self.assertEqual(strips.score([dict(name='an effect nobody looks at', lines='')], printed)['right'], 0)
+        self.assertTrue(strips.engineering(strips.score(effects, printed)))  # two are too few
+        self.assertEqual(strips.engineering(perfect_strips()), [])
 
     def test_the_networks_the_verifier_asks_for_are_the_ones_that_are_made(self):
         # Round 16: the gate of meaning is verified with the encoder tools/make_sense.py pins. Round 21: with the
@@ -799,7 +835,7 @@ class Guardrails(unittest.TestCase):
                                      correct_stops=76, false_refusals=0, unexpected_code=0),
                       round9=perfect_round9(), round10=perfect_round10(), round11=perfect_round11(),
                       round12=perfect_round12(), round13=perfect_round13(), common=perfect_common(),
-                      formulas=perfect_formulas(), pieces=perfect_pieces())
+                      formulas=perfect_formulas(), pieces=perfect_pieces(), strips=perfect_strips())
         stages['assistant']['metrics'] = {'lia': scores}
         gate = v.release_state(info)
         self.assertEqual((gate['status'], gate['finite_checks']), ('Held', 'Met'))
@@ -862,6 +898,8 @@ class Guardrails(unittest.TestCase):
                              ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
                              ('formulas', perfect_formulas() | dict(total=3)),
                              ('pieces', {}), ('pieces', perfect_pieces() | dict(total=12, right=12)),
+                             ('strips', {}), ('strips', perfect_strips() | dict(total=2, right=2)),
+                             ('strips', perfect_strips() | dict(right=26, wrong=['fire: it is blue'])),
                              ('pieces', perfect_pieces() | dict(right=152, wrong=['a sum: 75, and it prints 57'])),
                              ('round13', {}),
                              ('round13', perfect_round13() | dict(guards=dict(total=20, passed=19,

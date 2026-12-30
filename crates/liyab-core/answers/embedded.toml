@@ -299,7 +299,7 @@ see = ["led", "voltage-divider"]
 [[note]]
 id = "output-current"
 title = "How much a pin can drive"
-ask = "current limit|how much current pin|pin current|drive a motor from a pin|max current|pin too weak|burn a pin|milliamps per pin"
+ask = "current limit|how much current pin|pin current|drive a motor from a pin|max current|pin too weak|burn a pin|milliamps per pin|how many amps can an esp32 pin handle|how many amps can a gpio pin handle"
 points = [
     "How much current can a microcontroller pin supply?",
     "Can I power a motor directly from a pin?",
@@ -328,7 +328,7 @@ source = "STMicroelectronics, STM32F103x8 and STM32F103xB datasheet DS5319, abso
 [[note]]
 id = "transistor"
 title = "A transistor as a switch"
-ask = "transistor|mosfet|npn|switch a load|drive a load|2n2222|bjt|logic level mosfet|high current"
+ask = "transistor|mosfet|npn|switch a load|drive a load|2n2222|bjt|logic level mosfet|high current|how to connect a transistor and a resistor"
 points = [
     "How do I use a transistor as a switch?",
     "How do I switch a large current with a microcontroller pin?",
@@ -406,7 +406,7 @@ see = ["voltage-divider", "common-ground", "regulator"]
 [[note]]
 id = "voltage-divider"
 title = "A voltage divider"
-ask = "voltage divider|divider|two resistors|measure battery|reduce voltage|scale voltage|read 5v on adc|measure 12v"
+ask = "voltage divider|divider|two resistors|measure battery|reduce voltage|scale voltage|read 5v on adc|measure 12v|can i use a resistor to lower voltage|resistor to reduce voltage"
 points = [
     "What is a voltage divider?",
     "How do I measure a voltage higher than a pin can take?",
@@ -784,7 +784,7 @@ see = ["sleep", "regulator", "voltage-divider"]
 [[note]]
 id = "regulator"
 title = "Power for the board"
-ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|board resets|usb power vs external power|usb or external power|voltage regulator|what is a voltage regulator"
+ask = "regulator|power supply|vin|5v pin|3v3 pin|ldo|buck|how to power|external power|board resets|usb power vs external power|usb or external power|voltage regulator|what is a voltage regulator|how to power an esp32 without usb|how to power an arduino without usb|how to power esp32 with 5v"
 points = [
     "How is the board powered from USB?",
     "How much current can the board's regulator give?",
@@ -1024,7 +1024,7 @@ see = ["uart", "one-wire"]
 [[note]]
 id = "eeprom"
 title = "Keeping a value without power"
-ask = "eeprom|save a setting|store data permanently|remember after reset|non volatile|flash storage|nvs|keep value after power off|write cycles|save a value when power is off|remember a value|keep a value|store settings|save settings|persistent|remember after power off"
+ask = "eeprom|save a setting|store data permanently|remember after reset|non volatile|flash storage|nvs|keep value after power off|write cycles|save a value when power is off|remember a value|keep a value|store settings|save settings|persistent|remember after power off|how to store data in eeprom with arduino"
 points = [
     "How do I keep a value after the power goes off?",
     "How do I save a setting on a microcontroller?",
@@ -1077,7 +1077,7 @@ see = ["watchdog", "regulator", "panic"]
 [[note]]
 id = "boot-mode"
 title = "The BOOT button"
-ask = "boot|boot button|boot mode|download mode|hold boot|bootloader|bootsel|upload fails connecting|flash mode"
+ask = "boot|boot button|boot mode|download mode|hold boot|bootloader|bootsel|upload fails connecting|flash mode|esp32 wrong boot mode detected|esp32 will not enter boot mode"
 points = [
     "What is the BOOT button for?",
     "How do I upload when my board is locked up?",
@@ -1178,7 +1178,7 @@ see = ["registers", "i2c", "levels"]
 [[note]]
 id = "breadboard"
 title = "A breadboard"
-ask = "breadboard|how breadboard works|jumper wires|rails|loose connection|prototype|solderless"
+ask = "breadboard|how breadboard works|jumper wires|rails|loose connection|prototype|solderless|how to put components on a breadboard|how to wire a breadboard"
 points = [
     "How does a breadboard work?",
     "Which holes of a breadboard are connected?",
@@ -1234,13 +1234,15 @@ points = [
     "How do I set the color of a WS2812 LED?",
     "How does a WS2812 get its color?",
 ]
-say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light: there, the Liyab libraries let you give it a color."
+say = "A WS2812, sold as NeoPixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond, and the Liyab libraries keep it for you. Where a board carries one as its light, board.led gives it a color. A whole row of them is a Strip."
 more = '''
-board.led.color(255, 60, 0);
+let mut strip = Strip::new(PIN_A, 8);  // the pin, and how many lights
+strip.color(0, 255, 60, 0);  // the first one, in orange: red, green, blue
+strip.show();
 '''
-lesson = "the-light"
+lesson = "a-strip-of-lights"
 manner = "wire"
-see = ["pwm", "regulator"]
+see = ["strip-wiring", "how-color"]
 
 [[note]]
 id = "fixed-point"
@@ -1414,7 +1416,7 @@ see = ["see-signals", "multimeter", "uart", "i2c"]
 [[note]]
 id = "soldering"
 title = "Soldering"
-ask = "solder|soldering|solder pins|header pins|soldering iron|how to solder|pins are loose"
+ask = "solder|soldering|solder pins|header pins|soldering iron|how to solder|pins are loose|do i have to solder the pins|can i use an esp32 on a breadboard without soldering"
 points = [
     "How do I solder header pins onto a board?",
     "How do I make a good solder joint?",
@@ -1539,7 +1541,7 @@ points = [
     "Why do I need a capacitor across an LED strip?",
 ]
 say = "Each LED of a WS2812 strip can draw about 60 milliamps at full white, so a strip of 60 needs a supply of several amps of its own, never a pin. Put a large capacitor, around a thousand microfarads, across the strip's supply, and a resistor of 300 to 500 ohms in the data line near the first LED. Join the grounds, and join ground first. A 5 volt strip may need a level shifter for a 3.3 volt data line."
-lesson = "the-light"
+lesson = "a-strip-of-lights"
 manner = "wire"
 see = ["neopixel", "common-ground", "levels"]
 subject = ["strip", "strips", "ws2812", "ws2812b", "neopixel", "neopixels", "sk6812", "addressable"]

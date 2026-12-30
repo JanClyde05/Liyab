@@ -1,0 +1,172 @@
+# Problems to work out: "give me a practice problem on ohm's law", "resistor example problems with solutions".
+#
+# Round 28, 30 December 2026. Twelve of the real questions ask for solved examples, and a student wants them before every exam. Nobody
+# has to write the solutions: each problem stands here with the question that Lia works out herself, with every step to it. A test
+# asks her each of them.
+#
+#   names    how the subject is written, in the singular, with a bar between. The first one is what the buttons say.
+#   problem  the problem. {a}, {b} and {c} are numbers out of `values`, and {A}, {B} and {C} the same in thousands.
+#   asks     the question that Lia works out
+#   values   one row for each problem
+
+[[exercise]]
+names = "Ohm's law|ohm law|ohms law|ohm|current|voltage|electricity|basic electronics|electronics|electrical|circuit|resistance"
+problem = "{a} volts lie across a resistor of {b} ohms. How much current flows through it, and how much heat does it make?"
+asks = "current through {b} ohm at {a}v"
+values = [[3.3, 220], [5, 1000], [12, 470], [9, 330], [5, 47]]
+
+[[exercise]]
+names = "the resistor of an LED|led|led resistor|resistor|current limiting resistor|fixed resistor"
+problem = "A red LED keeps 2 volts for itself and shall get {b} milliamps. Its pin gives {a} volts. Which resistor belongs in front of it?"
+asks = "what resistor for a red led at {a}v {b}ma"
+values = [[3.3, 10], [5, 20], [12, 20], [5, 10], [9, 15]]
+
+[[exercise]]
+names = "a voltage divider|voltage divider|divider|potential divider|potentiometer|variable resistor"
+problem = "{a} volts lie on two resistors in a row: {B} ohms above, and {C} ohms down to ground. How many volts stand between the two?"
+asks = "output of a divider with {b}k and {c}k at {a}v"
+values = [[5, 10, 20], [12, 33, 10], [9, 10, 10], [3.3, 10, 4.7], [24, 100, 10]]
+
+[[exercise]]
+names = "resistors in a row|series circuit|resistors in series|series"
+problem = "A resistor of {a} ohms and one of {b} ohms stand one after the other. Which single one would do the same?"
+asks = "{a} ohm and {b} ohm in series"
+values = [[220, 330], [1000, 470], [47, 68], [150, 150]]
+
+[[exercise]]
+names = "resistors side by side|parallel circuit|resistors in parallel|parallel"
+problem = "A resistor of {a} ohms and one of {b} ohms stand side by side. Which single one would do the same?"
+asks = "{a} ohm and {b} ohm in parallel"
+values = [[220, 330], [1000, 1000], [470, 100], [330, 660]]
+
+[[exercise]]
+names = "power|electric power|watt|dc motor|motor|dc machine|heater|water pump"
+problem = "A motor for {a} volts takes {b} amperes. How many watts is that?"
+asks = "how many watts is {a}v {b}a"
+values = [[12, 2], [6, 0.5], [24, 1.5], [5, 0.8]]
+
+[[exercise]]
+names = "the heat of a regulator|voltage regulator|voltage regulation|regulator|linear regulator|7805|zener diode|voltage stabilizer"
+problem = "A 7805 makes 5 volts out of {a}, and {b} milliamps flow. The {c} volts that are left over become heat. How many watts is that?"
+asks = "how many watts is {c}v {b}ma"
+values = [[12, 100, 7], [9, 500, 4], [7.5, 200, 2.5], [24, 50, 19]]
+
+[[exercise]]
+names = "the base of a transistor|transistor|npn transistor|bjt|bipolar transistor|transistor as a switch"
+problem = "A load takes {a} milliamps through an NPN transistor, and the pin gives {b} volts. A twentieth of the load shall flow into the base. Which resistor belongs there?"
+asks = "base resistor for {a}ma at {b}v"
+values = [[100, 3.3], [50, 5], [200, 3.3], [30, 3.3]]
+
+[[exercise]]
+names = "the heat of a MOSFET|mosfet|n channel mosfet"
+problem = "A MOSFET that is fully open has {a} ohms, and {b} amperes flow through it. How much heat does it make?"
+asks = "power of {a} ohm at {b}a"
+values = [[0.022, 5], [0.1, 3], [0.03, 10], [0.05, 2]]
+
+[[exercise]]
+names = "how long a battery lasts|battery|battery life|18650|lipo battery"
+problem = "A battery holds {a} milliamp hours, and the board draws {b} milliamps. How long does it last? Count on four fifths of what is printed on it."
+asks = "how long does a {a}mah battery last at {b}ma"
+values = [[2000, 80], [3000, 150], [1200, 40], [500, 20]]
+
+[[exercise]]
+names = "cells in a row|battery pack|cells in series"
+problem = "A pack of lithium cells shall give {a} volts. How many cells of 3.6 volts stand in a row?"
+asks = "how many 18650 cells for {a}v"
+values = [[12], [24], [36], [48]]
+
+[[exercise]]
+names = "a resistor and a capacitor|capacitor|rc circuit|rc filter|filter|low pass filter|time constant"
+problem = "A resistor of {A} ohms and a capacitor of {b} nanofarads make a filter. What is its time constant, and from which frequency on does it hold signals back?"
+asks = "cutoff frequency {a}k {b}nf"
+values = [[10, 100], [1, 100], [4.7, 47], [100, 10]]
+
+[[exercise]]
+names = "a reading of an ADC|adc|analog to digital converter|analog input|analog reading"
+problem = "An ADC of 12 bits counts from 0 to 4095 for 0 to 3.3 volts. It reads {a}. How many volts are at the pin?"
+asks = "adc {a} to voltage 12 bit 3.3v"
+values = [[2048], [1000], [3500], [310]]
+
+[[exercise]]
+names = "PWM|pwm|duty cycle|pulse width modulation"
+problem = "A pin of {b} volts is on for {a} percent of each round. Which steady voltage does it act like?"
+asks = "pwm {a} percent of {b}v"
+values = [[50, 3.3], [25, 5], [80, 12], [10, 3.3]]
+
+[[exercise]]
+names = "an echo|ultrasonic sensor|ultrasonic|distance|hc sr04|speed of sound"
+problem = "The echo of an HC-SR04 takes {a} microseconds, there and back. How far away is the wall? Sound goes 0.0343 centimeters in a microsecond."
+asks = "echo {a} us to cm"
+values = [[1160], [580], [2900], [5800]]
+
+[[exercise]]
+names = "a serial line|baud rate|serial communication|serial|uart"
+problem = "A serial line has {a} baud, and each byte takes 10 bits with its start and its stop. How long does one byte take, and how many go in a second?"
+asks = "how long does a byte take at {a} baud"
+values = [[9600], [115200], [4800], [38400]]
+
+[[exercise]]
+names = "binary numbers|binary number|binary|hexadecimal|hex|number system|number conversion"
+problem = "Write {a} in binary, and in hexadecimal."
+asks = "{a} in binary"
+values = [[45], [200], [17], [255], [100]]
+
+[[exercise]]
+names = "the beat of a 555|555 timer|555|ne555|timer circuit|multivibrator|astable multivibrator"
+problem = "In the usual circuit of a 555 the first resistor has {A} ohms, the second one {B}, and the capacitor {c} microfarads. How many times in a second does it beat?"
+asks = "555 timer frequency {a}k {b}k {c}uf"
+values = [[1, 10, 10], [4.7, 47, 1], [1, 100, 0.1], [10, 33, 1]]
+
+[[exercise]]
+names = "the gain of an op amp|op amp|operational amplifier|amplifier|gain|non inverting amplifier"
+problem = "An op amp that does not turn the signal over has {A} ohms back from its output and {B} ohms to ground. How many times larger does it make the signal?"
+asks = "gain of a non inverting op amp rf {a}k r1 {b}k"
+values = [[10, 1], [47, 10], [100, 10], [22, 4.7]]
+
+[[exercise]]
+names = "peak and effective value|ac voltage|rms|rms value|peak voltage|alternating current|sine wave"
+problem = "The mains have an effective voltage of {a} volts. How high does it go at its peak?"
+asks = "peak voltage of {a}v ac"
+values = [[220], [230], [120], [12]]
+
+[[exercise]]
+names = "what a capacitor holds|capacitor energy|energy|stored energy|charge|supercapacitor"
+problem = "A capacitor of {a} microfarads is charged to {b} volts. How much energy does it hold?"
+asks = "energy in a {a}uf capacitor at {b}v"
+values = [[1000, 12], [470, 5], [100, 24], [2200, 9]]
+
+[[exercise]]
+names = "what a capacitor does to AC|reactance|impedance|capacitive reactance|ac circuit"
+problem = "A capacitor of {a} nanofarads gets a signal of {b} kilohertz. How many ohms does it seem to have?"
+asks = "reactance of {a}nf at {b}khz"
+values = [[100, 1], [10, 10], [470, 0.5], [1, 100]]
+
+[[exercise]]
+names = "decibels|decibel|db"
+problem = "An amplifier makes a voltage {a} times as large. How many decibels are that?"
+asks = "gain of {a} in db"
+values = [[10], [100], [2], [50]]
+
+[[exercise]]
+names = "a transformer|transformer|turns ratio"
+problem = "A transformer makes {b} volts out of {a}. How many turns does its first coil have for each one of the second?"
+asks = "transformer {a}v to {b}v turns ratio"
+values = [[220, 12], [230, 24], [120, 5], [220, 9]]
+
+[[exercise]]
+names = "a robot on wheels|robot|wheel|robot speed|robot car|speed"
+problem = "The wheels of a robot measure {a} millimeters across, and turn {b} times in a minute. How far does it get in a second?"
+asks = "how fast does a robot go with {a} mm wheels at {b} rpm"
+values = [[65, 200], [70, 150], [30, 500], [100, 60]]
+
+[[exercise]]
+names = "a gear|gear|gear ratio|gearbox|gear motor"
+problem = "A motor turns {a} times in a minute, and the gear behind it goes {b} to 1. How often does the wheel turn in a minute?"
+asks = "gear ratio {b}:1 motor {a} rpm"
+values = [[10000, 48], [6000, 30], [3000, 10], [12000, 100]]
+
+[[exercise]]
+names = "the strength of a servo|torque|servo torque|servo|servo motor|robot arm"
+problem = "A servo shall lift {a} kilograms at the end of an arm of {b} centimeters. What torque does it need?"
+asks = "torque to lift {a} kg with an arm of {b} cm"
+values = [[0.5, 10], [0.1, 8], [1, 5], [2, 15]]

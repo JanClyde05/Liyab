@@ -1,0 +1,101 @@
+number	question	grade	what she said
+1	raspberry pi pico size	right	SAYS Raspberry Pi Pico: That stands in the datasheet of the chip. Here is what it says.
+2	how many water pumps per coal generator	stopped	ASKS Joining a small pump | Which pins can do PWM
+3	how to program dc blue motor	spoke	guesses: DC motor: wires and code | Driving a motor | The diode across a coil | How fast a motor turns
+4	button always on top	stopped	ASKS A button that does nothing | Reading a button
+5	rust closure capture	right	SAYS What a closure catches in Rust: A closure may use the names around it. It borrows them only as far as it has to: to look, or to
+6	tds sensor wiring	right	SAYS TDS sensor: wires and code: It gives 2.3 volts at the most, so it goes straight to the pin. Warm water conducts better, so 
+7	how to connect soil moisture sensor to raspberry pi	right	SAYS Soil moisture sensor: wires and code: Write down the number in dry air and the number in a glass of water, only up to the line on the
+8	can i use button	right	SAYS Button: wires and code: The pin holds itself high, so it reads low while you press, and you need no resistor. Of a butt
+9	esp32 external hall sensor example	offered	ASKS Reed, tilt and hall switches | Speed of a wheel or a bike
+10	can i use dr groot shampoo everyday	stopped	STOPS 
+11	how to connect a sensor to arduino	right	SAYS Wiring a sensor: read its pins: Read the names printed at its pins. GND goes to ground. VCC or VIN is the power: 3.3 volts, unl
+12	what is spi in project management	spoke	guesses: SPI | SpiBus and SpiDevice | I2C, SPI or UART?
+13	how many capacitor in ac outdoor unit	stopped	STOPS 
+14	28byj 48 raspberry pi pico	right	SAYS Stepper motor: wires and code: The motor plugs into the small board with the ULN2003, which does what a pin cannot. Switch all
+15	rust i32 parse	wrong	SAYS Changing one number type to another: A small number goes into a larger type safely with from or into, as the lines below do. Going f
+16	how much rfid installation	stopped	STOPS 
+17	how many winding in dc motor	wrong	guesses: Two motors on one driver | The kinds of motors | Driving a motor
+18	esp32 display round	wrong	ASKS Rounding a number | Text that runs across a display
+19	how accurate is taco bell calories	stopped	STOPS 
+20	how to program mp3 player	right	SAYS DFPlayer Mini: wires and code: The songs go onto a memory card, as 0001.mp3 and so on, in a folder with the name mp3. The resi
+21	lcd display example	right	SAYS LCD 1602: wires and code: Its small board pulls the two bus wires up to 5 volts, which is more than the pins are made for
+22	motor not turning on	right	SAYS A robot that does not move: Halve the problem. Lift it up and let one motor run, with the smallest program there is. It tur
+23	voltage regulator pinout diagram	right	SAYS Wiring: AMS1117: It needs 4.5 volts at its input at the least, so one lithium cell is too weak for it. What it t
+24	why is my lipo battery hot	right	SAYS Smoke, a burnt smell, or a hot part: Pull the plug first, and only then look. Do not touch the part, it can be very hot. Far too muc
+25	how to program rotary encoder	right	SAYS Rotary encoder: wires and code: If it counts the wrong way round, swap CLK and DT. SW is a button under the knob, and closes to
+26	l76k gps module pinout	right	guesses: GPS module: wires and code | Reading a GPS module | A GPS that finds no position | The time from a GPS
+27	ph sensor example	right	SAYS pH sensor: wires and code: The probe goes to the round socket. PO can reach 5 volts: put 10,000 ohms between PO and the pi
+28	how to increase led brightness arduino	right	SAYS Fading an LED: Raise the brightness by one step, wait a moment, and do it again: the light grows. Count down a
+29	what is a bootloader unlock	spoke	guesses: The BOOT button | Do I have to write a bootloader?
+30	how to wire led mirror in bathroom	spoke	guesses: LED: wires and code | An LED of your own on a pin | Why an LED needs a resistor | Which pin do I take?
+31	how many mp3 songs on 64gb	stopped	STOPS Which computer Liyab needs
+32	how to connect ds18b20 to arduino	right	SAYS DS18B20: wires and code: The resistor from data to 3.3 volts is needed, or it never answers. A bare one shows its legs w
+33	push button wiring diagram	right	SAYS Button: wires and code: The pin holds itself high, so it reads low while you press, and you need no resistor. Of a butt
+34	can i use a mosfet instead of a relay	right	SAYS MOSFET or relay?: Here they stand side by side. Under each you read when to take it.
+35	are all 18650 batteries the same size	wrong	STOPS Two batteries: in a row or side by
+36	mpu6050 interrupt example	wrong	ASKS Writing an interrupt handler | Interrupts
+37	how many water pumps per coal plant satisfactory	stopped	STOPS Joining a small pump
+38	hx711 load cell example	right	SAYS HX711: wires and code: If the number falls when you put something on it, swap the white and the green wire. Set it to 
+39	how much is gps module	right	SAYS What a project costs: I know no shop and no price of today, so take this as a feeling. A board with Wi-Fi costs about
+40	74hc595 pinout diagram	right	SAYS Shift register: wires and code: With the notch at the top, leg 1 is the first at the left. Each of the eight outputs drives an 
+41	buttons always sometimes never	spoke	guesses: A button that does nothing | An input that always says the same | Debouncing
+42	how many holes in breadboard	wrong	SAYS A breadboard: On a breadboard the holes of each short row of five are joined, and the long rails down the sid
+43	how to connect ph sensor to arduino	right	SAYS pH sensor: wires and code: The probe goes to the round socket. PO can reach 5 volts: put 10,000 ohms between PO and the pi
+44	how long does a pir sensor last	wrong	guesses: How long a motion sensor stays on | A motion sensor (PIR) | A soil probe that rusts
+45	can you put buck converters in parallel	wrong	STOPS From 12 volts to a board
+46	mosfet pinout smd	right	guesses: MOSFET: wires and code | A transistor as a switch | A transistor, a MOSFET or a relay | A resistor at the gate of a MOSFET
+47	vl53l0x example code	right	SAYS VL53L0X: wires and code: Pull the thin film off its eye first. It answers at 0x29 and reaches about 2 meters, less in th
+48	sound sensor diagram	right	SAYS Sound sensor: wires and code: It tells loud from quiet, and understands no words. Turn the screw until the small light just g
+49	rust stm32 bootloader	right	SAYS Do I have to write a bootloader?: A bootloader is the small program that runs first, and either takes a new program or starts the
+50	esp32 power meter	right	SAYS PZEM-004T: wires and code: These four wires are safe, and it speaks at 9,600 baud. The screws on its other side are at mai
+51	how to install sd card in blink sync module xr	stopped	STOPS Writing to a memory card
+52	npn transistor example circuit	right	SAYS Transistor: wires and code: The order of the legs differs from type to type, so look it up by the name on it. It is right f
+53	rust bool to string	wrong	ASKS true and false | A number as text, and back | Text: &str and String
+54	ky 026 flame sensor pinout	right	guesses: Flame sensor: wires and code | Modules with a blue screw | Smoke, a burnt smell, or a hot part | Always on, or never
+55	servo motor example code	right	SAYS Servo: wires and code: One small servo may run from the 5 volts of the board. A larger one, or more than one, needs a 
+56	rust char to string	wrong	SAYS collect in Rust: collect puts what an iterator gives into a list, and the type you write says which. On a chip t
+57	best language for coding	spoke	SAYS Python, C++ or blocks in here: Liyab builds Rust and nothing else: no Python, no C++ of Arduino, and no blocks. A file beside 
+58	pico wifi 7	stopped	ASKS Wi-Fi on a Pico W | Which boards Liyab programs | A Pico or a Pico W?
+59	why is my capacitor not working	right	guesses: Testing a capacitor | The small capacitor by a chip | A short circuit | How a capacitor works
+60	why use stratified random sampling	stopped	STOPS Random numbers
+61	continental flex sensor pinout	spoke	guesses: Flex sensor: wires and code | Which resistors for a divider? | Turning one range into another | Which pin do I take?
+62	can you clean a flame sensor	stopped	STOPS Smoke, a burnt smell, or a hot par
+63	stm32 not connecting	right	SAYS Wiring an ST-Link: Three wires carry the work: SWDIO to SWDIO, SWCLK to SWCLK, and ground to ground. Connect 3.3 v
+64	how to connect two arduino uno	right	guesses: Two boards that talk by wire | Two boards at the same time
+65	esp32 power supply	right	SAYS ESP32-C3 Super Mini: That stands in the datasheet of the chip. Here is what it says.
+66	rust arduino cheat	stopped	ASKS Bringing an Arduino sketch over | Can I use an Arduino library? | Liyab beside the Arduino IDE
+67	arduino random int	right	SAYS random in Rust: The word is the same: random with one number gives something from 0 up to, but not reaching it.
+68	pico pin configuration	right	SAYS Raspberry Pi Pico: Here are its pins, and what each of them is for. The Board tab draws the board that is chosen a
+69	esp32 wifi connect with mobile	offered	guesses: Joining Wi-Fi | ESP-NOW, Bluetooth or Wi-Fi? | Seeing it on the phone
+70	rust expected string found &str	right	guesses: Text: &str and String | Mismatched types
+71	esp32 keeps crashing	right	SAYS Why a board restarts: A board restarts for a few reasons: the reset button, power that dipped too low, a watchdog tha
+72	sensor not pairing dexcom g7	stopped	ASKS When a sensor gives nothing | Pairing and bonding
+73	rust lifetime explained	right	SAYS Lifetimes: A lifetime is how long a borrowed value stays valid. The compiler follows every borrow and refu
+74	how to compile rust project	wrong	STOPS Rust for a board without Liyab
+75	how to compile rust to wasm	stopped	STOPS Assembly inside Rust
+76	how to print string in serial monitor arduino	right	SAYS The serial monitor: println! sends a line of text from the chip to the computer over the USB cable, and the Serial 
+77	how to run rust on windows	wrong	ASKS A Raspberry Pi with Linux | Which computer Liyab needs | What is installed on this computer
+78	how to stop esp32 code	right	SAYS Stopping the program on the board: A board has no stop: it runs its program as long as it has power. Pull the cable out, and all o
+79	how to make a countdown timer arduino	right	SAYS A timer for some minutes: Here is one. A press on the button starts it, each second it prints how much is left, and at th
+80	esp32 random tutorials	spoke	SAYS Random numbers: A processor only follows steps, so real chance has to come from outside: noise in the radio, or
+81	arduino won t open	wrong	STOPS When an upload fails | Connection refused, or no answer
+82	how to update arduino uno firmware	wrong	ASKS Updating over the air | Updating Liyab | Is the update whole?
+83	how to save data from arduino ide	right	guesses: Readings into Excel | Holding, clearing, saving the monitor | Keeping a value without power
+84	rust sort string	right	SAYS Sorting by a field in Rust: sort_unstable sorts numbers and text from small to large. With sort_unstable_by_key you name th
+85	how to log arduino data	offered	ASKS Readings into Excel | A data logger | Holding, clearing, saving the moni
+86	rust format code	right	SAYS Tidying a sketch: Auto format: Auto format, in Edit and in Tools, has the tool called rustfmt write your sketch the way most R
+87	rust u8 type	right	guesses: Whole numbers and their sizes | u8, u16, u32 or i32: which one? | Types: what kind of value
+88	how to control computer brightness	spoke	guesses: A knob that dims a light | Fading an LED | How bright an LED is | PWM
+89	how to reset arduino uno r3	wrong	SAYS The EN pin and its button: EN stands for enable, and it is the main switch of an ESP32. While it is low the chip is off, a
+90	arduino wrong boot mode detected	right	SAYS The chip runs its program and does not listen: Here is what that error means, and the first thing to try.
+91	arduino random function	right	SAYS random in Rust: The word is the same: random with one number gives something from 0 up to, but not reaching it.
+92	is rust easy to learn	right	SAYS How to begin with Rust: You need nothing beforehand. The first lessons take you from a light that goes on to a button a
+93	only motor for cycle	stopped	STOPS Driving a motor | The kinds of motors
+94	how to use wifi on arduino uno r4	right	SAYS Arduino Uno R4: That stands in the datasheet of the chip. Here is what it says.
+95	how to read temperature sensor arduino	right	SAYS Reading temperature and humidity: Make a Dht at a pin, for a DHT22 or a DHT11, and ask it to read. It gives a reading with a temp
+96	how to turn on an led arduino	wrong	SAYS Is my board broken?: Probably not. Take every wire off the board first. Then try another USB cable, because many onl
+97	how to store data in arduino	offered	ASKS Readings into Excel | Keeping a value without power | Holding, clearing, saving the moni
+98	how to blink led without arduino	wrong	ASKS Learning without a board | Blinking the light | Doing two things without waiting
+99	how to turn on led arduino uno	wrong	SAYS Is my board broken?: Probably not. Take every wire off the board first. Then try another USB cable, because many onl
+100	how to make a robot with arduino nano	right	SAYS A project: robot: Two motors, a driver board and a battery make a robot that drives. Lift it off the table and le

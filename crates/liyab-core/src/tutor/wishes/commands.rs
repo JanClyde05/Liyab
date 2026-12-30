@@ -100,7 +100,7 @@ pub(super) fn command_in(question: &str) -> Option<Command> {
 /// The word that fits what it does, where nobody says one.
 fn word_for(deed: &Deed) -> String {
     match (&deed.thing, deed.act) {
-        (Thing::Blink { .. }, _) => "blink".into(),
+        (Thing::Blink { .. } | Thing::Strip { blinks: Some(_), .. }, _) => "blink".into(),
         (Thing::Buzzer, _) => "beep".into(),
         (Thing::Tune, _) => "play".into(),
         (Thing::Restart, _) => "restart".into(),
@@ -120,8 +120,9 @@ fn opposite(word: &str) -> Option<&'static str> {
 
 pub(super) fn command_made(command: &Command, draft: &mut Draft) -> Option<Made> {
     let Command { word, deed } = command;
-    // A text on a display and a slow fade take their time, and have a program of their own.
-    if matches!(deed.thing, Thing::Shown { .. } | Thing::Fade { .. } | Thing::Print) {
+    // A text on a display and a slow fade take their time, and have a program of their own. And a strip that a word switches
+    // to and fro has to keep in mind whether it is on.
+    if matches!(deed.thing, Thing::Shown { .. } | Thing::Fade { .. } | Thing::Print) || (matches!(deed.thing, Thing::Strip { .. }) && deed.act == Act::Toggle) {
         return None;
     }
     let word = word.clone().unwrap_or_else(|| word_for(deed));

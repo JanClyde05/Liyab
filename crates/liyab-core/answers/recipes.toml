@@ -958,7 +958,7 @@ see = ["how-blink-times", "how-wait", "how-every"]
 [[note]]
 id = "how-once"
 title = "Doing a thing once, and then nothing"
-ask = "run only once|stop the program|do it once and stop|end the program|stop after three times|run once then stop|make it stop|how to stop a loop"
+ask = "run only once|stop the program|do it once and stop|end the program|stop after three times|run once then stop|make it stop|how to stop a loop|how to stop void loop in arduino|how to end the loop|how to exit void loop"
 points = [
     "How do I do something only once?",
     "How do I stop my program?",

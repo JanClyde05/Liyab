@@ -1532,6 +1532,22 @@ fn surety(answer: &Answer, question: &str, is_a_wish: bool, cx: &Context<'_>) ->
     }
 }
 
+/// Whether a question asks what a word means that does not stand in what was said: "what is a heartbeat", after a word on a
+/// capacitor. "What is the range" asks for a value, and that may stand there in other words.
+fn asks_for_a_new_word(question: &str, about: &Answer) -> bool {
+    let words = said_words(question);
+    let asks_what_it_is = match words.as_slice() {
+        [what, is, ..] if what == "what" => is == "is" || is == "are",
+        [what, ..] => what == "whats",
+        [] => false,
+    };
+    let points = words.iter().any(|word| matches!(word.as_str(), "the" | "its" | "it" | "this" | "that" | "your" | "my"));
+    let said = words_of(&format!("{} {} {} {}", about.asked, about.title, about.text, about.also));
+    let is_said = |word: &String| said.iter().any(|known| known == word || known.strip_suffix('s') == Some(word.as_str()) || word.strip_suffix('s') == Some(known.as_str()));
+    let named = telling(question);
+    asks_what_it_is && !points && !named.is_empty() && !named.iter().any(is_said)
+}
+
 pub(super) fn readings(question: &str, alone: ByItself, cx: &Context<'_>, about: &Answer) -> Readings {
     // A program keeps every change that was wished for. What was explained goes back to the first question.
     let first = about.asked.split(", ").next().unwrap_or(&about.asked);
@@ -1562,7 +1578,7 @@ pub(super) fn readings(question: &str, alone: ByItself, cx: &Context<'_>, about:
         matches!(word.as_str(), "open" | "close" | "save" | "send" | "connect" | "add" | "remove" | "play" | "upload" | "count" | "measure" | "control" | "lend" | "stop" | "start" | "turn")
     });
     Readings {
-        may_be_in_there: (alone.telling > 0 || names_a_deed) && !alone.is_a_wish || asks_how_much,
+        may_be_in_there: ((alone.telling > 0 || names_a_deed) && !alone.is_a_wish || asks_how_much) && !asks_for_a_new_word(question, about),
         alone,
         whole: (whole, if is_the_same { 0.0 } else { sure }),
         with_subject,
@@ -2061,10 +2077,12 @@ mod tests {
             ("how does a capacitor work", "what is an igbt", "IGBT"),
             ("a4988 vs drv8825", "box vs rc in rust", "Box or Rc?"),
             ("what is an igbt", "bme280 vs dht22", "BME280 or DHT22?"),
-            ("how do i use a servo", "how to use an igbt with esp32", "I have no note on that yet"),
         ] {
             assert_eq!(after(&[first, then]).title, wanted, "{first} / {then}");
         }
+        // She has no note on it, and what the bank has is of the IGBT and not of the servo.
+        let of_another = after(&["how do i use a servo", "how to use an igbt with esp32"]);
+        assert!(!of_another.title.to_lowercase().contains("servo"), "{}", of_another.title);
         // What an actuator is, and not what a servo is.
         assert_eq!(after(&["how do i use a servo", "what is an actuator"]).title, "Actuator");
         // What was said just now is not said again: the sentence in it is.
@@ -2103,6 +2121,8 @@ mod tests {
             ("esp32-c3 vs esp32-s3", "pinout of my board", "ESP32-C3 Super Mini"),
             ("why is my esp32 not connecting", "as vs try_into", "as or try_into?"),
             ("bme280 vs dht22", "BME280 vs DHT22?", "BME280 or DHT22?"),
+            // What a word means is not in a text that does not have the word.
+            ("how does a capacitor work", "what is a heartbeat", "Which of these do you mean?"),
             // And these still lean on the one before.
             ("how do i use a servo", "it shakes", "A servo that shakes"),
             ("what is a variable", "what types are there", "Which type a variable has"),
@@ -2255,7 +2275,7 @@ mod tests {
     fn a_best_guess_stays_one_after_another_question() {
         for first in ["which pins for the rfid", "how does a servo work", "what is ena"] {
             let answer = after(&[first, "how do i find the mac address"]);
-            assert!(answer.guess && answer.title == "A board's own address", "{first}: {} {:?}", answer.title, answer.voice);
+            assert!(answer.guess && answer.title == "A board's own address" || answer.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/known-")), "{first}: {} {:?}", answer.title, answer.voice);
         }
     }
 

@@ -71,7 +71,7 @@ when someone passes, beep	twice	rule:wish-state
 how do i use a keypad	how do i make a password with it	door-code
 how do i use a keypad	it types the same key twice	rule:next-keypad-twice
 how do i use a neopixel	how many can i chain	rule:next-strip-how-many
-how do i use a neopixel	make it rainbow	how-rainbow
+how do i use a neopixel	make it rainbow	how-rainbow,rule:next-strip-rainbow
 how do i use a neopixel	only the first one is on	rule:next-strip-first-only
 how to use rfid	open a door with it	rule:next-card-door
 how to use rfid	how do i know the card number	rule:next-card-number
@@ -174,7 +174,7 @@ my wires are crossed	Can you explain that a bit shorter and simpler?	rule:in-sho
 is rust hard	can you make it a bit shorter	rule:in-short
 where is the memory address	Thank you very much then!	rule:talk-thanks
 paano mag-debounce ng button	Thanks, that helps a lot.	rule:talk-thanks
-help me choose between pico and esp32	How would I fix this?	what-do-you-see
+help me choose between pico and esp32	How would I fix this?	what-do-you-see,board-broken
 Help the code says expected semicolon	Very useful, thank you.	rule:talk-thanks
 Blocking vs async	That didn't work, what else can I try?	rule:other-ways
 the upload button is grey what now	Are there any other?	rule:other-ways
@@ -317,7 +317,7 @@ how do i use an hc-sr04	what resistors for it	hc-sr04-plus
 how do i use a servo	which resistor for it	rule:next-no-resistor
 how do i use a l298n	the wiring for it wrong	is-wiring-right
 how do i use a dc motor	show me code for it	rule:whole-sketch
-how do i use a ws2812 strip	are these it too long for the board power	rule:in-there
+how do i use a ws2812 strip	are these it too long for the board power	rule:in-there,strip-wiring
 how do i use spi	no data on it	spi-wrong
 how do i use an ldr	can you show me the pins for it	rule:its-wires,rule:wire-ldr
 how do i use uart	it is printing nothing but weird characters	serial-settings
@@ -335,7 +335,7 @@ how do i use a soil moisture sensor	how to make it signal	soil-calibrate
 how do i use a soil moisture sensor	it pin	rule:another-pin
 how do i use a struct	folder it for rust project	project-files
 how do i use a water level sensor	i need to fix it	sensor-nothing,rule:next-analog-still
-how do i use a ws2812 strip	it not bright enough is supply weak	rule:next-strip-dim
+how do i use a ws2812 strip	it not bright enough is supply weak	rule:next-strip-dim,rule:next-strip-bright
 how do i use an nrf24l01	it power from 3v or 5v	rule:next-part-3v3
 how do i use a battery	how to fix brownout on it	brownout
 how do i use a string	is the serial input it	typed-lines
@@ -521,7 +521,7 @@ how do i print something	nothing shows	monitor-empty
 my upload failed	how do i hold boot	boot-mode
 how do i save my sketch	what is a capacitor	rule:term-capacitor
 arduino millis in rust	and micros	rule:rust-micros
-connect esp32 to wifi	then send data to a website	fetch-data
+connect esp32 to wifi	then send data to a website	fetch-data,send-data
 what is a variable	what types are there	rule:next-variable-type
 what is ownership	how do i lend it	rule:in-there
 how to use an oled	show the temperature	sensor-on-screen

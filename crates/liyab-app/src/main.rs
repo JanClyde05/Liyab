@@ -68,6 +68,7 @@ mod outro;
 mod script;
 mod settings;
 mod sound;
+mod strip_show;
 mod studio;
 mod table;
 mod theme;

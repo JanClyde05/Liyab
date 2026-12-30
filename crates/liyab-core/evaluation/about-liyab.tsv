@@ -128,7 +128,7 @@ blind-1	can i make my own library	own-library
 blind-1	how do i install the dht library	add-library
 blind-1	how do i know which pin is which on my board	what-pin-is-this
 blind-1	show me the pinout of my board	rule:board-pins
-blind-1	how much does an esp32 cost	project-cost
+blind-1	how much does an esp32 cost	project-cost,bank:Cost of an ESP32
 blind-1	where can i buy an esp32 in the philippines	where-to-buy
 blind-1	can i use liyab in class with 30 students	window-liyab-in-class
 blind-1	is liyab on the microsoft store	window-where-to-get-liyab

@@ -836,6 +836,17 @@ start."
   the parts, and a few shapes with their brackets.
 - **Every word has its sentence.** The list is a place to learn what a part can do, not
   only a way to type less.
+- **A text, a list and a number have words too** (Round 28, `plain.rs`). After `name.` the list holds
+  `trim`, `contains` and `split`, after a list `sort_unstable`, `iter` and `first`, after an `Option`
+  `unwrap_or` and `is_some`: 137 words for eleven kinds of value. What stands before the dot is worked
+  out without a compiler: from the type that is written, from what the name was made from, from what a
+  function of the libraries says it gives, through `if let`, `for`, `match` and the bars of a closure.
+  Where that comes to nothing, nothing is offered. `length`, `append` and `substring` lead to the words
+  Rust has for them. Every word stands in the table as a sketch writes it, and `liyab-check recipes`
+  builds each of them for every board.
+- **What may be there is asked first.** `let line = heard();` gives an `Option`, and after `line.` the
+  words of the `Option` are offered now. Until Round 28 they were those of the line inside, and a sketch
+  written with them did not build.
 - **A word that is near is offered as the word that was meant:** what the same thing is
   called elsewhere, `color` for `colour` or `milsec` for the Arduino's `millis`, or one a
   slip of a key away. It is marked "did you mean this?", and putting it in says so in the
@@ -1147,6 +1158,80 @@ A second pool of such questions showed kinds that no note can hold, because each
 - **A question about Rust in its plainest form** (`plain_form` in `tutor/syntax.rs`): words that mean the same become one word, and what says nothing falls away, so "how to append to a vector in rust" and "rust add item to vector" are both "add vec". Names that are only meant beside the word Rust begin with it in the list.
 - **A word she does not know makes it a guess** (`near_by` in `tutor/wires.rs`, `about_parts.rs`, `subjects.rs` and `syntax.rs`): one or two unknown words beside a part, a subject or a word of Rust. It comes last, after every note that is sure or nearly sure.
 - **Another Rust** (`tutor/another_rust.rs`): the game and what iron gets in the rain. She says which one she knows.
+
+## A strip of lights (30 December)
+
+- **`Strip` is the 39th library.** `Strip::new(PIN_A, 8)`, then `color`, `fill`, `clear`, `turn`, `brightness` and `show`, and
+  `rainbow(degrees)` beside it. Everything before `show` only changes what is kept on the board, so all lights change at once. A
+  sketch that tells a strip its colors and never shows them is told so before it goes to the board.
+- **The pulses are made by what each chip has for them.** RMT on an ESP32, a small machine of the second PIO block on an RP2040, and
+  on an STM32 the counter of its clock with interrupts held for the length of one light. The words are the same on all of them.
+- **An effect is a row of a table.** `answers/strips.toml` has each of 25 effects once, with the words that ask for it and its lines.
+  How many lights there are, their colors, the pin and the pace are read out of the wish and put in. As with every wish, a program is
+  given only where every word is known.
+- **What an effect does is looked at, not believed.** `tools/lia_strips.py` runs each of them on this computer with the `Strip` of the
+  kit and a wire that writes down every picture: a running light has one light in each picture, one place farther than before. The
+  verifier does so in every run. No strip has been lit by it, and no pulse measured.
+- **What will be seen stands above what is said.** The pictures of that run are in `answers/strips.bin`, and the window draws the strip
+  with them over the program, in the colors and at the pace of the wish. So a student sees what sixteen lines do before a strip is
+  bought. With calm chosen in the settings it stands still at the picture with the most light.
+
+## Kinds, pins and years (30 December)
+
+- **"Types of capacitors" gets a table.** `answers/kinds.toml` has 92 groups with their kinds: what each is like, and what people take
+  it for. She says one line over all of them, so a new group needs no recording.
+- **"Arduino Uno pinout" as well.** The boards that Liyab builds for have their map, and a part has its wires. For the Uno, the Nano,
+  the NodeMCU, the 555 or a 2N2222 there is `answers/pinouts.toml`.
+- **The book of the parts has three rows more:** how many pins a part has and which, how long it lasts, and how exact it is.
+- **"Ohm's law practice problems" gets one to solve.** `answers/exercises.toml` has 27 subjects. The problem stands there without its
+  answer, "The way to it" shows each step, and "Another one" goes on. The way is worked out by the same formulas that answer a question
+  with numbers in it, so no result was typed by hand.
+- **A first course in electronics is calculated** (`tutor/formulas/electronics.rs`): the beat of a 555, the gain of an op amp, what a coil
+  and a capacitor swing at, decibels, the turns of a transformer, the wire for a current, how fast a robot rolls. Each step stands there.
+- **A finger's width of room is used for what helps.** In the lowest window her words fill the panel. When she has no note, the lessons
+  and notes that come near stand before her words there, and behind them where there is room.
+
+## A bank of answers, and who speaks (30 December)
+
+142 questions out of search boxes that she had missed were read one by one. For 72 of them nothing was written that answers them, and no
+way of finding helps there. A note takes a quarter of an hour, so the hole could not be filled by hand
+([study 41](research/41-why-she-misses.md)).
+
+- **`answers/known.tsv` holds some 57,000 short answers, asked in 92,000 ways.** The teacher wrote them: to 900 subjects, and to questions as
+  people typed them, 10,832 of these to whole questions ("how do I know if my relay is bad"). Then it read each of them twice more with a strict eye, and only what passed both readings is here. A third reading of all of them found one in forty
+  to mend or to leave out. 1,893 have a small
+  Rust program that was compiled and run, and what it printed stands with it.
+- **A question finds the stored question that asks for the same** (the pattern is PAQ, Lewis and others, 2021). The numbers of the encoder
+  give the six nearest. Near is not the same: "esp32 monitor speed" lies beside "esp32 clock speed". So a small net with 35 signs, which are how
+  near they lie, the words, the names and figures, what is asked for, and whether it is a subject of hers at all, says how probable it is
+  that both want the same (`training/known.json`, `tutor/known.rs`). It learned from 29,106 pairs which the teacher had read twice.
+- **One arbiter at the end, `weigh_in`.** How often each kind of answer was right was counted on 456 questions
+  ([the table](research/round28/how-far-to-trust.tsv)): her cards with wires 98 of 100, sure notes 89, guesses 60, the short sheets half the
+  time. The bank may speak where she asks back, stops, guesses, or answers with one of the weak kinds. It never takes the place of a card, a
+  sure note, a program or a sum. A card that was only a guess stays, and gets the words of the bank below its own.
+- **It has its say once, after the talk.** Whether a question goes on from the one before is told by her own answers alone.
+- **She says one of six lines aloud,** and the answer stands below it. 57,000 answers have no recording.
+- **Who reads of `digitalWrite` is one press away from Rust.** Where an answer names a word of the Arduino language, a row leads to the line of
+  Liyab. For questions that do not ask about Arduino such answers were written again in plain words, or left out.
+- It costs 32 MB in the program and some 15 milliseconds for a question.
+
+**A second net weighs the new notes** (`training/decide-new.json`). The first one had only learned from notes that were graded many times. That
+no graded question lies near speaks against such a note, and says nothing about one that was written yesterday: where a new note helped, it
+said 0.04. The second one was taught with the grades of a part of the notes hidden, after DropoutNet (Volkovs, Yu and Poutanen, 2017), and
+says 0.62 there. Notes with a history keep the first one, so nothing that was right before has changed.
+
+**A whole sentence is not a search word** (`tutor/heart.rs`). "How do I connect an LED to my ESP32 without frying it?" lies near no question
+she remembers, and she asked "which of these do you mean", with the right note first. Three things happen at a sentence now, at the very end
+and never inside a talk:
+
+- **It is read once more by its heart,** "how to connect led to esp32". Words that lead up to a question go, and clauses that only say why, when
+  or for whom. What that finds is shown only when she is sure of it, and as a guess, for something was left out.
+- **The first of her choices is shown as her best guess,** with the others below it. Who writes a sentence has said what he means. Two or
+  three words still get the choice.
+- **She guesses at nothing that is not of her world.** A line over the numbers of the encoder (`training/hers.json`) tells a question of a student
+  from one about a shirt button, and it has to be surer where a word stands in the sentence that is in none of the stored questions.
+
+An alarm of the house that goes off is no matter of electronics. She says to go outside first (`small_talk.rs`).
 
 ## The serial monitor holds still (25 December)
 

@@ -1428,6 +1428,24 @@ has_a_middle = true
 lesson = "a-joystick"
 
 [[input]]
+name = "the sound"
+ways = "sound sounds noise loudness volume music microphone mic audio beat vu clap clapping"
+beside = "sensor level reacts react reacting reactive dance dances dancing visualizer equalizer max4466 max9814 ky 037 038 analog room it is loud how the from beat beats"
+part = "microphone"
+short = "microphone"
+setup = "let mut microphone = board.analog(ANALOG);"
+read = """let (mut lowest, mut highest) = (1000, 0);
+let begun = milsec();
+while milsec() - begun < 30 {  // how far it swings says how loud it is
+    let now = microphone.kilo();
+    lowest = lowest.min(now);
+    highest = highest.max(now);
+}
+let amount = (highest.saturating_sub(lowest) * 2).min(1000);  // from 0 to 1000"""
+told = "If it is all lit in a quiet room, take the times two away, and if it hardly moves, make it four."
+lesson = "analog-input"
+
+[[input]]
 name = "the light sensor"
 ways = "ldr photoresistor photocell|ambient sunlight daylight"
 beside = "light sensor ambient room outside bright dark darkness darker brighter it gets"
@@ -1439,8 +1457,8 @@ lesson = "a-light-sensor"
 
 [[input]]
 name = "the distance"
-ways = "distance ultrasonic sonar sr04 hcsr04|hand + near nearness close distance far|hand hands someone + closer nearer move moves comes come|i me + closer nearer"
-beside = "hand near close far how hc sensor object of my closer nearer move moves comes come i someone hands away"
+ways = "distance ultrasonic sonar sr04 hcsr04|hand + near nearness close distance far|hand hands someone + closer nearer move moves comes come|i me + closer nearer|parking + sensor sensors assistant aid"
+beside = "hand near close far how hc sensor sensors object of my closer nearer move moves comes come i someone hands away parking assistant aid reverse car"
 part = "HC-SR04"
 short = "sonar"
 setup = "let mut sonar = Ultrasonic::new({1}, {2});"
@@ -1471,6 +1489,54 @@ setup = "let mut sensor = board.analog(ANALOG);"
 read = "let amount = sensor.kilo();  // from 0 to 1000"
 told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin."
 lesson = "analog-input"
+
+[[output]]
+name = "the color of the strip"
+ways = "strip strips neopixels ring + color colors hue rainbow"
+beside = "led leds light lights rgb neopixel neopixels ws2812 ws2812b addressable whole all every pixel pixels as of on by"
+part = "WS2812 strip"
+short = "strip"
+setup = """const LIGHTS: usize = 8;  // how many lights your strip has
+let mut strip = Strip::new({1}, LIGHTS);
+strip.brightness(20);  // of 100: they are strong lights"""
+write = """let (red, green, blue) = rainbow(240 - amount * 240 / 1000);  // from blue over green to red
+strip.fill(red, green, blue);
+strip.show();"""
+look = 30
+told = "rainbow gives the color at a place on the circle of colors: 240 degrees are blue, 120 green and 0 red."
+
+[[output]]
+name = "how bright the strip is"
+ways = "strip strips neopixels ring + brightness bright brighter dim dims dimmer dimming intensity fade"
+beside = "led leds light lights rgb neopixel neopixels ws2812 ws2812b addressable whole all of how"
+part = "WS2812 strip"
+short = "strip"
+setup = """const LIGHTS: usize = 8;  // how many lights your strip has
+let mut strip = Strip::new({1}, LIGHTS);
+strip.fill(255, 150, 60);  // warm white: red, green, blue"""
+write = """strip.brightness(amount / 10);  // from 0 to 100
+strip.show();"""
+look = 30
+
+[[output]]
+name = "how many lights of the strip are on"
+ways = "strip strips neopixels|led light neopixel + ring"
+beside = "led leds light lights rgb neopixel neopixels ws2812 ws2812b addressable bar graph level meter gauge vu progress percent percentage many number count how fill fills length long lit equalizer visualizer spectrum indicator parking sensor show shows as with of on when"
+part = "WS2812 strip"
+short = "strip"
+setup = """const LIGHTS: usize = 8;  // how many lights your strip has
+let mut strip = Strip::new({1}, LIGHTS);
+strip.brightness(20);  // of 100: they are strong lights"""
+write = """let lit = amount as usize * LIGHTS / 1000;  // so many of them
+strip.clear();
+for light in 0..lit {
+    // Green at the beginning, and red at the end.
+    let (red, green, blue) = rainbow(120 - (light * 120 / LIGHTS) as u32);
+    strip.color(light, red, green, blue);
+}
+strip.show();"""
+look = 30
+told = "For the color or the brightness of the whole strip instead, ask for that."
 
 [[output]]
 name = "the color of the light"

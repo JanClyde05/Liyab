@@ -1,0 +1,560 @@
+# What a strip of colored lights can show: a rainbow, a light that runs, a fire. For "a running light in blue on 30 neopixels".
+#
+# Round 28, 30 December 2026. Of forty things a student would ask of a WS2812 strip, twelve got help: the libraries of Liyab had no
+# word for a strip, and the notes sent to a crate that needs a driver of its own on every chip. Now there is `Strip`, and each effect
+# stands here once. `src/tutor/wishes/strips.rs` puts in how many lights there are, their colors and the pin.
+#
+#   title    what stands over the answer
+#   ways     words that ask for it: groups joined by " + ", other ways behind a "|", as in wishes.toml. The first that fits is taken,
+#            so what needs more words stands first.
+#   unless   with one of these words it is another effect, or none
+#   beside   words that may stand there as well. Every other word has to be known in `strips.rs`, or no program is given.
+#   color    what the lights are where nobody says a color, by its name in wishes.toml. Without it the effect has colors of its own,
+#            and a wish that names one is not about this effect.
+#   other    the second color, for an effect that takes two. With wants_two both of them have to be said.
+#   lights   how many lights stand in the program where nobody says it: 8, if it is not said here
+#   pace     the wait in the place of {wait}, in milliseconds. "Fast" is a third of it, and "slow" three times as much.
+#   alone    words that say by themselves that a strip is meant: nobody builds a theater chase of anything else
+#   needs    another part besides the strip, by its name in wires.toml: `setup` makes it, and {1} there is its pin
+#   takes_which, takes_time, takes_percent    a wish may say which light, for how long, and how many percent
+#   told     what there is to say of it
+#   see      notes that go on from here
+#
+# In the lines LIGHTS is how many lights there are, {color} and {other} are red, green and blue, and {which} is one light. In a title
+# {name} and {second} are what the colors are called.
+# `tools/lia_strips.py` runs every effect on a computer and looks at what goes down the wire. `liyab-check recipes` builds them all.
+# None of them has been seen on a real strip yet.
+
+[[effect]]
+name = "the next pattern"
+title = "Another pattern at each press"
+ways = "pattern patterns effect effects mode modes animation animations program programs + button press pressed presses click switch"
+beside = "when when-pressed next different another each every one change changes changing switch switches cycle select choose between through toggle several many more multiple is it i"
+lines = """
+let mut pattern = 0;
+let mut round = 0;
+loop {
+    if board.button.was_pressed() {
+        pattern = (pattern + 1) % 3;  // behind the last comes the first
+    }
+    match pattern {
+        0 => {
+            // A rainbow that moves.
+            for light in 0..LIGHTS {
+                let (red, green, blue) = rainbow((light * 360 / LIGHTS + round * 5) as u32);
+                strip.color(light, red, green, blue);
+            }
+        }
+        1 => {
+            // One blue light that runs.
+            strip.clear();
+            strip.color(round / 2 % LIGHTS, 0, 0, 255);
+        }
+        // All of them in warm white.
+        _ => strip.fill(255, 150, 60),
+    }
+    strip.show();
+    round += 1;
+    wait_ms(40);
+}
+"""
+told = "The button is the one on the board. Each arm of the match is one pattern, and draws one picture of it: for a fourth, add an arm and count to 4. No pattern waits for long, so the button is always heard."
+see = ["match", "how-modes"]
+
+[[effect]]
+name = "back and forth"
+title = "A light that runs back and forth"
+ways = "knight rider|kitt cylon larson scanner|back + forth|bounce bounces bouncing|left + right|ping + pong|there + back"
+beside = "knight rider kitt cylon larson scanner one single dot light eye from to and run runs running move moves moving go goes walk walks slide slides sweep sweeps red car"
+alone = "cylon larson"
+color = "red"
+pace = 60
+lines = """
+loop {
+    // From the first to the last, and back again.
+    for place in (0..LIGHTS).chain((1..LIGHTS - 1).rev()) {
+        strip.clear();
+        strip.color(place, {color});
+        strip.show();
+        wait_ms({wait});
+    }
+}
+"""
+told = "chain puts one row behind the other, and rev turns the second one round. Clear takes the old light away, and nobody sees the dark moment, for nothing is shown before show."
+see = ["how-running-light", "for"]
+
+[[effect]]
+name = "theater chase"
+title = "Every third light, moving on"
+ways = "theater theatre marquee theaterchase|every + third 3rd 3"
+beside = "chase chasing lights light sign third 3rd 3 style classic running moving"
+alone = "theater theatre theaterchase"
+color = "warm white"
+pace = 120
+lines = """
+let mut first = 0;
+loop {
+    strip.clear();
+    for light in (first..LIGHTS).step_by(3) {
+        strip.color(light, {color});
+    }
+    strip.show();
+    first = (first + 1) % 3;
+    wait_ms({wait});
+}
+"""
+told = "step_by takes every third number. The next picture begins one light later, and after three of them it starts over, so the lights seem to walk."
+see = ["for", "how-running-light"]
+
+[[effect]]
+name = "comet"
+title = "A light with a tail"
+ways = "comet comets meteor meteors shooting falling raindrop|tail trail trailing"
+beside = "star stars rain shower light dot with a fading tail trail behind running moving"
+alone = "comet meteor + effect light lights rain shower"
+color = "light blue"
+pace = 60
+lines = """
+loop {
+    // It goes four lights farther than there are, so that its tail runs out as well.
+    for head in 0..LIGHTS + 4 {
+        strip.clear();
+        // Each light behind the head has less of the color.
+        for (behind, share) in [(0, 100), (1, 40), (2, 12), (3, 4)] {
+            let part = |color: u32| (color * share / 100) as u8;
+            if head >= behind {
+                let (red, green, blue) = ({color});
+                strip.color(head - behind, part(red), part(green), part(blue));
+            }
+        }
+        strip.show();
+        wait_ms({wait});
+    }
+}
+"""
+told = "The eye takes half of a color for almost all of it, so the tail falls off quickly: 40, 12 and 4 percent. A place past the end of the strip is no light, and nothing happens there."
+see = ["how-color"]
+
+[[effect]]
+name = "fire"
+title = "A fire on the strip"
+ways = "fire flame flames flicker flickers flickering candle candles campfire fireplace torch lava ember embers"
+beside = "burning real realistic like look looks light effect warm orange red glowing glow"
+unless = "alarm alarms when detected detector sensor"
+pace = 70
+lines = """
+loop {
+    for light in 0..LIGHTS {
+        // Much red and a little green is the color of a flame.
+        let heat = 90 + random(165) as u8;
+        strip.color(light, heat, heat / 4, 0);
+    }
+    strip.show();
+    wait_ms({wait} + random(60));
+}
+"""
+told = "Every light gets a heat of its own, again and again, and the waits are uneven too: what comes in a beat does not look like fire."
+see = ["random", "strip-wiring"]
+
+[[effect]]
+name = "police"
+title = "Red and blue in turn"
+ways = "police ambulance emergency patrol|red + blue + alternate alternates alternating alternately flash flashes flashing blink blinks blinking swap swaps turn"
+beside = "car lights light siren style half other side each and in like between"
+pace = 200
+lines = """
+let mut is_red_first = true;
+loop {
+    for light in 0..LIGHTS {
+        // Half of the lights in the one color, half in the other.
+        if (light < LIGHTS / 2) == is_red_first {
+            strip.color(light, 255, 0, 0);
+        } else {
+            strip.color(light, 0, 0, 255);
+        }
+    }
+    strip.show();
+    is_red_first = !is_red_first;
+    wait_ms({wait});
+}
+"""
+told = "The question light < LIGHTS / 2 says which half a light is in. The exclamation mark turns true into false and back, and so the halves change places."
+see = ["how-police-light", "bool"]
+
+[[effect]]
+name = "two in turn"
+title = "{name} and {second} in turn, and moving"
+ways = "christmas xmas holiday festive|alternate alternates alternating alternately|every each + other"
+beside = "tree lights light effect effects decoration moving running chase and one other blinking blink star colors color two between from"
+alone = "christmas xmas"
+color = "red"
+other = "green"
+pace = 400
+lines = """
+for light in 0..LIGHTS {
+    // The even ones in the one color, the odd ones in the other.
+    if light % 2 == 0 {
+        strip.color(light, {color});
+    } else {
+        strip.color(light, {other});
+    }
+}
+loop {
+    strip.show();
+    strip.turn();  // every color moves one light on
+    wait_ms({wait});
+}
+"""
+told = "The percent sign gives what is left over: light % 2 is 0 for every second light. With an even number of lights the pattern closes where it begins."
+see = ["comparison"]
+
+[[effect]]
+name = "random colors"
+title = "A color of its own for each light, by chance"
+ways = "random randomly chance + color colors"
+beside = "each every different light lights own new again change changes changing party disco"
+unless = "one"
+pace = 500
+lines = """
+loop {
+    for light in 0..LIGHTS {
+        let (red, green, blue) = rainbow(random(360));  // any place on the circle of colors
+        strip.color(light, red, green, blue);
+    }
+    strip.show();
+    wait_ms({wait});
+}
+"""
+told = "Three random numbers for red, green and blue would mostly give a pale white. A random place on the circle of colors is always a strong color."
+see = ["random", "how-color"]
+
+[[effect]]
+name = "sparkle"
+title = "Lights that sparkle"
+ways = "sparkle sparkles sparkling twinkle twinkles twinkling glitter glitters glittering starry stars snow snowfall|random randomly + light lights led leds pixel pixels blink flash"
+beside = "like star stars night sky effect one some at a time on off blinking flashing place places"
+unless = "color colors one"
+color = "warm white"
+pace = 120
+lines = """
+loop {
+    strip.clear();
+    // Two of them, wherever chance puts them.
+    for _ in 0..2 {
+        strip.color(random(LIGHTS as u32) as usize, {color});
+    }
+    strip.show();
+    wait_ms({wait});
+}
+"""
+told = "random gives a number from 0 up to one below the number in its brackets, so it is always a light that is there. On a long strip let more than two of them shine."
+see = ["random"]
+
+[[effect]]
+name = "breathe"
+title = "The strip breathes"
+ways = "breathe breathes breathing breath|fade fades fading|pulse pulses pulsing pulsating|glow glows glowing + slowly gently softly"
+beside = "in out up down on off slowly slow gently softly smoothly smooth like effect brightness brighter darker dim then and again whole all together light"
+unless = "colors rainbow from between"
+color = "warm white"
+pace = 25
+lines = """
+strip.fill({color});
+loop {
+    // Up to 40 of 100, and down again.
+    for percent in (0..=40).chain((0..40).rev()) {
+        strip.brightness(percent);
+        strip.show();
+        wait_ms({wait});
+    }
+}
+"""
+told = "The colors stay as they are, and only the brightness of all of them changes. The two dots with the equals sign take the last number in, and rev counts backwards."
+see = ["for", "how-fade"]
+
+[[effect]]
+name = "fade between two"
+title = "The whole strip from {name} to {second} and back"
+ways = "fade fades fading change changes changing go goes transition blend blends + from between to"
+beside = "from to between and back color colors slowly smoothly smooth again whole all"
+wants_two = true
+color = "red"
+other = "blue"
+pace = 20
+lines = """
+let (from, to) = ([{color}], [{other}]);  // red, green, blue
+loop {
+    // So many percent of the way, there and back.
+    for share in (0..=100).chain((0..100).rev()) {
+        let [red, green, blue] = [0, 1, 2].map(|at| (from[at] + (to[at] - from[at]) * share / 100) as u8);
+        strip.fill(red, green, blue);
+        strip.show();
+        wait_ms({wait});
+    }
+}
+"""
+told = "Each of red, green and blue goes from its first number to its second in a hundred steps, and all of them arrive together."
+see = ["how-color", "how-scale"]
+
+[[effect]]
+name = "gradient"
+title = "From {name} at one end to {second} at the other"
+ways = "gradient|blend blends mix|two + colors"
+beside = "from to between of and one end other color colors into the first last smooth along across start two mix"
+unless = "random rainbow knob potentiometer button"
+color = "red"
+other = "blue"
+lines = """
+let (from, to) = ([{color}], [{other}]);  // red, green, blue
+for light in 0..LIGHTS {
+    // The farther along the strip, the more of the second color.
+    let share = (light * 100 / (LIGHTS - 1)) as i32;
+    let [red, green, blue] = [0, 1, 2].map(|at| (from[at] + (to[at] - from[at]) * share / 100) as u8);
+    strip.color(light, red, green, blue);
+}
+strip.show();
+"""
+told = "For each of red, green and blue it goes from the first number to the second, by as many percent of the way as the light is along the strip."
+see = ["how-color", "how-scale"]
+
+[[effect]]
+name = "rainbow"
+title = "A rainbow that runs along the strip"
+ways = "rainbow rainbows spectrum|color + wheel circle"
+beside = "moving wave waves cycle cycles cycling color colors running run runs move moves chase swirl loop smooth smoothly around along through across fade fades fading slowly"
+unless = "random button knob potentiometer"
+pace = 80
+lines = """
+for light in 0..LIGHTS {
+    // Each light has its own place on the circle of colors.
+    let (red, green, blue) = rainbow((light * 360 / LIGHTS) as u32);
+    strip.color(light, red, green, blue);
+}
+loop {
+    strip.show();
+    strip.turn();  // every color moves one light on
+    wait_ms({wait});
+}
+"""
+told = "rainbow gives the color at a place on the circle, in degrees: 0 is red, 120 green, 240 blue. For a rainbow that stands still, leave the turn out."
+see = ["how-color"]
+
+[[effect]]
+name = "through the colors"
+title = "All lights together, through the colors"
+ways = "change changes changing cycle cycles cycling shift shifts fade fades fading go goes through + color colors|party disco|color colors + smooth smoothly slowly"
+beside = "all every whole through one after another other to next slowly slow smoothly smooth different many light lights same time automatically mood"
+unless = "random button knob potentiometer"
+pace = 20
+lines = """
+loop {
+    for degrees in 0..360 {
+        let (red, green, blue) = rainbow(degrees);  // a place on the circle of colors
+        strip.fill(red, green, blue);
+        strip.show();
+        wait_ms({wait});
+    }
+}
+"""
+told = "Each round goes once about the circle of colors, one degree at a time, so no step is seen. At 360 it is red again, where it began."
+see = ["how-color"]
+
+[[effect]]
+name = "many colors"
+title = "Each light in a color of its own"
+ways = "all every each different many multi multiple own + color colors"
+beside = "a its own one to have has different each every light lights led leds pixel all set give"
+unless = "random button knob potentiometer same"
+lines = """
+for light in 0..LIGHTS {
+    // Each light has its own place on the circle of colors.
+    let (red, green, blue) = rainbow((light * 360 / LIGHTS) as u32);
+    strip.color(light, red, green, blue);
+}
+strip.show();
+"""
+told = "rainbow gives the color at a place on the circle, in degrees. For colors that you choose yourself, write one line with strip.color for each light, and a single show behind them."
+see = ["how-color", "arrays"]
+
+[[effect]]
+name = "a countdown"
+title = "A strip that empties as the time runs out"
+ways = "countdown timer hourglass|count + down|time + left runs remaining"
+beside = "count down time left remaining runs out until a for show shows as bar one light lights goes go off after another"
+color = "green"
+takes_time = true
+lines = """
+const LASTS: u32 = {lasts};  // in milliseconds
+strip.fill({color});
+strip.show();
+for light in (0..LIGHTS).rev() {
+    wait_ms(LASTS / LIGHTS as u32);  // each light stands for its share of the time
+    strip.color(light, 0, 0, 0);
+    strip.show();
+}
+println!("the time is up");
+"""
+told = "The time is shared among the lights, and rev puts them out from the far end. The program starts anew with the reset button."
+see = ["how-countdown"]
+
+[[effect]]
+name = "one by one"
+title = "One light after another, until all are on"
+ways = "wipe colorwipe|one + after by|sequence sequential sequentially order|fill fills filling + up slowly|each + turn|loading progress|step + step"
+beside = "one after another other color each light lights led leds turn turns on until all are in until lit then off again up bar effect fill fills filling animation"
+alone = "colorwipe|color + wipe"
+color = "blue"
+pace = 100
+lines = """
+loop {
+    for light in 0..LIGHTS {
+        strip.color(light, {color});
+        strip.show();
+        wait_ms({wait});
+    }
+    wait_ms(500);
+    strip.clear();  // all of them dark, and once more
+    strip.show();
+    wait_ms(500);
+}
+"""
+told = "Show stands inside the for, so each light is seen as it comes on. With show behind the loop they would all come on at once."
+see = ["for", "how-running-light"]
+
+[[effect]]
+name = "running light"
+title = "A light that runs along the strip"
+ways = "run runs running runner|move moves moving|chase chases chasing chaser|travel travels|snake dot|walk walks walking|one + time"
+beside = "one single dot light led pixel lights leds at a time along through across across-the from start end first last the next after other to and around circle goes go forward effect only"
+color = "blue"
+pace = 80
+lines = """
+strip.color(0, {color});
+loop {
+    strip.show();
+    strip.turn();  // every color moves one light on, and the last one to the front
+    wait_ms({wait});
+}
+"""
+told = "Only the first light is told a color. Turn moves it on, and behind the last light it begins again at the first. For two lights that follow each other, tell another one a color as well."
+see = ["how-running-light"]
+
+[[effect]]
+name = "blink"
+title = "The whole strip blinks"
+ways = "blink blinks blinking|flash flashes flashing|strobe strobes strobing"
+beside = "turn turns switch switches all whole every together same time on off and then again second every each light lights effect"
+unless = "random"
+color = "red"
+pace = 500
+lines = """
+loop {
+    strip.fill({color});
+    strip.show();
+    wait_ms({wait});
+    strip.clear();
+    strip.show();
+    wait_ms({wait});
+}
+"""
+told = "Fill gives all the lights one color and clear takes it away. Each of them is seen at the show behind it."
+see = ["how-blink"]
+
+[[effect]]
+name = "a clock"
+title = "A clock on a ring of lights"
+ways = "clock"
+beside = "ring round circle wall time hour hours minute minutes hand hands show shows real ds3231 rtc 12 60 of with"
+lights = 12
+needs = "DS3231"
+short = "clock"
+setup = "let mut clock = Ds3231::new(&bus);"
+lines = """
+loop {
+    if let Some(now) = clock.time() {
+        strip.clear();
+        // Twelve lights: one for each hour, and one for every five minutes.
+        strip.color(usize::from(now.minute / 5), 0, 0, 255);
+        strip.color(usize::from(now.hour % 12), 255, 0, 0);
+        strip.show();
+    }
+    wait_ms(500);
+}
+"""
+told = "The hour is red and the minutes are blue. With a ring of 60 lights, take now.minute as it is, and for the hour now.hour % 12 * 5. A new clock chip has to be told the time once."
+see = ["set-the-clock"]
+
+[[effect]]
+name = "two halves"
+title = "One half {name}, the other {second}"
+ways = "half halves"
+beside = "first second other one in and the of left right side lights light"
+color = "red"
+other = "blue"
+lines = """
+for light in 0..LIGHTS {
+    if light < LIGHTS / 2 {
+        strip.color(light, {color});
+    } else {
+        strip.color(light, {other});
+    }
+}
+strip.show();
+"""
+told = "The question in the if says which half a light is in. For three parts, ask for LIGHTS / 3 and for LIGHTS * 2 / 3."
+see = ["comparison"]
+
+[[effect]]
+name = "one light"
+title = "One light of the strip in {name}"
+ways = "individual individually specific particular certain single"
+beside = "one single number only in turn turns on make set light lights led leds pixel pixels color address to certain specific particular individual individually control"
+unless = "addressable dot running moving"
+color = "red"
+takes_which = true
+lines = """
+strip.color({which}, {color});
+strip.show();
+"""
+told = "The first number is the light. Counting begins at 0, so the first light is 0 and the third is 2. The others stay as they were."
+see = ["arrays"]
+
+[[effect]]
+name = "dark"
+title = "The whole strip dark"
+ways = "off dark black clear reset"
+beside = "all whole every turn turns switch switches make set lights light led leds go goes completely out of"
+lines = """
+strip.clear();
+strip.show();
+"""
+told = "The lights keep their last color for as long as they have power, even while the board starts anew. So a program that wants them dark says it once at its beginning."
+see = ["strip-wiring"]
+
+[[effect]]
+name = "how bright"
+title = "The brightness of the strip"
+ways = "brightness dim dims dimmer dimmed|bright brighter + make set how less more|percent"
+beside = "set change reduce lower control level to at of percent half full less more bright brighter lights light led leds turn down up low all value"
+color = "warm white"
+takes_percent = true
+lines = """
+strip.fill({color});
+strip.brightness({percent});  // from 0 to 100, for all lights together
+strip.show();
+"""
+told = "It holds from the next show on, and the colors themselves are kept. 20 is plenty in a room, and the strip then takes a fifth of the current."
+see = ["how-color"]
+
+[[effect]]
+name = "in a color"
+title = "The whole strip in {name}"
+ways = "turn switch power + on|light lights + up|lit glow glows shine shines|fill|test testing|color colors|red green blue lightblue yellow gold orange amber pink purple violet white cyan magenta turquoise"
+beside = "all whole every each of them turn turns switch switches on up light lights led leds to in be shine shines same one color solid glow glows fill set show control controlling work works test testing full complete completely entire bright start connect wire run"
+color = "blue"
+lines = """
+strip.fill({color});  // red, green, blue, each from 0 to 255
+strip.show();
+"""
+told = "Fill gives every light the same color, and show sends it down the wire. For one light alone there is strip.color, with the number of the light in front of the three colors."
+see = ["how-color", "strip-wiring"]

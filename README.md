@@ -49,10 +49,10 @@ forgets the proposal. [Follow a worked conversation](docs/COURSE-AND-LIA.md#roun
 | Can put a program on | The 6 ESP32 boards, with espflash, and the two RP2040 boards, as a UF2 file copied to the drive the board shows. For the two STM32 boards it leaves a `.elf` and a `.bin` file for an ST-Link |
 | Knows of, and says what each still needs | 10 more boards: Arduino Uno, Nano and Mega, ATtiny85, Digispark, Pico W, Pico 2, micro:bit v2, nRF52840 DK, PIC32MX |
 | Says Rust cannot program | 4: three 8-bit PICs and the ESP8266 |
-| Course | 407 topics, 2,477 steps, 390 quizzes. Includes 234 workshops and 62 new executable Rust models. |
-| Examples | 146: 89 for the ESP32, 54 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
-| The Liyab libraries | 38, on the Libraries list: 11 for the board itself and 27 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
-| What Lia answers in Ask | 1,012 notes on Rust, electronics, networks, Liyab and programming, 496 questions that are usually asked next about a part or a word ("how many can I connect", "it shakes"), what 111 parts are, how they work and what they look like, 231 subjects for who types one and nothing more ("esp32 uart code"), a list of 1,173 things with what each is and mostly when to take it ("relay or MOSFET", "Rc vs Arc", "what is torque"), what measures 47 things, what two parts do together ("rfid and servo code"), and every library, word, board, pin and numbered error. A second question may leave out the name: she knows what the first one was about. When no note is sure she asks which is meant, or names the lesson that teaches it. 127 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. "Beep when the door opens" is a wish: she puts that program together, with its wires. And she has 153 small programs without parts, each of them run. She speaks each answer, and says so when she has none |
+| Course | 408 topics, 2,488 steps, 391 quizzes. Includes 234 workshops and 62 new executable Rust models. |
+| Examples | 147: 89 for the ESP32, 55 written with the Liyab libraries, which build for every board, 2 for the RP2040 and 1 for the STM32. The list begins with the ones of the libraries. One of them is the bare frame a new sketch begins as |
+| The Liyab libraries | 39, on the Libraries list: 11 for the board itself and 28 parts by name. One line at the top of a sketch brings them all in, as an include does in the Arduino IDE: `use liyab::prelude::*;`. Every word of them is explained, on the card of each library and in `docs/LIBRARIES.md`, and can be looked into from the editor |
+| What Lia answers in Ask | 1,044 notes on Rust, electronics, networks, Liyab and programming, 514 questions that are usually asked next about a part or a word ("how many can I connect", "it shakes"), what 111 parts are, how they work and what they look like, 231 subjects for who types one and nothing more ("esp32 uart code"), a list of 1,173 things with what each is and mostly when to take it ("relay or MOSFET", "Rc vs Arc", "what is torque"), what measures 47 things, what two parts do together ("rfid and servo code"), and every library, word, board, pin and numbered error. Behind them stands a bank of some 57,000 short answers for what no note says, written by a large language model and read three times more by it before they went in. A second question may leave out the name: she knows what the first one was about. When no note is sure she asks which is meant, or names the lesson that teaches it. 127 of the notes say how a thing is done, with lines of a program that a button puts into the sketch. "Beep when the door opens" is a wish: she puts that program together, with its wires. And she has 153 small programs without parts, each of them run. She speaks each answer, and says so when she has none |
 | Parts looked up and listed | 53 kinds of sensor, display and module, in `docs/SENSORS.md` |
 | Crates from crates.io on the same list | 9 |
 | Put on a real board | **Two: the Waveshare RP2040-Zero and the ESP32-C3 Super Mini**, on 13 and 14 December 2026. On both a program of the Liyab libraries runs and prints over USB, and is uploaded with no finger on a button: from a terminal, and with the Upload button of the window. The light of the RP2040-Zero shows the colors the program names: its owner looked, and he has uploaded to it from his own window. Both ran the programs of five lessons on the chip exactly as the lessons give them, and both did what was typed to them in the serial monitor |
@@ -301,7 +301,7 @@ voice, and she holds herself by what the answer is about, counting on her finger
 at code, warning. What only a screen can carry, a few lines of a program, is shown under
 what she says, with the lesson that goes further and what to ask next.
 
-She answers from 1,012 notes that were written for her: Rust from a variable to a lifetime,
+She answers from 1,044 notes that were written for her: Rust from a variable to a lifetime,
 electronics from a resistor to a watchdog, networks, Liyab itself, and programming at
 large. Or she reads the answer off what is in the window: the pin of the light, what pin 5
 is on the board that is chosen, the waits in your program, the error, a step of a lesson.
@@ -348,6 +348,13 @@ assistant graded them (`docs/research/39-what-people-type.md`).
 **And what they type about other things.** A second pool of such questions, asked with other beginnings, showed how much of that had only been learned by heart: she fell back from 69 to 49 of 100. So the kinds got tables. "bme280 vs dht22" puts the two side by side with
 when to take which, "how to test a relay" says how to find out, "can arduino run on 9v" is read off the board, and "rust vec remove by value" shows the lines. On four more sealed lists, 371 questions that are hers, she was right at once in 75 of 100, and 54 before
 (`docs/research/40-a-harder-search-box.md`).
+
+**She was asked why she misses.** 142 misses were read one by one. For half of them no answer had ever been written. New notes were weighed by a rule that had only seen old ones, so they were hardly used. And at a whole sentence she often
+knew the answer and only asked back. So there is a bank of answers now, a second rule for what is new, and at a whole sentence she shows her best guess, says that it is one, and keeps the others below it. On sealed lists she came from 47 to 57 of 100
+right with search words, from 40 to 67 with whole questions that people typed, from 22 to 41 with such questions that were all new to her, and from 41 to 63 with the sentences of a class. That is much, and it is not ninety. An AI assistant graded them
+(`docs/research/41-why-she-misses.md`).
+
+![Left: why she missed 142 questions. Right: right answers of 100 on sealed lists, before and now](docs/research/round28/why-she-misses.png)
 
 ![Ask: the lines of an answer, put into the sketch under the line of the cursor](docs/pictures/ask-lines.png)
 
@@ -524,7 +531,8 @@ of the menu stands what the name holds at that step.
 
 **Words are offered as they are typed.** After a dot the list holds what the part before it
 can do, each with the sentence its source has over it: after `board.led.` it has on, off,
-toggle, color and the rest. On a line of its own it holds the names of the sketch, the
+toggle, color and the rest. A text, a list, a number and an `Option` have the words of Rust
+there: `trim`, `sort_unstable`, `clamp`, `unwrap_or`. On a line of its own it holds the names of the sketch, the
 words of the libraries, and whole shapes: a loop or an if with its brackets. Tab or Enter
 puts the chosen word in, and Ctrl+Space asks for the list. A word that is nearly right is
 offered too: type `colour`, as Britain writes it, or `millis`, as the Arduino IDE has it, and

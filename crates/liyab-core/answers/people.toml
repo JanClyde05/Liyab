@@ -421,7 +421,7 @@ see = ["offline", "first-build", "sketch-options"]
 [[note]]
 id = "flash-backup"
 title = "Copying what is on the board"
-ask = "backup the flash|save a copy of the firmware|how to dump the flash|read the flash of my esp32|copy the program from the board|dump the firmware|download the firmware from the chip|how do i restore the backup|copy the flash to a file"
+ask = "backup the flash|save a copy of the firmware|how to dump the flash|read the flash of my esp32|copy the program from the board|dump the firmware|download the firmware from the chip|how do i restore the backup|copy the flash to a file|esp32 read flash|read the firmware out of an esp32"
 points = [
     "How do I make a copy of what is on the board?",
     "How do I save the firmware before I upload my own?",
@@ -1863,7 +1863,7 @@ see = ["save-sketch", "data-files", "unsaved-changes", "two-boards"]
 [[note]]
 id = "battery-where"
 title = "Where the battery goes"
-ask = "where do i connect the battery|how do i connect a battery to the board|which pin for the battery|show me how to connect the battery|power the board from aa batteries|connect a lipo to the esp32|can i use a power bank"
+ask = "where do i connect the battery|how do i connect a battery to the board|which pin for the battery|show me how to connect the battery|power the board from aa batteries|connect a lipo to the esp32|can i use a power bank|how to power esp32 with a 3.7v battery|how to power esp32 with a lipo battery"
 points = [
     "Where do I connect the battery?",
     "Can I run the board from AA batteries?",
@@ -2469,7 +2469,7 @@ see = ["who-is-lia", "no-answer", "ask-well", "check-my-code"]
 [[note]]
 id = "readings-to-excel"
 title = "Readings into Excel"
-ask = "how to send readings to excel|export the data to excel|save the readings to a file on my computer|how do i get the data into a spreadsheet|make a csv file|save the serial monitor to excel|collect data on my pc|log to my computer"
+ask = "how to send readings to excel|export the data to excel|save the readings to a file on my computer|how do i get the data into a spreadsheet|make a csv file|save the serial monitor to excel|collect data on my pc|log to my computer|how to record arduino data|how to save arduino data"
 points = [
     "How do I get my readings into Excel?",
     "How do I save readings in a file on the computer?",
@@ -3020,7 +3020,7 @@ see = ["adc", "how-scale", "adc-off", "average-zero"]
 [[note]]
 id = "boards-by-wire"
 title = "Two boards that talk by wire"
-ask = "how do i connect two boards together|connect a pico to an esp32|let two microcontrollers talk to each other|send data from one board to another by wire|join an arduino and an esp32|pico and esp32 together|serial between two boards|one board tells the other what to do|boards talk over the wires|make the boards talk to each other over the wires"
+ask = "how do i connect two boards together|connect a pico to an esp32|let two microcontrollers talk to each other|send data from one board to another by wire|join an arduino and an esp32|pico and esp32 together|serial between two boards|one board tells the other what to do|boards talk over the wires|make the boards talk to each other over the wires|arduino to arduino serial|connect two arduino nano|arduino uno to arduino nano|arduino to arduino communication|how to send data between two arduinos"
 points = [
     "How do I join two boards by wire?",
     "Can a Pico and an ESP32 talk to each other?",
@@ -3177,7 +3177,7 @@ see = ["brackets", "red-line", "errors", "auto-format"]
 [[note]]
 id = "upload-fails"
 title = "When an upload fails"
-ask = "upload failed|my upload fails|failed to upload|upload error|the code will not upload|the code does not flash|flash failed|the upload is stuck|the upload stopped halfway|i cannot upload to my board"
+ask = "upload failed|my upload fails|failed to upload|upload error|the code will not upload|the code does not flash|flash failed|the upload is stuck|the upload stopped halfway|i cannot upload to my board|esp32 failed to connect|esp32 failed to connect with the device|esp32 stuck on connecting|arduino stuck on uploading"
 points = [
     "Why does my upload fail?",
     "What do I do when the code does not get onto the board?",
@@ -3641,7 +3641,7 @@ see = ["pins-by-name", "pin-check", "pin-map", "where-wires-go"]
 [[note]]
 id = "resistor-size"
 title = "Is my resistor the right size?"
-ask = "bigger resistor|smaller resistor|is my resistor too small|are my resistor values too low|my resistor is hot|can i use 1k instead of 220|wrong resistor value|do i need more resistors"
+ask = "bigger resistor|smaller resistor|is my resistor too small|are my resistor values too low|my resistor is hot|can i use 1k instead of 220|wrong resistor value|do i need more resistors|can i use a 10k resistor for an led|can i use a 1k resistor for an led"
 points = [
     "Is my resistor large enough?",
     "Do I need a bigger resistor?",
@@ -5201,7 +5201,7 @@ see = ["iterators", "how-average", "how-min-max"]
 [[note]]
 id = "how-uptime"
 title = "How long the board has been running"
-ask = "how long has the board been running|print the uptime|uptime in seconds|time since the start|seconds since it started|show hours minutes and seconds|convert milliseconds to hours minutes seconds|how long is it on"
+ask = "how long has the board been running|print the uptime|uptime in seconds|time since the start|seconds since it started|show hours minutes and seconds|convert milliseconds to hours minutes seconds|how long is it on|arduino keep track of time"
 points = [
     "How do I show how long my board has been running?",
     "How do I make hours, minutes and seconds of milliseconds?",
@@ -5496,7 +5496,7 @@ see = ["wifi", "access-point", "wifi-fails"]
 [[note]]
 id = "how-keep-number"
 title = "A number that stays without power"
-ask = "keep the count after a restart|remember the last value when the power goes|save the high score|keep the total after unplugging|the number must survive a reboot|keep my score across power cycles|resume the count after power loss|remember the count when i unplug it|save a value that survives a reset|store a setting for next time|save the counter to flash memory|keep the last state after power off|remember the settings"
+ask = "keep the count after a restart|remember the last value when the power goes|save the high score|keep the total after unplugging|the number must survive a reboot|keep my score across power cycles|resume the count after power loss|remember the count when i unplug it|save a value that survives a reset|store a setting for next time|save the counter to flash memory|keep the last state after power off|remember the settings|how to store data in esp32|store data on arduino nano|save data without power"
 points = [
     "How do I keep a count over a restart?",
     "How do I save a high score so that it is still there tomorrow?",
@@ -5668,7 +5668,7 @@ see = ["pwm", "how-fade", "motor-speed"]
 [[note]]
 id = "polarity"
 title = "Which way round: polarity"
-ask = "polarity|what is polarity|which parts have a direction|which way round does it go|plus and minus of a part|is it polarized"
+ask = "polarity|what is polarity|which parts have a direction|which way round does it go|plus and minus of a part|is it polarized|do solar panels have plus and minus|do solar panels have positive and negative|does a buzzer have plus and minus"
 points = [
     "What is polarity?",
     "Which parts must go in the right way round?",
@@ -5731,7 +5731,7 @@ see = ["voice-command", "chip-memory", "https"]
 [[note]]
 id = "to-a-database"
 title = "Readings into a database"
-ask = "save data in a database|connect to firebase|send data to google sheets|store data online|mysql with esp32|upload readings to a server|firebase with esp32|google sheets from the board"
+ask = "save data in a database|connect to firebase|send data to google sheets|store data online|mysql with esp32|upload readings to a server|firebase with esp32|google sheets from the board|send data from esp32 to a server|send data from esp32 to firebase|send data to the cloud|save sensor data in the cloud|send data from esp32 to a website database"
 points = [
     "How do I save my readings in a database?",
     "How do I connect a board to Firebase?",
@@ -6072,3 +6072,414 @@ say = "Some ESP32 chips have a second, very small processor that stays awake in 
 lesson = "lab-lp-core"
 manner = "chip"
 see = ["sleep", "kept-in-sleep", "second-core"]
+
+[[note]]
+id = "cap-larger"
+title = "A capacitor with other numbers"
+ask = "can i use a capacitor with a higher voltage rating|can i use a capacitor with higher voltage|can i use a capacitor with a higher uf rating|can i use a larger capacitor|can i use a bigger capacitor|can i replace a capacitor with a bigger one|i do not have the right capacitor value|can i use a capacitor with a lower voltage"
+points = [
+    "Can I use a capacitor with a higher voltage rating?",
+    "Can I replace a capacitor with one of a larger value?",
+    "I do not have the right capacitor. Can I take another one?",
+]
+say = "A higher voltage on it is always fine, for that is only the most it stands. A lower one is not: it can burst. With the farads it depends on the job. To smooth a supply, twice as much does no harm, and right beside a chip the exact number hardly matters. Where it sets a time or a tone, the number has to be right."
+manner = "wire"
+see = ["decoupling", "resistor-watts"]
+
+[[note]]
+id = "diodes-parallel"
+title = "Two diodes, side by side or in a row"
+ask = "can i put diodes in parallel|can i put two diodes in parallel|diodes in parallel|two diodes in parallel for more current|two diodes in series|diodes in series|can i use two diodes instead of one"
+points = [
+    "Can I put two diodes in parallel?",
+    "What do two diodes in series do?",
+]
+say = "Side by side they do not share fairly. The one that is a little warmer takes more, gets warmer still, and in the end it carries all of it. So take one diode that stands the whole current, such as a 1N5822 for 3 amps. In a row each of them takes its 0.7 volts away, and together they stand twice the voltage."
+manner = "wire"
+see = ["flyback"]
+
+[[note]]
+id = "send-data"
+title = "Sending readings over Wi-Fi"
+ask = "esp32 send data over wifi|arduino send data over wifi|send sensor data over wifi|how do i send data over wifi|send data wirelessly|send readings to another device|which way to send data over wifi|send data to a website|send arduino data to a website|how to send data from esp32 to a server|how to send data from esp32 to raspberry pi|arduino send data"
+points = [
+    "How do I send sensor data over Wi-Fi?",
+    "How do I send data from an ESP32 to a website?",
+    "Which way do I take to send readings?",
+]
+say = "It depends on who shall have them. Another board: ESP-NOW, with no router in between. A phone or a computer at home: a page on the board itself, or MQTT, where a broker hands each reading on to whoever wants it. A service in the internet: one HTTP request to its address for each reading. Begin by joining Wi-Fi and printing the number, and send it when both of these work."
+lesson = "a-web-server"
+manner = "radio"
+see = ["mqtt-or-http", "esp-now", "to-a-database", "web-server"]
+
+[[note]]
+id = "rust-on-pc"
+title = "Rust programs on your computer"
+ask = "how do i run a rust program on my pc|how to compile rust|how to compile a rust file|how to compile rust on windows|how to compile rust on linux|install rust on windows|how do i install rust|run rust code in vscode|rust hello world on my computer|cargo run on my pc|compile rust with cargo|how to install rust on mac or linux|how to compile rust code in linux|how to run rust code in the terminal|how to run rust code in vscode"
+points = [
+    "How do I run a Rust program on my computer?",
+    "How do I install Rust on Windows?",
+    "How do I compile a single Rust file?",
+]
+say = "For programs that run on the computer itself, take rustup from the site rustup.rs. Then open a terminal: cargo new makes a folder with a small program in it, and cargo run builds it and starts it. One single file is built with rustc and its name. In Visual Studio Code the extension rust-analyzer helps you write. What Liyab installs is for boards, and builds no program for the computer."
+more = '''
+cargo new first
+cd first
+cargo run
+'''
+manner = "tool"
+see = ["without-liyab"]
+
+[[note]]
+id = "not-in-sync"
+title = "Not in sync, and no board answers"
+ask = "avrdude stk500_recv programmer is not responding|avrdude not in sync resp 0x00|arduino error not in sync|programmer is not responding|avrdude error|stk500_getsync|arduino uno upload error not in sync|avrdude ser_open can't open device|arduino not in sync"
+points = [
+    "What does not in sync: resp=0x00 mean?",
+    "Why is the programmer not responding?",
+]
+say = "The uploader for an Uno or a Nano called, and no board answered it. Mostly another board or another port is chosen than the one that is plugged in. Many a cheap Nano wants the choice Old Bootloader. Take out what hangs on pins 0 and 1, close every other window that uses the port, and try another cable. If all that is right, press reset at the moment the upload begins."
+manner = "fix"
+see = ["upload-fails"]
+
+[[note]]
+id = "exit-status"
+title = "Exit status 1"
+ask = "arduino error exit status 1|exit status 1|exit status 1 error compiling for board|what does exit status 1 mean|error compiling for board arduino uno|compilation error exit status 1"
+points = [
+    "What does exit status 1 mean?",
+    "Why does it say error compiling for board?",
+]
+say = "It only says that the build has failed, and not why. The reason stands above it: scroll up to the first line with the word error, for all the others may come from that one. It names a file, a line and what is wrong there. Often it is a library that is missing, a name written in two ways, or a sign that was forgotten at the end of the line before."
+manner = "fix"
+see = ["long-error"]
+
+[[note]]
+id = "cap-polar"
+title = "The plus and the minus of a capacitor"
+ask = "which side of a capacitor is plus|capacitor polarity|does a capacitor have plus and minus|which leg of a capacitor is negative|can i use a non polarized capacitor instead of a polarized one|can i use a bipolar capacitor instead of a polarized one|ceramic capacitor instead of electrolytic|i put the capacitor in backwards|why is my capacitor getting hot|my capacitor exploded"
+points = [
+    "Which leg of a capacitor is plus?",
+    "Can I use a capacitor without a plus in the place of one with it?",
+    "What happens when a capacitor is in backwards?",
+]
+say = "On an electrolytic capacitor the light stripe marks minus, and the longer leg is plus. A tantalum one is marked at its plus. Ceramic and film capacitors have neither, and may stand in the place of one that has, if their farads and volts are enough. Never the other way round: put in backwards, an electrolytic one gets hot, swells and can burst."
+manner = "wire"
+see = ["cap-larger", "decoupling"]
+
+[[note]]
+id = "regulator-noise"
+title = "A regulator that whines or clicks"
+ask = "why is my voltage regulator making noise|why is my voltage regulator buzzing|voltage regulator clicking|buck converter whines|my converter makes a high sound|coil whine|why does my converter click"
+points = [
+    "Why does my voltage regulator make a noise?",
+    "Why does my converter whine?",
+]
+say = "A regulator with three legs makes no sound. One that switches has a coil, and its wire trembles in time with the switching: when little current flows it does so in slow groups, and that is heard as a whine. It does no harm. A click again and again is something else: it starts, finds too much load or a short, and stops. Take the load away and see whether it is quiet then."
+manner = "fix"
+see = ["regulator", "decoupling"]
+
+[[note]]
+id = "without-breadboard"
+title = "Without a breadboard"
+ask = "can i use an arduino without a breadboard|how to use arduino without breadboard|can i connect parts without a breadboard|no breadboard|i do not have a breadboard|connect a sensor without a breadboard|what can i use instead of a breadboard"
+points = [
+    "Can I work without a breadboard?",
+    "How do I join parts without a breadboard?",
+]
+say = "Yes. Most modules have pins of their own, and jumper wires with a socket at one end lead them straight to the board. Where one pin has to go to several parts, as ground and 3.3 volts do, a small block with screws or a row of sockets shares it out. For what shall stay, solder it onto a board with holes. Never twist bare wires together on the table: they touch, and that can end a board."
+manner = "wire"
+see = ["breadboard", "soldering", "header-pins"]
+
+[[note]]
+id = "rectifier"
+title = "How AC becomes DC"
+ask = "how does a bridge rectifier work|how many diodes are in a bridge rectifier|full wave rectifier|half wave rectifier|bridge rectifier circuit|convert ac to dc|ac to dc converter circuit|how many diodes in a half wave rectifier|difference between half wave and full wave rectifier"
+points = [
+    "How does a bridge rectifier work?",
+    "How many diodes does a full wave rectifier need?",
+    "How do I turn AC into DC?",
+]
+say = "A diode lets current through one way only. One of them keeps every second half of the AC: half wave. Four in a bridge turn the other half over, so that both are used: full wave. What comes out goes one way, but in beats, so a large capacitor behind it fills the gaps, and a regulator makes it steady. For the mains do not build this: take a finished adapter, for its parts can kill you."
+manner = "wire"
+see = ["regulator", "decoupling"]
+
+[[note]]
+id = "transformer"
+title = "How a transformer works"
+ask = "how does a transformer work|what is a transformer|transformer turns ratio|step down transformer|step up transformer|why does a transformer not work with dc|primary and secondary coil"
+points = [
+    "How does a transformer work?",
+    "Why does a transformer not work with DC?",
+    "What does the ratio of the turns say?",
+]
+say = "Two coils share one iron core. AC in the first one makes a magnetic field that changes all the time, and a changing field makes a voltage in the second one. The volts go as the turns: with a tenth of the turns there comes a tenth of the volts, and up to ten times the current. Steady DC changes nothing, so nothing comes out, and the first coil only gets hot."
+manner = "wire"
+see = ["rectifier"]
+
+# ---- Round 28, 30 December 2026: what 4,265 real beginnings of questions still had no note for ----
+
+[[note]]
+id = "in-parallel"
+title = "Parts side by side, and in a row"
+ask = "how to wire resistors in parallel|how to connect a resistor in parallel on a breadboard|how to wire resistors in series|how to wire capacitors in parallel|how to wire capacitors in series|series and parallel on a breadboard|how to connect a breadboard in series and parallel|breadboard series example|how to wire two speakers in parallel|what is the difference between series and parallel|parts in parallel"
+points = [
+    "How do I wire two resistors in parallel?",
+    "How do I connect parts in series on a breadboard?",
+    "What is the difference between series and parallel?",
+]
+say = "Side by side, or parallel: the left legs share one row of holes and the right legs another. All of them get the same volts, and the current splits up. In a row, or in series: the end of the first and the start of the second share a row of holes, and nothing else is in it. Resistors in a row add up, and side by side they are less than the smallest of them. With capacitors it is the other way round."
+manner = "wire"
+see = ["breadboard", "resistor-size"]
+
+[[note]]
+id = "stm32-no-target"
+title = "An STM32 that takes no program"
+ask = "no stm32 target found|error no stm32 target found|no debug probe detected|stm32 target not found|stm32 error activating device ko|activating device ko|stm32 error data read failed|unable to connect to the stm32 target|stm32 bootloader not showing|stm32 not found|stm32 error finishing flash operation|stm32 failed to erase memory|stm32 upload error|my blue pill does not upload"
+points = [
+    "Why does it say no STM32 target found?",
+    "What does Activating device KO mean?",
+    "Why is no debug probe detected?",
+]
+say = "Between the computer and the chip sits an ST-Link: see which of them is silent. No probe means its cable or its driver. No target means the wires SWDIO, SWCLK, ground and 3.3 volts, or a chip without power. A program that uses those two pins or sleeps locks you out: connect while you hold reset. Over a serial adapter, Activating device KO says that the loader did not start: put the BOOT0 jumper on 1 and press reset."
+manner = "fix"
+see = ["st-link", "boot-jumpers"]
+
+[[note]]
+id = "ide-hangs"
+title = "When the Arduino IDE hangs"
+ask = "arduino stuck downloading index|arduino ide downloading index package_index|arduino stuck compiling|arduino stuck on building sketch|arduino compiling forever|arduino ide stuck on loading screen|arduino stuck on loading|arduino ide not responding|esp32 stuck on preparing installation|arduino ide takes long to compile"
+points = [
+    "Why is the Arduino IDE stuck at Downloading index?",
+    "Why does Arduino compile for so long?",
+]
+say = "The first build for a board takes some minutes, for all its libraries are built once. With an antivirus that reads every file it takes far longer. When it stands at Downloading index, close the Serial Monitor and the Plotter and press Verify again: version 2 is known to hang there while one of them is open. It also needs the internet at that moment, and a wrong address in the settings, under boards manager URLs, holds it up as well."
+manner = "fix"
+see = ["first-build", "upload-slow"]
+
+[[note]]
+id = "only-shown"
+title = "An editor that lets nobody type"
+ask = "cannot edit in read-only editor|arduino read only editor|arduino cannot edit in read only editor|why can i not type in the arduino ide|the sketch is read only|arduino ide will not let me type|i cannot edit my sketch in arduino"
+points = [
+    "What does cannot edit in read-only editor mean?",
+    "Why can I not type in the Arduino IDE?",
+]
+say = "Arduino IDE says that when it should only show a file. Mostly the tick at Use external editor is set: open File, then Preferences, and take it away. A file you came to by Go to Definition belongs to a library, and that one is only shown. If neither is so, save the sketch under another name and type in the copy. In Liyab you can type in every example, and Save copy keeps what you made of it."
+manner = "tool"
+see = ["examples-list"]
+
+[[note]]
+id = "web-flasher"
+title = "Writing a board from a web page"
+ask = "esp32 web flasher|web flasher|esp32 web installer|flash an esp32 from the browser|esp web tools|esptool js|install wled from the browser|online flasher for esp32"
+points = [
+    "Can I flash an ESP32 from the browser?",
+    "What is a web flasher?",
+]
+say = "Some browsers let a page talk to a USB port once you allow it: Chrome and Edge do. Then a page such as ESP Web Tools writes a finished program onto an ESP32: plug the board in, press Connect, choose its port and wait. WLED and ESPHome come that way. What was on the board before is gone. For a program of your own you need none of it: press Upload here."
+manner = "tool"
+see = ["espflash", "finished-file"]
+
+[[note]]
+id = "finished-file"
+title = "A finished BIN file onto a board"
+ask = "how to install firmware on esp32|arduino install firmware|how do i flash a bin file|upload a bin file to esp32|flash firmware.bin|how to upload a compiled file|install firmware on my board|esp32 write bin file|flash a bin with espflash"
+points = [
+    "How do I put a BIN file on an ESP32?",
+    "How do I install firmware on my board?",
+]
+say = "A BIN file is a program that somebody has built already. For an ESP32 the tool espflash writes it: write-bin, an address, and the name of the file. One file that holds everything goes to address 0, and a program by itself to 0x10000: its maker says which it is. For a Pico the file ends in UF2, and you copy it onto the drive that appears when you hold BOOT. The program that was there before is gone then."
+more = '''
+espflash write-bin 0x0 firmware.bin
+'''
+manner = "tool"
+see = ["espflash", "elf-file"]
+
+[[note]]
+id = "phone-app"
+title = "An app of your own for the phone"
+ask = "mit app inventor esp32|how to send data from esp32 to mit app inventor|mit app inventor arduino bluetooth|app inventor with my board|make an app for my arduino|make an app for my esp32|control esp32 from an app|app to control arduino|an app that shows my sensor"
+points = [
+    "How do I use MIT App Inventor with my board?",
+    "How do I make an app that controls my ESP32?",
+]
+say = "The quickest app is a web page that the board itself serves: every phone opens it, and nothing is installed. With MIT App Inventor you put an app together from blocks. Its Web block fetches a page from the address of the board, such as /value or /on, and its Bluetooth block talks to an HC-05. Begin with the page: once a browser shows the number, the block gets it too."
+manner = "radio"
+see = ["web-server", "see-on-phone", "how-phone-switches"]
+
+[[note]]
+id = "npn-or-pnp"
+title = "NPN or PNP: finding out"
+ask = "how do you know if a transistor is npn or pnp|is my transistor npn or pnp|how to identify a transistor|how to test npn or pnp with a multimeter|which leg is the base|how to find the base of a transistor|npn or pnp with a multimeter"
+points = [
+    "How do I know whether a transistor is NPN or PNP?",
+    "How do I find the base of a transistor?",
+]
+say = "Its number says it: 2N2222, BC547 and 2N3904 are NPN, and 2N2907, BC557 and 2N3906 are PNP. Without a number, set the multimeter to the sign of a diode and try the legs two by two. One leg shows about 0.7 volts with each of the other two: that is the base. If the red tip is on it then, it is NPN, and if the black one is, PNP. The collector shows a little less than the emitter."
+manner = "wire"
+see = ["transistor", "plus-side"]
+
+[[note]]
+id = "plus-side"
+title = "Switching the plus side"
+ask = "pnp transistor example|pnp transistor with arduino|high side switch|switch the plus with a transistor|p channel mosfet example|how to use a pnp transistor|how to use a p channel mosfet|high side or low side"
+points = [
+    "How do I use a PNP transistor?",
+    "What is a high side switch?",
+    "When do I need a P channel MOSFET?",
+]
+say = "An NPN or an N channel MOSFET stands between the part and ground, and that is right for nearly everything. Where a part must keep its ground and lose its plus, a PNP or a P channel stands in the plus. It opens when its base or gate is pulled low, so the pin works the other way round. If that plus is more than 3.3 volts, the pin cannot close it: let a small NPN do the pulling."
+manner = "wire"
+see = ["transistor", "switch-choice"]
+
+[[note]]
+id = "two-regulators"
+title = "Two regulators together"
+ask = "can i use two voltage regulators in parallel|can i use two voltage regulators in series|two 7805 in parallel|voltage regulators in parallel for more current|two buck converters in parallel|one regulator behind another"
+points = [
+    "Can I put two voltage regulators in parallel?",
+    "Can I put one regulator behind another?",
+]
+say = "Not side by side: one of them has a slightly higher voltage, carries the whole load and gets hot, while the other one idles. For more current take one larger regulator, or give each of them its own part of the circuit, with the grounds joined. One behind the other is fine: from 12 volts to 5 with one that switches, and from there to 3.3 with a small one."
+manner = "wire"
+see = ["regulator", "power-12v"]
+
+[[note]]
+id = "zener"
+title = "A Zener diode holds a voltage"
+ask = "can i use a zener diode as a voltage regulator|zener diode as voltage regulator example|how does a zener diode work|zener diode circuit|zener diode example|resistor for a zener diode|what is a zener diode used for|what is a zener diode"
+points = [
+    "What is a Zener diode for?",
+    "Can I use a Zener diode as a regulator?",
+]
+say = "It lets current through backwards as soon as its own voltage is reached, and so it holds that voltage. A resistor in front of it takes the rest. That is good for a reference, or to protect a pin, and for a load of some milliamps. For a board it is too weak: take a regulator. The ring on it points to plus, so it stands the other way round than a common diode."
+manner = "wire"
+see = ["regulator", "flyback"]
+
+[[note]]
+id = "resistor-values"
+title = "The values resistors come in"
+ask = "standard resistor values|e12 series|e24 series|why is there no 200 ohm resistor|why 220 and 330 ohms|which resistor values exist|why are resistors not exact|resistor tolerance|what does the gold ring mean"
+points = [
+    "Which resistor values exist?",
+    "Why are resistors not exact?",
+    "Why is there no 200 ohm resistor?",
+]
+say = "There are twelve steps on the way from one to ten: 1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8 and 8.2. After that they come again with a zero more: 10, 12, 15, up to some millions. They lie so close that each of them, ten percent off, touches the next one. A gold ring says 5 percent, and a brown one at that place 1. So never mind a few ohms: take the nearest one you have."
+manner = "count"
+see = ["resistor-rings", "resistor-size"]
+
+[[note]]
+id = "diode-drop"
+title = "Diodes that take volts away"
+ask = "can i use diodes to drop voltage|can i use a diode as a resistor|use a diode to lower the voltage|diode to reduce 5v to 3.3v|how much voltage does a diode drop|two diodes to get 3.6v"
+points = [
+    "Can I lower a voltage with diodes?",
+    "How many volts does a diode take?",
+]
+say = "A common diode takes about 0.7 volts, and nearly as much at little current as at much. So two in a row make 3.6 volts of 5, which will do for some parts. It gets warm from that, 0.7 watts for each amp. With hardly any current it takes less, and then the voltage is higher than you think. For a chip that wants its 3.3 volts take a regulator, and for a signal two resistors."
+manner = "wire"
+see = ["regulator", "levels"]
+
+[[note]]
+id = "chip-transistors"
+title = "How many transistors a chip has"
+ask = "how many transistors are in a cpu|how many transistors in a processor|how many transistors in a chip|how many transistors are in a modern cpu|how many transistors in a computer|what is moore's law|transistors in a microcontroller"
+points = [
+    "How many transistors are in a processor?",
+    "How many transistors does a microcontroller have?",
+]
+say = "A chip as in a Pico or an ESP32 has tens of millions, and most of them are its memory: each bit of RAM takes six. The processor of a laptop has ten to twenty billion, and the largest chips for artificial intelligence have more than a hundred billion. The first processor, the Intel 4004 of 1971, had 2,300. That the number doubles about every two years is called Moore's law."
+manner = "count"
+see = ["microcontroller"]
+
+[[note]]
+id = "expected-name"
+title = "Expected identifier, found something else"
+ask = "rust expected identifier|expected identifier found keyword|expected identifier found|error expected identifier|can i name a variable type|r# in front of a name|why can i not call it match"
+points = [
+    "What does expected identifier mean?",
+    "Why can I not name a variable type?",
+]
+say = "Here Rust wants a name and finds something else. Often the name is one of its own words, such as type, match, move, ref or loop: take another one, as in kind for type. Or a bracket or a comma stands there that is one too many, or the name begins with a digit or has a minus sign in it. With r# in front, as in r#type, a word of Rust is allowed as a name after all."
+manner = "fix"
+see = ["errors", "naming"]
+
+[[note]]
+id = "digit-letter"
+title = "A digit and its letter"
+ask = "rust usize to char|rust u8 to char|digit to char in rust|char to digit in rust|convert char to number in rust|number to char|char to u8|ascii to number|to_digit|from_digit"
+points = [
+    "How do I make a digit a char?",
+    "How do I make a char a number?",
+]
+say = "A digit and the letter that shows it are two things: the letter 7 has the number 55. From a digit to its letter goes char::from_digit, or the number of the letter 0 with the digit added. Back goes to_digit, which gives Some with the digit, and None for what is no digit. A number of several digits is written into a String with write."
+more = '''
+let digit = 7u8;
+let letter = (b'0' + digit) as char;   // '7'
+let back = letter.to_digit(10);         // Some(7)
+println!("{} {:?}", letter, back);
+'''
+manner = "code"
+see = ["number-to-text", "casting"]
+
+[[note]]
+id = "capacitor-battery"
+title = "A capacitor instead of a battery"
+ask = "can i use a capacitor as a battery|supercapacitor instead of a battery|how long can a capacitor power a board|capacitor to keep the board running|can a capacitor power an led|what is a supercapacitor"
+points = [
+    "Can I use a capacitor as a battery?",
+    "How long does a capacitor keep my board running?",
+]
+say = "For moments only. 1000 microfarads keep a board alive for about a hundredth of a second, enough to save one last value. A supercapacitor of one farad does it for some ten seconds, and keeps a sleeping board going for about a day. Give it no more volts than stand on it, often 2.7 or 5.5, and charge it through a resistor, for an empty one is like a short circuit."
+manner = "count"
+see = ["battery-life", "decoupling"]
+
+[[note]]
+id = "knob-no-motor"
+title = "A knob cannot drive a motor"
+ask = "can i use a potentiometer to control a motor directly|can i use a potentiometer to reduce voltage|how many amps can a potentiometer handle|why does my potentiometer get hot|can i dim a light with a potentiometer directly|potentiometer as a dimmer|potentiometer burned"
+points = [
+    "Can a potentiometer drive a motor directly?",
+    "How many amps does a potentiometer stand?",
+]
+say = "A knob stands a tenth to half a watt, so some milliamps. With a motor or a strip of lights in its circuit its track burns through. So let it tell a number: its middle leg goes to an analog pin, and another pin drives a transistor or a motor driver with PWM. Without a program, a small board with a knob on it does the same, sold as a PWM dimmer or as a speed control."
+manner = "wire"
+see = ["pwm", "transistor"]
+
+[[note]]
+id = "knob-turns"
+title = "How far a knob turns"
+ask = "how many degrees does a potentiometer turn|how far does a potentiometer turn|potentiometer rotation angle|ten turn potentiometer|potentiometer that turns all the way round|endless potentiometer|potentiometer degrees of rotation"
+points = [
+    "How many degrees does a potentiometer turn?",
+    "Is there a potentiometer without an end?",
+]
+say = "A common one turns 270 to 300 degrees, from one stop to the other. So with kilo, which gives 0 to 1000, one degree is a little more than 3. One with ten turns, such as the 3590S, sets a value ten times as finely. What turns without an end is a rotary encoder: it counts clicks, and has no position of its own."
+manner = "count"
+see = ["adc"]
+
+[[note]]
+id = "buck-or-boost"
+title = "A converter for less, or for more"
+ask = "can i use a buck converter to increase voltage|buck or boost converter|difference between buck and boost converter|step up or step down converter|which converter do i need|3.7v to 5v|raise a voltage|buck boost converter"
+points = [
+    "Can a buck converter raise the voltage?",
+    "What is the difference between buck and boost?",
+]
+say = "A buck makes less of a voltage and never more: the LM2596 makes 5 volts of 7 to 40. A boost makes more: the MT3608 makes 5 or 12 volts of the 3.7 of a cell. A buck-boost does both, for a battery that stands now above and now below what you need. Turn its screw with a multimeter beside it, before anything hangs on it. And no more watts come out than go in."
+manner = "wire"
+see = ["power-12v", "regulator"]
+
+[[note]]
+id = "breadboard-power"
+title = "The power board for a breadboard"
+ask = "how to connect a breadboard power supply|breadboard power supply module|mb102 power supply|breadboard power module|how to use the breadboard power supply|hw-131 power supply|power board for the breadboard"
+points = [
+    "How do I use a breadboard power supply?",
+    "How much current does an MB102 give?",
+]
+say = "It sits on one end of the breadboard, and its plus and minus have to fall onto the plus and the minus of the long rows. A jumper on each side sets that side to 3.3 or 5 volts. It takes 7 to 12 volts at its round plug, or USB. Join its ground with that of your board, and leave its plus away from a board that has its own USB cable. Count on half an amp, for it gets hot."
+manner = "wire"
+see = ["breadboard", "common-ground"]

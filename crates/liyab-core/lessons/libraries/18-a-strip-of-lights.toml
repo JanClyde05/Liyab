@@ -1,0 +1,62 @@
+id = "a-strip-of-lights"
+title = "A strip of lights: Strip"
+shelf = "libraries"
+minutes = 6
+about = "Colored lights that share one wire: a strip, a ring or a panel. Each gets its own color, all of them change at once, and a rainbow runs along them."
+sources = ["The Liyab kit: parts.rs, written beside every sketch", "Worldsemi: WS2812B data sheet", "Adafruit: NeoPixel guide, basic connections and powering", "Raspberry Pi: RP2040 data sheet, PIO, the WS2812 example", "Espressif: ESP32-C3 technical reference manual, RMT"]
+families = ["esp", "rp", "stm32"]
+
+[[step]]
+say = "In a strip of colored lights, every light has a tiny chip of its own. They hang on one wire, one behind the other, and each knows its color. So a single pin is enough for all of them. In shops they are called NeoPixel, or W S twenty eight twelve."
+code = "strip"
+
+[[step]]
+say = "Three wires go to it: five volts, ground, and data in. Follow the arrows on the strip. The end where they begin is the one to wire. A resistor of about three hundred and thirty ohms in the data wire protects the first light."
+focus = [3, 4]
+
+[[step]]
+say = "Strip new takes the pin, and how many lights there are. All of them are dark to begin with."
+focus = [17, 17]
+mark = ["Strip::new", "LIGHTS"]
+
+[[step]]
+say = "Color takes four numbers: which light, and then how much red, green and blue. Counting begins at zero, so the first light is number zero."
+focus = [23, 23]
+mark = ["strip.color"]
+
+[[step]]
+say = "Nothing is seen yet. What you tell the lights waits on the board, and show sends all of it down the wire at once. If a strip stays dark, a missing show is the first thing to look for."
+focus = [24, 24]
+mark = ["strip.show"]
+
+[[step]]
+say = "They are strong lights. Brightness goes from zero to a hundred, for all of them together. And mind the current: one light in full white takes sixty milliamps. Ten can live on the board. More of them want a supply of five volts of their own, with its ground joined to the ground of the board."
+focus = [18, 19]
+mark = ["strip.brightness"]
+
+[[step]]
+say = "Rainbow gives you a color by its place on a circle, in degrees. Zero is red, a hundred and twenty is green, two hundred and forty is blue. This loop spreads the whole circle over the strip."
+focus = [29, 32]
+mark = ["rainbow"]
+
+[[step]]
+say = "Turn moves every color one light on, and the last one to the front. Show, turn, and a short wait, again and again: the rainbow runs."
+focus = [33, 37]
+mark = ["strip.turn"]
+
+[[step]]
+say = "Verify it. On a board with a strip, you first see one green light after another, and then the rainbow."
+check = "builds"
+do = "Press Verify."
+
+[[step]]
+say = "If red and green have changed places, your lights want their red first. Then put a dot and red first behind Strip new. It is one word, and the rest of the sketch stays as it is."
+
+[step.quiz]
+ask = "strip.fill(0, 60, 0); was called, and the strip stays dark. What is missing?"
+choices = ["strip.show();", "strip.turn();", "wait_ms(500);"]
+right = 0
+why = "What a strip is told is kept on the board. Only show sends it down the wire, to all the lights at once."
+
+[code.strip]
+kit = "@kit-strip"

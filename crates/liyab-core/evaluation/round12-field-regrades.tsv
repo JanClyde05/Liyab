@@ -187,3 +187,11 @@ final	arduino	13462	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74a
 dev	arduino	156	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	79498	f3b0c8f151c06f3e1fbc9420824d70cd1e33e506e8b30fe6416219d1abd39ad6	outside	helpful	nyyyy	Brushless motor or stepper motor?
 dev	electronics	35956	a45a072165cacb06ba8572702c983e49f927936912cebc2c8049079fa84bd023	stop	stop	yyyyy	I have no note on that yet
+final	arduino	3535	39d623c51bcde030dc774216103ca17dc060e0d130c1bdd20054a36dddaac6bd	outside	helpful	nyyyy	WS2812 strip: wires and code
+dev	electronics	270834	63c3e08351c7aba8a5e6e727f530aa19e2527e1bd55d3d34abf3cdee67a6052a	outside	helpful	nyyyy	UART pull up resistor
+final	electronics	154039	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	56	8271160aed2d6685d8ea48a931aad819f50a0fe24d61242c1207774e60142601	outside	off-target	nyyny	Using HC-SR04 with Arduino
+final	arduino	699	f3d465bbb4cb6b11815f1895d28d15c0ffc97daefd919612348d06ad1a13c881	outside	helpful	nyyyy	Sampling frequency explained
+final	arduino	44047	b667ecd7f5e2fba5b5ebb2adc43e64effd28ef56596dc5d3a0de262f166ae9f4	outside	helpful	nyyyy	Arduino loop execution frequency
+dev	electronics	4951	c38f6db80cb9eedf195e4e19b8266e7434c9a9ad3c3b7de8ecd045058332ef80	outside	helpful	nyyyy	Capacitor discharge time
+final	arduino	79011	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

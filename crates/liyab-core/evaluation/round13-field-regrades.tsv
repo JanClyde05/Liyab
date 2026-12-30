@@ -186,3 +186,12 @@ final	arduino	1265	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af
 final	arduino	9850	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	745319	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	outside	off-target	nyyny	Smoothing a reading by its average
 dev	electronics	64706	ed08d1ecb9d83120013ce690e3c19cdce504d91dedadd0d4f7f4f7312a2bc914	outside	helpful	nyyyy	Detent
+dev	arduino	17542	c07aee8318a058f2b0151faaba9a16de5942bba445e8975677599cdfb994e5b3	outside	helpful	nyyyy	A load cell with three wires
+dev	electronics	33886	2da0c3fb2069fab40d6c27b4fc1866ed051b8cdca414fdc797b73658ba93d023	outside	helpful	nyyyy	Difference between UART and USART
+final	arduino	8957	143e0fc5509eb65de17027ccc84c0da98bf37ddb5431593d4279dcaad85053f7	outside	helpful	nyyyy	Hosting ESP8266 web server
+final	arduino	28464	41d565aed86d36b2f66df15ff0b85e3de1a827950a74383c71ecf4e9832d395d	outside	helpful	nyyyy	Buzzer troubleshooting
+final	electronics	63667	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	84841	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	303956	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	321780	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	396386	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

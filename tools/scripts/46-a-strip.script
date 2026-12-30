@@ -1,0 +1,64 @@
+# Round 28: a strip of colored lights that shows what its program will do, the kinds of a thing side by side, the pins of a board
+# without a map, how many legs a part has, and a calculation with cells in a row. Nothing here opens a port or writes to a board.
+wait 0.6
+board esp32-c3-supermini
+example kit-blink
+side ask
+think 0
+wait 0.4
+ask running light in green on a strip of 8 leds
+wait 1.4
+expect ask A light that runs along the strip
+expect ask a strip: 1 of 8 lights on, in the first of 8 pictures
+expect ask strip.color(0, 0, 255, 0);
+expect ask (these lines can be put in)
+shot scratch\shots\46-running-light.png
+ask rainbow effect on my neopixels
+wait 1.2
+expect ask a strip: 8 of 8 lights on
+shot scratch\shots\46-rainbow.png
+ask turn on the led strip in red when the door opens
+wait 1.2
+expect ask the strip goes on in red
+expect ask strip.fill(255, 0, 0);
+shot scratch\shots\46-when-the-door-opens.png
+ask led strip that reacts to sound
+wait 1.2
+expect ask The sound sets how many lights of the strip are on
+shot scratch\shots\46-the-sound.png
+ask how do i connect a ws2812b strip
+wait 1.2
+expect ask Wiring: WS2812 strip
+expect ask wire: DIN
+expect ask a strip: 8 of 8 lights on
+shot scratch\shots\46-its-wires.png
+# The kinds of a thing, and the pins of what has no map.
+ask types of capacitors
+wait 1.2
+expect ask The kinds of capacitors
+expect ask Electrolytic:
+shot scratch\shots\46-kinds.png
+ask arduino uno pinout
+wait 1.2
+expect ask The pins of an Arduino Uno
+expect ask A4 and A5: I2C
+shot scratch\shots\46-uno-pins.png
+ask how many pins does a potentiometer have
+wait 1.2
+expect ask Pins: 3: two ends
+shot scratch\shots\46-legs.png
+ask how many 18650 batteries to make 12v
+wait 1.2
+expect ask Lithium cells for 12 V
+expect ask 3 cells
+shot scratch\shots\46-cells.png
+# The library on its card, and its example.
+example kit-strip
+wait 0.6
+expect editor strip.turn();
+rail libraries
+library Strip
+wait 0.9
+expect bar Strip. A row of colored lights on one wire.
+shot scratch\shots\46-card.png
+quit

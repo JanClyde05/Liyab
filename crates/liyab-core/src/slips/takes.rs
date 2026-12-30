@@ -19,7 +19,7 @@ use crate::kit_guide::{handle, Kind, Word};
 
 /// Values to begin with where some are missing: the part, its word, all that it takes, and what
 /// is said about them.
-const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 46] = [
+const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 49] = [
     ("", "wait_ms", &["500"], "Half a second. Change it to what suits you."),
     (
         "",
@@ -59,6 +59,14 @@ const TO_BEGIN_WITH: [(&str, &str, &[&str], &str); 46] = [
     ),
     ("Light", "set", &["true"], "`true` is on, `false` is off."),
     ("Light", "brightness", &["30"], "From 0 to 100."),
+    (
+        "Strip",
+        "color",
+        &["0", "0", "60", "0"],
+        "Which light, counted from 0, and then its red, green and blue, each from 0 to 255.",
+    ),
+    ("Strip", "fill", &["0", "60", "0"], "Red, green and blue, each from 0 to 255."),
+    ("Strip", "brightness", &["20"], "From 0 to 100."),
     ("Board", "pwm", &["PIN_A"], "The pin the light or the motor driver is on."),
     (
         "Board",

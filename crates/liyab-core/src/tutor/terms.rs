@@ -43,7 +43,6 @@ const TERMS: &[(&str, &str, &str)] = &[
     ("capacitor|capacitance", "A capacitor holds a small charge, like a bucket holds water. It fills and empties fast, so it evens out a supply that dips for a moment. Its size is counted in farads, and most are millionths of one.", "decoupling"),
     ("resistor", "A resistor lets only so much current through. The more ohms it has, the less flows. It protects an LED, and it holds a pin at high or low while nothing else does.", "resistor-size"),
     ("diode", "A diode lets current through in one direction only. It keeps a battery from being joined the wrong way round, and it catches the kick of a motor or a relay.", "flyback"),
-    ("Zener diode|zener", "A Zener diode lets current through backwards above a set voltage and holds the voltage there. It is used to keep a voltage from getting too high.", "levels"),
     ("Schottky diode|schottky", "A Schottky diode loses only about 0.3 volts where an ordinary one loses 0.7. So it is taken where the supply itself flows through a diode.", "voltage-drop"),
     ("Op amp|opamp|operational amplifier", "An op amp is a chip that makes the difference between two voltages much larger. Two resistors set by how much. It lifts a weak signal, such as that of a microphone, to what an ADC can read.", "adc"),
     ("comparator", "A comparator compares two voltages and says with high or low which one is larger. On many sensor boards the small blue screw sets the voltage it compares with.", "threshold-modules"),

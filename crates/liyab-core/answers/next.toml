@@ -112,15 +112,15 @@ note = "how-servo-limits"
 id = "strip-how-many"
 of = "WS2812 strip"
 title = "How many lights on one strip"
-ask = "how many can i connect|how many can i chain|how many can one pin control|what is the maximum number|how long can the strip be|can i connect two strips"
-say = "As many as you can feed. The data go from light to light, so one pin drives hundreds. What grows is the current, up to 60 milliamps for each light at full white, and the time: 300 lights take 9 milliseconds for one picture. Above ten, give the strip 5 volts of its own."
+ask = "how many can i connect|how many can i chain|how many can one pin control|what is the maximum number|how long can the strip be|can i connect two strips|how many leds can it have|how many leds can one have|how many lights can one have"
+say = "The data go from light to light, so one pin is enough for all of them. A Strip of the Liyab libraries has room for 300, a whole roll of five meters, and for more you make a second one on another pin. What grows is the current, up to 60 milliamps for each light in full white. Above ten, give the strip 5 volts of its own."
 see = ["strip-wiring", "neopixel"]
 
 [[next]]
 id = "strip-first-only"
 of = "WS2812 strip"
 title = "Only the first light works"
-ask = "only the first one lights up|only the first one is on|the rest stay dark|only some of them work|half of them do not work|it stops in the middle"
+ask = "only the first one lights up|only the first one is on|only the first led lights up|only the first led works|the rest stay dark|only some of them work|only some of the leds light up|half of them do not work|it stops in the middle"
 say = "The data leave each light at DOUT and go into the next one at DIN. So look at the joint behind the last light that works: a loose wire, a piece soldered on backwards, or a dead light. And see that the number of lights in your program is as large as the strip."
 see = ["neopixel", "soldering"]
 
@@ -128,8 +128,14 @@ see = ["neopixel", "soldering"]
 id = "strip-colors-wrong"
 of = "WS2812 strip"
 title = "The wrong colors on a strip"
-ask = "the colors are wrong|red and green are swapped|it shows the wrong color|the colors are mixed up|it flickers|random colors"
-say = "If red and green are swapped, the strip wants its colors in another order: most take green first. Choose that order in your library. If the colors flicker or come by chance, the signal is poor: join the grounds, keep the data wire short, and put 330 ohms into it."
+ask = "the colors are wrong|red and green are swapped|it shows the wrong color|the colors are mixed up|it flickers|it shows random colors by itself|the colors are random"
+say = "If red and green are swapped, your lights want their red first, and most want green first: put red_first behind the line that makes the strip. If the colors flicker or come by chance, the signal is poor: join the grounds, keep the data wire short, and put 330 ohms into it."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8).red_first();
+strip.brightness(20);
+strip.color(0, 255, 0, 0);  // red, green, blue: now the first light is red
+strip.show();
+'''
 see = ["neopixel", "common-ground", "levels"]
 
 [[next]]
@@ -150,7 +156,12 @@ id = "strip-off"
 of = "WS2812 strip"
 title = "Switching a strip off"
 ask = "how do i turn it off|how do i clear it|it stays on|it keeps the last color|how do i turn off all of them|it does not go off"
-say = "Send it black: all three numbers of every light at zero. Each light keeps its last color for as long as it has power, so a program that only stops leaves the strip shining."
+say = "Tell it clear, and then show. Each light keeps its last color for as long as it has power, so a program that only stops leaves the strip shining. For one light alone, give it a color of three zeros."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.clear();
+strip.show();  // only now they are dark
+'''
 see = ["neopixel", "how-color"]
 
 [[next]]
@@ -162,17 +173,100 @@ say = "Its power is 5 volts. Data of 3.3 volts are a little less than it promise
 see = ["levels", "strip-wiring"]
 
 [[next]]
+id = "strip-bright"
+of = "WS2812 strip"
+title = "How bright a strip is"
+ask = "how do i dim it|it is too bright|how do i change the brightness|how do i make it darker|how do i make it brighter"
+say = "There is one word for all of its lights together: brightness, from 0 to 100. It holds from the next show on, and the colors stay as they are. 20 is plenty in a room, and the strip then takes a fifth of the current."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.fill(255, 150, 60);  // red, green, blue: a warm white
+strip.brightness(20);  // from 0 to 100
+strip.show();
+'''
+see = ["how-color", "strip-wiring"]
+
+[[next]]
 id = "strip-dim"
-of = "WS2812 strip|RGB LED"
+of = "RGB LED"
 title = "Making colored lights less bright"
 ask = "how do i dim it|it is too bright|how do i change the brightness|how do i make it darker|how do i make it brighter"
 say = "Send smaller numbers. Of the 255 that one color can have, 40 is plenty in a room, and the light then takes a sixth of the current. Keep the three numbers in the same proportion, and the color stays the same."
 see = ["how-color", "how-fade"]
 
 [[next]]
-of = "WS2812 strip|RGB LED"
+of = "RGB LED"
 ask = "make it rainbow|how do i change the color|how do i make a rainbow|how do i mix colors|how do i cycle through the colors"
 note = "how-rainbow"
+
+[[next]]
+id = "segment-digits"
+of = "7 segment display"
+title = "Which strokes make which digit"
+ask = "which segments are lit for each digit|which segments for which number|what are the codes for the digits|is there a table of the digits|truth table|hex codes for the numbers|which bits for which number|numbers"
+say = "The seven strokes are called a to g. The one at the top is a, then b, c, d at the bottom, e and f go round with the clock, and g is in the middle. A 1 takes b and c, a 7 takes a, b and c, and an 8 takes all of them. In the lines below each digit is one byte, with a as its lowest bit."
+lines = '''
+// 0 is all but g, 1 is b and c. The bits stand from g, the highest, down to a.
+const DIGITS: [u8; 10] = [0x3F, 0x06, 0x5B, 0x4F, 0x66, 0x6D, 0x7D, 0x07, 0x7F, 0x6F];
+for (digit, strokes) in DIGITS.iter().enumerate() {
+    println!("{}: {:07b}", digit, strokes);
+}
+'''
+see = ["shift-register", "big-digits"]
+
+[[next]]
+id = "strip-rainbow"
+of = "WS2812 strip"
+title = "A rainbow that runs along the strip"
+ask = "make it rainbow|how do i make a rainbow|how do i cycle through the colors|can it do a rainbow|rainbow effect"
+say = "The word rainbow gives a color by its place on a circle: 0 degrees is red, 120 green and 240 blue. Give each light a place of its own. Then show it and say turn, again and again: every color moves one light on, and the rainbow runs."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.brightness(20);
+for light in 0..8 {
+    let (red, green, blue) = rainbow(light as u32 * 45);
+    strip.color(light, red, green, blue);
+}
+loop {
+    strip.show();
+    strip.turn();
+    wait_ms(80);
+}
+'''
+see = ["how-color", "strip-wiring"]
+
+[[next]]
+id = "strip-color"
+of = "WS2812 strip"
+title = "Giving a strip its colors"
+ask = "how do i change the color|how do i set the color|how do i mix colors|how do i make it red|how do i make all of them blue|how do i turn it on"
+say = "Fill gives all the lights one color, and color gives it to one of them: first which light, then red, green and blue, each from 0 to 255. Nothing is seen before show. For a color by its place on the circle of colors there is rainbow."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.brightness(20);
+strip.fill(0, 0, 255);  // all of them blue
+strip.color(0, 255, 0, 0);  // and the first one red
+strip.show();
+'''
+see = ["how-color", "strip-wiring"]
+
+[[next]]
+id = "strip-effects"
+of = "WS2812 strip"
+title = "What a strip can show"
+ask = "how do i make it move|what effects can it do|which patterns are there|how do i make an animation|how do i animate it|what can i do with it|how do i make a running light"
+say = "Ask me for the effect, and I write it: a running light, a rainbow, a fire, a strip that breathes, one light after another, or a bar that follows a knob or the sound. You can name the color, how many lights there are, and the pin."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.brightness(20);
+strip.color(0, 0, 0, 255);
+loop {
+    strip.show();
+    strip.turn();  // a running light: every color moves one light on
+    wait_ms(80);
+}
+'''
+see = ["how-color", "how-running-light"]
 
 # ---------------------------------------------------------------- distance by sound
 
@@ -677,7 +771,7 @@ see = ["safe-to-touch", "relay-wiring"]
 id = "relay-inverted"
 of = "relay module"
 title = "A relay that is on when it should be off"
-ask = "it is on when it should be off|it works the other way round|it is inverted|it turns on at the start|it switches when the board starts|low turns it on"
+ask = "it is on when it should be off|it is always on|it is always energized|it works the other way round|it is inverted|it turns on at the start|it switches when the board starts|low turns it on"
 say = "Most of these modules switch on when their input is low. So turn it round in your program, or move the jumper marked H and L, if yours has one. And set the pin high before anything else, so that nothing starts together with the board."
 see = ["active-low", "relay-wiring"]
 
@@ -1493,7 +1587,7 @@ note = "sleep"
 id = "converter-screw"
 of = "LM2596|MT3608"
 title = "Setting a voltage converter"
-ask = "how do i set the voltage|how do i set it to 5 volts|the voltage does not change|which way do i turn the screw|how much current can it give|it is not working|it does not work|it gives no voltage|it gives the wrong voltage"
+ask = "how do i set the voltage|how do i set it to 5 volts|how do i adjust it|the voltage does not change|which way do i turn the screw|how much current can it give|it is not working|it does not work|it gives no voltage|it gives the wrong voltage"
 say = "Set it before your board hangs on it. Lead in the power, put a multimeter on the output, and turn the small screw until it says 5.0. It takes many turns, up to twenty, before anything moves. The LM2596 only goes down, and the MT3608 only up."
 see = ["multimeter", "power-12v"]
 
@@ -2530,7 +2624,13 @@ id = "strip-one"
 of = "WS2812 strip"
 title = "Only one light of a strip"
 ask = "how do i light only one|how do i turn on only the third one|blink only one|how do i choose which one|how do i control each one"
-say = "Your program keeps a row of colors, one for each light, and always sends the whole row. So for the third alone make all of them black, give the third its color, and send. The first one is number 0, so the third is number 2."
+say = "The word color takes the number of the light first, and then red, green and blue. The first one is number 0, so the third is number 2. The others stay as they were, and show sends all of them down the wire."
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);
+strip.brightness(20);
+strip.color(2, 0, 255, 0);  // the third one green
+strip.show();
+'''
 see = ["neopixel", "arrays", "how-running-light"]
 
 [[next]]
@@ -3276,7 +3376,7 @@ id = "strip-dark"
 of = "WS2812 strip"
 title = "A strip that stays dark"
 ask = "it is not working|it does not work|it stays dark|it does not light up|nothing lights up|none of them light up"
-say = "The data must go in at the end marked DIN, for the arrows on the strip point away from the board. Join the ground of its supply to the ground of the board. If all that is right and even the first light stays dark, that one may be dead: cut it off and begin with the next."
+say = "The data must go in at the end marked DIN, for the arrows on the strip point away from the board. Join the ground of its supply to the ground of the board. And look for show in your program: without it nothing is sent. If even the first light stays dark then, it may be dead: cut it off and begin with the next."
 see = ["strip-wiring", "neopixel"]
 
 [[next]]
@@ -4001,3 +4101,101 @@ see = ["rfid", "rfid-key"]
 of = "buzzer"
 ask = "how do i stop it with a button|how do i silence it with a button|how do i turn it off with a button|stop it when the button is pressed"
 note = "how-alarm"
+
+# ---------------------------------------------------------------- Round 28: what search boxes ask of the parts
+
+[[next]]
+id = "probe-set"
+of = "pH sensor|TDS sensor"
+title = "Setting a probe with what you know"
+ask = "how do i calibrate it|how to calibrate it|the values are wrong|the reading is wrong|why is my reading unstable|the reading is unstable|it drifts|it does not calibrate"
+say = "Hold it into something you know, and note what the pin reads: for pH two liquids of 4 and 7, for TDS one of 1413 microsiemens. A straight line between the two gives every value between them. Rinse it each time, wait until the number stands still, and do it again every month. A probe that has dried out jumps about."
+see = ["ph-sensor", "noise"]
+
+[[next]]
+id = "bldc-better"
+of = "brushless motor"
+title = "Why take a motor without brushes"
+ask = "why is it better|what is better about it|is it better|why should i use it|how long does it last|is it worth it"
+say = "Nothing in it rubs but its bearings, so it lasts far longer, runs more quietly, and gives more power for its weight. For that it costs more, and it needs a driver that feeds its three wires in turn. A toy car or a fan is well served by a motor with brushes."
+see = ["kinds-of-motors"]
+
+[[next]]
+id = "bldc-beeps"
+of = "brushless motor"
+title = "A brushless motor that beeps or stutters"
+ask = "it beeps|why is it beeping|it only beeps|it stutters|it is cogging|it does not start|it does not turn|it is not working|it does not work"
+say = "The beeps come from its driver, which uses the motor as a speaker. Beeping on and on means that the driver waits: it wants the lowest pulse first, 1 millisecond, for two seconds, and only then more. When the motor stutters and does not turn, one of its three wires is loose, or the supply gives too little current."
+see = ["motor-upsets"]
+
+[[next]]
+id = "converter-charges"
+of = "LM2596|MT3608"
+title = "Charging a battery with a converter"
+ask = "can i charge a battery with it|can i use it to charge a battery|can it charge a lithium battery|can i use it as a charger"
+say = "Not a lithium cell. It wants a charger that limits the current, stops at 4.2 volts to the hundredth, and ends by itself: a small board with a TP4056 does that for one cell. A converter only holds a voltage, and a full cell that is charged on can catch fire."
+see = ["battery"]
+
+[[next]]
+id = "battery-solder"
+of = "18650 battery"
+title = "Joining cells without solder"
+ask = "how do i connect it without solder|how do i connect them without soldering|how do i connect it without a spot welder|can i solder it|can i solder to it|how do i join several of them"
+say = "Put them into a holder with springs: there are some for one cell and for up to four. Do not solder onto a cell, for the heat harms what is inside, and it can burn much later. Finished packs are joined with strips of nickel, by a machine that welds for a few thousandths of a second."
+see = ["battery-where"]
+
+[[next]]
+id = "mosfet-dies"
+of = "MOSFET|transistor"
+title = "What kills a transistor"
+ask = "what causes it to fail|why did it die|what causes it to short|why did it burn|it is shorted|how do i know if it is dead|why does it keep dying"
+say = "Three things. A spike of many volts, as a motor or a relay throws it back when it goes off: a diode across the coil takes that. Heat, when it is only half open or carries too much. And a spark from your hand at its gate. A dead one mostly stays on for good, or lets current through both ways."
+see = ["flyback", "gate-resistor"]
+
+[[next]]
+id = "cam-upload"
+of = "camera module"
+title = "A program for an ESP32-CAM"
+ask = "how do i program it|how do i upload to it|how do i program it without ftdi|how do i flash it|it has no usb|how do i connect it to the computer"
+say = "An ESP32-CAM has no USB plug. The easiest way is the small board it sits on, sold as ESP32-CAM-MB. With an adapter from USB to serial: 5V and GND, its TX to U0R, its RX to U0T, and IO0 to GND while it starts. Then take IO0 away and press reset. An Uno can be that adapter, with its RESET joined to GND."
+see = ["boot-mode", "esp32-kinds"]
+
+[[next]]
+id = "lora-antenna"
+of = "LoRa module"
+title = "The antenna of a LoRa module"
+ask = "how do i connect the antenna|does it need an antenna|which antenna do i need|how long is the antenna|can i use it without an antenna|where does the antenna go"
+say = "It goes to the hole marked ANT. A straight piece of wire does well: 17 centimeters for 433 megahertz, and 8 for 868 and 915. Never let it send without one, for what does not get out comes back into the chip and can kill it. Keep the wire away from metal and from your hand."
+see = ["lora-range"]
+
+[[next]]
+id = "reed-load"
+of = "reed switch"
+title = "What a reed switch can switch"
+ask = "how many amps can it handle|how much current can it take|can it switch a motor|can it switch a light|can it switch 12 volts|can i connect a lamp to it"
+say = "Half an ampere at the most, and that only for something light. A motor or a lamp welds its two thin tongues together. Let it tell a pin that the magnet is there, and let a relay or a MOSFET do the work."
+see = ["switch-choice"]
+
+[[next]]
+id = "knob-volume"
+of = "potentiometer"
+title = "A knob for loudness"
+ask = "can i use it for volume|how do i control the volume with it|can it control a speaker|can i put it at the speaker|use it as a volume knob"
+say = "Yes, but before the amplifier and not at the speaker, for it would burn there. The sound goes to one end, ground to the other, and the middle leads on to the amplifier. Take one of 10,000 ohms that is marked with an A. Or let a pin read it, and let the program make the sound louder."
+see = ["how-read-knob"]
+
+[[next]]
+id = "mpu-axes"
+of = "MPU6050"
+title = "The six axes of an MPU6050"
+ask = "how many axes does it have|how many axis|what are the axes|what does six axes mean|what is the difference between the accelerometer and the gyroscope"
+say = "Six. Three tell how hard it is pulled along x, y and z: lying still that is the pull of the Earth, so they say how it lies. The other three tell how fast it turns around each of them. For north it has nothing: that is what the compass in an MPU9250 adds, which makes nine."
+see = ["balancing-robot"]
+
+[[next]]
+id = "card-many"
+of = "RC522"
+title = "How many cards there can be"
+ask = "how many cards can it read|how many different cards are there|how many combinations are there|how many cards can i store|are two cards ever the same|how many codes are there"
+say = "The number of a usual card has four bytes, which makes some four thousand million of them, and newer cards have seven. Two alike are rare. How many of them your program knows is a matter of its memory: a thousand take four thousand bytes. A number can be copied, so it is a name and no secret."
+see = ["rfid"]

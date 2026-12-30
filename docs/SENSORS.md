@@ -92,6 +92,7 @@ sample at all.
 | LED matrix 8 by 8 with MAX7219 | 64 lights | data, clock, load |  | Supply 5 V. | `led-matrix` | `kit-matrix` | `Max7219` | `an-led-matrix` |
 | Shift register 74HC595 | eight more outputs | data, clock, latch |  |  | `shift-register` | `kit-shift-register` | `ShiftRegister` | `a-shift-register` |
 | Colored light WS2812 (on the RP2040-Zero) | any color | one data pin | 24 timed bits |  |  | `kit-colors` | `Light` | `the-rp2040` |
+| Strip, ring or panel of WS2812 (NeoPixel) | each light its own color | DIN, 5V, GND | 24 timed bits a light | More than ten lights want a supply of 5 V of their own. Never tried on a real strip. |  | `kit-strip` | `Strip` | `a-strip-of-lights` |
 
 ## 8. Lights, sound and motion
 
@@ -197,7 +198,7 @@ the next samples are chosen from here and nothing is forgotten.
 | Current and power | INA226, ACS712, PZEM-004T (mains: only with a teacher) |
 | Time and memory | DS1307, a micro SD card, W25Q flash, FRAM |
 | More pins and outputs | MCP23017, PCA9685 (sixteen servos), MCP4725 (a voltage out), a digital potentiometer |
-| Displays | ST7735 and ILI9341 color screens, an e-paper screen, a strip of WS2812 lights on a pin of your own |
+| Displays | ST7735 and ILI9341 color screens, an e-paper screen |
 | Radio | NRF24L01, LoRa (SX1276, RFM95), HC-05 and HC-06 Bluetooth, SIM800L, PN532 (NFC) |
 | Sound | a microphone on I2S (INMP441), an amplifier on I2S (MAX98357), a DFPlayer Mini |
 

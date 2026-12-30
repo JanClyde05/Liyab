@@ -235,7 +235,7 @@ see = ["how-arithmetic"]
 
 [[word]]
 name = "pow"
-also = "power of a number|square a number|exponent|squared|cubed|raise to a power|exponentiation|double star|power function|to the power of|power operator"
+also = "power of a number|square a number|exponent|squared|cubed|raise to a power|number to the power|two to the power|ten to the power|exponentiation|double star|power function|power operator"
 arduino = true
 say = "A whole number has the word pow, with how often it is taken times itself. Ten to the power of three is a thousand."
 lines = '''
@@ -455,7 +455,7 @@ see = ["mutability", "how-counter", "how-arithmetic"]
 
 [[word]]
 name = "Wire.begin"
-also = "Wire.write|Wire.beginTransmission|Wire.endTransmission|Wire library|i2c write|machine i2c|softi2c|i2c writeto|i2c writeto_mem|writeto_mem|writeto|smbus|HAL_I2C_Master_Transmit|i2c_master_write"
+also = "Wire.write|Wire.beginTransmission|Wire.endTransmission|Wire library|Wire.h|Wire.h library|i2c write|machine i2c|softi2c|i2c writeto|i2c writeto_mem|writeto_mem|writeto|smbus|HAL_I2C_Master_Transmit|i2c_master_write"
 arduino = true
 say = "One line makes the bus from its two pins. After that a single word sends everything at once: to which address, and which bytes. It tells you whether the part has answered, which the Arduino form leaves you to ask."
 lines = '''
@@ -2467,7 +2467,7 @@ see = ["match", "enums"]
 
 [[word]]
 name = "Windows and chunks"
-also = "windows|chunks|slice windows|slice chunks|chunks_exact|neighbors in an array|difference between neighbors|compare each value with the next|split an array into pieces|vector chunks|vector windows|split vector into chunks|split array into chunks|iterator chunks|iterator windows"
+also = "windows function|windows method|sliding window|chunks|slice windows|slice chunks|chunks_exact|neighbors in an array|difference between neighbors|compare each value with the next|split an array into pieces|vector chunks|vector windows|split vector into chunks|split array into chunks|iterator chunks|iterator windows"
 say = "Both walk along a row and show you several values at once. windows moves on by one, so each piece shares values with the one before: that suits differences between neighbors. chunks cuts the row into pieces side by side, and the last may be shorter: that suits bytes that come in packets."
 lines = '''
 let readings = [20, 22, 21, 25];

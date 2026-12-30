@@ -222,6 +222,59 @@ impl RawPin {
     }
 }
 
+/// How many times a microsecond the chip counts, as `clocks` sets it.
+#[cfg(feature = "stm-f1")]
+const TICKS: u32 = 64;
+#[cfg(feature = "stm-f4")]
+const TICKS: u32 = 96;
+
+/// The wire of a strip of lights. This chip has nothing that makes such pulses on any pin, so the kit makes them
+/// itself, by the counter that counts every tick of the chip.
+pub struct RawStrip {
+    number: u8,
+}
+
+impl RawStrip {
+    pub fn take(number: u8) -> Result<RawStrip, &'static str> {
+        let mut core = unsafe { cortex_m::Peripherals::steal() };
+        core.DCB.enable_trace();
+        core.DWT.enable_cycle_counter();
+        let mut pin = RawPin::take(number);
+        pin.output(false);
+        // Nobody else holds it: the board hands each pin out once.
+        core::mem::forget(pin);
+        Ok(RawStrip { number })
+    }
+
+    pub fn send(&mut self, lights: impl Iterator<Item = [u8; 3]>) {
+        // High for 0.23 of a microsecond at least is a 0 and for 0.73 a 1, and every bit takes 1.25. A look at the
+        // counter takes eight ticks, so each comes a little later, and the lights allow for that.
+        const SHORT: u32 = TICKS * 23 / 100;
+        const LONG: u32 = TICKS * 73 / 100;
+        const WHOLE: u32 = TICKS * 125 / 100;
+        for light in lights {
+            // Within one light nothing may come between. Between two of them the chip can do what else is due.
+            critical_section::with(|_| {
+                for byte in light {
+                    for bit in (0..8).rev() {
+                        let is_one = byte >> bit & 1 == 1;
+                        let began = cortex_m::peripheral::DWT::cycle_count();
+                        let past = |ticks: u32| cortex_m::peripheral::DWT::cycle_count().wrapping_sub(began) >= ticks;
+                        drive(self.number, true);
+                        while !past(SHORT) {}
+                        drive(self.number, is_one);
+                        while !past(LONG) {}
+                        drive(self.number, false);
+                        while !past(WHOLE) {}
+                    }
+                }
+            });
+        }
+        // A wire that is quiet for this long says that it was all: now the lights show it.
+        wait_us(300);
+    }
+}
+
 /// How slow and how fast a pin can beat. The chip has clocks that switch a pin by themselves,
 /// but only certain pins, and the four spare ones of these boards are not among them. So the
 /// kit switches the pins itself, whenever the clock says so, and any pin will do.

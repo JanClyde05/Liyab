@@ -224,7 +224,7 @@ pub(super) fn is_it(said: &str, name: &str) -> bool {
 
 /// Words that ask for the wires.
 const CONNECTS: &str = "connect connects connecting connected connection connections wire wires wiring wired hook hooking hooked hookup plug \
-    plugging plugged attach attaching attached join joining circuit schematic diagram ikonekta";
+    plugging plugged attach attaching attached join joining install installs installing installed mount mounting mounted circuit schematic diagram ikonekta";
 /// Words that ask for the legs of a part. "Which pin is the LED on" asks for a pin of the board instead, and "can I
 /// drive a motor from a pin" for what a pin can give.
 const LEGS: &str = "pinout pinouts pins";
@@ -240,8 +240,10 @@ const BESIDE: &str = "how do i we you can could should would shall to a an the m
     over via now too just also let lets add provide initialize init \
     esp esp32 c3 s3 c6 s2 devkit devkitc devkitm v1 v2 wroom wroom32 supermini super mini zero pico rp2040 raspberry pi blue black pill bluepill blackpill \
     stm32 stm32f103 stm32f411 f103 f411 arduino uno nano mega esp8266 nodemcu wemos red brown orange yellow white green \
-    v3 v4 gy interface interfacing interfaced integrate 12v 9v 6v 24v \
+    v3 v4 gy interface interfacing interfaced integrate 12v 9v 6v 24v 3.3v 3v3 w ic \
     5v shield demo analog grove keyes elegoo sunfounder adafruit sparkfun dfrobot seeed seeedstudio keyestudio hiletgo diymore waveshare pololu tinkercad wokwi proteus ang ng sa ko mo ba paano naman";
+/// Round 28: "l298n pinout explained", "hx711 dip pinout", "bme280 3.3 v pinout". Beside "pinout" these ask nothing more.
+const BESIDE_PINOUT: &str = "explain explained explanation description describe equivalent type types dip dip8 smd sot23 to92 to220 3.3 3 v number numbers full name names";
 /// Words for what is done with a part. They ask nothing by themselves.
 const DEEDS: &str = "use uses used using read reads reading control controls controlling drive drives driving run runs running test tests testing try \
     write make get gets getting set setup start turn move spin play detect measure value values data output basic sample full complete working minimal \
@@ -384,11 +386,13 @@ fn wanted(question: &str) -> Option<&'static Part> {
     // "Where does the red wire go" asks by a word of its own, and "the pins of my motor are bent" does not ask for wires.
     // Round 25: "how do I use a servo" is asked by who has one in his hand, and wants to know where its wires go and what to
     // write. The words of its library are for who asks for the library.
-    let asks_for_the_library = says("library libraries") && !says(CONNECTS);
+    // Round 28: to install a sensor is to join it, and to install a library is something else.
+    let asks_for_the_library = says("library libraries") && (says("install installing") || !says(CONNECTS));
     // "How do I use the value of a knob" is past that.
     let asks_how_to_use = says("use using") && says("how") && !part.lines.is_empty() && !says("value values reading readings number output");
     let asks = (says(CONNECTS) || asks_for_legs || asks_for_code || asks_how_to_use) && !asks_for_the_library;
-    (asks && rest.iter().all(|word| may_stand_beside(word, part))).then_some(part)
+    let is_known = |word: &String| may_stand_beside(word, part) || asks_for_legs && is_in(word, BESIDE_PINOUT);
+    (asks && rest.iter().all(is_known)).then_some(part)
 }
 
 /// "How to read and write EEPROM in ESP8266" is about a place inside the chip, and no module on two wires is meant.
@@ -546,6 +550,8 @@ pub(super) fn shown(part: &'static Part, question: &str, chosen: &Board) -> Answ
     answer.wires = wires;
     answer.kit = KIT_LIBRARIES.iter().position(|library| !part.kit.is_empty() && library.word == part.kit);
     answer.more = part.lines.trim_matches('\n').to_string();
+    // The lines of its card let a rainbow run along the strip.
+    answer.on_a_strip = (part.kit == "Strip").then(|| wishes::strips::show_of("rainbow")).flatten();
     answer.put = !answer.more.is_empty();
     answer.lesson = part.lesson.as_deref();
     let its_parts = part.parts.iter().filter_map(|name| parts().find(name)).map(|part| (title_of(part), format!("how do I connect a {}", part.name)));
@@ -647,6 +653,7 @@ mod tests {
             assert_eq!(wanted(question).map(|found| found.name.as_str()), Some(part), "{question}");
         }
         assert!(wanted("how do i use the servo library").is_none(), "the words of Arduino know that one");
+        assert!(wanted("how do i install the dht library").is_none(), "a library is added, and has no wires");
     }
 
     #[test]

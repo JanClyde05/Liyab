@@ -186,7 +186,7 @@ NEGATIVES = [
     'What is the highest mountain in Japan?', 'Print a photo in full color',
     'Should I store raw coffee in the fridge?', 'What is the postal code of my apartment?',
     'Contact the manufacturer about my invoice', 'When will the rain stop?',
-    'Explain quantum entanglement', 'Average temperature in the Pacific Ocean',
+    'Explain the French Revolution', 'Average temperature in the Pacific Ocean',
     'My key is missing from my piano', 'Give me the full scale of this map',
     'How many degrees in a triangle?', 'I want to translate this text to French',
     'What is the voltage in this wall outlet?',

@@ -781,13 +781,13 @@ see = ["how-threshold", "analog-sensors", "soil-calibrate", "noise"]
 [[note]]
 id = "ldr"
 title = "A light sensor (LDR)"
-ask = "ldr|light dependent resistor|connect an ldr|ldr to ground or 3.3v|photoresistor|turn on a light when it gets dark|ldr with a resistor"
+ask = "ldr|light dependent resistor|connect an ldr|ldr to ground or 3.3v|photoresistor|turn on a light when it gets dark|ldr with a resistor|how many ohms does a photoresistor have|photoresistor resistance and light"
 points = [
     "How do I connect an LDR?",
     "Does an LDR go to ground or to 3.3 volts?",
     "How do I switch a light on when it gets dark?",
 ]
-say = "An LDR is a resistor that falls when light hits it, and it has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kilohms goes to ground. Then the number rises with the light. With the LDR at ground and the resistor at 3.3 volts it falls with the light: both are right. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk."
+say = "An LDR is a resistor that falls when light hits it: a million ohms in the dark, and a few hundred in the sun. It has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kilohms goes to ground. Then the number rises with the light, and with the two changed over it falls. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk."
 lesson = "a-light-sensor"
 manner = "wire"
 see = ["analog-sensors", "how-threshold", "which-divider", "sensor-limit"]
@@ -2486,7 +2486,7 @@ see = ["rustup-cargo", "target-names", "cargo-generate", "espflash"]
 [[note]]
 id = "counter-wraps"
 title = "When the millisecond counter starts again"
-ask = "millis rollover|millis overflow|49 days|counter wraps around|timer rollover|millis after 49 days"
+ask = "millis rollover|millis overflow|49 days|counter wraps around|timer rollover|millis after 49 days|arduino millis maximum time|how long until millis overflows"
 points = [
     "What happens when millis rolls over?",
     "Why does my program stop after 49 days?",

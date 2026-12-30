@@ -130,7 +130,7 @@
 43	how to make rust blink	how-blink
 43	Which pin is analog	rule:pins-to-use
 43	Move error why	pin-one-owner
-43	how to check ground	common-ground,is-wiring-right,where-wires-go
+43	how to check ground	common-ground,is-wiring-right,where-wires-go,bank:Testing ground wire resistance
 43	my wire broken	loose-wire
 42	paano mag print serial	serial
 42	why no println	print-no-std
@@ -138,7 +138,7 @@
 42	where do I connect the ground wire	rule:pin-where,where-wires-go
 42	why is the plotter line jumping so much	how-average,noise
 42	how to make the led blink on my pico	pico-light,how-blink
-42	i2c address wrong	sensor-address,i2c-scan,i2c-wiring
+42	i2c address wrong	sensor-address,i2c-scan,i2c-wiring,bank:Testing I2C address with scan
 41	my screen is blank	oled-nothing
 41	too slow code	loop-speed
 41	Which pin for the sensor	rule:pin-for-this,which-pin
@@ -355,7 +355,7 @@
 25	buffer overflowed the memory	flash-overflow
 25	crash when read file	files-broken
 25	what mean watchdog reset	watchdog
-25	what resistor value for sensor	wire-a-sensor,where-resistor,resistor-size,stop
+25	what resistor value for sensor	wire-a-sensor,where-resistor,resistor-size,stop,bank:Choosing a standard resistor
 25	how change bit	bits
 25	need pullup	pull-up
 25	Board in bootloader mode	boot-mode
@@ -396,7 +396,7 @@
 23	what is defmt and why is it better than print	rtt-defmt
 23	What is the I2C address	i2c,i2c-scan
 23	paano mag save ng wifi password	wifi-credentials
-23	logic analyzer needed	see-signals,oscilloscope,debug-on-board
+23	logic analyzer needed	see-signals,oscilloscope,debug-on-board,bank:Logic analyzer usage
 23	Where do I put the resistor	led
 23	Is my board connected?	ports,board-broken
 23	what is library in this	crates
@@ -479,7 +479,7 @@
 21	The serial plotter is just showing flat lines	plot-flat
 21	led not light up	led-dark
 21	analog input pins	rule:pins-to-use
-21	led burn out	smoke,led,light-goes-off
+21	led burn out	smoke,led,light-goes-off,bank:LED burn out causes
 21	What is pull up resistor.	pull-up
 21	no port appear	ports
 21	too much noise on signal	noise

@@ -550,6 +550,11 @@ impl Index {
         }
     }
 
+    /// What a part has under one name: its function, its field, one of the things it can be.
+    pub(crate) fn of_a_part(&self, owner: &str, name: &str) -> Option<&Definition> {
+        self.of_part(owner, name)
+    }
+
     /// Everything a part has under its name: its functions, its values, what it can be.
     pub fn of_the_part<'a>(&'a self, owner: &'a str) -> impl Iterator<Item = &'a Definition> + 'a {
         self.all
@@ -622,7 +627,7 @@ enum Before {
     Dot(String),
 }
 
-fn wordy(byte: u8) -> bool {
+pub(crate) fn wordy(byte: u8) -> bool {
     byte.is_ascii_alphanumeric() || byte == b'_'
 }
 
@@ -647,6 +652,25 @@ pub fn word_at(source: &str, byte: usize) -> Option<(usize, usize)> {
     }
     // A number is no name.
     (!bytes[from].is_ascii_digit()).then_some((from, to))
+}
+
+/// Where the `<` stands that the `>` at a place closes, when two colons stand before it: `parse::<f32>`. "Less than" has none.
+fn opening_angle(bytes: &[u8], closes: usize) -> Option<usize> {
+    let mut depth = 0usize;
+    for at in (closes.saturating_sub(LONGEST_TYPE)..=closes).rev() {
+        match bytes[at] {
+            b'>' => depth += 1,
+            b'<' => {
+                depth -= 1;
+                if depth == 0 {
+                    return (at >= 2 && &bytes[at - 2..at] == b"::").then_some(at);
+                }
+            }
+            b';' | b'{' | b'}' | b'\n' => return None,
+            _ => {}
+        }
+    }
+    None
 }
 
 /// What stands before the word that begins at `from`.
@@ -679,6 +703,15 @@ fn before(source: &str, from: usize) -> Before {
                     break;
                 }
                 depth -= 1;
+            } else if depth == 0 && byte == b'>' {
+                // `text.parse::<f32>()`: what stands between the angle brackets belongs to the word.
+                match opening_angle(bytes, start - 1) {
+                    Some(opens) => {
+                        start = opens;
+                        continue;
+                    }
+                    None => break,
+                }
             } else if depth == 0 && !(wordy(byte) || byte == b'.' || byte == b':') {
                 break;
             }
@@ -687,6 +720,14 @@ fn before(source: &str, from: usize) -> Before {
         return Before::Dot(source[start..end].trim().to_string());
     }
     Before::Nothing
+}
+
+/// What the word that begins at `from` is asked of, where a dot stands before it: `name.trim()`.
+pub(crate) fn asked_of(source: &str, from: usize) -> Option<String> {
+    match before(source, from) {
+        Before::Dot(chain) if !chain.is_empty() => Some(chain),
+        _ => None,
+    }
 }
 
 /// The pieces of a chain of dots, cut where a dot stands outside every bracket:

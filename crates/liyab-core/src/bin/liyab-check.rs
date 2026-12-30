@@ -1342,6 +1342,7 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
         }
         if sure {
             report["sure"] = serde_json::json!(tutor::how_sure(question, board));
+            report["bank"] = serde_json::json!(tutor::of_the_bank(question, board));
         }
         println!("{report}");
     }
@@ -1354,6 +1355,8 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
 /// ```text
 /// {"board": "pico", "turns": ["what is a servo", "show me an example"]}
 /// ```
+///
+/// With `"study": true` it says as well how sure the notes are for the last turn, and what of the bank comes near it.
 ///
 /// The verification asks some nine hundred questions. A program that reads both networks and the bank anew for
 /// each of them spends nearly all of its time on that.
@@ -1375,7 +1378,12 @@ fn talk() -> Result<bool, String> {
             answer = Some(tutor::ask_next(turn, context, answer.as_ref()));
         }
         let answer = answer.ok_or_else(|| format!("{line}: nothing was asked"))?;
-        writeln!(out, "{}", answer_json(board, &answer))
+        let mut report = answer_json(board, &answer);
+        if let Some(last) = said["turns"].as_array().and_then(|turns| turns.last()?.as_str()).filter(|_| said["study"] == true) {
+            report["sure"] = serde_json::json!(tutor::how_sure(last, board));
+            report["bank"] = serde_json::json!(tutor::of_the_bank(last, board));
+        }
+        writeln!(out, "{report}")
             .and_then(|()| out.flush())
             .map_err(|error| error.to_string())?;
     }
@@ -1541,6 +1549,20 @@ fn usual(args: &[String]) -> Result<bool, String> {
     let bytes = sense::Declared::write(encoder, &texts);
     std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
     println!("{file}: {} usual questions, {} bytes, texts {}", texts.len(), bytes.len(), sense::texts_sha256(&texts));
+    Ok(true)
+}
+
+/// Round 28: works out the numbers of every way the bank of answers is asked (`answers/known.tsv`) and writes them to a file
+/// which the program is built with, `answers/known.bin`.
+fn known(args: &[String]) -> Result<bool, String> {
+    use liyab_core::sense;
+    let file = args.get(1).ok_or("the file to write is missing: liyab-check known answers\\known.bin")?;
+    let encoder = sense::encoder().ok_or("this Liyab has no encoder: make assets/lia-sense.bin with tools/make_sense.py")?;
+    let started = std::time::Instant::now();
+    let texts = liyab_core::tutor::bank_questions();
+    let bytes = sense::Lines::write(encoder, texts);
+    std::fs::write(file, &bytes).map_err(|error| format!("{file}: {error}"))?;
+    println!("{file}: {} questions of the bank, {} bytes, in {:.1} s", texts.len(), bytes.len(), started.elapsed().as_secs_f64());
     Ok(true)
 }
 
@@ -1787,11 +1809,18 @@ fn main() -> ExitCode {
         Some("numbers") => numbers(&args),
         Some("declared") => declared(&args),
         Some("usual" | "spelled") => usual(&args),
+        Some("known") => known(&args),
         Some("taught") => taught(&args),
         Some("steps") => steps(&args),
         // The small pieces of a program and what each prints, for tools/lia_pieces.py.
         Some("pieces") => {
             let rows = liyab_core::tutor::pieces_to_run().into_iter().map(|(name, lines, shows)| serde_json::json!({"name": name, "lines": lines, "shows": shows}));
+            println!("{}", serde_json::Value::Array(rows.collect()));
+            Ok(true)
+        }
+        // The effects for a strip of colored lights, for tools/lia_strips.py.
+        Some("strips") => {
+            let rows = liyab_core::tutor::strips_to_run().into_iter().map(|(name, lines, in_pure)| serde_json::json!({"name": name, "lines": lines, "in_pure": in_pure}));
             println!("{}", serde_json::Value::Array(rows.collect()));
             Ok(true)
         }

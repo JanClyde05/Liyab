@@ -1,0 +1,1060 @@
+# The kinds of a thing: "types of capacitors", "what kinds of relays are there", "which type of battery should I use".
+#
+# Round 28, 30 December 2026. Of 12,821 real questions out of search boxes 59 ask for the types of something, a student of electronics
+# asks it before every exam, and of thirty that were tried she answered six. Each group stands here with its kinds as rows: what each
+# is like, and when somebody takes it. She says one line over all of them, so a new group needs no recording.
+# Written by the AI assistant that develops Liyab. The figures are the usual ones of the sheets, rounded.
+#
+#   names    how the thing is written, in the singular, with a bar between: "capacitor|condenser"
+#   title    over the answer, where "The kinds of capacitors" would not do
+#   kinds    each as "name | what it is like, and when to take it"
+#   alone    true where its name alone asks for the table: "lipo battery connector"
+#   also     one sentence more under the table
+#   see      notes that go on from here
+
+# ---- parts with two or three legs
+
+[[group]]
+names = "capacitor|condenser"
+kinds = [
+    "Ceramic | Small and flat, up to about 10 µF, either way round. Right beside a chip, and against noise.",
+    "Electrolytic | A small can of 1 to 10,000 µF, with a plus and a minus. Smooths a supply.",
+    "Tantalum | Small and steady, with a plus and a minus. Put in the wrong way round it can burn.",
+    "Film | Exact, and made for high voltages: at the mains, for sound and for timing.",
+    "Supercapacitor | From 0.1 farads up to thousands, at 2.7 V each. Keeps a clock or a board alive for a while.",
+    "Variable | Its plates are turned against each other. Tunes a radio.",
+]
+also = "The voltage printed on it is the most it stands: take one with twice the voltage of your circuit."
+see = ["decoupling", "cap-polar", "cap-larger"]
+
+[[group]]
+names = "resistor"
+kinds = [
+    "Carbon film | Beige, to 5 percent, and cheap. Good for nearly everything.",
+    "Metal film | Blue, to 1 percent, with less noise. Where a divider has to be exact.",
+    "Wire wound | For 2 watts and more. It gets hot, and it may.",
+    "SMD | A tiny block without legs for soldering onto a board. 103 on it is 10 and three zeros: 10,000 ohms.",
+    "Variable | A potentiometer or a trimmer, turned by hand.",
+    "Of a sensor | A thermistor changes with the warmth, an LDR with the light, a strain gauge when it is pulled.",
+    "Network | Several in one case with one leg in common: for eight LEDs, or for eight pull-ups.",
+]
+see = ["resistor-rings", "resistor-watts"]
+
+[[group]]
+names = "diode"
+kinds = [
+    "Rectifier, 1N4007 | 1 A and up to 1,000 V, loses 0.7 to 1 V. Against a supply put in backwards, and across a coil.",
+    "Signal, 1N4148 | Quick and small, up to 0.2 A. For signals.",
+    "Schottky, 1N5819 | Loses only 0.2 to 0.5 V and is quick. In converters, and where two supplies meet.",
+    "Zener | Lets current back through at a voltage of its own. Keeps a voltage from rising above it.",
+    "LED | Gives light when current flows through it.",
+    "Photodiode | Feels light, and far quicker than an LDR.",
+    "TVS | Swallows a short spike. Protects a plug from static.",
+]
+see = ["flyback", "diodes-parallel"]
+
+[[group]]
+names = "transistor|bjt|bipolar transistor"
+kinds = [
+    "NPN, 2N2222 | A small current into its base opens it. Switches the way to ground.",
+    "PNP, 2N2907 | Opens when its base is pulled low. Switches the way to plus.",
+    "N channel MOSFET, IRLZ44N | A voltage at its gate opens it. For motors, pumps and long strips of lights.",
+    "P channel MOSFET, AO3401 | Opens when its gate is pulled low. Switches the way to plus.",
+    "Darlington, TIP120 | Two in one: it needs hardly any current, and loses a volt or more.",
+    "JFET | For very weak signals, at the entrance of an amplifier.",
+    "IGBT | For hundreds of volts and amps: in inverters and electric cars.",
+]
+see = ["transistor", "switch-choice"]
+
+[[group]]
+names = "mosfet|fet|field effect transistor"
+title = "The kinds of MOSFETs"
+kinds = [
+    "N channel | In the way to ground. The usual one.",
+    "P channel | In the way to plus. It opens when its gate is pulled low.",
+    "Logic level, IRLZ44N, AO3400 | Fully open at 3.3 or 5 V at its gate. Take this kind for a board.",
+    "Ordinary gate, IRFZ44N, IRF520 | Wants 10 V at its gate. At 3.3 V it is only half open and gets hot.",
+    "Depletion | Open without any voltage at its gate. Rare.",
+]
+see = ["switch-choice", "gate-resistor"]
+
+[[group]]
+names = "relay|relay module"
+kinds = [
+    "With a coil | A magnet pulls a contact over, and it clicks. For AC and DC, some times a minute.",
+    "Solid state | Nothing moves in it: silent and quick. Mostly for AC, and it loses a little as heat.",
+    "Latching | Stays as it was put without any current. For things on a battery.",
+    "Reed | Tiny and quick, for small currents.",
+    "Of a car | For 12 V and 30 to 40 A.",
+    "By its contacts | NO is open until it is switched on, NC is closed until then, and COM is what they share.",
+]
+see = ["relay", "relay-silent"]
+
+[[group]]
+names = "led|light emitting diode"
+title = "The kinds of LEDs"
+kinds = [
+    "Round, 3 and 5 mm | Two legs, for a breadboard.",
+    "SMD | A flat square on a board or a strip: 0805, 2835, 5050.",
+    "RGB | Red, green and blue in one, with four legs.",
+    "WS2812 | An RGB LED with a chip inside: one pin gives each in a row its color.",
+    "Power LED | From 1 watt on. Wants a driver for its current, and metal that takes the heat.",
+    "Infrared | No eye sees it. For remotes, and in sensors.",
+    "Ultraviolet | For glue and for bank notes. Do not look into it.",
+]
+see = ["led", "led-why-resistor"]
+
+[[group]]
+names = "inductor|coil"
+kinds = [
+    "With air inside | Few turns, for radio.",
+    "With an iron core | Large and strong, for the 50 or 60 beats of the mains.",
+    "With a ferrite core | In every small converter that steps a voltage up or down.",
+    "Ring | A toroid: its field stays inside it, so it disturbs little.",
+    "Bead | A ferrite bead on a wire swallows quick noise.",
+]
+
+[[group]]
+names = "transformer"
+kinds = [
+    "Step down | Fewer turns at its output: 12 V from the mains.",
+    "Step up | More turns at its output.",
+    "Isolating | As many on both sides. It only keeps the two apart.",
+    "Of current | A ring around one wire of the mains, as in the SCT-013. Measures its current.",
+    "Autotransformer | One coil with a tap. Small, and it keeps nothing apart.",
+]
+also = "It works with AC only: a steady current makes no changing field."
+see = ["transformer"]
+
+[[group]]
+names = "thermistor"
+kinds = [
+    "NTC | Its ohms fall when it gets warmer. The one for measuring: 10,000 ohms at 25 degrees.",
+    "PTC | Its ohms rise, and at one warmth all at once. Protects a motor, or works as a fuse that heals itself.",
+]
+see = ["thermistor-read"]
+
+[[group]]
+names = "potentiometer|pot|variable resistor"
+kinds = [
+    "Linear, marked B | Changes evenly along its way. This is the one for a board.",
+    "Logarithmic, marked A | For loudness, because the ear hears that way.",
+    "Slider | Pushed instead of turned: on a mixer.",
+    "Trimmer | Tiny, set once with a screwdriver.",
+    "With many turns | Ten turns from end to end, for exact work.",
+    "Digital | A chip that a program sets, such as the MCP4131.",
+]
+see = ["how-read-knob"]
+
+[[group]]
+names = "fuse"
+kinds = [
+    "Glass | A thin wire in a tube. Melts once and is replaced.",
+    "Blade | The flat one of cars.",
+    "That heals itself | A polyfuse gets hot and blocks, and cools down again. On the USB of many boards.",
+    "Slow and quick | A slow one, marked T, lets a motor start. A quick one, marked F, protects a chip.",
+]
+
+[[group]]
+names = "ic|integrated circuit|chip"
+title = "The kinds of chips"
+kinds = [
+    "Microcontroller | A whole small computer: ESP32, RP2040, ATmega328P.",
+    "Logic | Gates, counters and shift registers: 74HC595, 7408.",
+    "Timer | The 555 makes beats and waits without a program.",
+    "Op amp and comparator | LM358 makes a weak signal larger, LM393 says which of two is higher.",
+    "Regulator | 7805 and AMS1117 make a steady voltage.",
+    "Driver | L298N and ULN2003 switch more current than a pin can.",
+    "Memory | 24C32 and W25Q32 keep bytes.",
+]
+
+[[group]]
+names = "ic package|chip package|package"
+title = "The cases of chips"
+kinds = [
+    "DIP | Two rows of legs, 2.54 mm apart. Fits a breadboard.",
+    "SOIC, SOP | Flat legs, 1.27 mm apart. Soldered by hand with some care.",
+    "TSSOP, QFP | Finer legs, down to 0.4 mm, for a steady hand.",
+    "QFN | Its contacts lie under it. Wants hot air.",
+    "BGA | Little balls of solder below it. For machines.",
+    "TO-92, TO-220 | Three legs: small transistors, and large ones with a metal back.",
+]
+
+# ---- what moves, shines and sounds
+
+[[group]]
+names = "dc motor"
+title = "The kinds of DC motors"
+kinds = [
+    "With brushes | Two wires and a supply. Cheap: toys, fans, pumps.",
+    "With a gearbox | Slower and stronger: the yellow ones of robot kits.",
+    "Brushless | Three wires and a driver called ESC. Lasts long: drones, computer fans.",
+    "Coreless | Tiny and quick, in very small drones.",
+    "With an encoder | Tells how far it has turned.",
+    "In machines | Series, shunt and compound: by how the coil of the field is joined to the turning one.",
+]
+see = ["kinds-of-motors", "motor"]
+
+[[group]]
+names = "stepper motor|stepper"
+kinds = [
+    "28BYJ-48 | Small, with a gear, 5 V and five wires. Slow and gentle: the hand of a clock.",
+    "NEMA 17 | The motor of 3D printers: four wires, 1.8 degrees a step. 17 is its face in tenths of an inch.",
+    "NEMA 23 and 34 | Larger and stronger, for machines.",
+    "Bipolar | Four wires. Wants a driver such as the A4988.",
+    "Unipolar | Five or six wires. Four transistors are enough, as in the ULN2003.",
+]
+
+[[group]]
+names = "servo motor|servo"
+title = "The kinds of servos"
+kinds = [
+    "Micro, SG90 | 9 grams with plastic gears. Moves a flap or a small arm.",
+    "Standard, MG996R | 55 grams with metal gears. Strong, and takes up to 2.5 A when it is held.",
+    "Of 180 degrees | The usual one: the pulse says the angle.",
+    "Of 270 degrees | The same pulse turns it farther.",
+    "Continuous | Turns round and round. The pulse says how fast and which way.",
+]
+see = ["servo"]
+
+[[group]]
+names = "actuator"
+kinds = [
+    "Motor | Turns: wheels, fans, pumps.",
+    "Servo | Turns to an angle and holds it.",
+    "Stepper | Turns by exact steps.",
+    "Solenoid | A coil that pulls a pin: a lock, a valve.",
+    "Linear actuator | Pushes and pulls slowly and with force.",
+    "Relay | Switches something else.",
+    "Light, buzzer, heater | Everything else that a pin sets off.",
+    "By what drives it | Electric, with air (pneumatic), or with oil (hydraulic).",
+]
+
+[[group]]
+names = "motor driver"
+kinds = [
+    "L298N | Two motors up to 2 A, but it loses 2 V as heat.",
+    "DRV8833, TB6612 | Two small motors with little loss, 1.2 A each.",
+    "BTS7960 | One large motor up to 20 A and more.",
+    "A4988, DRV8825 | One stepper with four wires, with small steps in between.",
+    "ULN2003 | The small stepper with five wires.",
+    "ESC | A brushless motor, told what to do like a servo.",
+    "One MOSFET | One motor in one direction only.",
+]
+see = ["switch-choice"]
+
+[[group]]
+names = "speaker|loudspeaker"
+kinds = [
+    "With a cone | The usual one: a magnet moves paper. 4 or 8 ohms.",
+    "In a small box | Closed behind, so it sounds fuller.",
+    "Piezo | A flat plate: loud and shrill.",
+    "Exciter | Glued to a table or a window, and that sounds.",
+]
+also = "Each of them wants an amplifier between itself and a pin, such as the MAX98357."
+
+[[group]]
+names = "microphone|mic"
+kinds = [
+    "Electret with an amplifier | MAX4466 or MAX9814: gives a voltage. For how loud it is.",
+    "Digital | INMP441: sends numbers over I2S. For speech.",
+    "With a blue screw | KY-037: mostly says only loud or not. For a clap.",
+    "Dynamic | The one of a singer: a coil in a magnet, wants an amplifier.",
+]
+
+[[group]]
+names = "display|screen"
+kinds = [
+    "Seven segments | Figures that shine and are seen from afar: TM1637.",
+    "LCD with letters | 2 rows of 16: cheap, and good by day.",
+    "OLED | 0.96 inches: small and sharp, and shines by itself.",
+    "TFT | Pictures in color, 1.8 to 3.5 inches, some with touch.",
+    "E-paper | Like print. Keeps its picture without power, and changes slowly.",
+    "LED matrix | Large dots, for a text that runs.",
+]
+see = ["sensor-on-screen"]
+
+[[group]]
+names = "oled|oled display"
+title = "The kinds of small OLEDs"
+kinds = [
+    "By its size | 0.91 inches with 128 by 32 dots, 0.96 and 1.3 with 128 by 64.",
+    "By its chip | SSD1306 in most, SH1106 in many of 1.3 inches. With the wrong one the picture stands two dots aside.",
+    "By its wires | Four for I2C, seven for SPI, which is quicker.",
+    "By its color | White, blue, or a yellow stripe above blue. Those colors are fixed.",
+]
+
+[[group]]
+names = "lcd|lcd display"
+title = "The kinds of LCDs"
+kinds = [
+    "16 by 2, 1602 | Two rows of sixteen letters.",
+    "20 by 4, 2004 | Four rows of twenty.",
+    "With an adapter | A small board on its back: two wires instead of six.",
+    "Graphic, 12864 | Dots for pictures, green or blue.",
+    "TFT | An LCD in color.",
+]
+
+# ---- what is pressed and what is joined
+
+[[group]]
+names = "switch"
+title = "The kinds of switches"
+kinds = [
+    "Toggle | A lever that stays up or down.",
+    "Slide | Small, on the side of a gadget.",
+    "Rocker | Tips to one side: at the mains.",
+    "Push button | On only while it is held.",
+    "Rotary | One of several, by a knob.",
+    "DIP | A row of tiny ones on a board, for settings.",
+    "Reed, limit, tilt | Switched by a magnet, by a machine, by how it lies.",
+    "SPST, SPDT, DPDT | How many wires they join: one on and off, one to either of two, and that twice.",
+]
+
+[[group]]
+names = "button|push button|pushbutton"
+kinds = [
+    "Normally open | Joined only while it is pressed. The usual one.",
+    "Normally closed | Parted while it is pressed. For an emergency stop.",
+    "Tactile, 6 by 6 mm | Four legs, for a breadboard. Two and two of them are one.",
+    "Latching | Stays in until it is pressed again.",
+    "Touch | Feels a finger, and nothing in it moves.",
+]
+see = ["pull-up"]
+
+[[group]]
+names = "keypad"
+kinds = [
+    "Of foil | Flat and cheap, with glue on its back.",
+    "With real keys | Clicks, and lasts longer.",
+    "3 by 4 | Twelve keys on seven wires, as on a phone.",
+    "4 by 4 | Sixteen keys on eight wires, with A to D.",
+    "Touch, TTP229, MPR121 | Feels a finger, and needs only two wires.",
+]
+
+[[group]]
+names = "encoder|rotary encoder"
+kinds = [
+    "Mechanical | The knob that clicks: contacts, 20 steps a turn.",
+    "Optical | Light through a disc with slits. Hundreds of steps, on motors.",
+    "Magnetic | A magnet over a chip such as the AS5600.",
+    "Incremental | Tells each step and which way. Where it began, it does not know.",
+    "Absolute | Tells the angle itself, also after the power was off.",
+]
+
+[[group]]
+names = "wire|cable"
+kinds = [
+    "Solid | One thick wire. Stays as it is bent: for a breadboard.",
+    "Stranded | Many thin ones, soft. For everything that moves.",
+    "Jumper | With pins or sockets at its ends: male to male, male to female, female to female.",
+    "Ribbon | Many side by side.",
+    "Twisted pair | Two wound around each other, for long lines: RS485, Ethernet.",
+    "Shielded | A braid of metal around it keeps noise out.",
+    "By its thickness | AWG 22 for a breadboard, 18 for some amps. A smaller number is thicker.",
+]
+see = ["wire-colors"]
+
+[[group]]
+names = "connector|plug"
+kinds = [
+    "Pin header | Pins 2.54 mm apart, for jumper wires.",
+    "JST | Small plugs that hold: PH with 2 mm on the batteries of boards, XH with 2.5 mm on sensors.",
+    "Screw terminal | Holds a bare wire without solder.",
+    "Barrel jack | 5.5 by 2.1 mm, for supplies of 5 to 12 V.",
+    "USB | A at the computer, and B, Micro or C at the board.",
+    "XT60 | For the large currents of drones.",
+]
+
+[[group]]
+names = "breadboard|solderless breadboard"
+kinds = [
+    "Full | 830 holes, with two long rails at each side.",
+    "Half | 400 holes: enough for a board and some parts.",
+    "Mini | 170 holes and no rails.",
+    "Board with holes | A perfboard: soldered, for what shall stay.",
+]
+see = ["breadboard"]
+
+[[group]]
+names = "pcb|circuit board|printed circuit board"
+title = "The kinds of circuit boards"
+kinds = [
+    "With one side | Copper below only. Cheap and simple.",
+    "With two sides | Copper above and below, joined by holes. The usual one.",
+    "With more layers | Four or more, with whole layers for ground and plus. For quick chips.",
+    "Flexible | Bends: in cameras and watches.",
+    "On aluminum | Takes the heat of strong LEDs away.",
+]
+
+[[group]]
+names = "solder"
+kinds = [
+    "With lead, 60/40 | Melts at 190 degrees and flows well. Wash your hands afterwards.",
+    "Without lead | Melts at 220 degrees and wants a hotter iron.",
+    "With flux inside | The usual wire for electronics: it cleans the copper as it melts.",
+    "Paste | For parts without legs, with hot air or an oven.",
+]
+see = ["soldering"]
+
+# ---- sensors
+
+[[group]]
+names = "sensor"
+kinds = [
+    "Temperature | DS18B20, DHT22, thermistor, LM35.",
+    "Distance | HC-SR04 with sound, VL53L0X with light.",
+    "Movement | PIR sensor for people, MPU6050 for the thing itself.",
+    "Light and color | LDR, BH1750, TCS34725.",
+    "Water | Soil moisture, rain, level, flow.",
+    "Air | MQ-2 and MQ-135 for gas, SCD40 for CO2, PMS5003 for dust.",
+    "Touch and weight | TTP223, limit switch, load cell with HX711.",
+    "Magnets and current | Reed switch, hall sensor, ACS712, INA219.",
+    "Active and passive | An active one sends something out and looks what comes back, a passive one only takes in.",
+    "Analog and digital | An analog one gives a voltage, a digital one a yes or no, or numbers.",
+]
+see = ["first-sensors"]
+
+[[group]]
+names = "temperature sensor"
+kinds = [
+    "DS18B20 | One wire, from -55 to 125 degrees, to half a degree. Also waterproof on a cable.",
+    "DHT22 | With the humidity, every two seconds.",
+    "Thermistor | Cheap and quick, and wants a calculation.",
+    "LM35, TMP36 | 10 millivolts for each degree.",
+    "BME280, SHT31 | Exact, with the humidity, on the I2C bus.",
+    "Thermocouple | Up to 1,000 degrees and more, with a MAX6675.",
+    "PT100 | Very exact, in industry, with a MAX31865.",
+    "MLX90614 | Without touching: by the infrared light of a thing.",
+]
+
+[[group]]
+names = "humidity sensor"
+kinds = [
+    "DHT11 | Blue and cheap, to 5 percent.",
+    "DHT22 | White, to 2 to 5 percent.",
+    "SHT31, AHT20 | On the I2C bus, to 2 percent, and quick.",
+    "BME280 | With the pressure of the air.",
+]
+
+[[group]]
+names = "distance sensor|proximity sensor|range sensor"
+kinds = [
+    "Ultrasonic, HC-SR04 | 2 cm to 4 m. Soft cloth swallows its sound.",
+    "Laser, VL53L0X | Up to 2 m, narrow and quick.",
+    "Infrared with a number, GP2Y0A21 | 10 to 80 cm, as a voltage.",
+    "Infrared, yes or no | Some centimeters, set by a screw.",
+    "Radar, LD2410 | Sees people through plastic, also when they sit still.",
+    "Lidar, TF-Luna | Up to 8 m.",
+    "Inductive and capacitive | In machines: the first one finds metal, the second one anything.",
+]
+
+[[group]]
+names = "motion sensor|movement sensor"
+kinds = [
+    "PIR, HC-SR501 | Sees warm bodies that move, up to 7 m.",
+    "Radar, RCWL-0516, LD2410 | Sees through plastic and thin walls. The LD2410 also sees who sits still.",
+    "Ultrasonic | Notices that the distance changes.",
+    "Accelerometer, MPU6050 | Feels how the thing itself moves.",
+    "Vibration, SW-420 | Feels a knock.",
+    "Beam of light | A laser or infrared across a door: broken when somebody passes.",
+]
+
+[[group]]
+names = "light sensor"
+kinds = [
+    "LDR | A resistor that falls in the light. Cheap and slow.",
+    "BH1750 | Tells lux, on the I2C bus.",
+    "Photodiode, phototransistor | Quick: for a beam, or for data.",
+    "TCS34725 | Red, green and blue apart.",
+    "Solar cell | A small one says how bright it is, too.",
+]
+
+[[group]]
+names = "gas sensor|mq sensor|mq gas sensor"
+kinds = [
+    "MQ-2 | Smoke, LPG, propane, hydrogen.",
+    "MQ-3 | Alcohol.",
+    "MQ-4 | Methane, the gas of a kitchen.",
+    "MQ-6 | LPG and butane.",
+    "MQ-7 | Carbon monoxide, which nobody smells.",
+    "MQ-8 | Hydrogen.",
+    "MQ-9 | Carbon monoxide and gases that burn.",
+    "MQ-135 | Ammonia, benzene, smoke: how good the air is.",
+    "MH-Z19, SCD40 | CO2 in real numbers.",
+]
+also = "An MQ sensor has a heater, wants 5 V, and says more or less of several gases at once. No life should hang on one."
+
+[[group]]
+names = "water sensor|liquid sensor|water level sensor|level sensor|liquid level sensor"
+kinds = [
+    "Level, with stripes | Says how high the water stands on it. Its copper wears off in weeks.",
+    "Float switch | Up or down, and lasts for years.",
+    "Rain | Drops on a plate of stripes.",
+    "Flow, YF-S201 | Beats as the water runs through: some 450 for a liter.",
+    "Leak | Two bare wires on the floor.",
+    "Quality | TDS for what is dissolved, turbidity for how clear it is, pH for sour.",
+    "Ultrasonic | Looks down at the water and never gets wet.",
+]
+
+[[group]]
+names = "soil moisture sensor|moisture sensor|soil sensor"
+kinds = [
+    "Capacitive | Feels through its paint, so nothing rusts. Take this one.",
+    "Resistive | Two bare prongs. Cheap, and eaten up in some weeks: switch it on only to measure.",
+    "RS485 | For farms: moisture, warmth and nutrients on a long cable.",
+]
+
+[[group]]
+names = "pressure sensor"
+kinds = [
+    "Of the air, BMP280, BME280 | 300 to 1,100 hPa: weather and height.",
+    "Of water and air in pipes | A metal thread and 0.5 to 4.5 V, up to 12 bar.",
+    "Of a finger, FSR402 | A film whose ohms fall when it is pressed.",
+    "Of small differences, MPX5010 | Two hoses: how much is in a tank, or a breath.",
+]
+
+[[group]]
+names = "current sensor"
+kinds = [
+    "ACS712 | By its magnetic field: 5, 20 or 30 A, also AC, and kept apart.",
+    "INA219 | By a small resistor: up to 3.2 A of DC, to a milliamp, with the voltage.",
+    "SCT-013 | A clamp around one wire of the mains.",
+    "PZEM-004T | Mains with volts, watts and kilowatt hours, over serial.",
+    "Shunt | A resistor of parts of an ohm, and an amplifier.",
+]
+
+[[group]]
+names = "load cell|weight sensor"
+kinds = [
+    "Bar | One end is fixed, and the other one carries. 1 to 50 kg.",
+    "Half bridge | The flat ones under a bathroom scale. Four of them make one scale.",
+    "S shape | Pulled or pressed, 50 kg to tons.",
+    "Button | Small and round, for pressing.",
+]
+also = "All of them want an amplifier such as the HX711."
+
+[[group]]
+names = "ir sensor|infrared sensor"
+title = "The kinds of IR sensors"
+kinds = [
+    "For obstacles | Sends light and sees it come back: some centimeters.",
+    "For lines | The same, looking at the floor.",
+    "Receiver, VS1838B | Hears the remote of a TV.",
+    "PIR | Sees warm bodies that move.",
+    "Thermometer, MLX90614 | Measures warmth from afar.",
+    "Gate | A fork with a beam between its arms: counts slits.",
+]
+
+[[group]]
+names = "camera|camera module"
+kinds = [
+    "OV2640 | 2 megapixels, on the ESP32-CAM.",
+    "OV3660, OV5640 | 3 and 5 megapixels, the second one with autofocus.",
+    "OV7670 | 0.3 megapixels and many wires. Hard for a small board.",
+    "Heat, MLX90640 | A picture of 32 by 24 temperatures.",
+]
+
+[[group]]
+names = "rfid|rfid tag|rfid card|rfid reader"
+title = "The kinds of RFID"
+kinds = [
+    "125 kHz | EM4100 cards and the reader RDM6300. Only a number, some centimeters.",
+    "13.56 MHz | MIFARE cards and the RC522. With room for data, and NFC of a phone is here too.",
+    "860 to 960 MHz | Labels in shops, read from meters away. The readers cost much.",
+    "Passive and active | A passive tag lives on the field of the reader, an active one has a battery.",
+]
+
+# ---- power
+
+[[group]]
+names = "battery|cell"
+kinds = [
+    "Alkaline | 1.5 V, used once. For what sleeps most of the time.",
+    "NiMH | 1.2 V, charged 500 times and more. In the size of AA and AAA.",
+    "Lithium ion, 18650 | 3.7 V and 2 to 3.5 Ah, charged some 500 times. Wants a circuit that protects it.",
+    "LiPo | 3.7 V, flat and light, with much current. Gadgets and drones.",
+    "LiFePO4 | 3.2 V, charged 2,000 times and more, and hard to set on fire. For solar power.",
+    "Lead acid | 12 V, heavy and cheap: cars, alarms.",
+    "Coin cell, CR2032 | 3 V and 220 mAh, but only some milliamps. Clocks and small sensors.",
+]
+see = ["battery", "battery-life"]
+
+[[group]]
+names = "lipo battery|lipo|lithium polymer battery|lithium battery"
+title = "The kinds of LiPo batteries"
+kinds = [
+    "1S | One cell: 3.7 V, and 4.2 V when it is full. For small boards.",
+    "2S | Two in a row: 7.4 V. Robots and small cars.",
+    "3S | Three in a row: 11.1 V. Drones, and what wants 12 V.",
+    "The C number | How much it may give: 1,000 mAh at 20C are 20 A.",
+    "With a small circuit | Protected against too full and too empty. Those for boards have it, those for drones do not.",
+]
+see = ["battery-where"]
+
+[[group]]
+names = "18650 battery|18650"
+title = "The kinds of 18650 cells"
+kinds = [
+    "Protected | A small circuit at its end stops it in time. A little longer than 65 mm.",
+    "Bare | Only for a pack or a holder with a circuit of its own.",
+    "For long | 3 to 3.5 Ah, but only 5 to 10 A.",
+    "For strength | 20 to 30 A as in tools, with 2 to 2.5 Ah.",
+    "LiFePO4 | The same size with 3.2 V. Wants a charger of its own.",
+]
+also = "More than 3.6 Ah is a lie on the label: nobody makes such a cell in this size yet."
+
+[[group]]
+names = "power supply|power source|supply"
+kinds = [
+    "USB | 5 V from a computer or a charger. For a board and some small parts.",
+    "Wall adapter | 5, 9 or 12 V with 1 A and more. For motors and strips.",
+    "Bench supply | Any voltage, with a limit for the current. For trying things out.",
+    "Battery | For what is carried about.",
+    "Solar panel | With a battery beside it, for the night.",
+    "Linear and switching | A linear one is quiet and gets warm, a switching one is light and hums above our ears.",
+]
+
+[[group]]
+names = "voltage regulator|regulator"
+kinds = [
+    "Fixed, 7805 | 5 V out of 7 to 25 V. What is left over becomes heat.",
+    "Low dropout, AMS1117 | 3.3 V out of 4.5 V or more.",
+    "Adjustable, LM317 | Two resistors say how much.",
+    "Step down, LM2596 | A buck converter: little heat, also with 2 A.",
+    "Step up, MT3608 | A boost converter: 5 V out of a battery.",
+    "Both | A buck-boost converter: 3.3 V while the battery goes from 4.2 to 3.",
+]
+see = ["regulator", "levels"]
+
+[[group]]
+names = "solar panel|solar cell"
+kinds = [
+    "Monocrystalline | Black, 20 percent and more of the light. The best for its size.",
+    "Polycrystalline | Blue, 15 to 18 percent, cheaper.",
+    "Thin film | Bends, 10 to 13 percent.",
+    "Under resin | The small ones for boards, 5 or 6 V.",
+]
+
+[[group]]
+names = "current|electric current"
+title = "The kinds of current"
+kinds = [
+    "DC | Always the same way: batteries, USB, everything on a board.",
+    "AC | To and fro, 50 or 60 times a second: the mains.",
+    "Pulsing | One way, but in beats: a rectifier without a capacitor, or PWM.",
+]
+
+[[group]]
+names = "circuit|electric circuit"
+kinds = [
+    "In series | One after the other: the same current through all, and the voltages add up.",
+    "In parallel | Side by side: the same voltage at all, and the currents add up.",
+    "Open | Broken somewhere, so nothing flows.",
+    "Short | Straight from plus to ground: far too much flows.",
+    "Analog and digital | One works with every voltage in between, the other only with high and low.",
+]
+see = ["ohms-law"]
+
+[[group]]
+names = "rectifier"
+kinds = [
+    "Half wave | One diode: every second half of the AC is lost.",
+    "Full wave with a tap | Two diodes and a transformer with a middle.",
+    "Bridge | Four diodes: both halves are used, and any transformer will do. It loses 1.4 V.",
+    "Synchronous | MOSFETs instead of diodes, with hardly any loss.",
+]
+also = "Behind it stands an electrolytic capacitor, which fills the gaps between the beats."
+see = ["rectifier"]
+
+# ---- chips, memory and boards
+
+[[group]]
+names = "microcontroller|mcu|controller chip"
+kinds = [
+    "AVR | ATmega328P of the Uno, ATtiny85. 8 bits, 5 V, simple.",
+    "ESP32 | With Wi-Fi and Bluetooth, 3.3 V. Also as S3, C3 and C6.",
+    "RP2040, RP2350 | On the Raspberry Pi Pico: two cores, and small machines for exact signals.",
+    "STM32 | Arm Cortex in hundreds of sizes. Industry likes it.",
+    "nRF52 | Bluetooth, and sips its power.",
+    "PIC | Old and sturdy, by Microchip.",
+    "By their bits | 8, 16 or 32: how large a number they take in one step.",
+]
+see = ["which-chip", "board-for-project"]
+
+[[group]]
+names = "esp32|esp32 chip|esp32 board"
+title = "The kinds of ESP32"
+kinds = [
+    "ESP32 | The first: two cores, Wi-Fi, Bluetooth Classic and LE.",
+    "ESP32-S2 | One core and USB, no Bluetooth.",
+    "ESP32-S3 | Two cores, USB, much memory: cameras and displays.",
+    "ESP32-C3 | One RISC-V core: small and cheap, with Bluetooth LE.",
+    "ESP32-C6 | Like the C3, with Wi-Fi 6, Zigbee and Thread.",
+    "ESP32-H2 | Zigbee, Thread and Bluetooth LE, no Wi-Fi.",
+    "ESP32-P4 | Very quick, for pictures, without any radio.",
+]
+see = ["esp32-kinds"]
+
+[[group]]
+names = "arduino|arduino board"
+title = "The kinds of Arduinos"
+kinds = [
+    "Uno | The one of most lessons: ATmega328P, 5 V.",
+    "Nano | The same chip, small, for a breadboard.",
+    "Mega 2560 | 54 pins and four serial ports.",
+    "Leonardo, Pro Micro | Can be a keyboard or a mouse.",
+    "Uno R4 | A newer chip with 32 bits, also with Wi-Fi.",
+    "Nano 33, MKR | 3.3 V and a radio.",
+]
+
+[[group]]
+names = "memory"
+title = "The kinds of memory"
+kinds = [
+    "Flash | Holds your program, also without power. Some 10,000 to 100,000 times written.",
+    "RAM | Holds the variables. Empty when the power goes.",
+    "EEPROM | Single bytes that stay. Some 100,000 to a million times written.",
+    "PSRAM | Megabytes of RAM beside the chip, on some ESP32.",
+    "ROM | Written in the factory: it starts the chip.",
+    "SD card | Gigabytes, for long lists and pictures.",
+]
+
+[[group]]
+names = "timer"
+kinds = [
+    "Of the chip | Counts by itself while the program does something else.",
+    "Of a program | milsec, and Every of the Liyab libraries: looks at the clock again and again.",
+    "Watchdog | Starts the board anew when the program hangs.",
+    "RTC | Goes on while the chip sleeps, and wakes it.",
+    "555 | A chip that makes beats without any program.",
+]
+
+[[group]]
+names = "interrupt"
+kinds = [
+    "Of a pin | Rising, falling, or both: when the voltage changes.",
+    "Of a timer | When its time has come.",
+    "Of a port | When a letter has arrived.",
+    "Of the core | For errors, and for the beat of the system.",
+]
+
+[[group]]
+names = "adc|analog to digital converter"
+title = "The kinds of ADCs"
+kinds = [
+    "SAR | Halves the range again and again. In nearly every microcontroller.",
+    "Sigma delta | Slow and very exact: ADS1115, HX711.",
+    "Flash | One comparator for each step: the quickest, with few bits.",
+    "Slope | Counts how long a capacitor takes: in multimeters.",
+]
+
+[[group]]
+names = "logic gate|gate"
+kinds = [
+    "AND, 7408 | 1 only when both are 1.",
+    "OR, 7432 | 1 when at least one is 1.",
+    "NOT, 7404 | The opposite of its one input.",
+    "NAND, 7400 | 0 only when both are 1. All the others can be built of it.",
+    "NOR, 7402 | 1 only when both are 0.",
+    "XOR, 7486 | 1 when the two differ.",
+    "XNOR, 74266 | 1 when the two are the same.",
+]
+see = ["logic"]
+
+[[group]]
+names = "flip flop|flipflop|latch"
+kinds = [
+    "SR | One input sets it, and the other one clears it.",
+    "D | Takes over its input at the beat of the clock. The usual one: 7474.",
+    "JK | Like SR, and with both at 1 it changes sides: 7476.",
+    "T | Changes sides at each beat. Halves a clock.",
+]
+
+[[group]]
+names = "op amp|operational amplifier"
+kinds = [
+    "LM358 | Cheap, two in one, works from 5 V. Not quite up to plus.",
+    "MCP6002 | Reaches from ground to plus. Good at 3.3 V.",
+    "TL072 | Little noise, for sound, wants 9 V or more.",
+    "INA128, AD620 | For very small differences, as from a load cell.",
+    "741 | The old one of the books. Not for 5 V.",
+]
+
+[[group]]
+names = "amplifier"
+kinds = [
+    "Class A | Always fully on: clean, and hot.",
+    "Class B | Two halves, each for one side of the wave. Not clean in the middle.",
+    "Class AB | A little of both: most amplifiers for music.",
+    "Class D | Switches quickly like PWM: small and cool. PAM8403, MAX98357.",
+    "Inverting and not | An op amp turns the signal around, or leaves it as it is.",
+]
+
+[[group]]
+names = "filter"
+title = "The kinds of filters"
+kinds = [
+    "Low pass | Lets slow things through: against noise. A resistor and a capacitor to ground.",
+    "High pass | Lets quick things through. The same two, changed over.",
+    "Band pass | Only what lies between two frequencies.",
+    "Notch | All but one frequency, such as the hum of the mains.",
+    "In a program | The average of the last ten readings, or their middle one.",
+]
+see = ["noise", "how-average"]
+
+[[group]]
+names = "oscillator|clock source"
+kinds = [
+    "Crystal | Exact to some millionths. Needed for USB and radio.",
+    "Ceramic resonator | To half a percent, cheap: on many Unos.",
+    "Inside the chip | To 1 or 2 percent, and costs nothing.",
+    "32,768 Hz | A slow crystal for clocks: halved fifteen times it is one second.",
+]
+
+[[group]]
+names = "level shifter|level converter"
+kinds = [
+    "With MOSFETs, BSS138 | Both ways, for I2C.",
+    "TXS0108E | Eight lines, both ways, quick.",
+    "74AHCT125 | One way, from 3.3 to 5 V. For WS2812 strips.",
+    "Two resistors | One way down: 1,000 and 2,000 ohms make 3.3 of 5 V.",
+]
+see = ["levels"]
+
+# ---- how things talk
+
+[[group]]
+names = "communication protocol|serial communication|serial protocol|communication|protocol|bus"
+title = "The ways boards and parts talk"
+kinds = [
+    "UART | Two wires between two. Both sides count the same speed.",
+    "I2C | Two wires for many parts, each with an address.",
+    "SPI | Four wires, the quickest. One wire more for each part.",
+    "1-Wire | One wire for many DS18B20.",
+    "RS485 | Two wires over a kilometer, many devices.",
+    "CAN | Two wires in a car. Hard to disturb.",
+    "Without wires | Wi-Fi, Bluetooth, ESP-NOW, LoRa, Zigbee.",
+]
+see = ["spi-or-i2c", "boards-by-wire"]
+
+[[group]]
+names = "wireless communication|wireless protocol|wireless technology|wireless|radio"
+title = "The ways without a wire"
+kinds = [
+    "Wi-Fi | Quick, 50 m, and hungry for power. Into the internet.",
+    "Bluetooth LE | Little power, 10 to 30 m. To a phone.",
+    "ESP-NOW | From one ESP32 to another without a router, up to 200 m.",
+    "LoRa | Kilometers, but only some bytes at a time.",
+    "Zigbee, Thread | Lamps and sensors that hand things on to each other.",
+    "nRF24L01 | Cheap, between two boards, 100 m.",
+    "NFC, RFID | Some centimeters.",
+    "Infrared | One room, only where it can be seen.",
+]
+see = ["now-ble-wifi", "ble-or-wifi"]
+
+[[group]]
+names = "iot protocol|internet protocol"
+title = "The protocols of the IoT"
+kinds = [
+    "HTTP | Asks and gets an answer, as a browser does.",
+    "MQTT | Sends to a broker, and whoever wants it hears it. Small and quick.",
+    "WebSocket | A line that stays open in both directions.",
+    "CoAP | Like HTTP, but tiny, over UDP.",
+    "TCP and UDP | What is below: TCP makes sure that all arrives, UDP only sends.",
+]
+
+[[group]]
+names = "bluetooth"
+title = "The kinds of Bluetooth"
+kinds = [
+    "Classic | A steady stream: headsets, and serial with the HC-05.",
+    "Low Energy | Short messages with little power: watches, sensors, the C3 and the S3.",
+    "Mesh | Lamps that hand messages on to each other.",
+]
+
+[[group]]
+names = "wifi mode|wi fi mode|wifi"
+title = "The ways an ESP32 uses Wi-Fi"
+kinds = [
+    "Station | Joins the network of a router, as a phone does.",
+    "Access point | Makes a network of its own. Up to ten or so can join.",
+    "Both | Has its own network and is in another one, on the same channel.",
+    "ESP-NOW | No network at all: straight to another board.",
+]
+
+[[group]]
+names = "signal"
+kinds = [
+    "Digital | Only high and low.",
+    "Analog | Any voltage in between.",
+    "PWM | High and low so quickly that it acts like something in between.",
+    "Pulse | Its length says something, as with a servo or an HC-SR04.",
+    "By its shape | Sine, square, triangle, sawtooth.",
+]
+
+[[group]]
+names = "modulation"
+title = "The kinds of modulation"
+kinds = [
+    "AM | The strength of the wave carries the sound.",
+    "FM | How quickly it swings carries it. Less noise.",
+    "ASK, OOK | On and off: cheap remotes at 433 MHz.",
+    "FSK, GFSK | Between two frequencies: Bluetooth, nRF24L01.",
+    "PSK, QAM | The place in the wave, and its strength as well: Wi-Fi.",
+    "LoRa | A tone that climbs: heard far below the noise.",
+    "PWM, PPM | By how long a pulse is, and by where it stands.",
+]
+
+[[group]]
+names = "antenna"
+kinds = [
+    "On the board | A trace of copper, or a small white block. Keep metal and wires away from it.",
+    "A wire | A quarter of the wave long: 17 cm for 433 MHz, 8 for 868, 3 for 2.4 GHz.",
+    "Rod | With a screw, some decibels better.",
+    "Yagi, panel | Looks one way only, and far.",
+]
+
+[[group]]
+names = "network topology|topology"
+kinds = [
+    "Star | All talk to one in the middle, as at home with a router.",
+    "Bus | All hang on one line: I2C, CAN.",
+    "Ring | Each hands it on to the next.",
+    "Tree | Stars that hang on a star.",
+    "Mesh | Each talks to those near it, and they hand it on.",
+]
+
+[[group]]
+names = "multimeter"
+kinds = [
+    "Digital | Shows figures. The one to buy.",
+    "That finds the range itself | Only volts, amps or ohms are chosen.",
+    "Clamp | Measures amps around a wire, without cutting it.",
+    "With a needle | Shows well how something swings.",
+]
+see = ["multimeter"]
+
+[[group]]
+names = "robot"
+kinds = [
+    "On wheels | The easiest: two motors and a driver.",
+    "With tracks | Climbs over things.",
+    "Arm | Servos or steppers, one for each joint.",
+    "On legs | Many servos, and hard to balance.",
+    "In the air | Four motors and a quick board.",
+    "By how it is led | By hand, along a line, or by what it sees itself.",
+]
+
+# ---- Round 28, second reading: what is asked for by its name alone, and kinds that were missing
+
+[[group]]
+names = "battery connector|lipo battery connector|lipo connector|18650 battery connector|lithium battery connector|rc battery connector|battery plug"
+alone = true
+kinds = [
+    "JST PH, 2 mm | The small white plug of flat cells, up to 2 A. Look which side is plus: some sellers have it swapped.",
+    "JST XH, 2.5 mm | The white balance plug of a LiPo pack, with one wire more than it has cells.",
+    "JST RCY | Small and red, up to 3 A: toys and small flyers.",
+    "XT30 | Yellow, up to 30 A.",
+    "XT60 | Yellow, up to 60 A: most drones and robots.",
+    "T plug, Deans | Red, up to 50 A, and hard to pull apart.",
+    "Holder for an 18650 | A black tray with springs and two wires. Never solder to the cell itself.",
+]
+also = "Whatever you take: never let plus and minus touch, not even for a moment."
+see = ["battery-life"]
+
+[[group]]
+names = "solar connector|solar panel connector|solar plug|mc4|mc4 connector"
+alone = true
+kinds = [
+    "MC4 | The plug of large panels, up to 30 A and in any weather. It comes apart only with a small tool.",
+    "Barrel plug, 5.5 mm | Panels of 5 to 20 W.",
+    "USB | Panels that make 5 V of it themselves.",
+    "Two spots of solder | Small panels for projects: solder two wires on, and measure which one is plus.",
+]
+see = ["solar"]
+
+[[group]]
+names = "force sensor|pressure pad|force transducer"
+kinds = [
+    "Load cell with an HX711 | Weighs, from grams up to tons. For everything that shall be a number.",
+    "FSR, a thin disk | More pressure or less. It says no grams.",
+    "Flex sensor | How far a strip is bent.",
+    "Piezo disk | Knocks and shaking, and nothing that stays.",
+    "Limit switch | Only yes or no.",
+]
+see = ["load-cell"]
+
+[[group]]
+names = "color sensor|rgb color sensor"
+kinds = [
+    "TCS34725 | On I2C, with a filter against infrared. The best one to begin with.",
+    "TCS3200 | Gives a beat for each color, over five pins.",
+    "APDS-9960 | Colors, how near something is, and gestures of a hand. On I2C.",
+    "AS7341 | Eight parts of the visible light, each by itself, on I2C.",
+    "LDR and three LEDs | Red, green and blue light in turn, and the LDR measures each: cheap and slow.",
+]
+
+[[group]]
+names = "vibration sensor|shock sensor|vibration detector"
+kinds = [
+    "SW-420 | A contact that opens at a knock. It says yes or no.",
+    "SW-18010P | A thin spring in a tube, for harder knocks.",
+    "Piezo disk | A voltage that is the larger the harder the knock.",
+    "ADXL345 | How strongly and in which direction, many times a second.",
+    "MPU6050 | The same, and how fast something turns.",
+]
+
+[[group]]
+names = "flame sensor|fire sensor|flame detector"
+kinds = [
+    "Module with a black LED | The infrared light of a fire, up to about a meter away.",
+    "Module with five of them | The same, and from which side the light comes.",
+    "UV tube, R2868 | Sees the ultraviolet of a flame, and not the sun.",
+    "Flame rod | In a gas heater: the flame itself carries a tiny current. Nothing for a board.",
+]
+
+[[group]]
+names = "hall sensor|hall effect sensor|magnet sensor|magnetic sensor"
+kinds = [
+    "A3144 | A switch: on while the south pole of a magnet is near.",
+    "US1881 | A latch: one pole switches it on, and the other one off.",
+    "49E | Analog: how strong the magnet is, and which pole.",
+    "AS5600 | How far a magnet above it is turned, on I2C.",
+    "Reed switch | No hall sensor, but two strips of metal that a magnet closes.",
+]
+
+[[group]]
+names = "pir sensor|pir|pir motion sensor"
+title = "The kinds of PIR sensors"
+kinds = [
+    "HC-SR501 | The usual one, with two screws. Up to 7 meters, and it wants 5 V.",
+    "AM312 | Tiny, for 3.3 V, up to 3 meters, and without screws.",
+    "HC-SR505 | Small, up to 3 meters, and it stays on for 8 seconds.",
+    "RCWL-0516 | No PIR but a small radar: it sees through plastic and thin walls.",
+]
+
+[[group]]
+names = "tft display|tft|tft screen|tft lcd"
+title = "The kinds of TFT displays"
+kinds = [
+    "ST7735, 1.8 inch | 128 by 160 points, on SPI. Cheap and easy.",
+    "ST7789, 1.3 to 2 inch | 240 by 240 or 320 points, on SPI, bright.",
+    "ILI9341, 2.4 to 3.2 inch | 240 by 320 points, on SPI, often with touch.",
+    "ILI9488, 3.5 inch | 320 by 480 points: it takes a while to fill.",
+    "GC9A01, round | 240 by 240 points on 1.3 inches, like a watch.",
+    "A board behind the display | The Cheap Yellow Display has an ESP32 on its back.",
+]
+see = ["which-screen"]
+
+[[group]]
+names = "rfid frequency|rfid band"
+title = "The frequencies of RFID"
+kinds = [
+    "125 kHz | Key fobs and cards for doors, some centimeters. Read by an RDM6300.",
+    "13.56 MHz | Most cards, and NFC in phones. Read by an RC522 or a PN532.",
+    "860 to 960 MHz | Tags on goods and on cars, some meters. Its readers are expensive.",
+    "2.4 GHz | Tags with a battery of their own, far and seldom.",
+]
+also = "A reader of one of them hears nothing of the others."
+see = ["rfid"]

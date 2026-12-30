@@ -1,8 +1,9 @@
 //! Parts: the sensors, displays and motors of a beginner's box, each as a few short words.
 //!
-//! Every part here is written over nothing but [`Pin`], the I2C bus and the clock of the
-//! kit, so the same part works on every board Liyab builds for. None is hidden: each is
-//! short enough to read, and the lessons take several of them apart.
+//! Every part here but one is written over nothing but [`Pin`], the I2C bus and the clock of
+//! the kit, so the same part works on every board Liyab builds for. The [`Strip`] of lights
+//! wants pulses that no loop keeps, and each chip has its own way to make them. None is
+//! hidden: each is short enough to read, and the lessons take several of them apart.
 //!
 //! A reading that could not be taken is `None`. It is never a made-up number.
 
@@ -936,6 +937,122 @@ impl IrRemote {
             }
         }
         nec_decode(bits)
+    }
+}
+
+/// How many lights a `Strip` can have: a whole roll of five meters with 60 to the meter, or a panel of 16 by 16.
+/// Each takes three bytes here.
+pub(crate) const MOST_LIGHTS: usize = 300;
+
+/// Lights that share one wire and still have a color each: a strip, a ring or a panel of WS2812, also sold
+/// as NeoPixel. Follow the arrows on it: DIN goes to the pin, best through 330 ohms, and GND to GND. Up to ten
+/// lights can live on the 5V pin of the board, and more want a supply of 5 volts of their own.
+///
+/// What a light is told is kept here first. `show` sends all of it down the wire at once.
+pub struct Strip {
+    raw: crate::sys::RawStrip,
+    colors: [(u8, u8, u8); MOST_LIGHTS],
+    lights: usize,
+    percent: u8,
+    red_first: bool,
+}
+
+impl Strip {
+    /// Lights on a pin, and how many there are, up to 300. All of them are dark to begin with.
+    #[track_caller]
+    pub fn new(pin: impl PinOrNumber, lights: usize) -> Strip {
+        let mut pin = pin.taken();
+        pin.low();
+        pin.as_output();
+        let number = pin.number();
+        // The pin is handed on to what makes the pulses.
+        core::mem::forget(pin);
+        match crate::sys::RawStrip::take(number) {
+            Ok(raw) => {
+                let mut strip = Strip {
+                    raw,
+                    colors: [(0, 0, 0); MOST_LIGHTS],
+                    lights: lights.min(MOST_LIGHTS),
+                    percent: 100,
+                    red_first: false,
+                };
+                strip.show();
+                strip
+            }
+            Err(why) => panic!("Pin {} cannot drive a strip: {}.", number, why),
+        }
+    }
+
+    /// Gives one light a color: how much red, green and blue, each from 0 to 255. Counting begins at 0, so the
+    /// first light is 0. It is seen at the next `show`.
+    pub fn color(&mut self, light: usize, red: u8, green: u8, blue: u8) {
+        if light < self.lights {
+            self.colors[light] = (red, green, blue);
+        }
+    }
+
+    /// Gives every light the same color.
+    pub fn fill(&mut self, red: u8, green: u8, blue: u8) {
+        self.colors[..self.lights].fill((red, green, blue));
+    }
+
+    /// Makes every light dark, at the next `show`.
+    pub fn clear(&mut self) {
+        self.fill(0, 0, 0);
+    }
+
+    /// Moves every color one light on, and the last one to the front. In a loop with a short wait the colors
+    /// run along the strip.
+    pub fn turn(&mut self) {
+        if self.lights > 0 {
+            self.colors[..self.lights].rotate_right(1);
+        }
+    }
+
+    /// How bright all of them are, from 0 to 100, from the next `show` on. They are strong lights: 20 is
+    /// plenty on a table, and a white one at 100 takes 60 milliamps.
+    pub fn brightness(&mut self, percent: u32) {
+        self.percent = percent.min(100) as u8;
+    }
+
+    /// How many lights it has.
+    #[allow(clippy::len_without_is_empty)]
+    pub fn len(&self) -> usize {
+        self.lights
+    }
+
+    /// For lights that want their red first. Most want green first, and with the wrong one red and green change
+    /// places: `Strip::new(PIN_A, 8).red_first()`.
+    pub fn red_first(mut self) -> Strip {
+        self.red_first = true;
+        self
+    }
+
+    /// Sends the colors down the wire. Only now they are seen.
+    pub fn show(&mut self) {
+        let part_of = |color: u8| (u32::from(color) * u32::from(self.percent) / 100) as u8;
+        let red_first = self.red_first;
+        let lights = self.colors[..self.lights].iter().map(|&(red, green, blue)| {
+            let (red, green, blue) = (part_of(red), part_of(green), part_of(blue));
+            if red_first { [red, green, blue] } else { [green, red, blue] }
+        });
+        self.raw.send(lights);
+    }
+}
+
+/// A color of the rainbow by its place on the circle of colors, in degrees: 0 is red, 60 yellow, 120 green, 240
+/// blue, and at 360 it is red again. Gives how much red, green and blue.
+pub fn rainbow(degrees: u32) -> (u8, u8, u8) {
+    let degrees = degrees % 360;
+    let rising = (degrees % 60 * 255 / 60) as u8;
+    let falling = 255 - rising;
+    match degrees / 60 {
+        0 => (255, rising, 0),
+        1 => (falling, 255, 0),
+        2 => (0, 255, rising),
+        3 => (0, falling, 255),
+        4 => (rising, 0, 255),
+        _ => (255, 0, falling),
     }
 }
 
@@ -2001,6 +2118,69 @@ mod tests {
                 _ => panic!("unexpected bus operation"),
             }
             Ok(())
+        }
+    }
+
+    #[test]
+    fn a_strip_sends_every_color_in_the_order_the_lights_want() {
+        let mut strip = Strip::new(Pin::take(40), 3);
+        assert_eq!(strip.len(), 3);
+        // All of them are dark from the start, and what they are told is not seen before it is shown.
+        assert_eq!(crate::sys::on_the_wire(40), [[0, 0, 0]; 3]);
+        strip.color(0, 255, 0, 0);
+        strip.color(2, 10, 20, 30);
+        // A light past the end is none.
+        strip.color(3, 9, 9, 9);
+        assert_eq!(crate::sys::on_the_wire(40), [[0, 0, 0]; 3]);
+        strip.show();
+        // Green goes first.
+        assert_eq!(crate::sys::on_the_wire(40), [[0, 255, 0], [0, 0, 0], [20, 10, 30]]);
+        // The last color comes to the front.
+        strip.turn();
+        strip.show();
+        assert_eq!(crate::sys::on_the_wire(40), [[20, 10, 30], [0, 255, 0], [0, 0, 0]]);
+        // Half as bright, and the colors themselves are kept.
+        strip.brightness(50);
+        strip.show();
+        assert_eq!(crate::sys::on_the_wire(40), [[10, 5, 15], [0, 127, 0], [0, 0, 0]]);
+        strip.brightness(400);
+        strip.fill(1, 2, 3);
+        strip.show();
+        assert_eq!(crate::sys::on_the_wire(40), [[2, 1, 3]; 3]);
+        strip.clear();
+        strip.show();
+        assert_eq!(crate::sys::on_the_wire(40), [[0, 0, 0]; 3]);
+        // Some lights want their red first.
+        let mut other = Strip::new(Pin::take(41), 1).red_first();
+        other.color(0, 1, 2, 3);
+        other.show();
+        assert_eq!(crate::sys::on_the_wire(41), [[1, 2, 3]]);
+        // There is room for 300, and a strip of none goes on as well.
+        assert_eq!(Strip::new(Pin::take(42), 5000).len(), 300);
+        let mut none = Strip::new(Pin::take(43), 0);
+        none.turn();
+        none.show();
+        assert!(crate::sys::on_the_wire(43).is_empty());
+    }
+
+    #[test]
+    fn the_rainbow_goes_round_and_comes_back_to_red() {
+        for (degrees, wanted) in [
+            (0, (255, 0, 0)),
+            (60, (255, 255, 0)),
+            (120, (0, 255, 0)),
+            (180, (0, 255, 255)),
+            (240, (0, 0, 255)),
+            (300, (255, 0, 255)),
+            (360, (255, 0, 0)),
+        ] {
+            assert_eq!(rainbow(degrees), wanted, "{degrees}");
+        }
+        // One degree changes a color by little: no step in it is seen.
+        for degrees in 0..720 {
+            let (one, next) = (rainbow(degrees), rainbow(degrees + 1));
+            let far = |one: u8, other: u8| one.abs_diff(other);
+            assert!(far(one.0, next.0) <= 5 && far(one.1, next.1) <= 5 && far(one.2, next.2) <= 5, "{degrees}");
         }
     }
 

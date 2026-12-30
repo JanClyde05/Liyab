@@ -37,6 +37,11 @@ const HELPS: f32 = 0.84;
 const DOES_NOT: f32 = 0.2;
 /// The nearness of a question that is not there.
 const FAR: f32 = 0.2;
+/// Round 28: a note that helped with fewer graded questions than these is new, as long as none of them lies near. The net had
+/// only learned from notes that were graded many times. That no graded question lies near speaks against such a note, and it
+/// says nothing about one that was written yesterday: where a new note helped, she believed it with 0.04. So a second net was
+/// taught with the grades of a part of the notes hidden, and it weighs the new notes. The others keep the first one.
+const KNOWN_BY: usize = 5;
 /// From here on a question is one that a note declares, but for a mark or the size of a letter. The
 /// pairs the rule was fitted on hold none of these, and the note is as sure as a note can be.
 const DECLARED_ITSELF: f32 = 0.985;
@@ -83,6 +88,11 @@ impl<'a> Asked<'a> {
             board,
             vector: OnceLock::new(),
         }
+    }
+
+    /// The question as it is read, with the slips put right.
+    pub(super) fn read_as(&self) -> &str {
+        &self.read_as
     }
 
     /// What the encoder makes of the question. Nothing in a Liyab without one.
@@ -144,15 +154,18 @@ fn bars() -> Bars {
 }
 
 /// The measurements, in the order of the rule. The first 24 speak of a question and a note, and the
-/// rest of how that note stands among the others, and of what was graded beside the question.
-const NAMES: [&str; 35] = [
+/// rest of how that note stands among the others, and of what was graded beside the question. The last one says whether the
+/// note was ever graded, and so which of the two nets weighs it: both read the ones before it.
+const NAMES: [&str; 36] = [
     "declared", "declared_margin", "declared_top3", "note_text", "note_text_margin", "yes", "no", "yes_minus_no",
     "evidence", "evidence_weight", "words_score", "covers", "words_margin", "first_by_words", "against_0", "against_1",
     "against_2", "against_3", "against_4", "against_5", "why_and_recipe", "recipe", "told_of", "word_count",
     "yes_margin", "evidence_margin", "evidence_narrow", "evidence_wide", "helped_near", "not_helped_near",
-    "nearest_taught", "best_evidence", "place_by_evidence", "place_by_declared", "place_by_text",
+    "nearest_taught", "best_evidence", "place_by_evidence", "place_by_declared", "place_by_text", "graded_before",
 ];
 const MANY: usize = NAMES.len();
+/// Where it stands whether the note was graded before. The nets read what comes before it.
+const GRADED_BEFORE: usize = MANY - 1;
 /// Where the measurements stand that others are made from.
 const DECLARED: usize = 0;
 const NOTE_TEXT: usize = 3;
@@ -161,11 +174,19 @@ const EVIDENCE: usize = 8;
 
 fn rule() -> &'static Rule {
     static READ: OnceLock<Rule> = OnceLock::new();
-    READ.get_or_init(|| {
-        let rule: Rule = serde_json::from_str(include_str!("../../training/decide.json")).expect("training/decide.json");
-        assert_eq!(rule.names, NAMES, "the rule was fitted on other measurements");
-        rule
-    })
+    READ.get_or_init(|| read_rule(include_str!("../../training/decide.json")))
+}
+
+/// The net for the notes that are new: it learned to judge by what is left when nothing was graded.
+fn rule_for_new() -> &'static Rule {
+    static READ: OnceLock<Rule> = OnceLock::new();
+    READ.get_or_init(|| read_rule(include_str!("../../training/decide-new.json")))
+}
+
+fn read_rule(file: &str) -> Rule {
+    let rule: Rule = serde_json::from_str(file).expect("a net of training/");
+    assert_eq!(rule.names, NAMES[..GRADED_BEFORE], "the rule was fitted on other measurements");
+    rule
 }
 
 /// Round 21: what the word of the judge is worth beside that of the net. The judge is a second network,
@@ -552,7 +573,10 @@ fn measured(asked: &Asked) -> Vec<(&'static Note, [f32; MANY])> {
         let place = of_words(note);
         let (score, covers) = place.map_or((0.0, 0.0), |place| (ranked[place].1, ranked[place].2));
         let other_words = if score == best_words { next_words.max(0.0) } else { best_words };
-        let beside = Beside::of(taught.grades(at), &to_graded, kernel);
+        let grades = taught.grades(at);
+        let beside = Beside::of(grades, &to_graded, kernel);
+        let has_helped = grades.iter().filter(|(_, value)| *value >= HELPS).count() >= KNOWN_BY;
+        let is_known = has_helped || beside.helped + beside.not_helped > 0;
         let against = asked.against(note).map(mark);
         out.push((
             note,
@@ -593,6 +617,7 @@ fn measured(asked: &Asked) -> Vec<(&'static Note, [f32; MANY])> {
                 0.0,
                 0.0,
                 0.0,
+                mark(is_known),
             ],
         ));
     }
@@ -627,7 +652,8 @@ fn set_against_each_other(notes: &mut [(&'static Note, [f32; MANY])]) {
 /// what the thing is the note is asked for by, is that note's: the pairs the net learned from hold
 /// none of these. Where two notes declare one question, the net says which comes first.
 fn probability(measures: &[f32; MANY], is_named: bool) -> f32 {
-    let helps = rule().helps(measures);
+    let rule = if measures[GRADED_BEFORE] > 0.5 { rule() } else { rule_for_new() };
+    let helps = rule.helps(&measures[..GRADED_BEFORE]);
     // Round 24 tried the same for a question that was graded word for word, and took it out again: "where do I put my wifi
     // password" is as near as that to "where do I store it", and another note answers it.
     if is_named || measures[DECLARED] >= DECLARED_ITSELF {
@@ -639,7 +665,7 @@ fn probability(measures: &[f32; MANY], is_named: bool) -> f32 {
 
 impl Rule {
     /// How probable it is that a note helps, by its measurements.
-    fn helps(&self, measures: &[f32; MANY]) -> f32 {
+    fn helps(&self, measures: &[f32]) -> f32 {
         // Each as so many spreads from the middle, and none so far that it speaks for all others.
         let measures: Vec<f32> = measures
             .iter()
@@ -800,12 +826,13 @@ mod tests {
 
     #[test]
     fn the_rule_is_whole_and_its_three_replies_follow_each_other() {
-        let rule = rule();
-        assert_eq!((rule.middle.len(), rule.spread.len()), (MANY, MANY));
-        assert!(!rule.units.is_empty() && rule.units.iter().all(|unit| unit.len() == MANY));
-        assert_eq!((rule.unit_bias.len(), rule.worth.len()), (rule.units.len(), rule.units.len()));
-        assert!(rule.spread.iter().all(|spread| *spread > 0.0) && rule.kernel > 0.0);
-        for bars in [rule.bars, bars()] {
+        for rule in [rule(), rule_for_new()] {
+            assert_eq!((rule.middle.len(), rule.spread.len()), (GRADED_BEFORE, GRADED_BEFORE));
+            assert!(!rule.units.is_empty() && rule.units.iter().all(|unit| unit.len() == GRADED_BEFORE));
+            assert_eq!((rule.unit_bias.len(), rule.worth.len()), (rule.units.len(), rule.units.len()));
+            assert!(rule.spread.iter().all(|spread| *spread > 0.0) && rule.kernel > 0.0);
+        }
+        for bars in [rule().bars, bars()] {
             assert!(1.0 > bars.sure && bars.sure > bars.fair && bars.fair >= bars.offered && bars.offered > 0.0);
         }
         for (at, name) in [(DECLARED, "declared"), (NOTE_TEXT, "note_text"), (YES, "yes"), (EVIDENCE, "evidence")] {
@@ -819,7 +846,7 @@ mod tests {
         // note: a declared question that is nearer, and graded questions beside it that it helped.
         let rule = rule();
         let of = |changes: &[(&str, f32)]| {
-            let mut measures = [0.0; MANY];
+            let mut measures = [0.0; GRADED_BEFORE];
             for (at, measure) in measures.iter_mut().enumerate() {
                 let by = changes.iter().find(|(name, _)| *name == NAMES[at]).map_or(0.0, |(_, by)| *by);
                 *measure = rule.middle[at] + by * rule.spread[at];

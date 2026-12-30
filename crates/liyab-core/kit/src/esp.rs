@@ -13,7 +13,8 @@ use esp_hal::ledc::timer::{self, TimerIFace};
 use esp_hal::ledc::{LSGlobalClkSource, Ledc, LowSpeed};
 #[cfg(any(feature = "esp32", feature = "esp32s3"))]
 use esp_hal::peripherals::UART2;
-use esp_hal::peripherals::{ADC1, LEDC, LPWR, UART1};
+use esp_hal::peripherals::{ADC1, LEDC, LPWR, RMT, UART1};
+use esp_hal::rmt::{self, PulseCode, TxChannelConfig, TxChannelCreator};
 use esp_hal::rtc_cntl::sleep::{LowPower, RtcSleepConfig};
 use esp_hal::time::{Duration, Instant, Rate};
 use esp_hal::uart::{Config as SerialConfig, RxConfig, Uart, UartInterrupt, UartRx, UartTx};
@@ -198,6 +199,72 @@ impl RawPin {
 
     pub fn get(&self) -> bool {
         self.flex.is_high()
+    }
+}
+
+/// How many strips of lights are driven already.
+static STRIPS: critical_section::Mutex<core::cell::Cell<u8>> = critical_section::Mutex::new(core::cell::Cell::new(0));
+
+/// The wire of a strip of lights. The part of the chip that is made for remote controls (RMT) sends its pulses,
+/// each as long as it was told, whatever the program does meanwhile.
+pub struct RawStrip {
+    channel: rmt::Channel<'static, Blocking, rmt::Tx>,
+}
+
+impl RawStrip {
+    pub fn take(number: u8) -> Result<RawStrip, &'static str> {
+        // The pins of the classic ESP32 from 34 on have nothing in them that drives a wire.
+        #[cfg(feature = "esp32")]
+        if number >= 34 {
+            return Err("it can only listen");
+        }
+        let before = critical_section::with(|cs| {
+            let strips = STRIPS.borrow(cs);
+            strips.replace(strips.get().saturating_add(1))
+        });
+        // One tick is an 80th of a microsecond.
+        let chip = rmt::Rmt::new(unsafe { RMT::steal() }, Rate::from_mhz(80)).map_err(|_| "the chip has no clock for its pulses")?;
+        let how = TxChannelConfig::default().with_clk_divider(1).with_idle_output_level(Level::Low).with_idle_output(true);
+        let channel = match before {
+            0 => chip.channel0.configure_tx(&how).map_err(|_| ()),
+            1 => chip.channel1.configure_tx(&how).map_err(|_| ()),
+            _ => return Err("two strips are driven already, and more lights can hang on one of the two"),
+        };
+        // The board hands each pin out once, so nothing else holds this one.
+        match channel {
+            Ok(channel) => Ok(RawStrip { channel: channel.with_pin(unsafe { AnyPin::steal(number) }) }),
+            Err(()) => Err("what makes the pulses is in use by another part of the program"),
+        }
+    }
+
+    /// Every bit takes four bytes while it is sent. So a few lights do not take the room that a whole roll of them needs.
+    pub fn send(&mut self, lights: impl ExactSizeIterator<Item = [u8; 3]>) {
+        const FEW: usize = 32;
+        if lights.len() <= FEW {
+            self.send_with::<{ FEW * 24 + 1 }>(lights);
+        } else {
+            self.send_with::<{ crate::parts::MOST_LIGHTS * 24 + 1 }>(lights);
+        }
+    }
+
+    /// A short pulse is a 0 and a long one a 1, eight to a byte, the largest first.
+    #[inline(never)]
+    fn send_with<const PULSES: usize>(&mut self, lights: impl Iterator<Item = [u8; 3]>) {
+        const ZERO: PulseCode = PulseCode::new(Level::High, 28, Level::Low, 72);
+        const ONE: PulseCode = PulseCode::new(Level::High, 68, Level::Low, 32);
+        let mut pulses = [PulseCode::end_marker(); PULSES];
+        let mut count = 0;
+        for byte in lights.flatten() {
+            for bit in (0..8).rev() {
+                pulses[count] = if byte >> bit & 1 == 1 { ONE } else { ZERO };
+                count += 1;
+            }
+        }
+        if let Ok(sending) = self.channel.reborrow().transmit(&pulses[..=count]) {
+            let _ = sending.wait();
+        }
+        // A wire that is quiet for this long says that it was all: now the lights show it.
+        wait_us(300);
     }
 }
 

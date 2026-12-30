@@ -51,7 +51,7 @@ see = ["hc-sr04-plus", "distance-wrong", "how-distance"]
 
 [[part]]
 name = "PIR sensor"
-also = "pir|hc sr501|sr501|pir motion sensor|motion sensor|motion detector|am312"
+also = "pir|hc sr501|sr501|pir motion sensor|motion sensor|motion detector|am312|passive infrared sensor|passive infrared"
 legs = [
     "VCC: 5V",
     "OUT: PIN_A",
@@ -183,7 +183,7 @@ see = ["reed-tilt", "door-sensor"]
 
 [[part]]
 name = "hall sensor"
-also = "hall effect sensor|a3144|ky 003|44e|magnet sensor|hall effect|hall magnetic sensor|hall effect magnetic sensor"
+also = "hall effect sensor|a3144|3144|ky 003|44e|magnet sensor|hall effect|hall magnetic sensor|hall effect magnetic sensor"
 legs = [
     "S: PIN_A",
     "+: 3V3",
@@ -1292,8 +1292,8 @@ see = ["how-own-button", "button-nothing", "button"]
 
 [[part]]
 name = "potentiometer"
-also = "pot|knob|variable resistor|trimmer|10k potentiometer|slide potentiometer"
-gives = "position analog percent"
+also = "pot|knob|variable resistor|trimmer|10k potentiometer|slide potentiometer|trimpot|trimmer resistor|preset resistor|preset|pot resistor"
+gives = "position analog percent b10k b100k b103 b104 10k 100k 50k 5k 1k linear"
 legs = [
     "middle leg: ANALOG",
     "one outer leg: 3V3",
@@ -1368,6 +1368,34 @@ loop {
 '''
 lesson = "a-rotary-encoder"
 see = ["debounce"]
+
+[[part]]
+name = "rotary switch"
+also = "selector switch|rotary selector switch|rotary selector|multi position switch|12 position rotary switch"
+legs = [
+    "middle leg: GND",
+    "place 1: PIN_A",
+    "place 2: PIN_B",
+    "place 3: PIN_C",
+    "place 4: PIN_D",
+]
+say = "It joins its middle leg to one of the others, and which one says where the knob stands. The pins hold themselves high, and the one that is low is the place. For twelve places take a row of resistors and one pin that measures."
+lines = '''
+let places = [PIN_A, PIN_B, PIN_C, PIN_D].map(|number| board.input_pullup(number));
+let mut last = 0;
+loop {
+    // The place whose pin is joined to ground, counted from 1.
+    if let Some(at) = places.iter().position(|place| place.is_low()) {
+        if at + 1 != last {
+            last = at + 1;
+            println!("place {}", last);
+        }
+    }
+    wait_ms(20);
+}
+'''
+lesson = "switches-of-other-kinds"
+see = ["pull-up"]
 
 [[part]]
 name = "keypad"
@@ -1470,8 +1498,53 @@ legs = [
     "GND: GND",
 ]
 say = "Follow the arrows on the strip: the data go in at DIN. Each light can take 60 milliamps, so more than about ten want a supply of 5 volts of their own, with its ground joined to that of the board. A strip with four wires, marked 12V, R, G and B, is another kind: each color wants a MOSFET."
-crate = "smart-leds"
+kit = "Strip"
+lines = '''
+let mut strip = Strip::new(PIN_A, 8);  // the pin, and how many lights it has
+strip.brightness(20);  // of 100: they are strong lights
+for light in 0..8 {
+    // Each light gets its own place on the circle of colors.
+    let (red, green, blue) = rainbow(light as u32 * 45);
+    strip.color(light, red, green, blue);
+}
+loop {
+    strip.show();
+    strip.turn();  // every color moves one light on
+    wait_ms(80);
+}
+'''
+lesson = "a-strip-of-lights"
 see = ["strip-wiring", "many-leds", "neopixel"]
+
+[[part]]
+name = "WS2812 matrix"
+also = "neopixel matrix|ws2812b matrix|ws2812 led matrix|neopixel led matrix|8x8 neopixel matrix|8x8 ws2812 matrix|8x8 neopixel|8x8 ws2812|16x16 neopixel matrix|16x16 ws2812 matrix|16x16 neopixel|8x32 neopixel matrix|8x32 ws2812 matrix|neopixel panel|ws2812 panel|matrix of neopixels|matrix of ws2812"
+legs = [
+    "DIN: PIN_A, through 330 ohms",
+    "5V: to the plus of its supply, or 5V for up to ten lights",
+    "GND: GND, joined with the minus of that supply",
+]
+say = "It is a strip that lies in rows, so one pin is enough for all of its lights. Mostly every second row runs backwards, and the small function finds the number of a light from its row and its column. 64 lights in full white take almost 4 amps. For a panel of 16 by 16 write 16 for WIDE: a Strip has room for 300 lights."
+kit = "Strip"
+lines = '''
+const WIDE: usize = 8;
+/// The number of the light in this row and column. Every second row runs backwards.
+fn light_at(row: usize, column: usize) -> usize {
+    if row % 2 == 0 { row * WIDE + column } else { row * WIDE + WIDE - 1 - column }
+}
+let mut matrix = Strip::new(PIN_A, WIDE * WIDE);
+matrix.brightness(10);  // of 100: they are strong lights
+let mut place = 0;
+loop {
+    matrix.clear();
+    matrix.color(light_at(place, place), 0, 0, 255);  // a blue light that goes from corner to corner
+    matrix.show();
+    place = (place + 1) % WIDE;
+    wait_ms(200);
+}
+'''
+lesson = "a-strip-of-lights"
+see = ["strip-wiring", "neopixel"]
 
 [[part]]
 name = "12 volt LED strip"

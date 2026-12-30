@@ -755,7 +755,7 @@ see = ["warnings", "auto-format", "attributes"]
 [[note]]
 id = "backtrace"
 title = "A backtrace"
-ask = "backtrace|stack trace|addresses after a panic|decode backtrace|addr2line|read a backtrace|numbers after a panic"
+ask = "backtrace|stack trace|addresses after a panic|decode backtrace|addr2line|read a backtrace|numbers after a panic|esp32 error decoder|esp exception decoder|stack trace decoder"
 points = [
     "What is a backtrace?",
     "How do I read the addresses after a panic?",
@@ -1298,7 +1298,7 @@ see = ["gpio", "pin-check", "pins-by-name"]
 [[note]]
 id = "board-broken"
 title = "Is my board broken?"
-ask = "is my board dead|board broken|bricked|board not responding|board does not turn on|did i kill my board|unbrick"
+ask = "is my board dead|board broken|bricked|board not responding|board does not turn on|did i kill my board|unbrick|esp32 won't turn on|arduino won't turn on|my board does not start"
 points = [
     "Is my board broken?",
     "Can a bad program destroy my board?",
@@ -2098,7 +2098,7 @@ see = ["json", "structs", "checksum", "repr-c"]
 [[note]]
 id = "number-to-text"
 title = "A number as text, and back"
-ask = "number to string|convert int to string|float to string|string to number|parse a number|to_string no_std|format a number into a buffer"
+ask = "number to string|convert int to string|float to string|string to number|parse a number|to_string no_std|format a number into a buffer|rust usize to string|rust i32 to string"
 points = [
     "How do I turn a number into text without an allocator?",
     "How do I turn text into a number?",

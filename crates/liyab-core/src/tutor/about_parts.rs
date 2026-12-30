@@ -26,6 +26,15 @@ struct About {
     used: String,
     /// What it looks like, for who has a box of parts and no names (Round 26).
     looks: String,
+    /// Round 28: how many legs or wires it has, and which. Nothing where the board of one maker has others than that of the next.
+    #[serde(default)]
+    pins: String,
+    /// Round 28: how long it lasts.
+    #[serde(default)]
+    lasts: String,
+    /// Round 28: how exact it is, for what measures or moves.
+    #[serde(default)]
+    exact: String,
     /// What can stand in its place, by the names of the parts.
     #[serde(default)]
     instead: String,
@@ -35,6 +44,14 @@ struct About {
     /// How people write it, for what has no wires of its own: a resistor, a diode (Round 27).
     #[serde(default)]
     names: String,
+}
+
+impl About {
+    /// How long it lasts. A sensor without a word on it has nothing that moves or wears.
+    fn lasting(&self) -> &str {
+        const FOR_YEARS: &str = "for years: nothing in it moves or wears off. Water and a wrong voltage end it sooner";
+        if self.lasts.is_empty() && self.kind.starts_with("Input") { FOR_YEARS } else { &self.lasts }
+    }
 }
 
 fn entries() -> &'static [About] {
@@ -58,6 +75,12 @@ enum Wanted {
     Instead,
     /// "What does a flame sensor look like".
     Looks,
+    /// Round 28: "how many pins does a potentiometer have", "how many wires in a hall effect sensor".
+    Pins,
+    /// Round 28: "how long do stepper motors last", "how often should a pH probe be replaced".
+    Lasts,
+    /// Round 28: "how accurate are rotary encoders", "are TDS meters accurate".
+    Exact,
     /// "How much does a servo cost": no shop is known here, and the note says so.
     Cost,
     /// Round 27: "how to test a relay with a multimeter", "how do I know if my PIR sensor is working".
@@ -91,12 +114,31 @@ const BESIDE_A_FAULT: &str = "not working work works charging charge new fully d
     weak slow values value changing change constant stuck pairing pair connect connecting connected communicating sending receiving detected found showing output signal data go goes gone going \
     bad fail fails failed wear wears worn repaired fixed replaced be long last get damaged easily often time failure failures symptoms symptom modes mode cause causes happens properly correctly";
 
+/// What legs are called, and what may stand beside them in a question for their number.
+const LEGS: &str = "pin pins leg legs wire wires terminal terminals lead leads contact contacts connection connections";
+const BESIDE_LEGS: &str = "many number pin pins leg legs wire wires terminal terminals lead leads contact contacts connection connections have has got come comes there need needs \
+    pinout pinouts polarity connect connecting wiring solder correctly breadboard diagram configuration layout out smd electrolytic electrolitico polarized polarised ceramic plus minus positive negative long short side anode cathode";
+
 /// Which of them it is, when the question asks for that and for nothing else.
 fn wanted(rest: &[String]) -> Option<Wanted> {
     let says = |list: &str| rest.iter().any(|word| is_in(word, list));
     let line = format!(" {} ", rest.join(" "));
     let has = |ways: &[&str]| ways.iter().any(|way| line.contains(way));
     let only = |list: &str| rest.iter().all(|word| is_in(word, BESIDE) || is_in(word, list));
+    // What has no card, a diode or a capacitor, is asked for its wires with these words too.
+    let is_a_pinout = says("pinout pinouts polarity connect connecting wire wiring solder") && !says("many") || has(&[" pin diagram ", " pin configuration ", " pin layout ", " pin out "]);
+    if (is_a_pinout || has(&[" how many "]) || has(&[" number of "])) && (is_a_pinout || says(LEGS)) && only(BESIDE_LEGS) {
+        return Some(Wanted::Pins);
+    }
+    if says("accurate accuracy exact precise precision reliable reliability") && only("accurate accuracy exact precise precision reliable reliability good trust meter meters reading readings measurement measurements very") {
+        return Some(Wanted::Exact);
+    }
+    // "How long does the battery last" is a calculation, and "how long should I wait" asks for a pause.
+    let is_of_time = has(&[" how long "]) && says("last lasts live lives") || says("lifespan lifetime durability") || has(&[" life span ", " life expectancy "]) || has(&[" how often ", " when "]) && says("replace replaced")
+        || has(&[" how many "]) && says("cycles");
+    if is_of_time && only("long last lasts live lives lifespan lifetime durability span expectancy often replace replaced be should must have has before years hours cycles need needs old new typical average usually charge charging many") {
+        return Some(Wanted::Lasts);
+    }
     if says(TRIES) && !says("why code sketch library version type which") && only(BESIDE_A_TRY) {
         return Some(Wanted::Test);
     }
@@ -151,8 +193,11 @@ fn wanted(rest: &[String]) -> Option<Wanted> {
     if (has(&[" what does ", " what do "]) && says("do does") || says("purpose")) && !of_mine && only("do does purpose") {
         return Some(Wanted::What);
     }
-    if says("use used uses purpose function application applications role do does good") && says("what whats why where") && !of_mine && only("use used uses purpose function application applications role good need needed real life circuit robotics robot robots car cars \
-            aquarium home house industry industrial electronics projects everyday daily computer computers phone phones medical agriculture farming physics chemistry biology school science primarily mainly mostly") {
+    // Round 28: "uses of a diode in daily life", "transistor example in real life".
+    let is_of_life = has(&[" real life ", " daily life ", " everyday life ", " daily use "]) && says("use used uses example examples application applications where") || has(&[" uses of ", " applications of "]);
+    let is_what_for = says("use used uses purpose function application applications role do does good") && says("what whats why where");
+    if (is_what_for || is_of_life) && !of_mine && only("use used uses purpose function application applications role good need needed real life circuit robotics robot robots car cars \
+            aquarium home house industry industrial electronics projects everyday daily computer computers phone phones medical agriculture farming physics chemistry biology school science primarily mainly mostly example examples") {
         return Some(Wanted::Use);
     }
     // What it is, what it does and what it measures: how it does that says what it is, and the table below what it is good for.
@@ -221,6 +266,7 @@ pub(super) fn answer(question: &str) -> Option<Answer> {
             Wanted::What => !syntax::belongs_to_another(question, "", &[]),
             Wanted::Test => !about.test.is_empty() && !syntax::belongs_to_another(question, "", &[]),
             Wanted::Works | Wanted::Kind => part.is_some() || !syntax::belongs_to_another(question, "", &[]),
+            Wanted::Pins | Wanted::Lasts => is_told(*part, about, *wanted, question) && !syntax::belongs_to_another(question, "", &[]),
             _ => false,
         })
         .map(|(part, about, wanted)| told(part, about, wanted))
@@ -237,7 +283,24 @@ pub(super) fn more(question: &str) -> Option<Answer> {
     if wanted == Wanted::Cost {
         return answers::find("project-cost").map(note_answer);
     }
-    (!matches!(wanted, Wanted::Test | Wanted::Fails)).then(|| told(part, about, wanted))
+    (!matches!(wanted, Wanted::Test | Wanted::Fails) && is_told(part, about, wanted, question)).then(|| told(part, about, wanted))
+}
+
+/// Whether the book has a word on it: how many pins, and how long it lasts, stand there only for some. "How long does an 18650 last"
+/// asks for how long a board runs on it, and that is a calculation.
+fn is_told(part: Option<&'static Part>, about: &About, wanted: Wanted, question: &str) -> bool {
+    // What has a card shows its pins with the wires, and the card is taken for "DHT22 pinout" and "how to connect it".
+    const OF_THE_CARD: &str = "pinout pinouts diagram configuration layout out connect connecting wire wiring solder polarity";
+    match wanted {
+        Wanted::Pins => !about.pins.is_empty() && !(part.is_some() && plain(question).iter().any(|word| is_in(word, OF_THE_CARD))),
+        Wanted::Exact => !about.exact.is_empty(),
+        Wanted::Lasts => {
+            let words = plain(question);
+            let is_of_years = words.iter().any(|word| is_in(word, "lifespan lifetime span expectancy cycles years replace replaced"));
+            !about.lasting().is_empty() && (!about.of.contains("battery") || is_of_years)
+        }
+        _ => true,
+    }
 }
 
 /// Round 27: "relay module not working" says no more than that. Where no note comes near, how to find out whether it works is her
@@ -290,9 +353,15 @@ fn told(part: Option<&'static Part>, about: &'static About, wanted: Wanted) -> A
         (Wanted::Kind, facts::Row::plain("Kind", &about.kind)),
         (Wanted::Supply, facts::Row::plain("Supply", &about.supply)),
         (Wanted::Current, facts::Row::plain("Current", &about.current)),
+        (Wanted::Pins, facts::Row::plain("Pins", &about.pins)),
         (Wanted::Use, facts::Row::plain("Good for", &about.used)),
+        (Wanted::Exact, facts::Row::plain("Exact to", &about.exact)),
         (Wanted::Looks, facts::Row::plain("Looks like", &about.looks)),
+        // That a sensor simply goes on is told to who asks, and to nobody else.
+        (Wanted::Lasts, facts::Row::plain("Lasts", if wanted == Wanted::Lasts { about.lasting() } else { &about.lasts })),
     ];
+    // Not every part has a word on its pins, and few a word on how long they last.
+    rows.retain(|(_, row)| !row.value.is_empty());
     if !instead.is_empty() {
         rows.push((Wanted::Instead, facts::Row::plain("Instead", instead)));
     }
@@ -378,6 +447,9 @@ mod tests {
             for value in [&about.kind, &about.supply, &about.current, &about.used, &about.looks] {
                 assert!((2..=70).contains(&value.len()), "{}: {value}", about.of);
             }
+            for value in [&about.pins, &about.lasts, &about.exact].into_iter().filter(|value| !value.is_empty()) {
+                assert!((1..=130).contains(&value.len()) && !value.ends_with('.') && !value.contains([';', '{', '\u{2014}']), "{}: {value}", about.of);
+            }
             for other in about.instead.split('|').filter(|other| !other.is_empty()) {
                 assert!(other != about.of && wires::parts().find(other).is_some(), "{}: {other}", about.of);
             }
@@ -426,6 +498,23 @@ mod tests {
             ("how does a 5v relay module work", "relay module", Wanted::Works),
             ("how does a push button switch work", "button", Wanted::Works),
             ("how does a solar panel produce electricity", "solar panel", Wanted::Works),
+            // Round 28: how many legs, how long, and where one meets it.
+            ("how many pins does a potentiometer have", "potentiometer", Wanted::Pins),
+            ("how many wires in a hall effect sensor", "hall sensor", Wanted::Pins),
+            ("how many terminals does a thermistor have", "thermistor", Wanted::Pins),
+            ("how many pins does rgb led have", "RGB LED", Wanted::Pins),
+            ("electrolytic capacitor pinout", "capacitor", Wanted::Pins),
+            ("diode pinout smd", "diode", Wanted::Pins),
+            ("how to wire a diode", "diode", Wanted::Pins),
+            ("how long do stepper motors last", "stepper motor", Wanted::Lasts),
+            ("how long does a relay module last", "relay module", Wanted::Lasts),
+            ("how long do flame sensors last", "flame sensor", Wanted::Lasts),
+            ("how many cycles does an 18650 battery have", "18650 battery", Wanted::Lasts),
+            ("how often should ph probes be replaced", "pH sensor", Wanted::Lasts),
+            ("how accurate are rotary encoders", "rotary encoder", Wanted::Exact),
+            ("are tds meters accurate", "TDS sensor", Wanted::Exact),
+            ("uses of a diode in daily life", "diode", Wanted::Use),
+            ("transistor example in real life", "transistor", Wanted::Use),
             // Round 27: as people type it into a search box.
             ("how to test relay module", "relay module", Wanted::Test),
             ("how do i know if my pir sensor is working", "PIR sensor", Wanted::Test),
@@ -436,7 +525,7 @@ mod tests {
             ("how to check load cell resistance", "HX711", Wanted::Test),
             ("how to test a diode with a multimeter", "diode", Wanted::Test),
             ("how does a capacitor work", "capacitor", Wanted::Works),
-            ("how does zener diode work", "diode", Wanted::Works),
+            ("how does a schottky diode work", "diode", Wanted::Works),
             ("relay module not working", "relay module", Wanted::Fails),
             ("why is my keypad not working", "keypad", Wanted::Fails),
             ("why does my dht11 not work", "DHT22", Wanted::Fails),

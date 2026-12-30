@@ -220,10 +220,14 @@ pub fn find(id: &str) -> Option<&'static Note> {
 /// then reads every one of them for a board: `liyab-check recipes` builds it. Gives the
 /// sketch, and how many recipes are in it. Round 22: the lines of the parts in
 /// `answers/wires.toml`, of the projects in `answers/projects.toml` and of the words in
-/// `answers/syntax.toml` are among them.
+/// `answers/syntax.toml` are among them. Round 28: and every word that is offered after the
+/// dot of a text, a list or a number.
 pub fn recipes_sketch() -> (String, usize) {
+    let after_a_dot = crate::plain::lines_to_build();
+    let words = after_a_dot.iter().map(|(kind, lines)| ("a word after a dot", kind.as_str(), lines.as_str()));
     let recipes = all().iter().filter(|note| note.put).map(|note| (note.id.as_str(), note.title.as_str(), note.more.as_str()));
-    sketch_of(recipes.chain(crate::tutor::card_programs()))
+    let of_the_cards = crate::tutor::card_programs().map(|(id, title, lines)| (id, title, lines));
+    sketch_of(recipes.chain(of_the_cards).chain(words))
 }
 
 /// Programs that stand in main as one sketch, each in a function of its own: where it is from, its name, and its lines.

@@ -40,6 +40,12 @@ say = "A word that is nearly right is offered too. Type colour with a u, as Brit
 show = "editor"
 
 [[step]]
+say = "A text, a list and a number have words too, and those are words of Rust itself. Under the last line, make a name for a text, and on the next line type that name and a dot. The list shows trim, contains, split and more, each with what it does. What a sensor gives is often an Option, and then the list shows how the value comes out."
+show = "editor"
+check = "has:name."
+do = "Type let name = \"Lia\"; and on the next line name and a dot."
+
+[[step]]
 say = "And when a slip gets as far as Verify, the compiler often knows what was meant. This sketch says toggle with one g. Press Verify, and let it fail."
 code = "slip"
 show = "verify"

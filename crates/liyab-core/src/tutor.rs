@@ -23,16 +23,21 @@ mod boards_asked;
 mod coach;
 mod conversation;
 mod decide;
+mod exercises;
 mod facts;
 mod formulas;
 mod goes_on;
+mod heart;
 mod in_lessons;
 mod in_window;
+mod kinds;
+mod known;
 mod letters;
 mod line_by_line;
 mod measures;
 mod next;
 mod pairs;
+mod pinouts;
 mod pins;
 mod projects;
 mod requests;
@@ -71,6 +76,7 @@ use std::sync::OnceLock;
 
 pub use facts::{Row, Sign};
 pub use wires::{Carries, Wire};
+pub use wishes::strips::Show as OnAStrip;
 
 /// What lies in front of both of them while something is asked.
 #[derive(Clone, Copy)]
@@ -106,6 +112,8 @@ pub struct Answer {
     pub rows: Vec<Row>,
     /// Round 22: the colors of the bands of a resistor. Drawn as one.
     pub bands: Vec<&'static str>,
+    /// Round 28: how a strip of colored lights will shine with this program. Drawn as one, and it moves.
+    pub on_a_strip: Option<OnAStrip>,
     pub line: Option<usize>,
     pub lesson: Option<&'static str>,
     /// Round 20: the lessons that speak of what was asked, the most probable first, each with the
@@ -236,6 +244,9 @@ pub const SAID: &[(&str, &str)] = &[
     ("another-rust", "That sounds like the game Rust, or like the rust on iron. I only know Rust, the language. Ask me how something is written in it, or what a part on your board needs."),
     ("another-ide", "That is asked of the Arduino IDE, which is another program, and I know little of its insides. What mostly helps there: start it again, close a second window of it, and take out the library or the board package that came last. Here the sketch is written in Rust, and with that I can help you."),
     ("side-by-side", "Here they stand side by side. Under each you read when to take it."),
+    ("to-work-out", "Here is one to work out yourself. Take a sheet of paper, and when you have a number, press the way to it: there each step is shown."),
+    ("part-pins", "Here are its pins, and what each one is for. Before you join anything, look which way round you hold it."),
+    ("the-kinds", "These are the kinds of it that you meet. Beside each one stands what it is like, and what people take it for."),
     ("board-and-chip", "It is a board, and the small computer is the black chip on it: a microcontroller, with its memory and its pins inside, that runs one program. A microprocessor is only the part that computes, as in a PC."),
     ("stm32-family", "STM32 is a family of chips of STMicroelectronics: small computers with 32 bits and an ARM core, some slow and thrifty, some very fast. They sit in printers, drones and machines. Students mostly buy one of two boards with such a chip, and Liyab builds for both."),
     ("parts-of-a-board", "Every board has the same parts: the chip in the middle, a regulator that makes its voltage, a crystal for the beat, a plug for USB, often with a second small chip behind it, one or two buttons, a light, and the pins at the edges."),
@@ -250,6 +261,7 @@ pub const SAID: &[(&str, &str)] = &[
     ("wish-reading", "Here is a program for that: read the sensor, show the number, wait a little, and begin again. What I took for granted stands beside it."),
     ("wish-follow", "Here is a program for that. Round after round it reads the one and hands it to the other, so quickly that they seem to move together. What I took for granted stands beside it."),
     ("wish-set", "Here is a program for that. It is told once, and so it stays until you tell it something else. What I took for granted stands beside it."),
+    ("wish-strip", "Here is a program for your strip. Every light on it has a number, and what they are told is seen when the program says show. What I took for granted stands beside it."),
     ("wish-count", "Here is a program for that. It counts one at the moment it begins, and not again for as long as it lasts. After a reset it begins at zero."),
     ("wish-hour", "Here is a program for that. A clock with a coin cell tells the time, and the program looks at it again and again. What is to be done is done once, when the minute begins."),
     ("wish-sleep", "Here is a program for that. The board does its work, sleeps, and begins again at the first line. What was in its variables is gone by then."),
@@ -260,6 +272,12 @@ pub const SAID: &[(&str, &str)] = &[
     ("a-sum", "Here is what that comes to. I worked it out myself, and this once I am quite sure."),
     ("a-formula", "I worked that out for you. Each step stands below, so you can put your own numbers in."),
     ("chip-facts", "That stands in the datasheet of the chip. Here is what it says."),
+    ("known-1", "I know this one. The answer stands right below."),
+    ("known-2", "That is in my notebook. Here is what it says."),
+    ("known-3", "Good question. This is the short answer."),
+    ("known-4", "I have read about that. Here is the gist of it."),
+    ("known-5", "That one I can answer. Have a look."),
+    ("known-program", "This is how it goes in Rust. The little program ran on a computer, and what it printed stands with it. In a sketch, take the lines that stand in main."),
     ("board-standing", "The list of boards knows that. Here is how far Liyab is with it today."),
     ("board-pins", "Here are its pins, and what each of them is for. The Board tab draws the board that is chosen at the top."),
     ("chips-beside", "Here they are side by side, so you can see which one has it and which one has more."),
@@ -2091,13 +2109,67 @@ fn offered(found: &[decide::Weighed], most: usize) -> Vec<(String, String)> {
 /// Each turn can see the previous typed plan, not an unbounded transcript.
 /// A fresh topic produces a normal answer and clears that plan.
 pub fn ask_next(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
+    // Round 28: the rows that offer a stored question of the bank ask it word for word, and get what is stored with it.
+    let is_a_row = previous.is_some_and(|before| before.related.iter().any(|(_, asks)| asks == question));
+    let stored = Some(question).filter(|_| is_a_row).and_then(known::stored);
     // Round 25: "make it sweep" after a servo, and "give me the full code", go on from the question before.
-    let mut answer = conversation::goes_on(question, &cx, previous).unwrap_or_else(|| answered(question, cx, previous));
+    let goes_on = || conversation::goes_on(question, &cx, previous);
+    let without_manners = small_talk::without_manners(question);
+    let read = taglish::in_english(&without_manners);
+    let mut answer = match stored {
+        Some(answer) => answer,
+        // And where she has nothing, asks back or only guesses, the bank has its say. It has none before that: whether a question goes on
+        // from the one before is told by her own answers.
+        None => {
+            let own = known::weigh_in(goes_on().unwrap_or_else(|| answered(question, cx, previous)), &read, cx.board);
+            as_a_guess(by_its_heart(own, &read, cx), &read, cx.board)
+        }
+    };
     // Round 22: "what is SPI" gets its note, and what the letters stand for below it.
-    letters::below(&mut answer, &taglish::in_english(&small_talk::without_manners(question)));
+    letters::below(&mut answer, &read);
     with_the_sensor_that_is_named(&mut answer, question);
     conversation::remember(&mut answer, question, previous);
     answer
+}
+
+/// Whether she asks which one is meant, or says that she has nothing.
+fn asks_or_stops(answer: &Answer) -> bool {
+    matches!(answer.voice.as_deref(), Some("ask/which-one" | "ask/unknown" | "ask/nothing-near" | "ask/in-a-lesson"))
+}
+
+/// Round 28: a whole sentence that she would ask back on, or stop at, is read once more by its heart. Where that gives a sure
+/// answer it is shown as her best guess, for something was left out of the reading, and the choices she had stand below it.
+fn by_its_heart(answer: Answer, read: &str, cx: Context<'_>) -> Answer {
+    let is_open = asks_or_stops(&answer) && answer.goes_on_from.is_none();
+    let Some(heart) = Some(read).filter(|_| is_open).and_then(heart::of) else { return answer };
+    let second = known::weigh_in(answered(&heart, cx, None), &heart, cx.board);
+    let is_an_answer = !asks_or_stops(&second) && second.voice.as_deref().is_some_and(|voice| !voice.starts_with("ask/talk-") && voice != "ask/the-lessons");
+    if second.guess || !is_an_answer {
+        return answer;
+    }
+    let mut shown = BTreeSet::from([second.title.clone()]);
+    let mut related: Vec<_> = answer.related.into_iter().chain(second.related.iter().cloned()).collect();
+    related.retain(|(title, _)| shown.insert(title.clone()));
+    related.truncate(4);
+    Answer { guess: true, related, ..second }
+}
+
+/// Round 28: who writes a whole sentence has said what he means, and "which of these do you mean" is no answer to that. On two lists
+/// of a class she asked back at 62 whole sentences: 31 times the first of her choices was the answer, 7 times half of it, and in
+/// most of the others the right one stood below. So the first is shown, as what it is, her best guess, and the others stay below it.
+/// Two or three words, as one types them into a search box, still get the choice.
+fn as_a_guess(answer: Answer, read: &str, board: &Board) -> Answer {
+    if answer.voice.as_deref() != Some("ask/which-one") || answer.goes_on_from.is_some() || !heart::is_a_sentence(read) {
+        return answer;
+    }
+    // At a sentence of daily life she stays with the question.
+    if decide::Asked::of(read, board).vector().is_some_and(|vector| !heart::is_of_her_world(vector, known::has_a_strange_word(read))) {
+        return answer;
+    }
+    let first = answer.related.first().and_then(|(title, _)| answers::all().iter().find(|note| note.title == *title));
+    let Some(note) = first else { return answer };
+    let related = answer.related.into_iter().skip(1).collect();
+    Answer { also: figures_shown(note, &words_of(read), board), guess: true, related, lessons: answer.lessons, ..note_answer(note) }
 }
 
 /// Round 24: the lines of the notes are written for a DHT22. Whoever names the blue DHT11 gets its line, for read as the
@@ -2175,6 +2247,14 @@ fn found(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     }
     // Round 22: what the letters of a short form stand for is known, or it is not.
     if let Some(answer) = letters::reply(question).filter(|_| !awaits_a_detail) {
+        return answer;
+    }
+    // Round 28: "resistor example problems with solutions" wants something to work out.
+    if let Some(answer) = exercises::answer(question).filter(|_| !awaits_a_detail) {
+        return answer;
+    }
+    // Round 28: "types of capacitors" asks for its kinds, and they stand side by side.
+    if let Some(answer) = kinds::answer(question).or_else(|| pinouts::answer(question)).filter(|_| !awaits_a_detail) {
         return answer;
     }
     // Round 22: and so is a word of a first course that has no note of its own. How a part works is told by the book of the parts.
@@ -2288,6 +2368,7 @@ fn found(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
             .filter(|_| pins::answer(question, cx.board).is_none())
             .or_else(|| boards_asked::of_the_board(question, cx.board))
             .or_else(|| standing::answer(question, cx.board))
+            .or_else(|| word_of_its_part(question))
             .or_else(|| wires::answer(question, cx.board))
             .or_else(|| projects::answer(question, cx.board))
             .or_else(|| window::answer(question, cx.lesson.is_some(), cx.board))
@@ -2408,7 +2489,8 @@ fn found(question: &str, cx: Context<'_>, previous: Option<&Answer>) -> Answer {
     if let Some(answer) = projects::wants_ideas_with_a_part(question) {
         return answer;
     }
-    if let Some(mut answer) = kit_answer(question, !recipe) {
+    // Round 28: "rainbow on led strip on pin 5" names a part of the libraries and one of its words, and wants a program.
+    if let Some(mut answer) = kit_answer(question, !recipe).filter(|_| !wishes::is_for_a_strip(question, cx.board)) {
         answer.related = nearest(&fits, None, 2);
         return answer;
     }
@@ -3604,6 +3686,12 @@ pub fn pieces_to_run() -> Vec<(String, String, String)> {
     wishes::pieces::to_run().collect()
 }
 
+/// Round 28: the effects for a strip of colored lights, each by its name and with its lines. `tools/lia_strips.py` runs them on a
+/// computer and looks at what goes down the wire.
+pub fn strips_to_run() -> Vec<(String, String, Option<String>)> {
+    wishes::strips::to_run()
+}
+
 /// Round 22: what the rules make of a question before any note is weighed: the sums, the letters of short forms, the
 /// pins of the board, and the programs and conversions of the coach. For whoever looks for a rule that answers what it should not: it
 /// takes no network, so a hundred thousand questions are asked in a minute or two.
@@ -3633,6 +3721,18 @@ pub fn by_rule(question: &str, cx: &Context<'_>) -> Option<Answer> {
 pub fn by_half(question: &str, cx: &Context<'_>) -> Option<Answer> {
     let without_manners = small_talk::without_manners(question);
     wishes::half_known(&taglish::in_english(&without_manners), cx.board)
+}
+
+/// Round 28: every way the bank of answers is asked. `liyab-check known` works out their numbers into `answers/known.bin`.
+pub fn bank_questions() -> &'static [&'static str] {
+    known::forms()
+}
+
+/// The stored questions of the bank that come nearest to a question, how probable it is that each asks for the same, and how near
+/// it lies, for study.
+pub fn of_the_bank(question: &str, board: &Board) -> Vec<(String, f32, f32)> {
+    let read = taglish::in_english(&small_talk::without_manners(question)).into_owned();
+    known::studied(&decide::Asked::of(&read, board))
 }
 
 /// The notes that may answer a question and how probable it is that each of them does, the best first, for study.
@@ -3718,6 +3818,27 @@ pub fn left_out(question: &str, board: &Board) -> Vec<(String, Vec<String>)> {
 fn belongs_to(word: &kit_guide::Word, owner: &str) -> bool {
     word.owner.eq_ignore_ascii_case(owner)
         || kit_guide::handle(&word.owner).eq_ignore_ascii_case(owner)
+}
+
+/// Round 28: "strip.show()" names a word together with the part it belongs to, and is no wish to be shown a strip. Who asks more
+/// than what the word does is answered further on.
+fn word_of_its_part(question: &str) -> Option<Answer> {
+    const AROUND: &str = "what whats is are does do did mean means meaning how to use using used the a an my i in code sketch for with and explain me please word function method";
+    let mut named: Option<Vec<&'static kit_guide::Word>> = None;
+    for token in question.split_whitespace() {
+        let token = token.trim_matches(|letter: char| !(letter.is_ascii_alphanumeric() || letter == '_'));
+        let pieces: Vec<&str> = token.split("::").flat_map(|piece| piece.split('.')).collect();
+        let words = match pieces[..] {
+            [owner, name] => kit_guide::named(name).into_iter().filter(|word| belongs_to(word, owner)).collect(),
+            _ => Vec::new(),
+        };
+        if named.is_none() && !words.is_empty() {
+            named = Some(words);
+        } else if !token.is_empty() && !AROUND.split_ascii_whitespace().any(|known| known.eq_ignore_ascii_case(token)) {
+            return None;
+        }
+    }
+    named.map(|words| word_answer(&words))
 }
 
 /// A question that names a part of the Liyab libraries, or one of their words, is
@@ -3892,6 +4013,11 @@ fn kit_answer(question: &str, parts: bool) -> Option<Answer> {
     // The name of a part, as its library has it or as it is sold: servo, oled, sg90.
     // A question a recipe answers is not about the part as such.
     if !parts {
+        return None;
+    }
+    // Round 28: "how does an addressable LED in a strip work" asks what happens in it, and not for the words of its library.
+    let says = |word: &str| asked.iter().any(|said| said == word);
+    if says("how") && (says("work") || says("works")) && !says("library") {
         return None;
     }
     let joined = asked.join("");
@@ -4290,11 +4416,12 @@ mod tests {
         for asked_as in ["help with i2c error", "How can I borrow this peripheral?", "my sensor is weird"] {
             let reply = question(asked_as);
             if reply.manner == Manner::Choose {
-                assert!((2..=3).contains(&reply.related.len()), "{asked_as}: {:?}", reply.related);
+                assert!((2..=4).contains(&reply.related.len()), "{asked_as}: {:?}", reply.related);
                 assert_eq!(reply.voice.as_deref(), Some("ask/which-one"));
             }
-            for (offered, _) in &reply.related {
-                assert_eq!(&question(offered).title, offered, "{asked_as}");
+            for (offered, asks) in &reply.related {
+                let cx = Context { board: boards::find("esp32-c3-supermini").unwrap(), source: "", help: None, problem: None, lesson: None };
+                assert_eq!(&ask_next(asks, cx, Some(&reply)).title, offered, "{asked_as}");
             }
         }
     }
@@ -4317,15 +4444,49 @@ mod tests {
             let reply = question(asked_as);
             if reply.guess {
                 guesses += 1;
-                // Round 26: it is a note, or a row of the usual next questions.
-                assert!(answers::all().iter().any(|note| note.title == reply.title) || next::has_a_row(&reply.title), "{asked_as}: {}", reply.title);
+                // Round 26: it is a note, or a row of the usual next questions. Round 28: or stands in the bank of answers.
+                let is_stored = reply.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/known-"));
+                assert!(is_stored || answers::all().iter().any(|note| note.title == reply.title) || next::has_a_row(&reply.title), "{asked_as}: {}", reply.title);
                 assert!(!matches!(reply.manner, Manner::Choose | Manner::Unknown), "{asked_as}");
-                assert!(reply.related.len() <= 3 && reply.related.iter().all(|(title, _)| *title != reply.title), "{asked_as}: {:?}", reply.related);
+                assert!(reply.related.len() <= 4 && reply.related.iter().all(|(title, _)| *title != reply.title), "{asked_as}: {:?}", reply.related);
             }
         }
         assert!(guesses > 0, "none of them is nearly sure any more: take others");
         assert!(!question("help with i2c error").guess);
         assert!(!question("what is a servo").guess);
+    }
+
+    /// Round 28: a whole sentence that has no sure answer is read once more by its heart. What that finds is a guess, with the
+    /// choices she had below it.
+    #[test]
+    fn round28_a_whole_sentence_is_read_by_its_heart() {
+        if crate::sense::taught().is_none() {
+            return;
+        }
+        let mut guesses = 0;
+        for (asked_as, title) in [
+            ("How do I connect an LED to my ESP32 without frying it?", "LED: wires and code"),
+            ("What is the best way to handle errors instead of just panicking?", "Result: it worked, or why not"),
+            ("Can you check my wiring table before I plug in the battery?", "Is my wiring right?"),
+        ] {
+            let reply = question(asked_as);
+            guesses += usize::from(reply.guess);
+            assert_eq!(reply.title, title, "{asked_as}: {:?}", reply.voice);
+            assert!(reply.related.len() <= 4 && reply.related.iter().all(|(title, _)| *title != reply.title), "{asked_as}: {:?}", reply.related);
+        }
+        assert!(guesses > 0, "she is sure of all of them by now: take others");
+        // At a whole sentence the first of the choices is shown, and at a few words it is not.
+        let guessed = question("Is it safe to power the STM32 from the USB while testing gas?");
+        assert!(guessed.guess && !guessed.related.is_empty(), "{} {:?}", guessed.title, guessed.voice);
+        // What nobody can answer stays open, however it is read, and so does what belongs to daily life.
+        for asked_as in [
+            "What is the best way to teach my elephant to sing before the party?",
+            "Can I use a shipping crate to build a coffee table for my living room?",
+            "Which European port is best for cruise ships departing for a Mediterranean tour?",
+        ] {
+            let open = question(asked_as);
+            assert!(asks_or_stops(&open), "{asked_as}: {} {:?}", open.title, open.voice);
+        }
     }
 
     /// Eighteen questions of Round 8 had a full answer in the last release candidate, and since Round 21 she had asked back at
@@ -4393,8 +4554,10 @@ mod tests {
             let named = reply.lessons.first().map(|one| one.lesson.id.as_str());
             assert!(named == Some(id) || note_for(asked_as) != format!("({})", reply.title), "{asked_as}: {reply:?}");
         }
+        // Round 28: where the bank of answers has something on it, that is said, and the lesson stands below it all the same.
         let told = question("rotary encoder and display");
-        assert_eq!((told.voice.as_deref(), told.manner), (Some("ask/in-a-lesson"), Manner::Idea), "{told:?}");
+        let is_told = told.voice.as_deref().is_some_and(|voice| voice == "ask/in-a-lesson" || voice.starts_with("ask/known-"));
+        assert!(is_told && told.manner == Manner::Idea && !told.lessons.is_empty(), "{told:?}");
         // Round 22: less sure of it, she says that she has no note, and the lesson stands below.
         let less = question("what does tapping on the shoulder mean");
         assert_eq!(less.manner, Manner::Unknown, "{less:?}");
@@ -4953,6 +5116,10 @@ mod tests {
         assert!(near.also.starts_with("The Liyab libraries write it color."), "{}", near.also);
         assert_eq!(near.voice.as_deref(), Some("ask/a-near-word"));
         assert_eq!(question("board.led.color(255, 0, 0)").title, "color · a word of Light");
+        assert_eq!(question("rainbow on led strip on pin 5").title, "A rainbow that runs along the strip");
+        assert_ne!(question("How does an addressable LED in a strip work?").title, "Strip · a Liyab library");
+        assert_eq!(question("strip.show()").title, "show · a word of Strip");
+        assert_eq!(question("what does strip.show do").title, "show · a word of Strip");
         // A word of the Arduino IDE, and one the libraries had before, asked alone.
         assert_eq!(question("millis").title, "millis in Rust");
         assert_eq!(question("micros").title, "micros in Rust");
@@ -5016,9 +5183,10 @@ mod tests {
         let hardware = question("should I put a capacitor across my button to debounce it");
         assert!(hardware.more.is_empty() && hardware.practice.is_none() && !hardware.put, "{hardware:?}");
         assert_eq!(note_for("how do I blink an LED"), "how-blink");
+        // She says it, or it stands first among what may be meant. No light that blinks the faster the louder it is.
         let music = question("Flash an LED to music");
-        assert!(matches!(music.manner, Manner::Unknown | Manner::Choose), "{music:?}");
-        assert!(!music.related.is_empty());
+        let is_there = music.title == "A light that follows the sound" || music.related.iter().any(|(title, _)| title == "A light that follows the sound");
+        assert!(is_there, "{music:?}");
     }
 
     #[test]

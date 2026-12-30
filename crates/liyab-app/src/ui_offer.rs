@@ -93,7 +93,7 @@ impl App {
         self.keep_index(index);
         self.offering = found.map(|found| Offering { found, chosen: 0, cursor: byte });
         if asked && self.offering.is_none() {
-            self.note("Nothing I know of can be written here. After a dot I offer the words of the part before it.");
+            self.note("Nothing I know of can be written here. After a dot I offer the words of what stands before it.");
         }
     }
 
@@ -225,11 +225,12 @@ impl App {
                 painter.rect_stroke(rect, theme::radius(10), egui::Stroke::new(1.0, theme::BORDER), egui::StrokeKind::Inside);
                 let mut y = rect.top() + 6.0;
                 if !of.is_empty() {
-                    // Whose words these are.
+                    // Whose words these are: "an Option", "a list".
+                    let article = if of.starts_with(['A', 'E', 'I', 'O', 'U']) { "an" } else { "a" };
                     painter.text(
                         pos2(rect.left() + 12.0, y + 9.0),
                         Align2::LEFT_CENTER,
-                        format!("What a {of} can be told and asked"),
+                        format!("What {article} {of} can be told and asked"),
                         theme::medium(10.5),
                         theme::TEXT_FAINT,
                     );

@@ -34,6 +34,7 @@ import lia_round13 as round13
 import lia_common as common
 import lia_formulas as formulas
 import lia_pieces as pieces
+import lia_strips as strips
 import check_locks as locks
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -359,7 +360,7 @@ def lock_files(env: dict) -> dict:
 
 def checked_cli(release: Path, env: dict, args, timeout=90) -> str:
     # Deliberately narrow: none of these commands communicate with a device.
-    check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program', 'pieces',
+    check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program', 'pieces', 'strips',
                       'ask', 'trace', 'boards', 'marks', 'routes', 'gate'), 'not a read-only command')
     result = subprocess.run(
         [release / 'liyab-check.exe', *args], cwd=ROOT, env=env, timeout=timeout,
@@ -571,6 +572,27 @@ def run_pieces(run: Path, env: dict, listed: list[dict]) -> dict:
     return check_pieces(run, listed)
 
 
+def check_strips(run: Path, effects: list[dict]) -> dict:
+    path = run / 'lia-strips.rs'
+    output = run / 'lia-strips.log'
+    wanted = strips.program(effects, strips.KIT.read_text(encoding='utf-8'))
+    check(path.read_bytes() == wanted.encode('utf-8'), 'missing or changed file of the effects for a strip')
+    return dict(strips.score(effects, output.read_text(encoding='utf-8')), source=sha(path), output=sha(output))
+
+
+def run_strips(run: Path, env: dict, effects: list[dict]) -> dict:
+    """Every effect for a strip of lights, run on this computer with the Strip of the kit: each picture that goes down the
+    wire is held against what the effect is called."""
+    path = run / 'lia-strips.rs'
+    binary = run / 'lia-strips.exe'
+    replace_file(path, strips.program(effects, strips.KIT.read_text(encoding='utf-8')))
+    code, _ = execute(['rustc', '--edition=2021', path, '-o', binary], run, env, run / 'lia-strips-build.log', 300)
+    check(code == 0, 'an effect for a strip did not compile; see lia-strips-build.log')
+    code, _ = execute([binary], run, env, run / 'lia-strips.log', 120)
+    check(code == 0, 'an effect for a strip did not run to its end; see lia-strips.log')
+    return check_strips(run, effects)
+
+
 class Talk:
     """One checker for many questions. A program that starts anew for each of some nine hundred reads both of
     her networks and the bank nine hundred times. What it says is held to what a fresh one says (`agrees`)."""
@@ -654,8 +676,9 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     often = common.evaluate(talk.ask, CORE)
     drawn = formulas.evaluate(ask)
     small = json.loads(checked_cli(release, env, ['pieces']))
+    effects = json.loads(checked_cli(release, env, ['strips']))
     alone = talk.agrees()
-    write_json(evidence, dict(schema=12, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
+    write_json(evidence, dict(schema=13, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
                               contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
@@ -672,7 +695,8 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                               regrades12_set=round12.REGRADES_SHA, round13=current,
                               field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
                               regrades13_set=round13.REGRADES_SHA, common=often,
-                              common_set=common.SETS, formulas=drawn, pieces=small))
+                              common_set=common.SETS, formulas=drawn, pieces=small,
+                              strips=effects))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
                    dialogues=reliability.score_dialogues(conversations),
@@ -702,6 +726,9 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     summary['pieces'] = run_pieces(run, env, small)
     regressions = pieces.engineering(summary['pieces'])
     check(not regressions, 'Small programs: ' + '; '.join(regressions))
+    summary['strips'] = run_strips(run, env, effects)
+    regressions = strips.engineering(summary['strips'])
+    check(not regressions, 'Effects for a strip: ' + '; '.join(regressions))
     for section in ('answers', 'dialogues', 'numeric'):
         failed = summary[section]['failed']
         check(not failed, section + ' failed: ' + ', '.join(failed))
@@ -1165,6 +1192,11 @@ def release_state(info: dict) -> dict:
             reasons.append('Missing evidence of the small programs.')
         else:
             reasons.extend(pieces.release_reasons(small))
+        effects = result.get('strips')
+        if not effects:
+            reasons.append('Missing evidence of the effects for a strip.')
+        else:
+            reasons.extend(strips.release_reasons(effects))
         if (answers['matches'] != answers['total'] or answers['correct_answers'] != answers['required']
                 or answers['required'] != lia.EXPECTED_KINDS['program'] + lia.EXPECTED_KINDS['explain']
                 or answers['required'] + answers['necessary_stops'] != answers['total']
@@ -1227,7 +1259,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     record = info['stages']['assistant']['metrics']['lia']
     check(sha(evidence) == record['sha256'], 'changed Lia evidence')
     data = read_json(evidence)
-    check(data['schema'] == 12 and data['probes'] == lia.ROUTING_SHA
+    check(data['schema'] == 13 and data['probes'] == lia.ROUTING_SHA
           and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
           and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
           and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
@@ -1259,6 +1291,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     check(common.score(CORE, data['common']) == record['common'], 'incorrect evidence of the common questions')
     check(formulas.score(data['formulas']) == record['formulas'], 'incorrect evidence of the drawn sums')
     check(check_pieces(run, data['pieces']) == record['pieces'], 'incorrect evidence of the small programs')
+    check(check_strips(run, data['strips']) == record['strips'], 'incorrect evidence of the effects for a strip')
     check(numeric.score(data['numeric']) == record['numeric']
           and check_math_host(run, data['numeric']) == record['arithmetic']
           and numeric.exposure(data['exposure'], data['routing']) == record['exposure'],
@@ -1364,7 +1397,7 @@ def summary(name: str, data: dict) -> str:
                 + round9_line(study.get('round9')) + round10_line(study.get('round10'))
                 + round11_line(study.get('round11')) + round12_line(study.get('round12'))
                 + round13_line(study.get('round13')) + common.line(study.get('common'))
-                + formulas.line(study.get('formulas')) + pieces.line(study.get('pieces'))
+                + formulas.line(study.get('formulas')) + pieces.line(study.get('pieces')) + strips.line(study.get('strips'))
                 + "See the release hold.")
     if name == 'windows':
         return f"{data['runs']} runs, {data['expectations']:,} assertions, {data['screenshots']} captures"

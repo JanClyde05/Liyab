@@ -150,6 +150,11 @@ note = "neopixel"
 for = "kit"
 
 [[lines]]
+note = "rust-on-pc"
+for = "text"
+why = "commands for a terminal"
+
+[[lines]]
 note = "fixed-point"
 for = "kit"
 around = '''
@@ -1350,4 +1355,13 @@ for = "kit"
 
 [[lines]]
 note = "raw-pointer"
+for = "kit"
+
+[[lines]]
+note = "finished-file"
+for = "text"
+why = "a command for a terminal"
+
+[[lines]]
+note = "digit-letter"
 for = "kit"

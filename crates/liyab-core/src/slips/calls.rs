@@ -450,6 +450,37 @@ const CALLS: &[Call] = &[
     ),
     call("Tm1637", &["set_brightness", "setBrightness"], "brightness(@)"),
     call("Tm1637", &["cls", "off"], "clear()"),
+    call(
+        "Strip",
+        &[
+            "set_pixel",
+            "setPixel",
+            "set_pixel_color",
+            "setPixelColor",
+            "setPixelColour",
+            "set_color",
+            "setColor",
+            "set_colour",
+            "colour",
+            "set_led",
+            "set_light",
+            "light",
+            "pixel",
+            "set",
+            "rgb",
+        ],
+        "color(@)",
+    ),
+    call("Strip", &["set_all", "all", "fill_solid", "set_color", "colour", "rgb"], "fill(@)"),
+    call("Strip", &["set_brightness", "setBrightness", "dim", "percent"], "brightness(@)"),
+    call("Strip", &["off", "turn_off", "all_off", "black", "reset"], "clear()"),
+    call(
+        "Strip",
+        &["write", "update", "refresh", "send", "flush", "display", "draw", "render"],
+        "show()",
+    ),
+    call("Strip", &["count", "num_pixels", "numPixels", "size", "length"], "len()"),
+    call("Strip", &["rotate", "shift", "scroll", "move_on"], "turn()"),
     call("Max7219", &["set_row", "setRow", "write_row"], "row(@)"),
     call(
         "Max7219",
@@ -575,10 +606,12 @@ mod tests {
             );
             for there in call.there {
                 assert!(is_a_name(there), "{there}");
+                // `strip.set_color` with four values is another word than with three.
+                let taken = |call: &Call| does(call.of, call.here.split('(').next()?).map(takes);
                 let twice = CALLS
                     .iter()
                     .filter(|other| other.of == call.of && other.there.contains(there))
-                    .filter(|other| other.here.contains('@') == call.here.contains('@'))
+                    .filter(|other| other.here.contains('@') == call.here.contains('@') && taken(other) == taken(call))
                     .count();
                 assert_eq!(twice, 1, "{} {there}", call.of);
             }
@@ -604,6 +637,12 @@ mod tests {
         assert_eq!(becomes("Servo", ".write(90, 100)").as_deref(), Some("turn_to(90, 100)"));
         assert_eq!(becomes("Servo", ".write(90, 100, 1)"), None);
         assert_eq!(becomes("Lcd", ".setCursor(0, 1)").as_deref(), Some("go_to(0, 1)"));
+        assert_eq!(becomes("Strip", ".setPixelColor(0, 9, 0, 0)").as_deref(), Some("color(0, 9, 0, 0)"));
+        assert_eq!(becomes("Strip", ".setBrightness(50)").as_deref(), Some("brightness(50)"));
+        assert_eq!(becomes("Strip", ".numPixels()").as_deref(), Some("len()"));
+        assert_eq!(becomes("Strip", ".update()").as_deref(), Some("show()"));
+        // One color for one light, or for all of them: how many values there are says which.
+        assert_eq!(becomes("Strip", ".set_color(9, 0, 0)").as_deref(), Some("fill(9, 0, 0)"));
         for held in [
             "pressed",
             "isPressed",

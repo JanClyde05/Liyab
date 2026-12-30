@@ -1341,7 +1341,7 @@ pub(super) fn practice(answer: &Answer, board: &crate::boards::Board) -> Option<
         | "ask/coach-resize" | "ask/coach-relight" | "ask/coach-reband" | "ask/coach-restable"
         | "ask/how-blink" | "ask/how-blink-own" | "ask/how-blink-times" | "ask/how-press-blinks"
         | "ask/wish-moment" | "ask/wish-state" | "ask/wish-level" | "ask/wish-time" | "ask/wish-reading"
-        | "ask/wish-follow" | "ask/wish-set" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" | "ask/wish-sleep" => {}
+        | "ask/wish-follow" | "ask/wish-set" | "ask/wish-strip" | "ask/wish-count" | "ask/wish-hour" | "ask/wish-until" | "ask/wish-sleep" => {}
         _ => return None,
     }
     // What waits until something is so leaves its loop.

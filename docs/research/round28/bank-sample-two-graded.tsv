@@ -1,0 +1,65 @@
+# A bank of answers from the teacher, second sample: 62 of 7,868 answers to whole questions that people typed, drawn by chance after two strict readings and the question of focus.
+# Read by the AI assistant that develops Liyab. No person graded. right 56, half 3, wrong 3.
+number	question	answer	grade	remark
+1	how to tell if soldering iron is hot enough	The iron is ready when it melts a small piece of solder wire almost instantly upon contact with the tip.	right	
+2	how to test ir sensor with multimeter	Set to DC voltage, measure output pin while pointing the IR LED at a receiver. Output voltage should change clearly when an object is detected.	right	
+3	how to prevent mosfet overheating	Use a logic-level MOSFET, ensure the gate voltage fully overcomes the threshold, and add a heat sink if necessary.	right	
+4	how to power multiple servo motors	Connect them to an external 5V to 6V power supply, ensuring the supply ground is connected to the microcontroller ground. Do not power multiple or high-torque servos from the microcontroller's 5V pin.	right	
+5	how to check if limit switch is bad	Use a multimeter set to continuity mode to check if the switch closes and opens the circuit when the lever is pressed.	right	
+6	what are load cell pedals	These are racing simulation pedals that use a strain gauge sensor to measure the physical force applied to the brake pedal rather than just the travel distance, providing realistic feedback.	right	
+7	why does the structure of graphite allow it to conduct electricity	It has a structure that allows electrons to move freely.	right	
+8	why is my stepper motor making noise	Check for mechanical friction, incorrect step frequency, or insufficient current. Ensure motor wiring matches driver phases.	right	
+9	which json schema draft to use	Use JSON Schema Draft-07 for standardizing hardware configuration files.	wrong	a draft of JSON Schema is no matter of hardware files
+10	what happens if a pcb gets wet	Water can cause short circuits and permanent damage so disconnect power immediately and ensure the board is completely dry before reuse.	right	
+11	how to power pwm fan	Connect the red wire to a 12V or 5V source depending on the fan model and the black wire to ground.	half	leaves out the wire for the PWM signal
+12	how to power hard drive motor	You must use a brushless motor driver circuit because these motors require specific multi-phase power signals and cannot be powered directly by GPIO pins.	right	
+13	how many colors can oled display	Standard SSD1306 OLED displays are monochrome, meaning they show only one color, such as white, blue, or yellow. Some specialized OLED modules are capable of full-color output.	right	
+14	how to choose load cell capacity	Choose a capacity slightly higher than your expected maximum weight to maintain accuracy while preventing sensor overload.	right	
+15	how to read temperature sensor arduino	Use a digital sensor like DHT22 or DS18B20 connected to a digital pin and read data using the corresponding sensor library.	right	
+16	how long does rfid tag last	Passive RFID tags have no internal battery and can last for decades, while their lifespan depends primarily on the physical durability of the tag and environmental exposure.	right	
+17	when to use pull up and pull down resistors	Use them to ensure a digital pin defaults to a stable high or low state when no button is pressed.	right	
+18	can i use capacitor with higher voltage rating	Yes, using a higher voltage rating is safe and often beneficial for reliability, though the physical size may be larger.	right	
+19	why is my solenoid getting hot	Solenoids naturally get warm during operation due to coil resistance, but excessive heat indicates it is powered on for too long or the voltage is higher than its rating. Ensure your drive circuit uses PWM to reduce holding current.	right	
+20	are flame sensors interchangeable	Yes, most IR flame sensor modules like the KY-026 operate similarly with common analog and digital outputs, though you must verify the voltage compatibility with your controller.	right	
+21	how to program neopixel lightsaber	Initialize the strip in the code, call begin, set pixel colors, and call the show function to update the LEDs.	right	
+22	how to code relay in arduino	Initialize a GPIO pin as an output using pinMode and use digitalWrite to switch the relay state between high and low.	right	
+23	how to read potentiometer diagram	The middle pin is the wiper that provides a variable voltage, while the outer two pins connect to the reference voltage and ground.	right	
+24	how do i know if something has lithium battery	Look for labels stating Lithium-ion or Li-ion and common identifiers like 18650, LiPo, or 3.7V nominal voltage.	right	
+25	why is my multimeter not beeping for continuity	Check if the mode is set correctly, the leads are plugged into the right ports, or if a fuse inside the meter has blown.	right	
+26	how to turn on diode	Connect the positive side of a power source to the anode and the negative side to the cathode to forward bias the diode. Ensure you use a current-limiting resistor to prevent damage to the component.	right	
+27	how to do i2c on arduino	Connect your device SDA to the board SDA pin and SCL to SCL, then use the built-in Wire library commands like Wire.begin and Wire.write to communicate.	right	
+28	how to test power supply with paperclip	Only perform this on standard ATX PC power supplies by shorting the green wire to any black ground wire. This is dangerous if done on other power supplies as it can cause a short circuit and permanent hardware damage.	right	
+29	how to read high limit switch	Connect the switch between a digital pin and ground, configure the pin as input with an internal pull-up, and check for a low state.	right	
+30	how to test capacitor using digital multimeter	Discharge the capacitor first, then set your meter to capacitance mode or resistance mode. In resistance mode, a good capacitor shows a low initial value that climbs toward infinity as it charges.	right	
+31	how to connect wifi module	Connect VCC to 3.3V, GND to GND, and use a 3.3V logic level shifter for RX pins. Avoid powering directly from Arduino 3.3V pins to prevent brownouts. Use an external regulator or voltage divider.	right	
+32	how to test transistor in circuit	In-circuit testing is unreliable due to parallel paths. Always isolate or remove the component to test it accurately with a multimeter.	right	
+33	does rfid need electricity	Yes, RFID tags require power provided by the reader's electromagnetic field, though passive tags have no internal battery.	right	
+34	how to read lithium battery voltage	Set your multimeter to the DC voltage range and place the red probe on the positive terminal and the black probe on the negative terminal. A brand new AA battery should show roughly 1.5V or slightly higher.	wrong	ends with the voltage of an AA cell
+35	can voltage regulators be repaired	No, integrated circuit voltage regulators are sealed components. If they fail or overheat, replace the entire part.	right	
+36	is lithium battery safe to use	Yes, but lithium cells can vent or catch fire if shorted, overcharged, or punctured. Always use a protection circuit and a charger designed specifically for the battery chemistry.	right	
+37	does led need to be plugged in	Yes, an LED must be connected to a power source with a current-limiting resistor to prevent damage.	right	
+38	how to bench test pc power supply	Short the green pin to a black pin on the 24-pin connector to force it to power on without a motherboard.	right	
+39	how to make lcd display	Connect the VCC, GND, and data pins to your microcontroller and use a compatible library like LiquidCrystal.	right	
+40	how to fix stepper motor	Check for skipped steps by ensuring your power supply is adequate, verifying wiring sequences, and confirming the driver current limit is correctly set.	right	
+41	how to set static ip on raspberry pi zero 2 w	Use the nmcli command line tool to set a manual method and specify your desired IP, gateway, and DNS. It differs by model and OS version, but modern Raspberry Pi OS uses NetworkManager to handle these configurations via the terminal.	right	
+42	how to check if raspberry pi zero is working	Yes, check if the red power LED is solid and the green activity LED blinks during boot.	wrong	a Raspberry Pi Zero has one light, the green one
+43	how to clear oled display arduino	Use the display library command to fill the screen buffer with black pixels or call the clear display function provided by your specific OLED driver library.	right	
+44	how to choose a button size	Base it on your enclosure space and user accessibility. Standard breadboard buttons are usually 6mm or 12mm square.	right	
+45	do i need resistors for led brake lights	Yes, you need resistors to limit current and prevent the LEDs from burning out. Calculate the resistance using the LED's forward voltage and the vehicle's system voltage to ensure safe operation.	right	
+46	how to connect websocket obs	Use the OBS WebSocket plugin and configure your software to connect via the specific IP, port, and password set in the plugin.	right	
+47	what is esp8266 used in iot applications	It acts as a low-cost Wi-Fi module to connect sensors, microcontrollers, and devices to the internet for remote monitoring and control.	right	
+48	can we connect async	Yes, you can use UART for asynchronous serial communication or I2C for master-slave data exchange between boards.	half	nobody can know what was wanted
+49	how to use tft display	Connect using SPI pins like MOSI, SCK, and CS, ensure logic voltage compatibility, and configure the driver in your library settings.	right	
+50	how to connect pir sensor to esp32	Connect the PIR output to an ESP32 GPIO input. Power the PIR sensor using the 3.3V pin if supported. If the sensor outputs 5V, use a voltage divider or level shifter to protect the ESP32 pin.	right	
+51	how long do transistors hold charge	Transistors are active switches that stop conducting when the signal is removed, but gate capacitance can temporarily hold charge.	half	says it of the gate only
+52	do i need to import arraylist	No, ArrayList is a Java class. For Arduino or embedded C++ code, use standard arrays or the Vector library if available.	right	
+53	can diode be used as rectifier	Yes, a diode allows current to flow in one direction only, which is the basic principle of rectification.	right	
+54	how do you fix a solenoid	Inspect for mechanical jams or electrical shorts and replace the coil or plunger if damaged.	right	
+55	can i connect 2 usb cables together	Yes, but daisy-chaining USB cables can cause signal degradation, timing issues, or excessive voltage drop, which may lead to connection instability or device failure.	right	
+56	how to read diode	Set your multimeter to diode mode, place the red probe on the anode and black on the cathode to see a forward voltage drop.	right	
+57	does micro bit have weight	The micro:bit has a small physical weight of approximately 8 to 9 grams.	right	
+58	is it safe to open power supply	No, it contains high-voltage capacitors that can deliver a lethal electric shock even when unplugged from the wall outlet.	right	
+59	can led strips be cut to size	Yes, you can cut most LED strips along the marked cut lines, usually indicated by copper pads between segments.	right	
+60	why is my resistor blue	Resistor color bands represent values and tolerance rather than just aesthetics. Blue resistors are often metal film types which provide higher precision than common carbon film ones.	right	
+61	how to power dc motor with arduino	Use an external motor driver module to connect the motor to power and a PWM pin.	right	
+62	how to make arduino serial monitor auto scroll	This is a built-in feature of the Arduino IDE serial monitor. Look for the checkbox labeled autoscroll at the bottom of the serial monitor window and ensure it is selected.	right	

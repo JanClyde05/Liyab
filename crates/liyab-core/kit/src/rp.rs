@@ -328,6 +328,78 @@ impl RawPin {
     }
 }
 
+/// How many strips of lights are driven already.
+static STRIPS: critical_section::Mutex<Cell<usize>> = critical_section::Mutex::new(Cell::new(0));
+
+/// What the small machines of this chip do for each bit of a color, ten ticks of it: low for three, high for two,
+/// and then high for five more when it is a 1 and low when it is a 0. The four lines are those of Raspberry Pi's
+/// own example, put into numbers: `out x, 1`, `jmp !x, 3`, `jmp 0` and `nop`.
+const A_BIT: [u16; 4] = [0x6221, 0x1123, 0x1400, 0xA442];
+
+/// The wire of a strip of lights. The second block of small machines (PIO1) makes its pulses. The first drives the
+/// colored light of the board, where it has one.
+pub struct RawStrip {
+    machine: usize,
+}
+
+impl RawStrip {
+    pub fn take(number: u8) -> Result<RawStrip, &'static str> {
+        let machine = critical_section::with(|cs| {
+            let strips = STRIPS.borrow(cs);
+            strips.replace((strips.get() + 1).min(4))
+        });
+        if machine >= 4 {
+            return Err("four strips are driven already, and more lights can hang on one of them");
+        }
+        let block = pac::PIO1;
+        for (place, line) in A_BIT.iter().enumerate() {
+            block.instr_mem(place).write(|bits| bits.set_instr_mem(*line));
+        }
+        let own = block.sm(machine);
+        // Ten ticks to a bit and 800,000 bits a second. The clock is divided in 256ths.
+        let pace = (u64::from(clk_sys_freq()) * 256 / 8_000_000) as u32;
+        own.clkdiv().write(|bits| {
+            bits.set_int((pace >> 8) as u16);
+            bits.set_frac((pace & 0xFF) as u8);
+        });
+        own.execctrl().write(|bits| {
+            bits.set_wrap_bottom(0);
+            bits.set_wrap_top(3);
+        });
+        // Three bytes to a light, the largest bit first, and room for eight lights that wait.
+        own.shiftctrl().write(|bits| {
+            bits.set_fjoin_tx(true);
+            bits.set_autopull(true);
+            bits.set_pull_thresh(24);
+        });
+        own.pinctrl().write(|bits| {
+            bits.set_sideset_count(1);
+            bits.set_sideset_base(number);
+            bits.set_set_count(1);
+            bits.set_set_base(number);
+        });
+        // `set pindirs, 1`: from here on the machine drives the pin. And `jmp 0`: it begins with the first line.
+        own.instr().write(|bits| bits.set_instr(0xE081));
+        own.instr().write(|bits| bits.set_instr(0x0000));
+        pac::PADS_BANK0.gpio(usize::from(number)).write(|pad| pad.set_ie(true));
+        pac::IO_BANK0.gpio(usize::from(number)).ctrl().write(|pin| pin.set_funcsel(7));
+        block.ctrl().modify(|bits| bits.set_sm_enable(bits.sm_enable() | 1 << machine));
+        Ok(RawStrip { machine })
+    }
+
+    pub fn send(&mut self, lights: impl Iterator<Item = [u8; 3]>) {
+        let block = pac::PIO1;
+        for [first, second, third] in lights {
+            while block.fstat().read().txfull() & 1 << self.machine != 0 {}
+            block.txf(self.machine).write_value(u32::from_be_bytes([first, second, third, 0]));
+        }
+        while block.fstat().read().txempty() & 1 << self.machine == 0 {}
+        // The last light takes 30 microseconds still. A wire that is quiet for 300 more says that it was all: now the
+        // lights show it.
+        wait_us(330);
+    }
+}
+
 /// How slow and how fast a pin can beat.
 pub const PWM_SLOWEST: u32 = 10;
 pub const PWM_FASTEST: u32 = 40_000;

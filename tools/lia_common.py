@@ -13,7 +13,7 @@ nothing ("how do i use a servo", "it shakes"). Only the second answer is graded 
 
 This is a guard, not a measure: the questions were open while notes were written for them. It says that no later
 change lost one of them. A reply is
-- right: she says a note, or answers by a rule, that is accepted for the question;
+- right: she says a note, an answer out of the bank, or answers by a rule, that is accepted for the question;
 - offered: she asks back or guesses, and one of the notes she offers is accepted;
 - stopped: she says that it is not hers or that she has no note, where the file accepts that;
 - lost: anything else. One of these fails the verification.
@@ -30,13 +30,13 @@ from lia_study import require
 
 C3 = study.C3
 COMMON_FILE = 'common-600.tsv'
-COMMON_SHA = '7a0c59814766fb27a67fc23c11752bceeee9de21a4376a5f37679b5d8b6218a4'
+COMMON_SHA = '33089b2a04ac59c7fed3c9fa7587d2466db70a08f496dc1ee42c62f6d380ca51'
 OFTEN = 600
 ABOUT_FILE = 'about-liyab.tsv'
-ABOUT_SHA = 'abea82981f8b4900fd1e0086f646954f933fa3ce5ee642247d16661acc5ecee9'
+ABOUT_SHA = '62b8bea3c4c6e507fb73ef56304fa712d32c0804a2ce2e4745143f18892edc58'
 ABOUT = 300
 TALKS_FILE = 'talks.tsv'
-TALKS_SHA = '5c1a5174fd9f120ade8259fc1edd0159abb0a70031e2dc3eda4c92bec485b63d'
+TALKS_SHA = '40ccd5db81a4e8b899d337e89dbd6913c7c7650ee5fb97c697c8cd3d28986f57'
 TALKS = 576
 COMMON_TOTAL = OFTEN + ABOUT + TALKS
 # The files as they are, for the evidence.
@@ -51,7 +51,7 @@ TALKS_FLOOR = 546
 
 
 def common_rows(core):
-    """How many questions it stands for, the question, and what is accepted: notes, `rule:` and `stop`.
+    """How many questions it stands for, the question, and what is accepted: notes, `rule:`, `bank:` with a title, and `stop`.
 
     A pair is one row, with a tab between the two questions."""
     rows = round9._pinned(core, COMMON_FILE, COMMON_SHA)
@@ -78,9 +78,17 @@ def titles(core):
     return found
 
 
+def bank_titles(core):
+    """The titles of the bank. Many of its answers share one spoken line, so the guard knows them by their titles."""
+    lines = (core / 'answers' / 'known.tsv').read_text(encoding='utf-8').splitlines()
+    return {line.split('\t', 1)[0] for line in lines if line and not line.startswith('#')}
+
+
 def grade(accepted, answer, by_title):
     voice = (answer.get('voice') or '').removeprefix('ask/')
     if voice and any(voice == one or (one.startswith('rule:') and voice.startswith(one[5:])) for one in accepted):
+        return 'right'
+    if voice.startswith('known-') and 'bank:' + answer.get('title', '') in accepted:
         return 'right'
     offered = {by_title.get(pair[0]) for pair in answer.get('related') or []}
     if (voice in UNSURE or answer.get('guess')) and offered & set(accepted):

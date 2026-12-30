@@ -56,6 +56,9 @@ pub(crate) fn proposed_in_words(fix: &Fix, sketch: &str) -> String {
 
 /// How high the panel has to be for the notes that are offered to show how they begin.
 const ROOM_TO_BEGIN: f32 = 430.0;
+/// Under this height her words fill the panel, and what is nearest to a question stands before them:
+/// Round 28 found the row of a lesson below the edge of the smallest window, where nobody sees it.
+const ROOM_FOR_HER_WORDS: f32 = 300.0;
 
 /// The first sentence of what a note says. One that only names the thing, "A relay.", brings the next with it.
 fn how_it_begins(says: &str) -> &str {
@@ -957,6 +960,12 @@ impl App {
             });
             ui.add_space(4.0);
         }
+        if let Some(show) = &reply.on_a_strip {
+            // Round 28: what a strip will do is seen before anything is read about it.
+            let drawn = crate::strip_show::draw(ui, show, self.settings.reduced_motion);
+            self.places.insert("answer.strip", drawn);
+            ui.add_space(7.0);
+        }
         // Which of these is meant? They stand right under the question and above her words, so that
         // all of them are seen on a short screen. What is only near to it comes after her words, for
         // those say that she has no note.
@@ -967,17 +976,24 @@ impl App {
         if !matches!(reply.manner, Manner::Choose | Manner::Unknown) && self.lessons_to_open(ui, &reply) {
             return;
         }
-        self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
+        let has_near = reply.manner == Manner::Unknown && !(reply.related.is_empty() && reply.lessons.is_empty());
         // Round 27: "how to use an IGBT with ESP32" has no note, and what an IGBT is stands in her own list. That comes before what
         // is only near to the question, and is no longer looked for below it.
         let is_of_the_part = reply.manner == Manner::Unknown && !reply.rows.is_empty();
+        let is_near_first = has_near && !is_of_the_part && ui.clip_rect().height() < ROOM_FOR_HER_WORDS;
+        if is_near_first {
+            if self.nearest_to_it(ui, &reply) {
+                return;
+            }
+            ui.add_space(8.0);
+        }
+        self.caption(ui, &reply.text, voice.as_deref().unwrap_or(""));
         if is_of_the_part {
             self.answer_table(ui, &reply);
         }
-        if reply.manner == Manner::Unknown && !(reply.related.is_empty() && reply.lessons.is_empty()) {
+        if has_near && !is_near_first {
             ui.add_space(8.0);
-            ui.label(egui::RichText::new("Nearest to it").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
-            if self.lessons_to_open(ui, &reply) || self.notes_to_pick(ui, &reply) {
+            if self.nearest_to_it(ui, &reply) {
                 return;
             }
         }
@@ -1130,6 +1146,21 @@ impl App {
         self.places.insert("answer.rows", drawn);
     }
 
+    /// The lessons and the notes that come nearest to a question she has no note on. Says whether one
+    /// of them was pressed.
+    fn nearest_to_it(&mut self, ui: &mut Ui, reply: &liyab_core::tutor::Answer) -> bool {
+        ui.label(egui::RichText::new("Nearest to it").font(theme::medium(11.0)).color(theme::TEXT_FAINT));
+        self.lessons_to_open(ui, reply) || self.notes_to_pick(ui, reply)
+    }
+
+    /// Where a script finds a row or a button. What is scrolled out of sight has no place: a click
+    /// there would go to whatever is seen instead.
+    fn place_if_seen(&mut self, ui: &Ui, name: &'static str, rect: Rect) {
+        if ui.clip_rect().contains(rect.center()) {
+            self.places.insert(name, rect);
+        }
+    }
+
     /// What she is not sure of, or has only something near to: each note as a row that says by its
     /// picture what kind of thing it is about, and how it begins. The whole of it is read by resting the
     /// pointer on the row. Says whether one of them was pressed.
@@ -1146,7 +1177,7 @@ impl App {
             let row = widgets::pick_row(ui, icon, tint, label, begins);
             widgets::tell_beside(ui, &row, says);
             if at == 0 {
-                self.places.insert("lia.choice", row.rect);
+                self.place_if_seen(ui, "lia.choice", row.rect);
             }
             if row.clicked() {
                 next = Some(asks.clone());
@@ -1161,7 +1192,7 @@ impl App {
         if is_a_choice {
             let none = widgets::button(ui, Some(Icon::Cross), "None of these", Look::Bare, true)
                 .on_hover_text("Then I have no note on it. The question is kept on this computer, so that one can be written.");
-            self.places.insert("lia.none", none.rect);
+            self.place_if_seen(ui, "lia.none", none.rect);
             is_none = none.clicked();
             // A short window shows all there is to choose from as soon as she asks.
             if !reply.guess && self.studio.has_just_answered(self.now()) {
@@ -1194,7 +1225,7 @@ impl App {
             );
             widgets::tell_beside(ui, &row, &tells);
             if at == 0 {
-                self.places.insert("lia.lesson", row.rect);
+                self.place_if_seen(ui, "lia.lesson", row.rect);
             }
             if row.clicked() {
                 opens = Some((lesson.id.as_str(), one.step));

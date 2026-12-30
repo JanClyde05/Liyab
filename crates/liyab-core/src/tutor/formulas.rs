@@ -12,6 +12,8 @@ use super::syntax::belongs_to_another;
 use super::wires::is_in;
 use super::*;
 
+mod electronics;
+
 /// What a number is of.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum Of {
@@ -31,6 +33,11 @@ enum Of {
     Fahrenheit,
     Meters,
     Bytes,
+    Henries,
+    Decibels,
+    /// So many decibels above a milliwatt.
+    DecibelMilliwatts,
+    Kilograms,
     Nothing,
 }
 use Of::*;
@@ -63,6 +70,9 @@ const UNITS: &[(&str, Of, f64)] = &[
     ("mm", Meters, 1e-3), ("cm", Meters, 1e-2), ("centimeter", Meters, 1e-2), ("centimeters", Meters, 1e-2), ("m", Meters, 1.0), ("meter", Meters, 1.0), ("meters", Meters, 1.0),
     ("inch", Meters, 0.0254), ("inches", Meters, 0.0254), ("ft", Meters, 0.3048), ("feet", Meters, 0.3048),
     ("byte", Bytes, 1.0), ("bytes", Bytes, 1.0), ("kb", Bytes, 1024.0), ("mb", Bytes, 1_048_576.0),
+    ("nh", Henries, 1e-9), ("uh", Henries, 1e-6), ("microhenry", Henries, 1e-6), ("mh", Henries, 1e-3), ("millihenry", Henries, 1e-3), ("henry", Henries, 1.0), ("henries", Henries, 1.0),
+    ("db", Decibels, 1.0), ("decibel", Decibels, 1.0), ("decibels", Decibels, 1.0), ("dbm", DecibelMilliwatts, 1.0),
+    ("kg", Kilograms, 1.0), ("kilogram", Kilograms, 1.0), ("kilograms", Kilograms, 1.0), ("kilos", Kilograms, 1.0), ("g", Kilograms, 1e-3), ("gram", Kilograms, 1e-3), ("grams", Kilograms, 1e-3),
 ];
 
 fn unit(word: &str) -> Option<(Of, f64)> {
@@ -162,7 +172,10 @@ fn read(question: &str) -> Option<(Vec<Given>, Vec<String>)> {
             let ends_there = letters.get(ahead).is_none_or(|letter| !letter.is_alphanumeric());
             let next: String = if ends_there { letters[word_from..ahead].iter().collect() } else { String::new() };
             let is_last = letters[ahead..].iter().all(|letter| !letter.is_alphanumeric());
-            match unit(&next).filter(|_| !matches!(next.as_str(), "a" | "m" | "r") || is_last) {
+            // "5 m of wire" is a length.
+            let behind: String = letters[ahead.min(letters.len())..].iter().skip_while(|letter| **letter == ' ').take_while(|letter| letter.is_alphanumeric()).collect();
+            let is_a_length = next == "m" && matches!(behind.as_str(), "of" | "long" | "wire" | "cable" | "away");
+            match unit(&next).filter(|_| !matches!(next.as_str(), "a" | "m" | "r") || is_last || is_a_length) {
                 Some((of, many)) => {
                     given.push(Given { value: value * many, of });
                     at = if of == Ohms { behind_ohm(&letters, ahead) } else { ahead };
@@ -251,6 +264,7 @@ fn shown(value: f64, of: Of) -> String {
         Seconds => &[(3600.0, "hours"), (60.0, "minutes"), (1.0, "s"), (1e-3, "ms"), (1e-6, "us"), (1e-9, "ns")],
         Hertz => &[(1e9, "GHz"), (1e6, "MHz"), (1e3, "kHz"), (1.0, "Hz")],
         Meters => &[(1.0, "m"), (1e-2, "cm"), (1e-3, "mm")],
+        Henries => &[(1.0, "H"), (1e-3, "mH"), (1e-6, "uH"), (1e-9, "nH")],
         AmpHours => &[(1e-3, "mAh")],
         _ => &[(1.0, "")],
     };
@@ -473,10 +487,148 @@ fn battery(given: &[Given], words: &[String]) -> Option<Answer> {
     })
 }
 
+/// Round 28: "base resistor for 100 mA at 3.3 V". A twentieth of the load into the base opens a common NPN transistor for sure.
+fn base_resistor(given: &[Given], words: &[String]) -> Option<Answer> {
+    let own = "base resistor resistors transistor npn 2n2222 bc547 bc337 load switch pin gpio led relay motor collector gain hfe beta dc";
+    // The gain says how large the resistor may be at the most. It is no reason to take that one.
+    let gain = one(given, Nothing).filter(|gain| (10.0..=1000.0).contains(gain) && says(words, "gain hfe beta"));
+    let load = one(given, Amps).filter(|amps| (0.001..=1.0).contains(amps))?;
+    let volts = match all(given, Volts).as_slice() {
+        [] => 3.3,
+        [volts] if (1.5..=24.0).contains(volts) => *volts,
+        _ => return None,
+    };
+    if given.len() > 2 + usize::from(gain.is_some()) || !only(words, own) || !says(words, "base") || !says(words, "resistor resistors transistor npn 2n2222 bc547 bc337") {
+        return None;
+    }
+    let into = load / 20.0;
+    let exact = (volts - 0.7) / into;
+    // The next smaller one, so that rather more than less flows into the base.
+    let taken = (0..7).flat_map(|power| VALUES.iter().map(move |value| near(value * 10f64.powi(power)))).filter(|value| *value <= exact * 1.001).fold(1.0, f64::max);
+    let mut rows = vec![
+        Row::result("Take", format!("{}, the next there is below {}", shown(taken, Ohms), shown(exact, Ohms))),
+        Row::plain("Into the base", format!("a twentieth of the load: {} / 20 = {}", shown(load, Amps), shown(into, Amps))),
+        Row::plain("Over the resistor", format!("{} - 0.7 V = {}", shown(volts, Volts), shown(volts - 0.7, Volts))),
+        Row::plain("The way to it", format!("{} / {} = {}", shown(volts - 0.7, Volts), shown(into, Amps), shown(exact, Ohms))),
+    ];
+    if let Some(gain) = gain {
+        let most = (volts - 0.7) / (load / gain);
+        rows.push(Row::result("At the most, by its gain", format!("{} / ({} / {}) = {}", shown(volts - 0.7, Volts), shown(load, Amps), sums::number(gain), shown(most, Ohms))));
+    }
+    if into > 0.02 {
+        rows.push(Row::plain("Too much for a pin", "Take a MOSFET that opens at 3.3 V, or a Darlington such as the TIP120."));
+    }
+    Some(worked("The resistor at a base", rows, &["transistor", "switch-choice"]))
+}
+
+/// A kind of cell: the words for it, how it is called over an answer, and its volts as they are named, full and empty.
+struct Cell {
+    said: &'static str,
+    name: &'static str,
+    volts: f64,
+    full: f64,
+    empty: f64,
+}
+
+const LITHIUM: Cell = Cell { said: "18650 lipo lithium li ion 21700 14500", name: "Lithium cells", volts: 3.6, full: 4.2, empty: 3.0 };
+const AA: Cell = Cell { said: "aa aaa alkaline mignon", name: "AA cells", volts: 1.5, full: 1.6, empty: 1.0 };
+const OTHERS: [Cell; 2] = [
+    Cell { said: "lifepo4 lifepo", name: "LiFePO4 cells", volts: 3.2, full: 3.65, empty: 2.5 },
+    Cell { said: "nimh nicd rechargeable", name: "Rechargeable AA cells", volts: 1.2, full: 1.4, empty: 1.0 },
+];
+
+/// "Rechargeable AA batteries" are the ones that are named first.
+fn cell_in(words: &[String]) -> Option<&'static Cell> {
+    OTHERS.iter().chain([&AA, &LITHIUM]).find(|cell| says(words, cell.said))
+}
+
+const ABOUT_CELLS: &str = "18650 cell cells battery batteries lipo lithium ion li pack packs series row connect connected wire build together serial output total rated s bms combine reach volt volts voltage nominal \
+    number 21700 14500 aa aaa alkaline mignon nimh nicd rechargeable lifepo4 lifepo size sized side parallel in";
+
+/// Round 28: "how many 18650 batteries to make 12 V", "how many 1.5 V batteries for 9 V". Cells in a row, between empty and full.
+fn cells(given: &[Given], words: &[String]) -> Option<Answer> {
+    if !only(words, ABOUT_CELLS) || !says(words, "many number series row") || !says(words, "battery batteries cell cells 18650 lipo pack") {
+        return None;
+    }
+    let volts = all(given, Volts);
+    let in_a_row = |volts: f64, one: f64| (volts / one).round().max(1.0);
+    let way = |volts: f64, one: f64| format!("{} / {} = {}", shown(volts, Volts), shown(one, Volts), sums::number(near(volts / one)));
+    match (volts.as_slice(), cell_in(words)) {
+        // Both are said: the smaller number is the cell.
+        ([one, other], _) if given.len() == 2 && one != other && one.min(*other) >= 1.0 => {
+            let (cell, volts) = (one.min(*other), one.max(*other));
+            let count = in_a_row(volts, cell);
+            Some(worked(
+                format!("{} out of cells of {}", shown(volts, Volts), shown(cell, Volts)),
+                vec![
+                    Row::result("In a row", format!("{} cells", sums::number(count))),
+                    Row::plain("The way to it", way(volts, cell)),
+                    Row::plain("For more hours", "Put two or more side by side in each place of the row: the hours add up, and the volts stay."),
+                    Row::plain("Mind", "All of them shall be of one kind and one age, and equally full."),
+                ],
+                &["two-batteries", "battery-life"],
+            ))
+        }
+        ([volts], Some(cell)) if given.len() == 1 && (cell.volts * 1.5..=100.0).contains(volts) => {
+            let row = in_a_row(*volts, cell.volts);
+            let count = sums::number(row);
+            let last = if cell.volts > 3.0 {
+                Row::plain("Never without", format!("A circuit that protects and balances them, sold as a BMS for {count}S, and cells of the same kind and age."))
+            } else {
+                Row::plain("Mind", "All of them shall be of one kind and one age, and equally full.")
+            };
+            Some(worked(
+                format!("{} for {}", cell.name, shown(*volts, Volts)),
+                vec![
+                    Row::result("In a row", format!("{count} cells")),
+                    Row::plain("The way to it", way(*volts, cell.volts)),
+                    Row::plain("When they are full", format!("{count} x {} = {}", shown(cell.full, Volts), shown(row * cell.full, Volts))),
+                    Row::plain("When they are empty", format!("{count} x {} = {}", shown(cell.empty, Volts), shown(row * cell.empty, Volts))),
+                    Row::plain("For more hours", "Put two or more of them side by side in each place of the row: the hours add up, and the volts stay."),
+                    last,
+                ],
+                &["battery", "battery-life"],
+            ))
+        }
+        // Which cells, nobody said: the two that people have.
+        ([volts], None) if given.len() == 1 && (6.0..=100.0).contains(volts) => Some(worked(
+            format!("Cells for {}", shown(*volts, Volts)),
+            vec![
+                Row::result("Lithium, 3.6 V each", format!("{} in a row: {}", sums::number(in_a_row(*volts, LITHIUM.volts)), way(*volts, LITHIUM.volts))),
+                Row::result("AA, 1.5 V each", format!("{} in a row: {}", sums::number(in_a_row(*volts, AA.volts)), way(*volts, AA.volts))),
+                Row::plain("For more hours", "Put two or more of them side by side in each place of the row: the hours add up, and the volts stay."),
+            ],
+            &["two-batteries", "battery-life"],
+        )),
+        _ => None,
+    }
+}
+
+/// "How many volts do 4 AA batteries make".
+fn cells_make(given: &[Given], words: &[String]) -> Option<Answer> {
+    let count = one(given, Nothing).filter(|count| (1.0..=50.0).contains(count) && count.fract() == 0.0)?;
+    let cell = cell_in(words)?;
+    if given.len() != 1 || !only(words, ABOUT_CELLS) || !says(words, "volt volts voltage") {
+        return None;
+    }
+    let many = sums::number(count);
+    let row = |one: f64| format!("{many} x {} = {}", shown(one, Volts), shown(count * one, Volts));
+    Some(worked(
+        format!("{}: {many} of them", cell.name),
+        vec![
+            Row::result("In a row", row(cell.volts)),
+            Row::plain("When they are full", row(cell.full)),
+            Row::plain("When they are empty", row(cell.empty)),
+            Row::plain("Side by side", format!("{}, and they last {many} times as long", shown(cell.volts, Volts))),
+        ],
+        &["two-batteries", "battery-life"],
+    ))
+}
+
 /// Volts, amperes, ohms and watts: any two give the others.
 fn ohms_law(given: &[Given], words: &[String]) -> Option<Answer> {
     let own = "ohm ohms law current voltage resistance resistor power watt watts wattage amp amps ampere amperes milliamps volt volts drop dropped through across over flows flow flowing consume \
-        consumes dissipate dissipates dissipated heat load draw draws supply no equal equals";
+        consumes dissipate dissipates dissipated heat load draw draws supply no equal equals bulb lamp light motor pump fan heater iron device appliance ac dc mains";
     let asks = "current voltage resistance resistor power watt watts wattage amp amps ampere amperes milliamps volt volts drop ohm ohms heat";
     if given.len() != 2 || given[0].of == given[1].of || !only(words, own) || !says(words, asks) || given.iter().any(|number| number.value <= 0.0) {
         return None;
@@ -704,7 +856,7 @@ fn serial(given: &[Given], words: &[String]) -> Option<Answer> {
 }
 
 fn duty(given: &[Given], words: &[String]) -> Option<Answer> {
-    let own = "duty cycle pwm percent bit bits resolution compare set level on off high time pulse width number count";
+    let own = "duty cycle pwm percent bit bits resolution compare set level on off high time pulse width number count voltage average mean";
     let percent = one(given, Percent)?;
     if given.len() != 2 || !only(words, own) || !says(words, "duty pwm") && one(given, Bits).is_none() || !(0.0..=100.0).contains(&percent) {
         return None;
@@ -716,6 +868,17 @@ fn duty(given: &[Given], words: &[String]) -> Option<Answer> {
             vec![
                 Row::plain("All of it", format!("2 to the power of {}, less 1 = {}", sums::number(bits), sums::number(top))),
                 Row::result(format!("{} %", sums::number(percent)), format!("{} x {} / 100 = {}", sums::number(top), sums::number(percent), sums::number((top * percent / 100.0).round()))),
+            ],
+            &["duty-cycle", "pwm-wrap"],
+        ));
+    }
+    // Round 28: "PWM 25 percent of 3.3 V", and which voltage a motor or a slow filter makes of it.
+    if let Some(volts) = one(given, Volts) {
+        return Some(worked(
+            "The duty cycle as a voltage",
+            vec![
+                Row::result("Acts like", format!("{} x {} / 100 = {}", shown(volts, Volts), sums::number(percent), shown(volts * percent / 100.0, Volts))),
+                Row::plain("At the pin", format!("still only 0 V and {}, one after the other.", shown(volts, Volts))),
             ],
             &["duty-cycle", "pwm-wrap"],
         ));
@@ -1106,9 +1269,9 @@ pub(super) fn reply(question: &str, board: &Board) -> Option<Answer> {
     }
     // "10 ma" beside an LED, "2 a" behind a supply, "20 percent": each of these knows its own.
     const WORKS: &[fn(&[Given], &[String]) -> Option<Answer>] = &[
-        led_resistor, divider, strip, battery, bands, joined, filter, serial, duty, servo, temperature, echo, prescaler, in_memory, antenna, ohms_law, period,
+        base_resistor, led_resistor, divider, strip, battery, cells, cells_make, bands, joined, filter, serial, duty, servo, temperature, echo, prescaler, in_memory, antenna, ohms_law, period,
     ];
-    converter(&given, &words, board).or_else(|| WORKS.iter().find_map(|work| work(&given, &words)))
+    converter(&given, &words, board).or_else(|| WORKS.iter().chain(electronics::WORKS).find_map(|work| work(&given, &words)))
 }
 
 #[cfg(test)]
@@ -1143,11 +1306,27 @@ mod tests {
             ("how long does a 2000mah battery last at 80ma", "20 hours"),
             ("18650 3000mah 100ma how many hours", "24 hours"),
             ("battery life 1200 mah 50 ma", "19 hours"),
+            // The base of a transistor, and what a beat acts like.
+            ("base resistor for 100ma at 3.3v", "470 ohms, the next there is below 520 ohms"),
+            ("what resistor for the base of a 2n2222 with 50ma load at 5v", "1.5k"),
+            ("pwm 25 percent of 3.3v", "3.3 V x 25 / 100 = 825 mV"),
+            // Cells in a row.
+            ("how many 18650 batteries to make 12v", "3 cells"),
+            ("how many cells in series for 12v", "3 in a row: 12 V / 3.6 V = 3.33 | 8 in a row: 12 V / 1.5 V = 8"),
+            ("how many 1.5v batteries to make 9v", "6 cells"),
+            ("how many aa batteries for 6v", "4 cells"),
+            ("how many volts do 4 aa batteries make", "4 x 1.5 V = 6 V"),
+            ("voltage of 3 18650 in series", "3 x 3.6 V = 10.8 V"),
+            ("base resistor for 100ma with gain 100 from 3.3v", "2.6 V / (100 mA / 100) = 2.6k"),
+            ("how many 18650 in series for 24 volts", "7 cells"),
+            ("how many lipo cells for 36v", "10 cells"),
+            ("how many 18650 cells do i need for 48v", "13 cells"),
             // Any two of volts, amperes, ohms and watts.
             ("current through 220 ohm at 3.3v", "3.3 V / 220 ohms = 15 mA"),
             ("power of a resistor 5v 220 ohm", "5 V x 22.7 mA = 114 mW"),
             ("how many watts is 12v 2a", "12 V x 2 A = 24 W"),
             ("how many amps is 60w at 12v", "60 W / 12 V = 5 A"),
+            ("how much current for a 60w bulb at 220v", "60 W / 220 V = 273 mA"),
             // The bands of a resistor, both ways.
             ("color code of a 220 ohm resistor", "red, red, brown and gold"),
             ("color code 4.7k", "yellow, violet, red and gold"),

@@ -1272,9 +1272,9 @@ pub static PARTS: &[Part] = &[
     part(&["SoftwareSerial", "HardwareSerial"], "Serial", "a-part-that-talks"),
     part(&["Keypad"], "Keypad", "a-keypad"),
     part(
-        &["Adafruit_NeoPixel", "FastLED", "CRGB", "NeoPixel"],
-        "Light",
-        "an-rgb-led",
+        &["Adafruit_NeoPixel", "FastLED", "CRGB", "NeoPixel", "neopixel.NeoPixel"],
+        "Strip",
+        "a-strip-of-lights",
     ),
 ];
 
@@ -1361,15 +1361,16 @@ pub fn is_made_to_change(word: &str) -> bool {
 
 /// What is said of a part of another library: how it is called and made here.
 pub fn help_of_part(there: &str, part: &Part) -> Help {
-    if part.here == "Light" {
+    if part.here == "Strip" {
         return help(
-            "The colored light on the board is `board.led` here",
-            "An RGB LED such as the one on the board takes three numbers, for red, green and blue, each from 0 to 255. The board knows its own light and has set it up.",
+            "A row of colored lights is a `Strip` here",
+            "NeoPixel and WS2812 are the same lights, one or a hundred of them on one wire. The strip is made once, from its pin and from how many lights it has. What you tell the lights is seen at the next `show`.",
             &[
-                "`board.led.color(0, 60, 0);` makes it green, and `board.led.off();` puts it out.",
-                "A long strip of them is driven with the chip's own crate. The lesson says how such a light is spoken to.",
+                "Once, above the `loop`: `let mut strip = Strip::new(board.pin(PIN_A), 8);`.",
+                "`strip.color(0, 0, 60, 0);` makes the first light green, and `strip.show();` sends it down the wire.",
+                "The one light on the board itself is there already: `board.led.color(0, 60, 0);`.",
             ],
-            Some("an-rgb-led"),
+            Some(part.lesson),
         );
     }
     let title = if there == part.here {
@@ -1499,7 +1500,7 @@ mod tests {
         for part in PARTS {
             assert!(kit_guide::part(part.here).is_some(), "there is no {}", part.here);
             let made = KIT_LIBRARIES.iter().any(|library| library.word == part.here);
-            assert!(made || part.here == "Light", "{} is on no card", part.here);
+            assert!(made, "{} is on no card", part.here);
         }
     }
 

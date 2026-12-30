@@ -3729,7 +3729,7 @@ impl App {
                     let titles: Vec<&str> = r.related.iter().map(|(title, _)| title.as_str()).collect();
                     let offers = matches!(r.manner, Manner::Choose | Manner::Unknown) && !titles.is_empty();
                     format!(
-                        "{} {} {} {}{}{}{}{}{}{}{}{}",
+                        "{} {} {} {}{}{}{}{}{}{}{}{}{}",
                         r.title,
                         r.text,
                         r.also,
@@ -3738,6 +3738,10 @@ impl App {
                         r.rows.iter().map(|row| format!("\n{}: {}", row.name, row.value)).collect::<String>(),
                         if r.bands.is_empty() { String::new() } else { format!("\nbands: {}", r.bands.join(", ")) },
                         r.wires.iter().map(|wire| format!("\nwire: {} to {}", wire.leg, wire.to)).collect::<String>(),
+                        // A strip of lights, and how many of them shine in the first of its pictures.
+                        r.on_a_strip.as_ref().and_then(|show| show.pictures.first().map(|(_, lights)| (show.pictures.len(), lights))).map_or(String::new(), |(many, lights)| {
+                            format!("\na strip: {} of {} lights on, in the first of {many} pictures", lights.iter().filter(|light| **light != [0; 3]).count(), lights.len())
+                        }),
                         if r.put { "\n(these lines can be put in)" } else { "" },
                         r.change.as_ref().map_or(String::new(), |value| format!("\n{value}")),
                         if offers { format!("\noffered: {}", titles.join(" | ")) } else { String::new() },

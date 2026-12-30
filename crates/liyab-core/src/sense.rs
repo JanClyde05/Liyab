@@ -18,7 +18,8 @@
 //! `liyab-check declared`, into `answers/declared.bin`, which is in the repository. A test
 //! holds it to the notes as they are now.
 pub use liyab_sense::{
-    dot, graded_of, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Spoken, Subjects, Taught, CHECKED_PIECES, WIDTH,
+    dot, graded_of, lines_sha256, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Lines, Spoken, Subjects, Taught,
+    CHECKED_PIECES, WIDTH,
 };
 use std::sync::OnceLock;
 
@@ -41,6 +42,8 @@ static GOES_ON: &[u8] = include_bytes!("../answers/goes-on.bin");
 static NEXT: &[u8] = include_bytes!("../answers/next.bin");
 /// Round 26: the same questions with the name of their thing in them, worked out by `liyab-check spelled`.
 static NEXT_SPELLED: &[u8] = include_bytes!("../answers/next-spelled.bin");
+/// Round 28: the numbers of every way the bank of answers is asked, worked out by `liyab-check known`.
+static KNOWN: &[u8] = include_bytes!("../answers/known.bin");
 
 /// A network file that is used: the one built in, or the file of that name beside the program
 /// or in Liyab's home.
@@ -110,6 +113,12 @@ pub fn next() -> Option<&'static Declared> {
 pub fn next_spelled() -> Option<&'static Declared> {
     static READ: OnceLock<Option<Declared>> = OnceLock::new();
     READ.get_or_init(|| Declared::read(NEXT_SPELLED)).as_ref()
+}
+
+/// The ways the bank of answers is asked, when the file reads and the encoder made it.
+pub fn known() -> Option<&'static Lines> {
+    static READ: OnceLock<Option<Lines>> = OnceLock::new();
+    READ.get_or_init(|| Lines::read(KNOWN)).as_ref().filter(|lines| encoder().is_some_and(|encoder| encoder.weights_sha256 == lines.model))
 }
 
 /// What was learned from graded questions, when the file reads and the encoder made it.

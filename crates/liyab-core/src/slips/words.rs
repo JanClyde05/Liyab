@@ -2989,6 +2989,15 @@ pub(super) const SIGN_BEFORE_EQUALS: Help = help(
     Some("names-for-values"),
 );
 
+pub(super) const NEVER_SHOWN: Help = help(
+    "The lights wait for `show`",
+    "What a strip is told is kept on the board first, so that all of its lights change at once. `show` sends it down the wire. Without it the strip stays dark.",
+    &[
+        "Write `strip.show();` behind the last color. Where the colors change in a loop, it belongs into the loop.",
+    ],
+    Some("a-strip-of-lights"),
+);
+
 pub(super) const TOO_FAST_TO_SEE: Help = help(
     "This goes too fast for an eye",
     "A chip runs through these lines in a few millionths of a second. Without a wait the light looks as if it were always on, or always off.",
@@ -4009,6 +4018,7 @@ pub(super) const EVERY: &[Help] = &[
     STARTED_AGAIN,
     SIGN_BEFORE_EQUALS,
     TOO_FAST_TO_SEE,
+    NEVER_SHOWN,
     FILE_NOT_THERE,
     NO_FILES_YET,
     FILE_AS_A_CONSTANT,

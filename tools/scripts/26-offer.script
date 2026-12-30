@@ -17,7 +17,7 @@ expect offer of Light:
 expect offer > on
 expect offer color
 shot scratch\shots\26-words-after-a-dot.png
-expect bar Step 2 of 10. Read what Lia says, then press Next.
+expect bar Step 2 of 11. Read what Lia says, then press Next.
 next
 wait 0.4
 expect bar Type col, then press Tab.
@@ -30,7 +30,7 @@ offer-take
 wait 0.4
 expect editor board.led.color()
 expect offer nothing is offered
-expect bar Step 3 of 10. Read what Lia says, then press Next.
+expect bar Step 3 of 11. Read what Lia says, then press Next.
 # The word as Britain writes it: the one the libraries have is offered, and said to be.
 do undo
 wait 0.3
@@ -56,7 +56,7 @@ verify
 wait-build
 wait 0.6
 expect output It builds, in
-expect bar Step 4 of 10. Read what Lia says, then press Next.
+expect bar Step 4 of 11. Read what Lia says, then press Next.
 # Asked for with Ctrl+Space on a line of its own: names, words that stand alone, shapes.
 select end 14
 wait 0.2
@@ -65,8 +65,38 @@ wait 0.4
 expect offer wait_ms
 shot scratch\shots\26-asked-for-on-a-line.png
 select none
-# The program with the slip: it fails, and the card proposes the word.
+# A text has words too, those of Rust itself.
 step 7
+wait 0.5
+expect bar Type let name = "Lia"; and on the next line name and a dot.
+replace wait_ms(500); => wait_ms(500);\n        let name = "Lia";\n        name
+wait 0.3
+select end 16
+wait 0.2
+type-here .
+wait 0.5
+expect offer of text (&str): > len, trim, contains
+shot scratch\shots\26-the-words-of-a-text.png
+expect bar Step 7 of 11. Read what Lia says, then press Next.
+# What it is called elsewhere leads to the word it has here.
+type-here leng
+wait 0.4
+expect offer > len (near)
+offer-take
+wait 0.3
+expect editor name.len()
+# What a function of the libraries gives may be there and may not: an Option is asked first.
+replace name.len() => let line = heard();\n        line
+wait 0.3
+select end 17
+wait 0.2
+type-here .
+wait 0.5
+expect offer of Option: > is_some
+shot scratch\shots\26-the-words-of-an-option.png
+select none
+# The program with the slip: it fails, and the card proposes the word.
+step 8
 wait 0.6
 expect editor board.led.togle();
 verify
@@ -87,7 +117,7 @@ verify
 wait-build
 wait 0.6
 expect output It builds, in
-expect bar Step 8 of 10. Read what Lia says, then press Next.
+expect bar Step 9 of 11. Read what Lia says, then press Next.
 leave
 wait 0.4
 # The same card outside a lesson, where it has the room to show all of itself.

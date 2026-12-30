@@ -1261,6 +1261,21 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
     },
     KitLibrary {
         group: "Displays, sound and motion",
+        name: "Strip",
+        word: "Strip",
+        signs: &["rainbow("],
+        blurb: "A row of colored lights on one wire.",
+        also: "ws2812 ws2812b neopixel neopixels sk6812 led strip ring panel pixel pixels rgb addressable fastled rainbow",
+        wires: "one pin",
+        example: "kit-strip",
+        sample: concat!(
+            "let mut strip = Strip::new(board.pin(PIN_A), 8);\n",
+            "strip.color(0, 0, 60, 0);\n",
+            "strip.show();",
+        ),
+    },
+    KitLibrary {
+        group: "Displays, sound and motion",
         name: "Buzzer",
         word: "Buzzer",
         signs: &[],
@@ -2330,15 +2345,17 @@ mod tests {
         in_the_kit.sort_unstable();
         listed.sort_unstable();
         assert_eq!(listed, in_the_kit);
-        assert_eq!(listed.len(), 27);
+        // `Strip` came on 30 December 2026.
+        assert_eq!(listed.len(), 28);
         // And eleven for the board itself: `Every` and `Line` came in build 11, `Pwm` and `Serial`
         // on 26 December 2026.
-        assert_eq!(KIT_LIBRARIES.len(), 38);
+        assert_eq!(KIT_LIBRARIES.len(), 39);
         assert_eq!(found_among("without delay"), ["Every"]);
         assert_eq!(found_among("serial read"), ["Line"]);
         assert_eq!(found_among("analogwrite"), ["Pwm"]);
         assert_eq!(found_among("neo-6m"), ["Gps"]);
         assert_eq!(found_among("l298n"), ["Motor"]);
+        assert_eq!(found_among("neopixel"), ["Strip"]);
         for (index, library) in KIT_LIBRARIES.iter().enumerate() {
             assert!(
                 KIT_LIBRARIES[..index].iter().all(|other| other.name != library.name),
