@@ -7427,11 +7427,11 @@
   "heard_in": "4d039609b069afa8ce7d"
  },
  "displays-sound-and-motion/0": {
-  "mark": "de2494c2d2af262e670b",
-  "heard": "Ten of the libraries make something happen. Screens that show, a buzzer that sounds, motors that turn. They follow one pattern too. Make it from its pins, then tell it what to do.",
+  "mark": "ac84527f9e2b20d02ca1",
+  "heard": "Eleven of the libraries make something happen. Screens that show, lights in every color, a buzzer that sounds, motors that turn. They follow one pattern too, make it from its pins, then tell it what to do.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "53309969b839b1e85513"
+  "heard_in": "b9d50d79938d2b57adf4"
  },
  "displays-sound-and-motion/1": {
   "mark": "7ee0d777262608ce46b5",
@@ -9926,11 +9926,11 @@
   "heard_in": "89fc1c97c8d753ed9f92"
  },
  "ask/neopixel": {
-  "mark": "7c643498262474d4b687",
-  "heard": "A WS2812, sold as Neopixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond. Some boards carry one as their light, there, the Liab libraries let you give it a color.",
+  "mark": "0afdce73f115ade6a961",
+  "heard": "A WS2812, sold as Neopixel, is an LED with a tiny chip in it that takes its color as bits on one wire and passes the rest on to the next. The timing is strict, to a fraction of a microsecond, and the Liab libraries keep it for you. Where a board carries one as its light, bored, LED gives it a color. A whole row of them is a strip.",
   "by": "small.en",
-  "alike": 1.0,
-  "heard_in": "f3d116d73a53ce27c168"
+  "alike": 0.992,
+  "heard_in": "e6cdc35d7a99daabaf53"
  },
  "ask/fixed-point": {
   "mark": "81c4c1280bc318d05bb4",
@@ -12873,32 +12873,32 @@
   "heard_in": "5aaef8b28c98c1ca5c12"
  },
  "words-that-are-offered/6": {
-  "mark": "ccb45f1c3b6c9fbd75f1",
+  "mark": "3cf6f9aa56e7bf8efb69",
+  "heard": "A text, a list, and a number have words, too, and those are words of rust itself. Under the last line, make a name for text, and on the next line type that name and a dot. The list shows trim, contains, split, and more, each with what it does. What a sensor gives is often an option, and then the list shows how the value comes out.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "1059c997b837c2a78c67"
+ },
+ "words-that-are-offered/7": {
+  "mark": "8b32253cd5f7dd6d5253",
   "heard": "And when a slip gets as far as verify, the compiler often knows what was meant. This sketch says toggle with 1G press verify and let it fail.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "c6d4cf5b9a58cd939047"
- },
- "words-that-are-offered/7": {
-  "mark": "d1314f32f298f2c9d7d1",
-  "heard": "The card says in plain words what went wrong. It shows the line as it will stand with what changes in color and who proposes it. The compiler or me, put it in writes it into your sketch and nothing else is touched. Press it and verify again.",
-  "by": "small.en",
-  "alike": 1.0,
-  "heard_in": "c3d1d98c231964752780"
+  "heard_in": "fe33fb8da862e988d1ae"
  },
  "words-that-are-offered/8": {
-  "mark": "45a6ba032d0e3ffc7d2f",
+  "mark": "16080440493f024bb3b2",
+  "heard": "The card says in plain words what went wrong. It shows the line as it will stand with what changes in color and who proposes it, the compiler or me. Put it and writes it into your sketch and nothing else is touched. Press it and verify again.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "6b9ab5cf5b3edfa23f0c"
+ },
+ "words-that-are-offered/9": {
+  "mark": "5bd5956c4c36e082485d",
   "heard": "You can also ask me. In Ask, a question that begins with how is answered with lines of a program. Where those lines are whole, a button puts them into your sketch under the line the cursor is on. Try it. Ask me how to blink three times.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "2b5ce6419a5ed0ca68b4"
- },
- "words-that-are-offered/9": {
-  "mark": "5bad223fa87bb5074d0c",
-  "heard": "So there are three helpers. The list offers words while you type. The card mends what the compiler can name, and Ask gives you lines for a thing you want done. None of them writes the program for you, they spell the words, and you say what they are for.",
-  "by": "small.en",
-  "alike": 1.0,
-  "heard_in": "d061e97ea0c59293aa73"
+  "heard_in": "eb9b8c45717a3e9b2587"
  },
  "ask/a-near-word": {
   "mark": "7474da557cf841f93585",
@@ -22876,11 +22876,11 @@
   "heard_in": "18b7c0e5a4f3b2ae7bcf"
  },
  "ask/ldr": {
-  "mark": "7d8fb92c83e6a647ad3b",
-  "heard": "An LDR is a resistor that falls when light hits it, and it is no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kylomes goes to ground. Then the number rises with the light. With the LDR at ground and the resistor at 3.3 volts it falls with the light, both are right. To switch a lamp compare the number with two limits, one for on and one for off, or it flickers at dusk.",
+  "mark": "1fe476329b938aa0d7b2",
+  "heard": "An LDR is a resistor that falls when light hits it—a million ohms in the dark and a few hundred in the sun. It has no right or wrong way round. One leg goes to 3.3 volts, the other to a pin that can measure, and from that pin a resistor of 10 kylohms goes to ground. Then the number rises with the light, and with the two changed over it falls. To switch a lamp, compare the number with two limits—one for on and one for off—or flickers at dusk.",
   "by": "small.en",
-  "alike": 0.981,
-  "heard_in": "9387a5034bff4fc5bc9b"
+  "alike": 0.994,
+  "heard_in": "a351419eee8c1d9180a1"
  },
  "ask/thermistor-read": {
   "mark": "bd18b96112a78a3f5b3c",
@@ -27137,13 +27137,6 @@
   "by": "small.en",
   "alike": 1.0,
   "heard_in": "95c3288959610c519a0a"
- },
- "ask/term-zener-diode": {
-  "mark": "8ca962d96bec440a3ab4",
-  "heard": "A zener diode lets current through backwards above a set voltage and holds the voltage there. It is used to keep a voltage from getting too high.",
-  "by": "small.en",
-  "alike": 1.0,
-  "heard_in": "487c9ceb047cb9a45648"
  },
  "ask/term-schottky-diode": {
   "mark": "454463b7cb8613195ae7",
@@ -33054,11 +33047,11 @@
   "heard_in": "639c0a4d05d794e3fd9c"
  },
  "ask/next-strip-how-many": {
-  "mark": "77ec74645e34f7bb2322",
-  "heard": "As many as you can feed. The data go from light to light, so one pin drives hundreds. What grows is the current, up to 60 milliamps for each light at full white, and the time, 300 lights take nine milliseconds for one picture. Above 10, give the strip five volts of its own.",
+  "mark": "d881b528a9e6c3ca78a9",
+  "heard": "The data go from light to light, so one pin is enough for all of them. A strip of the Liab libraries has room for 300, a whole roll of five meters, and for more you make a second one on another pin. What grows is the current, up to 60 milliamps for each light in full white. Above 10, give the strip five volts of its own.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "5ec4e0097e007bba8f26"
+  "heard_in": "5a808c5ed5388d474ac8"
  },
  "ask/next-strip-first-only": {
   "mark": "b34b5e10334c29584356",
@@ -33068,11 +33061,11 @@
   "heard_in": "b862362e87d376b1b52e"
  },
  "ask/next-strip-colors-wrong": {
-  "mark": "5eeefb41b2fa03cfdd06",
-  "heard": "If red and green are swapped, the strip wants its colors in another order. Most take green first. Choose that order in your library. If the colors flicker or come by chance, the signal is poor. Join the grounds, keep the data wire short, and put 330 ohms into it.",
+  "mark": "b8200971709834648707",
+  "heard": "If red and green are swapped, your lights want their red first and most want green first. Put red first behind the line that makes the strip. If the colors flicker or come by chance, the signal is poor. Join the grounds, keep the data wire short, and put 330 ohms into it.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "54ab0d074748e94327da"
+  "heard_in": "eaad418e5b61b6ebab89"
  },
  "ask/next-strip-cut": {
   "mark": "398bc75f4d8de1fb8020",
@@ -33082,11 +33075,11 @@
   "heard_in": "2f3f7cd21b3f5f621264"
  },
  "ask/next-strip-off": {
-  "mark": "6e914f273fcad2dbb398",
-  "heard": "Send it black, all three numbers of every light at zero. Each light keeps its last color for as long as it has power, so a program that only stops leaves the strip shining.",
+  "mark": "2005b56880cc94786eab",
+  "heard": "Tell it clear and then show. Each light keeps its last color for as long as it has power, so a program that only stops leaves the strip shining. For one light alone, give it a color of three zeros.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "be1740309db1885bcc5f"
+  "heard_in": "459874c757602f40f854"
  },
  "ask/next-strip-volts": {
   "mark": "c0f17abe910ddad8913c",
@@ -34342,11 +34335,11 @@
   "heard_in": "2714a92bf0a6ba866fb2"
  },
  "ask/next-strip-one": {
-  "mark": "524e4b55f33402c7941d",
-  "heard": "Your program keeps a row of colors, one for each light, and always sends the whole row. So for the third alone, make all of them black, give the third its color, and send. The first one is number zero, so the third is number two.",
+  "mark": "f7ce1f7f0910bea844e1",
+  "heard": "The word color takes the number of the light first, and then red, green, and blue. The first one is number zero, so the third is number two. The others stay as they were, and show sends all of them down the wire.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "eb25c3668d1ec4b211c1"
+  "heard_in": "3bb4b491cd9079307f84"
  },
  "ask/next-strip-far-end": {
   "mark": "a033fe276e0ccbe9b31a",
@@ -34699,11 +34692,11 @@
   "heard_in": "c0f404c0ec8a669846d7"
  },
  "ask/next-strip-dark": {
-  "mark": "b45bcfc053c935efeade",
-  "heard": "The data must go in at the end, marked DIN, for the arrows on the strip point away from the board. Join the ground of its supply to the ground of the board. If all that is right, and even the first light stays dark, that one may be dead. Cut it off and begin with the next.",
+  "mark": "19f102fe1df656615f52",
+  "heard": "The data must go in at the end marked DIN for the arrows on the strip point away from the board. Join the ground of its supply to the ground of the board, and look for show in your program, without it nothing is sent. If even the first light stays dark then, it may be dead. Cut it off and begin with the next.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "e7a63da13c6a99deb5e1"
+  "heard_in": "8ea9bf0f33c92b64de68"
  },
  "ask/next-digits-dark": {
   "mark": "db5981c23c772bce8b67",
@@ -38736,5 +38729,592 @@
   "by": "small.en",
   "alike": 0.982,
   "heard_in": "1b71d6850d456da48630"
+ },
+ "a-strip-of-lights/0": {
+  "mark": "a869f6546fc16dab7a6a",
+  "heard": "In a strip of colored lights, every light has a tiny chip of its own. They hang on one wire, one behind the other, and each knows its color. So a single pin is enough for all of them. In shops, they are called Neopixel or WS2812.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c53c0c3dfe8471388592"
+ },
+ "a-strip-of-lights/1": {
+  "mark": "b8771928f0600d4aa206",
+  "heard": "Three wires go to it, five volts, ground, and data in. Follow the arrows on the strip. The end where they begin is the one to wire. A resistor of about 330 ohms in the data wire protects the first light.",
+  "by": "small.en",
+  "alike": 0.967,
+  "heard_in": "1f3e12e7368791867ed6"
+ },
+ "a-strip-of-lights/2": {
+  "mark": "0a19f4609d8d74a6f4c7",
+  "heard": "Strip New takes the pin, and how many lights there are. All of them are dark to begin with.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "623467d4965b741a3a70"
+ },
+ "a-strip-of-lights/3": {
+  "mark": "0de2d59ebd8592209d09",
+  "heard": "Color takes four numbers, which light, and then how much red, green, and blue. Counting begins at zero, so the first light is number zero.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "61c718d90d4f5373671f"
+ },
+ "a-strip-of-lights/4": {
+  "mark": "083daab687b29aa4a9c6",
+  "heard": "Nothing is seen yet. What you tell the lights waits on the board, and show sends all of it down the wire at once. If a strip stays dark, a missing show is the first thing to look for.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "025ccb59b5b753809d6f"
+ },
+ "a-strip-of-lights/5": {
+  "mark": "1cafdf3f9d3d033b050f",
+  "heard": "They are strong lights. Brightness goes from 0 to 100 for all of them together. And mind the current, one light in full white takes 60 milliamps. 10 can live on the board. More of them want a supply of 5 volts of their own with its ground joined to the ground of the board.",
+  "by": "small.en",
+  "alike": 0.974,
+  "heard_in": "a797938cf909b05c3833"
+ },
+ "a-strip-of-lights/6": {
+  "mark": "1646af2e4b7f864836db",
+  "heard": "Rainbow gives you a color by its place on a circle, in degrees. Zero is red, 120 is green, 240 is blue. This loop spreads the whole circle over the strip.",
+  "by": "small.en",
+  "alike": 0.912,
+  "heard_in": "0b83cfdb22268cb36124"
+ },
+ "a-strip-of-lights/7": {
+  "mark": "06bc9edfea3e9df95e93",
+  "heard": "Turn moves every color one light on, and the last one to the front. Show, turn, and a short wait, again and again, the rainbow runs.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "80a7c98631838c96636c"
+ },
+ "a-strip-of-lights/8": {
+  "mark": "171a919ff8760d18f2ca",
+  "heard": "Verify it. On a board with a strip, you first see one green light after another, and then the rainbow.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9b090f8572edfb033b8f"
+ },
+ "a-strip-of-lights/9": {
+  "mark": "ac4523da0476940e2585",
+  "heard": "If red and green have changed places, your lights want their red first. Then put a dot and red first behind strip new. It is one word and the rest of the sketch stays as it is.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "76591aa6e6903916d9a3"
+ },
+ "ask/to-work-out": {
+  "mark": "1e867ef50b53c8fc757d",
+  "heard": "Here is one to work out yourself. Take a sheet of paper, and when you have a number, press the way to it, there each step is shown.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "631c66feaa9d3767eb0e"
+ },
+ "ask/part-pins": {
+  "mark": "7c4e2226f7e8a6f3e46e",
+  "heard": "Here are its pins and what each one is for. Before you join anything, look which way round you hold it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "27edb3554e9408cf5cf7"
+ },
+ "ask/the-kinds": {
+  "mark": "6282370353c4b787a9bb",
+  "heard": "These are the kinds of it that you meet. Beside each one stands what it is like and what people take it for.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f765a0d1ebcb0e149975"
+ },
+ "ask/wish-strip": {
+  "mark": "7f8a5822a16a17f11fc4",
+  "heard": "Here is a program for your strip. Every light on it has a number, and what they are told is seen when the program says show. What I took for granted stands beside it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1360672aae6de7aefb3f"
+ },
+ "ask/known-1": {
+  "mark": "15aa923afa10b5aacbb0",
+  "heard": "I know this one. The answer stands right below.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c5e81129176e4da7e5c7"
+ },
+ "ask/known-2": {
+  "mark": "5b1b592f4eefcbae8621",
+  "heard": "That is in my notebook. Here is what it says.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "595cd146a08f8154c9a2"
+ },
+ "ask/known-3": {
+  "mark": "89c5cb6e251e4ddd472d",
+  "heard": "Good question, this is the short answer.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1470ea01b5ec0630e477"
+ },
+ "ask/known-4": {
+  "mark": "a707fad380a20c850c6b",
+  "heard": "I have read about that. Here is the gist of it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "89711518b78799c8bff0"
+ },
+ "ask/known-5": {
+  "mark": "5361ceedf84fd9b4cfa5",
+  "heard": "That one I can answer. Have a look.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "93c70e3d2bb174f9dcad"
+ },
+ "ask/known-program": {
+  "mark": "2747c524125b5d360c9e",
+  "heard": "This is how it goes in Rust. The little program ran on a computer and what it printed stands with it. In a sketch, take the lines that stand in main.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ce6af88d3db8edc733a2"
+ },
+ "ask/talk-alarm-1": {
+  "mark": "b687dd32cba8283d1618",
+  "heard": "Go outside first and take everybody with you. Carbon monoxide has no smell and gas burns at one spark, so touch no switch on the way. Call the emergency number from there. One chirp a minute is only an empty battery.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1682f665a4f58518fb2d"
+ },
+ "ask/wire-rotary-switch": {
+  "mark": "50812ea9c8bfcc2b797c",
+  "heard": "It joins its middle leg to one of the others, and which one says where the knob stands. The pins hold themselves high, and the one that is low is the place. For 12 places, take a row of resistors and one pin that measures.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a1cb1b48ea14a3552bf3"
+ },
+ "ask/wire-ws2812-matrix": {
+  "mark": "c21fedd596f089cc5ec6",
+  "heard": "It is a strip that lies in rows, so one pin is enough for all of its lights. Mostly every second row runs backwards, and the small function finds the number of a light from its row and its column. 64 lights in full white take almost 4 amps. For a panel of 16, by 16 write 16, for W IDE. A strip has room for 300 lights.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b7d343dcb6431e5d1761"
+ },
+ "ask/next-strip-bright": {
+  "mark": "09ee9b311a354a002447",
+  "heard": "There is one word for all of its lights together. Brightness, from zero to 100. It holds from the next show on, and the colors stay as they are. 20 is plenty in a room, and the strip then takes a fifth of the current.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d663cf119432e3372c82"
+ },
+ "ask/next-segment-digits": {
+  "mark": "e408cd73ab0e1e6427d4",
+  "heard": "The seven strokes are called into G. The one at the top is A, then B, C, D at the bottom, E and F go round with the clock, and G is in the middle. A one takes B and C, a seven takes A, B and C, and an eight takes all of them. In the lines below each digit is one byte, with or as its lowest bit.",
+  "by": "small.en",
+  "alike": 0.985,
+  "heard_in": "80dab2b4e02df6df3867"
+ },
+ "ask/next-strip-rainbow": {
+  "mark": "2d73c5856cfa2bde2828",
+  "heard": "The word rainbow gives a color by its place on a circle. Zero degrees is red, 120 green and 240 blue. Give each light a place of its own. Then show it and say turn again and again. Every color moves one light on and the rainbow runs.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "bbef923b76170440ccd3"
+ },
+ "ask/next-strip-color": {
+  "mark": "3554554b5e0012a7f00d",
+  "heard": "Phil gives all the lights one color, and color gives it to one of them. First which light, then red, green, and blue, each from 0 to 255. Nothing is seen before show. For a color by its place on the circle of colors, there is rainbow.",
+  "by": "small.en",
+  "alike": 0.988,
+  "heard_in": "2df73a1c719ca1b6da98"
+ },
+ "ask/next-strip-effects": {
+  "mark": "fb28da915ae9d7383019",
+  "heard": "Ask me for the effect and I write it. A running light, a rainbow, a fire, a strip that breathes, one light after another, or a bar that follows a knob or the sound. You can name the color, how many lights there are, and the pin.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7c8610ef350242b7cae9"
+ },
+ "ask/next-probe-set": {
+  "mark": "2bf830fc472068ba3b1b",
+  "heard": "Hold it into something you know, and note what the pin reads. For pH 2 liquids of 4 and 7, for TDS 1 of 1413 microsiemens. A straight line between the two gives every value between them. Rinse it each time, wait until the number stands still, and do it again every month. A probe that has dried out jumps about.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d87d82019e6bbb45c84f"
+ },
+ "ask/next-bldc-better": {
+  "mark": "8e302204ddc8b8546b49",
+  "heard": "Nothing in it rubs but its bearings, so it lasts far longer, runs more quietly, and gives more power for its weight. For that it costs more, and it needs a driver that feeds its three wires in turn. A toy car or a fan is well-served by a motor with brushes.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "4ebe197ca566a4aaef2e"
+ },
+ "ask/next-bldc-beeps": {
+  "mark": "d49d943703b5e758543a",
+  "heard": "The beeps come from its driver, which uses the motor as a speaker. Beeping on and on means that the driver waits. It wants the lowest pulse first, one millisecond for two seconds, and only then more. When the motor stutters and does not turn, one of its three wires is loose, or the supply gives too little current.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "cbe40b57d2d013b16607"
+ },
+ "ask/next-converter-charges": {
+  "mark": "454c3f26b86e183849d7",
+  "heard": "not a lithium cell. It wants a charger that limits the current, stops at 4.2 volts to the hundredth, and ends by itself. A small board with a TP4056 does that for one cell. A converter only holds a voltage, and a full cell that is charged on can catch fire.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b496f01e4e1d66be37d1"
+ },
+ "ask/next-battery-solder": {
+  "mark": "0baf0f00c75fc1494fe8",
+  "heard": "Put them into a holder with springs. There are some for one cell and for up to four. Do not solder onto a cell, for the heat harms what is inside, and it can burn much later. Finished packs are joined with strips of nickel by a machine that welds for a few thousandths of a second.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "502ff72acec2052ad250"
+ },
+ "ask/next-mosfet-dies": {
+  "mark": "ce91cfd1336bd0ca1bf9",
+  "heard": "Three things. A spike of many volts as a motor or a relay throws it back when it goes off. A diode across the coil takes that. Heat, when it is only half open or carries too much. And a spark from your hand at its gate. A dead one mostly stays on for good or lets current through both ways.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d75f0e1edd61c83fdd43"
+ },
+ "ask/next-cam-upload": {
+  "mark": "450e2685b71b1c236f8e",
+  "heard": "An ESP32 cam has no USB plug. The easiest way is the small board it sits on, sold as ESP32 cam MB. With an adapter from USB to serial, five volts and ground, it's TX to U0R, it's RX to U0T, and IO0 to ground while it starts. Then take IO0 away and press reset. An UNO can be that adapter, with its reset joined to ground.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9aa4fee6e24589fa611e"
+ },
+ "ask/next-lora-antenna": {
+  "mark": "bf855e213f62b49ffc7d",
+  "heard": "It goes to the hole marked at NT. A straight piece of wire does well. 17 centimeters for 433 megahertz and eight for 868 and 915. Never let it send without one for what does not get out comes back into the chip and can kill it. Keep the wire away from metal and from your hand.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "8f2211302fe008636c1a"
+ },
+ "ask/next-reed-load": {
+  "mark": "80b1e488d189ae277d87",
+  "heard": "half an ampere at the most, and that only for something light. A motor or a lamp welds its two thin tongues together. Let it tell a pin that the magnet is there, and let a relay or a MOSFET do the work.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1be549707b652a4c7bf8"
+ },
+ "ask/next-knob-volume": {
+  "mark": "21912904482cd2be0631",
+  "heard": "Yes, but before the amplifier and not at the speaker, for it would burn there. The sound goes to one end, ground to the other, and the middle leads on to the amplifier. Take one of 10,000 ohms that is marked with an A, or let a pin read it, and let the program make the sound louder.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "3857a0003d8b047a3380"
+ },
+ "ask/next-mpu-axes": {
+  "mark": "f0027d216324f8d6e560",
+  "heard": "6. Three tell how hard it is pulled along X, Y and Z. Lying still that is the pull of the Earth, so they say how it lies. The other three tell how fast it turns around each of them. For North it is nothing. That is what the compass in an MPU 9250 adds, which makes 9.",
+  "by": "small.en",
+  "alike": 0.992,
+  "heard_in": "f4f0427a23d4a18ca0a1"
+ },
+ "ask/next-card-many": {
+  "mark": "021aa376d4a744b8ce7b",
+  "heard": "The number of a usual card has 4 bytes, which makes some 4000 million of them and newer cards have 7. Two alike are rare. How many of them your program knows is a matter of its memory. A thousand take 4000 bytes. A number can be copied, so it is a name and no secret.",
+  "by": "small.en",
+  "alike": 0.947,
+  "heard_in": "50136caf56031d01c8e8"
+ },
+ "ask/cap-larger": {
+  "mark": "427ba6c1ddd8b2852bea",
+  "heard": "A higher voltage on it is always fine, for that is only the most it stands. A lower one is not. It can burst. With the fair ads it depends on the job. To smooth a supply, twice as much does no harm, and right beside a chip the exact number hardly matters. Where it sets a time or a tone, the number has to be right.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "0857bf8963702a36895e"
+ },
+ "ask/diodes-parallel": {
+  "mark": "146884db872120c48044",
+  "heard": "Side by side, they do not share fairly. The one that is a little warmer takes more, gets warmer still, and in the end, it carries all of it. So take one diode that stands the whole current, such as a 1N5822 for 3 amps. In a row, each of them takes its 0.7 volts away, and together they stand twice the voltage.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "dc9fb62a62ddf9c8edf4"
+ },
+ "ask/send-data": {
+  "mark": "6e95720609732803fcde",
+  "heard": "It depends on who shall have them. Another board, ESPNow with no router in between, a phone or a computer at home, a page on the board itself or MQTT where a broker hands each reading onto whoever wants it. A service in the internet, one HTTP request to its address for each reading. Begin by joining WiFi and printing the number and send it when both of these work.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9ba8bbb54ad0e2a46dff"
+ },
+ "ask/rust-on-pc": {
+  "mark": "50857ad7cd8e84f9721c",
+  "heard": "For programs that run on the computer itself, take RustUp from the site RustUp, RS. Then open a terminal. Cargo New makes a folder with a small program in it, and Cargo Run builds it and starts it. One single file is built with Rust and its name. In Visual Studio Code, the extension Rust Analyzer helps you write. What Liab installs is for boards and builds no program for the computer.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "9a0644713ea25e26ebe5"
+ },
+ "ask/not-in-sync": {
+  "mark": "c6c693a11c1f988b68b3",
+  "heard": "The uploader for an UNO or a Nano called, and no board answered it. Mostly another board or another port is chosen than the one that is plugged in. Many a cheap Nano wants the choice old bootloader. Take out what hangs on pins 0 and 1, close every other window that uses the port, and try another cable. If all that is right, press reset at the moment the upload begins.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a67499f251bdf5b37c20"
+ },
+ "ask/exit-status": {
+  "mark": "1bf63aeb6a548c4dcdc5",
+  "heard": "It only says that the build has failed, and not why. The reason stands above it. Scroll up to the first line with the word error, for all the others may come from that one. It names a file, a line, and what is wrong there. Often it is a library that is missing, a name written in two ways, or a sign that was forgotten at the end of the line before.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e127c36d7310a7c85649"
+ },
+ "ask/cap-polar": {
+  "mark": "3c89fe1a149917096687",
+  "heard": "On an electrolytic capacitor, the light stripe marks minus, and the longer leg is plus. A tantalum one is marked at its plus. Ceramic and film capacitors have neither, and may stand in the place of one that has, if their farads and volts are enough. Never the other way round. Put in backwards, an electrolytic one gets hot, swells, and can burst.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9c28396496bb2122dffc"
+ },
+ "ask/regulator-noise": {
+  "mark": "446fb5e9f8da831f0bb9",
+  "heard": "A regulator with three legs makes no sound. One that switches has a coil, and its wire trembles in time with the switching. When little current flows it does so in slow groups, and that is heard as a whine. It does no harm. A click again and again is something else. It starts, finds too much load or a short, and stops. Take the load away and see whether it is quiet then.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "900266787fa7f9ee8a91"
+ },
+ "ask/without-breadboard": {
+  "mark": "70abe011b5ec87f7c3d5",
+  "heard": "Yes, most modules have pins of their own, and jumper wires with a socket at one end lead them straight to the board. Where one pin has to go to several parts, as ground and 3.3 volts do, a small block with screws or a row of sockets shares it out. For what shall stay, solder it onto a board with holes. Never twist bare wires together on the table. They touch, and that can end a board.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "45d58940665efbab86c5"
+ },
+ "ask/rectifier": {
+  "mark": "9fdcb20c5fda4fb5c5ba",
+  "heard": "A diode lets current through one way only. One of them keeps every second half of the AC, half wave. Four in a bridge turn the other half over, so that both are used, full wave. What comes out goes one way, but in beats, so a large capacitor behind it fills the gaps and a regulator makes it steady. For the mains do not build this, take a finished adapter, for its parts can kill you.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "1f094cbd351724786f46"
+ },
+ "ask/transformer": {
+  "mark": "07bba0688d43c06f3bdc",
+  "heard": "Two coils share one iron core. A C in the first one makes a magnetic field that changes all the time, and a changing field makes a voltage in the second one. The volts go as the turns. With a tenth of the turns, there comes a tenth of the volts and up to 10 times the current. Steady DC changes nothing, so nothing comes out, and the first coil only gets hot.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "0143ba912b385073b480"
+ },
+ "ask/in-parallel": {
+  "mark": "11a826edb9899a7e1d76",
+  "heard": "Side by side or parallel, the left legs share one row of holes and the right legs another. All of them get the same volts and the current splits up. In a row or in series, the end of the first and the start of the second share a row of holes and nothing else is in it. Resisters in a row add up, and side by side they are less than the smallest of them. With capacitors, it is the other way round.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "22e57b54b256f0220429"
+ },
+ "ask/stm32-no-target": {
+  "mark": "119ad61a3ab76d19852b",
+  "heard": "between the computer and the chip sits an ST link. See which of them is silent. No probe means it's cable or it's driver. No target means the wires SWDIO, SWCLK, ground and 3.3 volts or a chip without power. A program that uses those two pins or sleeps locks you out. Connect while you hold reset. Over a serial adapter, activating device KO says that the loader did not start. Put the boot zero jumper on one and press reset.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "91c1be5d882f171f80d8"
+ },
+ "ask/ide-hangs": {
+  "mark": "2f3d2d7e509d83cb55ca",
+  "heard": "The first build for a board takes some minutes, for all its libraries are built once, with an antivirus that reads every file it takes far longer. When it stands at downloading index, close the serial monitor and the plotter and press verify again. Version two is known to hang there while one of them is open. It also needs the internet at that moment, and a wrong address in the settings under boards manager URLs holds it up as well.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9254a838c65501c01bd8"
+ },
+ "ask/only-shown": {
+  "mark": "007715e30a4e0fff4b53",
+  "heard": "Arduino IDE says that when it should only show a file, mostly the ticket use external editor is set, open file, then preferences, and take it away. A file you came to by go to definition belongs to a library, and that one is only shown. If neither is so, save the sketch under another name and type in the copy. In Liab you can type in every example, and save copy keeps what you made of it.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "36a62ecdbdee10f5c3cd"
+ },
+ "ask/web-flasher": {
+  "mark": "d1202c9ce1d7aff242b8",
+  "heard": "Some browsers let a page talk to a USB port once you allow it, Chrome and Edge do. Then a page such as ESPWebTools writes a finished program onto an ESP32, plug the board in, press Connect, choose its port and wait. WLED and ESPHome come that way. What was on the board before is gone. For a program of your own, you need none of it. Press Upload here.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5c50323675d55c7c2246"
+ },
+ "ask/finished-file": {
+  "mark": "110d239f7bc6641f8779",
+  "heard": "A BIN file is a program that somebody has built already. For an ESP32, the Tool-S Flash writes it—write bin, an address, and the name of the file. One file that holds everything goes to address 0, and a program by itself to hex 10000. Its maker says which it is. For a Pico, the file ends in UF2, and you copy it onto the drive that appears when you hold boot. The program that was there before is gone, then.",
+  "by": "small.en",
+  "alike": 0.994,
+  "heard_in": "4fd6760876728e06f27e"
+ },
+ "ask/phone-app": {
+  "mark": "ef613959d8be101f56c6",
+  "heard": "The quickest app is a web page that the board itself serves. Every phone opens it, and nothing is installed. With M, IT App Inventor, you put an app together from blocks. Its web block fetches a page from the address of the board, such as slash value or slash on, and its Bluetooth block talks to an HC05. Begin with the page. Once a browser shows the number, the block gets it too.",
+  "by": "small.en",
+  "alike": 0.966,
+  "heard_in": "f0281009a44a8dea9663"
+ },
+ "ask/npn-or-pnp": {
+  "mark": "b0908975e1bc1c8c2595",
+  "heard": "Its number says it. 2N2222, BC547, and 2N3904 are NPN, and 2N2907, BC557, and 2N3906 are PNP. Without a number, set the multimeter to the sign of a diode and try the legs two by two. One leg shows about 0.7 volts with each of the other two. That is the base. If the red tip is on it then, It is NPN, and if the black one is PNP, the collector shows a little less than the emitter.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b1a1da6457d87077b74a"
+ },
+ "ask/plus-side": {
+  "mark": "f1bd3edccb8addc0c473",
+  "heard": "An NPN or an N-channel MOSFET stands between the part and ground, and that is right for nearly everything. Where a part must keep its ground and lose its plus, a PNP or a P-channel stands in the plus. It opens when its base or gate is pulled low, so the pin works the other way round. If that plus is more than 3.3 volts, the pin cannot close it. Let a small NPN do the pulling.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "34d0be931038c92ce13f"
+ },
+ "ask/two-regulators": {
+  "mark": "0e61ef365485e94e2edc",
+  "heard": "not side by side. One of them has a slightly higher voltage, carries the whole load and gets hot, while the other one idles. For more current, take one larger regulator, or give each of them its own part of the circuit, with the grounds joined. One behind the other is fine, from 12 volts to 5 with one that switches, and from there to 3.3 with a small one.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "dd9a0b9a4b7501b3fa5c"
+ },
+ "ask/zener": {
+  "mark": "d3248d936690fc4f2625",
+  "heard": "It lets current through backwards as soon as its own voltage is reached, and so it holds that voltage. A resistor in front of it takes the rest. That is good for a reference, or to protect a pin, and for a load of some milliamps. For a board it is too weak, take a regulator. The ring on it points to plus, so it stands the other way round than a common diode.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9e57394e0c3fac70e890"
+ },
+ "ask/resistor-values": {
+  "mark": "be5b28c039257bba2476",
+  "heard": "There are 12 steps on the way from 1 to 10. 1, 1.2, 1.5, 1.8, 2.2, 2.7, 3.3, 3.9, 4.7, 5.6, 6.8, and 8.2. After that, they come again with a zero more, 10, 12, 15, up to some millions. They lie so close that each of them, 10% off, touches the next one. A gold ring says 5%, and a brown one at that place one. So never mind a few ohms, take the nearest one you have.",
+  "by": "small.en",
+  "alike": 0.987,
+  "heard_in": "d223b15a87baf9992bf1"
+ },
+ "ask/diode-drop": {
+  "mark": "52246a3d4e7e789be5e7",
+  "heard": "A common diode takes about 0.7 volts, and nearly as much at little current as at much. So too in a row make 3.6 volts of 5, which we'll do for some parts. It gets warm from that, 0.7 watts for each amp. With hardly any current it takes less, and then the voltage is higher than you think. For a chip that wants its 3.3 volts take a regulator, and for a signal two resistors.",
+  "by": "small.en",
+  "alike": 0.974,
+  "heard_in": "cf338805f2559e313029"
+ },
+ "ask/chip-transistors": {
+  "mark": "6aa65ab1a98ea407b575",
+  "heard": "A chip as an Epico or an ESP32 has tens of millions, and most of them are its memory. Each bit of RAM takes six. The processor of a laptop has ten to twenty billion, and the largest chips for artificial intelligence have more than a hundred billion. The first processor, the Intel 40004 of 1971, had 2,300. That the number doubles about every two years is called Moore's Law.",
+  "by": "small.en",
+  "alike": 0.988,
+  "heard_in": "b91f1fa3e0e0ce263ee0"
+ },
+ "ask/expected-name": {
+  "mark": "81ef2b8554f503549616",
+  "heard": "Here Rust wants a name and finds something else. Often the name is one of its own words, such as type, match, move, ref, or loop. Take another one, as in kind for type. Or a bracket or a comma stands there that is one too many, or the name begins with a digit or has a minus sign in it. With our hash in front, as in our hash type, a word of Rust is allowed as a name after all.",
+  "by": "small.en",
+  "alike": 0.963,
+  "heard_in": "a686630c8def84ec6c3c"
+ },
+ "ask/digit-letter": {
+  "mark": "3abe61ab43701b38bf75",
+  "heard": "A digit and the letter that shows it are two things. The letter seven has the number 55. From a digit to its letter goes char from digit, or the number of the letters zero with the digit added. Back goes to digit, which gives some with the digit, and none for what is no digit. A number of several digits is written into a string with write.",
+  "by": "small.en",
+  "alike": 0.998,
+  "heard_in": "0d0aad90b35b0aa8d8de"
+ },
+ "ask/capacitor-battery": {
+  "mark": "bbef521b010782c218f1",
+  "heard": "For moments only, 1,000 microfarads keep a board alive for about a hundredth of a second, enough to save one last value. A supercapacitor of one farad does it for some 10 seconds and keeps a sleeping board going for about a day. Give it no more volts than stand on it, often 2.7 or 5.5, and charge it through a resistor, for an empty one is like a short circuit.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "13eb622f864d1b82818b"
+ },
+ "ask/knob-no-motor": {
+  "mark": "0b77879c2820a31f7fc2",
+  "heard": "A knob stands a tenth to half a watt, so some milliamps. With a motor or a strip of lights in its circuit, its track burns through. So let it tell a number. Its middle leg goes to an analog pin, and another pin drives a transistor or a motor driver with PWM. Without a program, a small board with a knob on it does the same, sold as a PWM dimmer or as a speed control.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f08a02b11e4cd6d9f9eb"
+ },
+ "ask/knob-turns": {
+  "mark": "85c0d4caf12dd9b59002",
+  "heard": "A common one turns 270 to 300 degrees, from one stop to the other. So with kilo, which gives 0 to 1000, one degree is a little more than 3. One with 10 turns, such as the 3590s, sets a value 10 times as finely. What turns without an end is a rotary encoder. It counts clicks, and has no position of its own.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "09908d077910ea1efd7a"
+ },
+ "ask/buck-or-boost": {
+  "mark": "9628f6414d0e184815bd",
+  "heard": "A buck makes less of a voltage and never more. The LM2596 makes 5 volts of 7 to 40. A boost makes more. The MT3608 makes 5 or 12 volts of the 3.7 of a cell. A buck boost does both, for a battery that stands now above and now below what you need. Turn its screw with a multimeter beside it, before anything hangs on it. And no more watts come out than go in.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "7993d730e52f87384130"
+ },
+ "ask/breadboard-power": {
+  "mark": "acc369bc698328eb2411",
+  "heard": "It sits on one end of the breadboard, and its plus and minus have to fall onto the plus and the minus of the long rows. A jumper on each side sets that side to 3.3 or 5 volts. It takes 7 to 12 volts at its round plug, or USB. Join its ground with that of your board and leave its plus away from a board that has its own USB cable. Count on half an amp, for it gets hot.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c0de0a5f1fd26e1f13eb"
+ },
+ "ask/kit-strip": {
+  "mark": "5d5538faa6fbba521c81",
+  "heard": "A row of colored lights on one wire. It needs one pin. What a light is told is kept here first. Show sends all of it down the wire at once.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "6e61bf58279802f178e5"
+ },
+ "ask/word-strip-rainbow": {
+  "mark": "66d7fcb5a46d8a4d1e69",
+  "heard": "A color of the rainbow by its place on the circle of colors, in degrees. 0 is red, 60 yellow, 120 green, 240 blue, and at 360 it is red again. Gives how much red, green, and blue.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "417dd535b59980c3ed25"
+ },
+ "ask/word-strip-new": {
+  "mark": "de8530a6ecefaa1d6c79",
+  "heard": "lights on a pin, and how many there are, up to 300. All of them are dark to begin with.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "97710d09148f08da74f5"
+ },
+ "ask/word-strip-color": {
+  "mark": "2c5dd1176973fa23b5ab",
+  "heard": "gives one light a color, how much red, green, and blue, each from 0 to 255. Counting begins at 0, so the first light is 0. It is seen at the next show.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "10b57fb8f1f3fb963218"
+ },
+ "ask/word-strip-fill": {
+  "mark": "1f1587c8f08c2b6bdea1",
+  "heard": "gives every light the same color.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "bd8978049a7fe6d5c981"
+ },
+ "ask/word-strip-clear": {
+  "mark": "45dc77ff9ea513cf7b9b",
+  "heard": "makes every light dark at the next show.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "5f70ef8b1aab56c03366"
+ },
+ "ask/word-strip-turn": {
+  "mark": "803ff171da02807ac502",
+  "heard": "moves every color one light on, and the last one to the front. In a loop with a short weight, the colors run along the strip.",
+  "by": "small.en",
+  "alike": 0.978,
+  "heard_in": "11036cc3be9ea4f5dbdb"
+ },
+ "ask/word-strip-brightness": {
+  "mark": "c194d3a0510ca4335df4",
+  "heard": "How bright all of them are, from 0 to 100, from the next show on. They are strong lights. 20 is plenty on a table, and a white one at 100 takes 60 milliamps.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "be8a1ae1eacd5a60b610"
+ },
+ "ask/word-strip-len": {
+  "mark": "8bdc9239f3852a628371",
+  "heard": "how many lights it has.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "2a1e2c437f88d38b5a41"
+ },
+ "ask/word-strip-redfirst": {
+  "mark": "a39717fae02b0753d763",
+  "heard": "for lights that want their red first. Most want green first, and with the wrong one red and green change places, strip new pin A8, red first.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9c37200d8c6b219adf20"
+ },
+ "ask/word-strip-show": {
+  "mark": "4364ec05ee7e97493f73",
+  "heard": "sends the colors down the wire, only now they are seen.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "113fc9559a1f7a0d0ec8"
+ },
+ "words-that-are-offered/10": {
+  "mark": "5bad223fa87bb5074d0c",
+  "heard": "So there are three helpers. The list offers words while you type. The card mends what the compiler can name, and Ask gives you lines for a thing you want done. None of them writes the program for you, they spell the words, and you say what they are for.",
+  "by": "small.en",
+  "alike": 1.0
  }
 }
