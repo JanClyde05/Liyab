@@ -284,8 +284,8 @@ second, and Upload reads Sent.
 
 ### Her voice
 
-Every step of every lesson is recorded, and so are her greeting, the lines above and all she says in Ask: 5,365
-recordings, 17 hours, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
+Every step of every lesson is recorded, and so are her greeting, the lines above and all she says in Ask: 5,777
+recordings, nearly 19 hours, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
 `af_heart` raised in pitch to sound younger, by `tools/make_lia.py`. Nothing is sent anywhere
 and the internet is not needed.
 
@@ -1197,7 +1197,7 @@ A second pool of such questions showed kinds that no note can hold, because each
 way of finding helps there. A note takes a quarter of an hour, so the hole could not be filled by hand
 ([study 41](research/41-why-she-misses.md)).
 
-- **`answers/known.tsv` holds some 57,000 short answers, asked in 92,000 ways.** The teacher wrote them: to 900 subjects, and to questions as
+- **`answers/known.tsv` holds some 91,000 short answers, asked in 128,000 ways.** The teacher wrote them: to 900 subjects, and to questions as
   people typed them, 10,832 of these to whole questions ("how do I know if my relay is bad"). Then it read each of them twice more with a strict eye, and only what passed both readings is here. A third reading of all of them found one in forty
   to mend or to leave out. 1,893 have a small
   Rust program that was compiled and run, and what it printed stands with it.
@@ -1210,7 +1210,7 @@ way of finding helps there. A note takes a quarter of an hour, so the hole could
   time. The bank may speak where she asks back, stops, guesses, or answers with one of the weak kinds. It never takes the place of a card, a
   sure note, a program or a sum. A card that was only a guess stays, and gets the words of the bank below its own.
 - **It has its say once, after the talk.** Whether a question goes on from the one before is told by her own answers alone.
-- **She says one of six lines aloud,** and the answer stands below it. 57,000 answers have no recording.
+- **She says one of six lines aloud,** and the answer stands below it. 91,000 answers have no recording.
 - **Who reads of `digitalWrite` is one press away from Rust.** Where an answer names a word of the Arduino language, a row leads to the line of
   Liyab. For questions that do not ask about Arduino such answers were written again in plain words, or left out.
 - It costs 32 MB in the program and some 15 milliseconds for a question.
@@ -1232,6 +1232,36 @@ and never inside a talk:
   from one about a shirt button, and it has to be surer where a word stands in the sentence that is in none of the stored questions.
 
 An alarm of the house that goes off is no matter of electronics. She says to go outside first (`small_talk.rs`).
+
+## One choice over all that is stored (1 January)
+
+Her notes and the bank each had a door of their own, with bars that were set one by one, and what came to the first door was said. For 4,800
+sentences of a class everything that could have been said was graded: something that is stored answered 89 of 100, and what she showed answered
+44 ([study 43](research/43-what-is-stored-and-what-is-chosen.md)).
+
+- **All candidates stand side by side** (`tutor/known/sentences.rs`): the six stored questions that lie nearest, be they of the bank or of a
+  note, her own first three notes, and what she would say. The numbers of a whole sentence take one step towards the short question in it first
+  (`answers/sentence-step.bin`).
+- **The judge reads each of them with the question.** It is the network that Round 21 brought in, taught anew on sentences, on typed questions
+  and on lines of the bank, with some of every older lesson mixed in, for without them it forgot what it had known of the window.
+- **One small net says how probable it is that a candidate answers** (`training/sentences.json`, 40 signs, 8 units). From 0.4 on it is shown, and
+  from 0.25 on it stands on a row.
+- **Said for sure is only what two voices agree on:** this net from 0.6 on, and the older voice, which is her own net with its graded questions for
+  a note and the judge of short questions for a line of the bank. Everything else that is shown has the words "my best guess" over it. With this net
+  alone she was sure of 105 wrong answers at 628 questions out of forums. With both it is 22.
+- **Where two are nearly as probable, a note goes first.** It has her voice, a lesson and rows, and a line of the bank has not. And a note that was
+  sure stays, unless something is clearly better.
+- **What is more than words stays out of it:** programs, wirings, tables, the look at the open sketch, small talk, and a plan that somebody
+  wished for.
+- **An answer that holds in C or with Arduino says so** in its first words, counts for less where nobody asked for that, and has rows to the same
+  in Rust (`tutor/known/in_rust.rs`).
+- **A sure note that leaves out a telling word of the question** gets the line of the bank that has it below, in a frame of its own (`noted`).
+
+Between her own net, which knows the graded questions near by, and the judge, which knows language, a second small net gives each its weight
+(`training/judge.json`, `Second` in `tutor/decide.rs`): it sees how near a graded question lies. Its numbers are kept on the scale of the line
+that stood there before, for the talk has some twenty bars on that scale.
+
+All of these nets have one form, `decide::Net`: signs brought to their middle and spread, one layer of units, one number.
 
 ## The serial monitor holds still (25 December)
 

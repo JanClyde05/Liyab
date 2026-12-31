@@ -15,7 +15,7 @@
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
 use std::collections::HashMap;
-use std::sync::OnceLock;
+use std::sync::{Mutex, OnceLock};
 
 /// How many numbers the encoder gives for a sentence.
 pub const WIDTH: usize = 384;
@@ -149,6 +149,9 @@ pub struct Encoder {
     /// Round 15: a checker has a head that reads the first row: pooled, then one number.
     pooler: Option<Linear>,
     classifier: Option<Linear>,
+    /// Round 29: the last few texts with their numbers. A question of a few words was read five times on its way to an answer and a
+    /// sentence seven times, since it is looked at from several sides.
+    recent: Mutex<Vec<(String, Vec<f32>)>>,
 }
 
 fn half(bits: u16) -> f32 {
@@ -293,58 +296,6 @@ unsafe fn dot_wide(a: &[f32], b: &[f32]) -> f32 {
     }
 }
 
-/// The sum of the products of a row of numbers and a row of steps.
-fn dot_steps(steps: &[u8], values: &[f32]) -> f32 {
-    #[cfg(target_arch = "x86_64")]
-    {
-        if std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
-            // SAFETY: both features were just found in the processor this runs on.
-            return unsafe { dot_steps_wide(steps, values) };
-        }
-    }
-    dot_steps_plain(steps, values)
-}
-
-fn dot_steps_plain(steps: &[u8], values: &[f32]) -> f32 {
-    steps.iter().zip(values).map(|(step, value)| f32::from(step.cast_signed()) * value).sum()
-}
-
-/// `dot_steps` with four sums of eight numbers each, as `dot_wide` has them. The bytes are made into numbers
-/// eight at a time on the way.
-#[cfg(target_arch = "x86_64")]
-#[target_feature(enable = "avx2,fma")]
-unsafe fn dot_steps_wide(steps: &[u8], values: &[f32]) -> f32 {
-    use std::arch::x86_64::{
-        __m128i, _mm256_add_ps, _mm256_cvtepi32_ps, _mm256_cvtepi8_epi32, _mm256_fmadd_ps, _mm256_loadu_ps, _mm256_setzero_ps,
-        _mm256_storeu_ps, _mm_loadl_epi64,
-    };
-    let length = steps.len().min(values.len());
-    let (from_steps, from_values) = (steps.as_ptr(), values.as_ptr());
-    // SAFETY: every read below is of eight bytes and eight numbers that begin before `length - 7`, or of one
-    // of each before `length`, and both rows hold at least `length`.
-    unsafe {
-        let mut sums = [_mm256_setzero_ps(); 4];
-        let mut at = 0;
-        while at + 32 <= length {
-            for (lane, sum) in sums.iter_mut().enumerate() {
-                let bytes = _mm_loadl_epi64(from_steps.add(at + 8 * lane).cast::<__m128i>());
-                let x = _mm256_cvtepi32_ps(_mm256_cvtepi8_epi32(bytes));
-                *sum = _mm256_fmadd_ps(x, _mm256_loadu_ps(from_values.add(at + 8 * lane)), *sum);
-            }
-            at += 32;
-        }
-        let both = _mm256_add_ps(_mm256_add_ps(sums[0], sums[1]), _mm256_add_ps(sums[2], sums[3]));
-        let mut parts = [0.0f32; 8];
-        _mm256_storeu_ps(parts.as_mut_ptr(), both);
-        let mut sum: f32 = parts.iter().sum();
-        while at < length {
-            sum += f32::from((*from_steps.add(at)).cast_signed()) * *from_values.add(at);
-            at += 1;
-        }
-        sum
-    }
-}
-
 /// How many threads read a text of so many word pieces: one for a short question, where
 /// starting threads costs more than it saves, and otherwise one for every sixteen pieces, up
 /// to the processors of the computer and to four. `LIYAB_SENSE_THREADS` sets another most: 1
@@ -377,6 +328,179 @@ fn shared<W: Fn(usize, &mut [f32]) + Sync>(out: &mut [f32], a_share: usize, work
     });
 }
 
+/// The attention for the rows from `first` on: in each of its heads a row takes from every row what that row carries, the more the
+/// better that row answers what this one asks for. `read` holds for every row what it asks for, what it answers to and what it carries,
+/// side by side. Round 29: what the rows answer to and carry in one head is laid close together first. It lay five kilobytes apart
+/// before, and a third of the time of a reading went into waiting for it.
+fn attend(read: &[f32], heads: usize, first: usize, out: &mut [f32]) {
+    let (width, triple, size) = (WIDTH, 3 * WIDTH, WIDTH / heads);
+    let rows = read.len() / triple;
+    let scale = 1.0 / (size as f32).sqrt();
+    let (mut answers, mut carries, mut weights) = (vec![0.0f32; rows * size], vec![0.0f32; rows * size], vec![0.0f32; rows]);
+    for head in 0..heads {
+        let at = head * size;
+        for (row, (answer, carry)) in answers.chunks_exact_mut(size).zip(carries.chunks_exact_mut(size)).enumerate() {
+            answer.copy_from_slice(&read[row * triple + width + at..][..size]);
+            carry.copy_from_slice(&read[row * triple + 2 * width + at..][..size]);
+        }
+        for (local, out) in out.chunks_exact_mut(width).enumerate() {
+            let asked = &read[(first + local) * triple + at..][..size];
+            take(asked, &answers, &carries, scale, &mut weights, &mut out[at..at + size]);
+        }
+    }
+}
+
+/// What one row takes in one head.
+fn take(asked: &[f32], answers: &[f32], carries: &[f32], scale: f32, weights: &mut [f32], out: &mut [f32]) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        let is_whole = asked.len() == HEAD && out.len() == HEAD && answers.len() == weights.len() * HEAD && carries.len() == answers.len();
+        if is_whole && std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+            // SAFETY: both features were just found in the processor this runs on, and the rows are as long as they have to be.
+            unsafe { take_wide(asked, answers, carries, scale, weights, out) };
+            return;
+        }
+    }
+    let size = asked.len();
+    let mut most = f32::NEG_INFINITY;
+    for (weight, answer) in weights.iter_mut().zip(answers.chunks_exact(size)) {
+        *weight = dot(asked, answer) * scale;
+        most = most.max(*weight);
+    }
+    let mut total = 0.0;
+    for weight in weights.iter_mut() {
+        *weight = (*weight - most).exp();
+        total += *weight;
+    }
+    out.fill(0.0);
+    for (weight, carry) in weights.iter().zip(carries.chunks_exact(size)) {
+        let portion = weight / total;
+        for (into, from) in out.iter_mut().zip(carry) {
+            *into += portion * from;
+        }
+    }
+}
+
+/// How many numbers a row has in one head of the networks Lia reads with.
+const HEAD: usize = 32;
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn take_wide(asked: &[f32], answers: &[f32], carries: &[f32], scale: f32, weights: &mut [f32], out: &mut [f32]) {
+    use std::arch::x86_64::{
+        _mm256_castps256_ps128, _mm256_div_ps, _mm256_extractf128_ps, _mm256_fmadd_ps, _mm256_hadd_ps, _mm256_loadu_ps, _mm256_mul_ps,
+        _mm256_set1_ps, _mm256_setzero_ps, _mm256_storeu_ps, _mm256_sub_ps, _mm_add_ps, _mm_storeu_ps,
+    };
+    let rows = weights.len();
+    let (from, all) = (asked.as_ptr(), answers.as_ptr());
+    // SAFETY: `asked` and `out` hold HEAD numbers, `answers` and `carries` hold HEAD for every weight, and every read and write lies in one of them.
+    unsafe {
+        let wanted = [_mm256_loadu_ps(from), _mm256_loadu_ps(from.add(8)), _mm256_loadu_ps(from.add(16)), _mm256_loadu_ps(from.add(24))];
+        let mut row = 0;
+        // Four rows at a time: a sum of eight numbers for each, and from those four numbers.
+        while row + 4 <= rows {
+            let mut sums = [_mm256_setzero_ps(); 4];
+            for (lane, wanted) in wanted.iter().enumerate() {
+                for (other, sum) in sums.iter_mut().enumerate() {
+                    *sum = _mm256_fmadd_ps(*wanted, _mm256_loadu_ps(all.add((row + other) * HEAD + 8 * lane)), *sum);
+                }
+            }
+            let paired = _mm256_hadd_ps(_mm256_hadd_ps(sums[0], sums[1]), _mm256_hadd_ps(sums[2], sums[3]));
+            _mm_storeu_ps(weights.as_mut_ptr().add(row), _mm_add_ps(_mm256_castps256_ps128(paired), _mm256_extractf128_ps(paired, 1)));
+            row += 4;
+        }
+        while row < rows {
+            weights[row] = dot(asked, &answers[row * HEAD..(row + 1) * HEAD]);
+            row += 1;
+        }
+        let most = weights.iter().copied().fold(f32::NEG_INFINITY, f32::max);
+        let mut at = 0;
+        while at + 8 <= rows {
+            let place = weights.as_mut_ptr().add(at);
+            _mm256_storeu_ps(place, exp_wide(_mm256_mul_ps(_mm256_sub_ps(_mm256_loadu_ps(place), _mm256_set1_ps(most)), _mm256_set1_ps(scale))));
+            at += 8;
+        }
+        for weight in &mut weights[at..] {
+            *weight = ((*weight - most) * scale).exp();
+        }
+        let total: f32 = weights.iter().sum();
+        let mut sums = [_mm256_setzero_ps(); 4];
+        for (row, weight) in weights.iter().enumerate() {
+            let portion = _mm256_set1_ps(*weight);
+            for (lane, sum) in sums.iter_mut().enumerate() {
+                *sum = _mm256_fmadd_ps(portion, _mm256_loadu_ps(carries.as_ptr().add(row * HEAD + 8 * lane)), *sum);
+            }
+        }
+        for (lane, sum) in sums.iter().enumerate() {
+            _mm256_storeu_ps(out.as_mut_ptr().add(8 * lane), _mm256_div_ps(*sum, _mm256_set1_ps(total)));
+        }
+    }
+}
+
+/// e to the power of eight numbers that are nought or less, to within some 2e-7 of each: the exponent of two is taken out, and a line of the
+/// sixth power gives the rest (Cephes, `expf`).
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+fn exp_wide(x: std::arch::x86_64::__m256) -> std::arch::x86_64::__m256 {
+    use std::arch::x86_64::{
+        _mm256_add_epi32, _mm256_add_ps, _mm256_castsi256_ps, _mm256_cvtps_epi32, _mm256_floor_ps, _mm256_fmadd_ps, _mm256_fnmadd_ps, _mm256_max_ps, _mm256_mul_ps, _mm256_set1_epi32,
+        _mm256_set1_ps, _mm256_slli_epi32,
+    };
+    let number = |value: f32| _mm256_set1_ps(value);
+    let x = _mm256_max_ps(x, number(-87.0));
+    let twos = _mm256_floor_ps(_mm256_fmadd_ps(x, number(std::f32::consts::LOG2_E), number(0.5)));
+    let rest = _mm256_fnmadd_ps(twos, number(-2.121_944_4e-4), _mm256_fnmadd_ps(twos, number(0.693_359_4), x));
+    let mut line = number(1.987_569_1e-4);
+    for part in [1.398_199_9e-3, 8.333_452e-3, 4.166_579_6e-2, 1.666_666_5e-1, 0.5] {
+        line = _mm256_fmadd_ps(line, rest, number(part));
+    }
+    let line = _mm256_fmadd_ps(_mm256_mul_ps(line, rest), rest, _mm256_add_ps(rest, number(1.0)));
+    let power = _mm256_slli_epi32(_mm256_add_epi32(_mm256_cvtps_epi32(twos), _mm256_set1_epi32(127)), 23);
+    _mm256_mul_ps(line, _mm256_castsi256_ps(power))
+}
+
+/// The sums of the products of a row of weights with each of three rows of values that stand one after another. The weights are
+/// fetched once for the three, and the sums come out to the bit as `dot` has them.
+fn dot_three(weights: &[f32], values: &[f32]) -> [f32; 3] {
+    let length = weights.len();
+    #[cfg(target_arch = "x86_64")]
+    {
+        if length % 32 == 0 && values.len() >= 3 * length && std::arch::is_x86_feature_detected!("avx2") && std::arch::is_x86_feature_detected!("fma") {
+            // SAFETY: both features were just found in the processor this runs on, the rows are a whole number of blocks long, and
+            // there are three of them.
+            return unsafe { dot_three_wide(weights, values) };
+        }
+    }
+    [0, 1, 2].map(|row| dot(weights, &values[row * length..(row + 1) * length]))
+}
+
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,fma")]
+unsafe fn dot_three_wide(weights: &[f32], values: &[f32]) -> [f32; 3] {
+    use std::arch::x86_64::{_mm256_add_ps, _mm256_fmadd_ps, _mm256_loadu_ps, _mm256_setzero_ps, _mm256_storeu_ps};
+    let length = weights.len();
+    let (from, rows) = (weights.as_ptr(), values.as_ptr());
+    // SAFETY: `length` is a multiple of 32 and `values` holds three rows of it, so every read of eight numbers lies inside.
+    unsafe {
+        let mut sums = [[_mm256_setzero_ps(); 4]; 3];
+        let mut at = 0;
+        while at < length {
+            for lane in 0..4 {
+                let weight = _mm256_loadu_ps(from.add(at + 8 * lane));
+                for (row, sums) in sums.iter_mut().enumerate() {
+                    sums[lane] = _mm256_fmadd_ps(weight, _mm256_loadu_ps(rows.add(row * length + at + 8 * lane)), sums[lane]);
+                }
+            }
+            at += 32;
+        }
+        sums.map(|sums| {
+            let mut parts = [0.0f32; 8];
+            _mm256_storeu_ps(parts.as_mut_ptr(), _mm256_add_ps(_mm256_add_ps(sums[0], sums[1]), _mm256_add_ps(sums[2], sums[3])));
+            parts.iter().sum()
+        })
+    }
+}
+
 impl Linear {
     /// Every row of `x` (`rows` of `inputs` numbers) times the weights, plus the bias.
     fn apply(&self, x: &[f32], rows: usize) -> Vec<f32> {
@@ -387,31 +511,69 @@ impl Linear {
     }
 
     /// Every row of `x` times the weights, plus the bias, into `y`, whose rows are `stride`
-    /// numbers long: the result goes into each row from `offset` on. Sixteen rows are taken
+    /// numbers long: the result goes into each row from `offset` on. A few rows are taken
     /// at a time, so that they stay in the processor's nearest memory while every row of
-    /// weights passes over them.
+    /// weights passes over them. Weights that are steps are made into numbers once for all of
+    /// them (Round 29).
     fn fill(&self, x: &[f32], y: &mut [f32], stride: usize, offset: usize) {
-        const TOGETHER: usize = 16;
-        for (block, into) in x.chunks(TOGETHER * self.inputs).zip(y.chunks_mut(TOGETHER * stride)) {
+        let together = if self.inputs > 2 * WIDTH { 6 } else { 15 };
+        let mut wide = vec![0.0f32; self.inputs];
+        for (block, into) in x.chunks(together * self.inputs).zip(y.chunks_mut(together * stride)) {
             match &self.weight {
                 Rows::Whole(weight) => {
                     for (output, weights) in weight.chunks_exact(self.inputs).enumerate() {
-                        let bias = self.bias[output];
-                        for (row, values) in block.chunks_exact(self.inputs).enumerate() {
-                            into[row * stride + offset + output] = bias + dot(weights, values);
-                        }
+                        pass_over(weights, 1.0, self.bias[output], block, &mut into[offset + output..], stride);
                     }
                 }
                 Rows::Steps { of, step } => {
                     for ((output, steps), step) in of.chunks_exact(self.inputs).enumerate().zip(step) {
-                        let bias = self.bias[output];
-                        for (row, values) in block.chunks_exact(self.inputs).enumerate() {
-                            into[row * stride + offset + output] = bias + step * dot_steps(steps, values);
-                        }
+                        widen(steps, &mut wide);
+                        pass_over(&wide, *step, self.bias[output], block, &mut into[offset + output..], stride);
                     }
                 }
             }
         }
+    }
+}
+
+/// Bytes made into numbers.
+fn widen(steps: &[u8], wide: &mut [f32]) {
+    #[cfg(target_arch = "x86_64")]
+    {
+        if std::arch::is_x86_feature_detected!("avx2") {
+            // SAFETY: the feature was just found in the processor this runs on.
+            unsafe { widen_wide(steps, wide) };
+            return;
+        }
+    }
+    for (number, step) in wide.iter_mut().zip(steps) {
+        *number = f32::from(step.cast_signed());
+    }
+}
+
+/// The same lines, with eight numbers at a time where the compiler sees that it may.
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2")]
+fn widen_wide(steps: &[u8], wide: &mut [f32]) {
+    for (number, step) in wide.iter_mut().zip(steps) {
+        *number = f32::from(step.cast_signed());
+    }
+}
+
+/// One row of weights and a few rows of values: each sum goes into the column of `into`, a `stride` apart.
+fn pass_over(weights: &[f32], step: f32, bias: f32, block: &[f32], into: &mut [f32], stride: usize) {
+    let threes = block.chunks_exact(3 * weights.len());
+    let rest = threes.remainder();
+    let mut at = 0;
+    for three in threes {
+        for sum in dot_three(weights, three) {
+            into[at] = bias + step * sum;
+            at += stride;
+        }
+    }
+    for values in rest.chunks_exact(weights.len()) {
+        into[at] = bias + step * dot(weights, values);
+        at += stride;
     }
 }
 
@@ -705,6 +867,7 @@ impl Encoder {
             epsilon: config.layer_norm_eps as f32,
             pooler,
             classifier,
+            recent: Mutex::default(),
             vocab,
             source: header.source,
             revision: header.revision,
@@ -815,6 +978,22 @@ impl Encoder {
 
     /// The 384 numbers of a text, of length one.
     pub fn embed(&self, text: &str) -> Vec<f32> {
+        const KEPT: usize = 8;
+        let read_before = |recent: &Vec<(String, Vec<f32>)>| recent.iter().find(|(of, _)| of == text).map(|(_, numbers)| numbers.clone());
+        if let Some(numbers) = self.recent.lock().ok().and_then(|recent| read_before(&recent)) {
+            return numbers;
+        }
+        let numbers = self.read_anew(text);
+        if let Ok(mut recent) = self.recent.lock() {
+            if recent.len() >= KEPT {
+                recent.remove(0);
+            }
+            recent.push((text.to_string(), numbers.clone()));
+        }
+        numbers
+    }
+
+    fn read_anew(&self, text: &str) -> Vec<f32> {
         let ids = self.pieces(text);
         let kinds = vec![0; ids.len()];
         let x = self.hidden(&ids, &kinds, workers(ids.len()));
@@ -864,8 +1043,6 @@ impl Encoder {
             }
         }
         self.first_norm.apply(&mut x, self.epsilon);
-        let size = width / self.heads;
-        let scale = 1.0 / (size as f32).sqrt();
         // The rows each thread takes.
         let share = rows.div_ceil(threads);
         for layer in &self.layers {
@@ -882,33 +1059,7 @@ impl Encoder {
             // The attention: in each of its heads a row takes from every row what that row
             // carries, the more the better that row answers what this one asks for.
             let mut context = vec![0.0f32; rows * width];
-            shared(&mut context, share * width, |index, part| {
-                let mut weights = vec![0.0f32; rows];
-                for (local, out) in part.chunks_exact_mut(width).enumerate() {
-                    let row = index * share + local;
-                    for head in 0..self.heads {
-                        let at = head * size;
-                        let asked = &read[row * triple + asks + at..][..size];
-                        let mut most = f32::NEG_INFINITY;
-                        for (other, weight) in weights.iter_mut().enumerate() {
-                            *weight = dot(asked, &read[other * triple + answers + at..][..size]) * scale;
-                            most = most.max(*weight);
-                        }
-                        let mut total = 0.0;
-                        for weight in weights.iter_mut() {
-                            *weight = (*weight - most).exp();
-                            total += *weight;
-                        }
-                        let out = &mut out[at..at + size];
-                        for (other, weight) in weights.iter().enumerate() {
-                            let portion = weight / total;
-                            for (into, from) in out.iter_mut().zip(&read[other * triple + carries + at..][..size]) {
-                                *into += portion * from;
-                            }
-                        }
-                    }
-                }
-            });
+            shared(&mut context, share * width, |index, part| attend(&read, self.heads, index * share, part));
             // The rest of the layer, row by row: what was attended to is added to the row,
             // then a wider layer and back, added again.
             let wide = layer.widen.bias.len();
@@ -1170,6 +1321,15 @@ impl Coarse {
         rows
     }
 
+    /// How near one row is to the numbers that are given.
+    fn near_of(&self, at: usize, asked: &[f32]) -> f32 {
+        let row = &self.pairs[at * Self::HALF..(at + 1) * Self::HALF];
+        let (first, second) = asked.split_at(Self::HALF);
+        let of = |half: u8| f32::from(half.cast_signed() - Self::MOST);
+        let sum: f32 = row.iter().zip(first.iter().zip(second)).map(|(pair, (one, other))| of(pair & 15) * one + of(pair >> 4) * other).sum();
+        sum * self.step[at]
+    }
+
     fn len(&self) -> usize {
         self.step.len()
     }
@@ -1196,6 +1356,52 @@ impl Coarse {
                 (sum - added) as f32 * step * fine
             })
             .collect()
+    }
+}
+
+/// Round 29: a step from the numbers of one kind of text to those of another: a whole sentence is moved towards the short question in
+/// it. What is stored stays where it is. It is a table of whole numbers that is added to the numbers themselves, with a scale for each row.
+pub struct Step {
+    /// The SHA-256 of the weights of the encoder it was learned with.
+    pub model: String,
+    scale: Vec<f32>,
+    table: Vec<i8>,
+}
+
+#[derive(Deserialize)]
+struct StepHeader {
+    model: String,
+}
+
+impl Step {
+    pub fn read(bytes: &[u8]) -> Option<Self> {
+        if bytes.get(..8) != Some(b"LSTEP001") {
+            return None;
+        }
+        let length = u32::from_le_bytes(bytes.get(8..12)?.try_into().ok()?) as usize;
+        let header: StepHeader = serde_json::from_slice(bytes.get(12..12 + length)?).ok()?;
+        let rows = bytes.get(12 + length..)?;
+        if rows.len() != WIDTH * (4 + WIDTH) {
+            return None;
+        }
+        let (mut scale, mut table) = (Vec::with_capacity(WIDTH), Vec::with_capacity(WIDTH * WIDTH));
+        for row in rows.chunks_exact(4 + WIDTH) {
+            let (first, numbers) = row.split_at(4);
+            scale.push(f32::from_le_bytes(first.try_into().ok()?));
+            table.extend(numbers.iter().map(|number| number.cast_signed()));
+        }
+        Some(Self { model: header.model, scale, table })
+    }
+
+    /// The numbers after the step, of length one again.
+    pub fn taken(&self, numbers: &[f32]) -> Vec<f32> {
+        let added = |row: &[i8], scale: f32| row.iter().zip(numbers).map(|(weight, number)| f32::from(*weight) * number).sum::<f32>() * scale;
+        let mut out: Vec<f32> = numbers.iter().zip(self.table.chunks_exact(WIDTH).zip(&self.scale)).map(|(number, (row, scale))| number + added(row, *scale)).collect();
+        let length = out.iter().map(|number| number * number).sum::<f32>().sqrt().max(1e-9);
+        for number in &mut out {
+            *number /= length;
+        }
+        out
     }
 }
 
@@ -1276,6 +1482,11 @@ impl Lines {
     /// How near each text is to the one whose numbers are given, in order.
     pub fn nearness(&self, asked: &[f32]) -> Vec<f32> {
         self.rows.nearness(asked)
+    }
+
+    /// How near one of the texts is, by its place.
+    pub fn near_of(&self, at: usize, asked: &[f32]) -> f32 {
+        self.rows.near_of(at, asked)
     }
 }
 
@@ -1621,15 +1832,38 @@ mod tests {
     }
 
     #[test]
-    fn a_row_of_steps_counts_as_its_numbers_do() {
+    fn three_rows_at_once_come_out_as_one_by_one() {
         for length in [0usize, 1, 7, 8, 31, 32, 33, 384, 1536, 1541] {
+            // Weights as they are after they were steps, and three rows of values one after another.
             let steps: Vec<u8> = (0..length).map(|index| ((index * 71 % 255) as i32 - 127) as i8).map(i8::cast_unsigned).collect();
-            let values: Vec<f32> = (0..length).map(|index| ((index * 53 % 89) as f32 - 44.0) / 32.0).collect();
-            let exact: f64 = steps.iter().zip(&values).map(|(x, y)| f64::from(x.cast_signed()) * f64::from(*y)).sum();
-            let size: f64 = steps.iter().zip(&values).map(|(x, y)| (f64::from(x.cast_signed()) * f64::from(*y)).abs()).sum();
-            let allowed = 1e-5 * size + 1e-6;
-            assert!((f64::from(dot_steps_plain(&steps, &values)) - exact).abs() <= allowed, "plain, {length}");
-            assert!((f64::from(dot_steps(&steps, &values)) - exact).abs() <= allowed, "as this processor does it, {length}");
+            let mut weights = vec![0.0; length];
+            widen(&steps, &mut weights);
+            assert!(steps.iter().zip(&weights).all(|(step, number)| f32::from(step.cast_signed()) == *number));
+            let values: Vec<f32> = (0..3 * length).map(|index| ((index * 53 % 89) as f32 - 44.0) / 32.0).collect();
+            let each = [0, 1, 2].map(|row| dot(&weights, &values[row * length..(row + 1) * length]));
+            assert_eq!(dot_three(&weights, &values).map(f32::to_bits), each.map(f32::to_bits), "{length}");
+        }
+    }
+
+    /// The attention with eight numbers at a time comes to the same as one number after another.
+    #[test]
+    fn a_row_takes_the_same_either_way() {
+        for rows in [1usize, 3, 4, 7, 8, 9, 40, 101] {
+            let number = |index: usize, turn: usize| ((index * turn % 97) as f32 - 48.0) / 40.0;
+            let asked: Vec<f32> = (0..HEAD).map(|index| number(index, 31)).collect();
+            let answers: Vec<f32> = (0..rows * HEAD).map(|index| number(index, 43)).collect();
+            let carries: Vec<f32> = (0..rows * HEAD).map(|index| number(index, 59)).collect();
+            let scale = 1.0 / (HEAD as f32).sqrt();
+            let sums: Vec<f64> = answers.chunks_exact(HEAD).map(|answer| asked.iter().zip(answer).map(|(x, y)| f64::from(*x) * f64::from(*y)).sum::<f64>() * f64::from(scale)).collect();
+            let most = sums.iter().copied().fold(f64::NEG_INFINITY, f64::max);
+            let shares: Vec<f64> = sums.iter().map(|sum| (sum - most).exp()).collect();
+            let total: f64 = shares.iter().sum();
+            let (mut weights, mut out) = (vec![0.0; rows], vec![0.0; HEAD]);
+            take(&asked, &answers, &carries, scale, &mut weights, &mut out);
+            for (column, taken) in out.iter().enumerate() {
+                let exact: f64 = shares.iter().enumerate().map(|(row, share)| share / total * f64::from(carries[row * HEAD + column])).sum();
+                assert!((f64::from(*taken) - exact).abs() < 1e-5, "{rows} rows, {column}: {taken}, not {exact}");
+            }
         }
     }
 

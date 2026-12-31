@@ -40,8 +40,8 @@ writes the numbers from nothing, in a quarter of an hour.
 
 ## Lists that are still sealed
 
-Nobody has read these: ten `e860571201cad58c`, eleven `92c357f1a8f3cee9`, fifteen `cfecef3505db199b` and seventeen `03c9cb69a3a23d80` (the first 16 digits of the SHA-256 of the list
-as it was dealt). And of those that were read: twelve `793957a0631aa8aa`, thirteen `a304776dc1a35140`, fourteen `c8c62fa2b0216717`, sixteen `21e2434ab6462228`, class seven `9675717205fca0bd`, class eight `256dc9e092122940`,
+Nobody has read these: eleven `92c357f1a8f3cee9` and seventeen `03c9cb69a3a23d80` (the first 16 digits of the SHA-256 of the list as it was dealt). Ten `e860571201cad58c` and fifteen
+`cfecef3505db199b` were opened in [Round 29](../round29/README.md). And of those that were read: twelve `793957a0631aa8aa`, thirteen `a304776dc1a35140`, fourteen `c8c62fa2b0216717`, sixteen `21e2434ab6462228`, class seven `9675717205fca0bd`, class eight `256dc9e092122940`,
 eighteen `9aa0b8a0b49dcb16`, nineteen `e6255f74d51a71da`, twenty `d3f49781a50c4daa`, twenty-one `a99c9d9a3de8b7db`. The programs: before the round's mends 93l `985c4b34b67c27f4`, with the bank 93s `5f069fbfd191edd5`, 93u `12493c6a075f60b1` and 93v `e010f044c4106444`, with the guess at whole sentences 93x `e1cf9b27d9a553ec`, with the first answers to whole questions 93y `c8ace6f836cd35d8`, after the third reading 94a `cb2e3df6a0610992`, and the one that stays 94d `61d8ebdc3aa76c36`. Between those two the bank lost second ways of asking that asked for something else, and gained six answers and two entries that the guard set and the old field questions had asked for. No sealed list was read with 94d.
 
 ## Where the words come from

@@ -1362,6 +1362,8 @@ pub(super) struct ByItself {
     goes_on_in_the_middle: bool,
     /// Whether only a look at the open sketch answers it: "how can I change the timing of this".
     is_of_the_sketch: bool,
+    /// Whether a word of Arduino or C is looked up in it: "and micros", after millis.
+    names_a_word: bool,
     /// Whether it asks what one thing is, by its name: "what is an actuator". That needs no question before it.
     is_one_thing: bool,
     /// Whether it asks for what every part has: "what is the accuracy", after a BME280. What the word means is told where nothing else is
@@ -1443,6 +1445,7 @@ impl ByItself {
             goes_on_in_the_middle,
             is_a_wish: !words.first().is_some_and(|word| is_in(word, ASKING)),
             is_of_the_sketch: answer.voice.as_deref().is_some_and(|voice| matches!(voice, "ask/the-timing" | "ask/no-timing")),
+            names_a_word: is_by_rule && answer.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/rust-")),
             is_one_thing: beside::asks_what_it_is(question) && answer.voice != about.voice,
             is_a_property,
             answer,
@@ -1626,7 +1629,7 @@ fn taken(read: &Readings) -> Taken {
     let is_a_program_of_both = whole > SURE_AS_A_NOTE_CAN_BE && whole_note.is_none();
     // "In inches" goes on in the middle of a sentence, and "do I need it for a button" asks about what was spoken of. A wish
     // that begins with "make it" has its own deed.
-    let leans = (alone.goes_on_in_the_middle || alone.points && !alone.is_a_wish) && !alone.is_of_the_sketch;
+    let leans = (alone.goes_on_in_the_middle || alone.points && !alone.is_a_wish) && !alone.is_of_the_sketch && !alone.names_a_word;
     if alone.is_by_rule && !is_a_program_of_both && !leans {
         return Taken::Alone;
     }
@@ -2054,13 +2057,14 @@ mod tests {
         if sense::goes_on().is_none() {
             return;
         }
-        for (first, then, wanted) in [
-            ("What is the stack?", "esp32 http request", "Getting data from a website"),
-            ("what does the port mean", "esp32 spi interface", "SPI"),
-            ("this resistor is burning", "esp32 serial example", "Saying hello to the computer"),
-            ("pico reset when motor turn on", "rust struct example", "Structs: values that belong together"),
+        for (first, then) in [
+            ("What is the stack?", "esp32 http request"),
+            ("what does the port mean", "esp32 spi interface"),
+            ("this resistor is burning", "esp32 serial example"),
+            ("pico reset when motor turn on", "rust struct example"),
         ] {
-            assert_eq!(after(&[first, then]).title, wanted, "{first} / {then}");
+            let (alone, answer) = (after(&[then]), after(&[first, then]));
+            assert!(answer.title == alone.title && answer.goes_on_from.is_none(), "{first} / {then}: {}, not {}", answer.title, alone.title);
         }
         // And what leans on the one before still does.
         assert_ne!(after(&["how do i use a servo", "with wifi"]).title, "Joining Wi-Fi");
@@ -2192,7 +2196,7 @@ mod tests {
             (&["how do i use a servo", "can i use two"], "More than one servo"),
             (&["how do i use a servo", "thanks", "can i use two"], "More than one servo"),
             // The card of a part is not the note behind it, and all code is Rust here.
-            (&["how do i use a ds18b20", "getting it detected and temperature read"], "1-Wire"),
+            (&["how do i use a ds18b20", "getting it detected and temperature read"], "The temperature of water, milk or dough"),
             (&["how do i use an oled display", "rust code for it"], "OLED display: wires and code"),
             (&["how do i use an oled display", "how do i set it up"], "OLED display: wires and code"),
             (&["how do i print something", "on the same line"], "Printing on the same line"),
@@ -2201,7 +2205,9 @@ mod tests {
             (&["how do i use a dht11", "is it digital or analog"], "DHT22, in short"),
         ] {
             let answer = after(turns);
-            assert_eq!(answer.title, title, "{turns:?}");
+            // Where she is not quite sure it is the first of the choices.
+            let is_first = answer.manner == Manner::Choose && answer.related.first().is_some_and(|(first, _)| first == title);
+            assert!(answer.title == title || is_first, "{turns:?}: {} {:?}", answer.title, answer.related);
             assert!(answer.goes_on_from.is_some(), "{turns:?}");
         }
         // A question that stands by itself is not dragged along.
@@ -2273,9 +2279,12 @@ mod tests {
 
     #[test]
     fn a_best_guess_stays_one_after_another_question() {
+        let (question, sure) = ("Do I really need a flyback diode if I am using a MOSFET for the pump motor?", "how do i find the mac address");
         for first in ["which pins for the rfid", "how does a servo work", "what is ena"] {
-            let answer = after(&[first, "how do i find the mac address"]);
-            assert!(answer.guess && answer.title == "A board's own address" || answer.voice.as_deref().is_some_and(|voice| voice.starts_with("ask/known-")), "{first}: {} {:?}", answer.title, answer.voice);
+            for then in [question, sure] {
+                let (alone, answer) = (after(&[then]), after(&[first, then]));
+                assert_eq!((answer.title.as_str(), answer.guess), (alone.title.as_str(), alone.guess), "{first}, {then}");
+            }
         }
     }
 

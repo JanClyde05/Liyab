@@ -1278,7 +1278,7 @@ fn route(args: &[String]) -> Result<bool, String> {
 fn answer_json(board: &boards::Board, answer: &liyab_core::tutor::Answer) -> serde_json::Value {
     serde_json::json!({
         "board": board.id, "title": answer.title, "text": answer.text,
-        "also": answer.also, "code": answer.more, "voice": answer.voice,
+        "also": answer.also, "noted": answer.noted, "code": answer.more, "voice": answer.voice,
         "change": answer.change, "can_revise": answer.can_revise(),
         "practice": answer.practice.as_ref().map(|draft| &draft.code),
         "target": answer.practice.as_ref().map(|draft| draft.board_id),
@@ -1382,6 +1382,7 @@ fn talk() -> Result<bool, String> {
         if let Some(last) = said["turns"].as_array().and_then(|turns| turns.last()?.as_str()).filter(|_| said["study"] == true) {
             report["sure"] = serde_json::json!(tutor::how_sure(last, board));
             report["bank"] = serde_json::json!(tutor::of_the_bank(last, board));
+            report["meant"] = serde_json::json!(tutor::what_may_be_said(last, board));
         }
         writeln!(out, "{report}")
             .and_then(|()| out.flush())
@@ -1441,13 +1442,16 @@ fn numbers(args: &[String]) -> Result<bool, String> {
 /// With `--words` it leaves out what the rule makes of the question, which takes most of the time.
 /// With `--vectors FILE` the numbers of each question, as it is read, go into a file: 384 of four
 /// bytes for each, one question after another. With `--itself-left-out` a question that stands among the graded ones is
-/// measured as if it did not.
+/// measured as if it did not. With `--without-the-judge` her net is measured alone, which takes a tenth of the time.
 fn study(args: &[String]) -> Result<bool, String> {
     use std::io::Write;
     let file = args.get(1).ok_or("study wants a file")?;
     let only_words = args.iter().any(|word| word == "--words");
     if args.iter().any(|word| word == "--itself-left-out") {
         liyab_core::tutor::leave_itself_out();
+    }
+    if args.iter().any(|word| word == "--without-the-judge") {
+        liyab_core::tutor::leave_the_judge_out();
     }
     let mut vectors = match argument(args, "--vectors") {
         Some(path) => Some(std::io::BufWriter::new(std::fs::File::create(&path).map_err(|error| format!("{path}: {error}"))?)),
@@ -1714,6 +1718,9 @@ fn ask(args: &[String]) -> Result<bool, String> {
     println!("  says:  {}", answer.text);
     if !answer.also.is_empty() {
         println!("  also:  {}", answer.also);
+    }
+    if let Some((title, words)) = &answer.noted {
+        println!("  noted: {title}: {words}");
     }
     let widest = answer.wires.iter().map(|wire| wire.leg.chars().count()).max().unwrap_or(0);
     for wire in &answer.wires {

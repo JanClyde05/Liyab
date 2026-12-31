@@ -74,12 +74,12 @@
 56	Why is the upload button not working	upload-fails
 55	why does it say lifetime	lifetimes
 55	How do i test logic without the board	host-tests
-55	is this 5v or 3.3v	wrong-voltage
+55	is this 5v or 3.3v	wrong-voltage,levels
 54	what does mut mean here	mutability,syntax
 54	Help me with the loop thing	loop
 54	my code says error at line 12	rule:verify-first,long-error
 54	Debug step through my code	simulator
-54	why static mut bad	static-mut
+54	why static mut bad	static-mut,bank:Static mut variable risks
 54	brownout detected	brownout
 53	how to add library	add-library
 53	help me blink	how-blink
@@ -97,20 +97,20 @@
 50	Why does the serial monitor show gibberish text?	serial-settings,uart
 49	why do i need a critical section	interrupts-held-off
 49	how to read analog	how-read-knob
-49	can i run two things at same time	async
+49	can i run two things at same time	async,wait-for-two
 49	why red line in the code	red-line
 49	what is pub used for in my code	visibility
 49	why my timing is bad	timing-off
 48	what is a memory.x file and why does the linker need it	linker-memory
 47	what is stack size	stack
-47	pico not showing up	ports
+47	pico not showing up	ports,bank:Raspberry Pi Pico not recognized
 47	i2c connection pins pico	rule:pin-for-this
 47	Missing bracket help	missing-bracket
 47	help with flash failed	upload-fails
 46	difference pac and hal	hal-pac
 46	which board should i pick to start with	beginner-board
 46	voltage divider calculation	which-divider
-46	where is the memory map	linker-memory
+46	where is the memory map	linker-memory,memory-map
 46	plotter shows line	plotter
 45	how to fix the serial output	serial-settings
 45	is voltage too high	wrong-voltage
@@ -205,7 +205,7 @@
 33	why is the interrupt not firing	interrupt-silent
 33	how do i make the chip sleep to save battery	sleep
 33	i2c vs spi	spi-or-i2c,rule:side-by-side
-33	why is my binary size so huge	flash-overflow
+33	why is my binary size so huge	flash-overflow,optimization
 33	help i have pin conflict	pin-one-owner
 33	how to turn light on	how-light-on
 33	why line 42 crash	panic,it-crashes
@@ -244,7 +244,7 @@
 31	why no voltage on pin	pin-high-nothing
 31	how do i keep data when power is off	eeprom
 31	how get voltage from adc reading	raw-to-volts
-31	this resistor is burning	resistor-size
+31	this resistor is burning	resistor-size,bank:Reasons for burning resistors
 31	Cable is bad maybe	ports
 31	what is the duty cycle	pwm,duty-cycle
 31	Export csv	serial-tools
@@ -279,7 +279,7 @@
 29	how to read button press	button
 29	how to define global variable	globals
 29	is my ground wire right	is-wiring-right
-29	is my port right	ports
+29	is my port right	ports,choose-port
 29	how do i make it stop blinking	blinks-alone
 29	sensor giving zero	sensor-nothing
 29	rust unit test	host-tests
@@ -309,7 +309,7 @@
 27	what is reset handler	own-reset
 27	why does the flash region overflow	flash-overflow
 27	stm32 vs pico	which-chip,rule:side-by-side
-27	Why is nothing happening when I press upload	builds-nothing
+27	Why is nothing happening when I press upload	builds-nothing,upload-fails
 27	how do I save my code	save-sketch,unsaved-changes
 27	Why is my reading always zero	average-zero,sensor-nothing,rule:next-analog-still
 27	too much memory	flash-overflow
@@ -323,7 +323,7 @@
 26	why does my program hang	led-stops
 26	interrupt handling priority	priorities
 26	adc range	attenuation
-26	why my servo jitters	servo
+26	why my servo jitters	servo,rule:next-servo-shakes
 26	why is the value zero	average-zero
 26	why is my wire red	wire-colors
 26	why it not flash	upload-fails
@@ -343,7 +343,7 @@
 26	is 5v okay for pico	rule:chip-facts,levels
 26	error missing crate	missing-library
 26	Fix the short	short-circuit
-26	Explain spawner please	executor
+26	Explain spawner please	executor,spawner
 26	Is this pin for input only	input-only
 25	pwm duty cycle	duty-cycle
 25	i2c pullup resistors needed	i2c-pull-ups
@@ -469,7 +469,7 @@
 21	why pin error	pin-one-owner
 21	How to pause	how-wait
 21	what is 12 bit	adc
-21	why the board stop	led-stops
+21	why the board stop	led-stops,it-crashes
 21	is there a missing driver for the pico on windows	usb-driver
 21	how test power stability	brownout,regulator
 21	my motor not turning	robot-still,rule:next-motor-still
@@ -493,7 +493,7 @@
 20	Is Rust better C	why-rust
 20	Why does the compiler say my pin type is wrong?	typestate
 20	make it beep	how-beep
-20	embedded hal traits	traits-or-hal
+20	embedded hal traits	traits-or-hal,embedded-hal
 20	Is STM32 better than ESP32	stm32-first
 20	paano mag-debounce ng button	rule:coach-press,debounce
 20	How to show the temp in the plotter	plotter,rule:wish-reading
@@ -510,8 +510,8 @@
 20	Help the code says expected semicolon	semicolon
 20	Make it graph the temp	plotter,rule:wish-reading
 20	where is the stack trace	backtrace
-20	why i need resistor for button	pull-up
-20	how to search crates	find-library
+20	why i need resistor for button	pull-up,rule:next-button-resistor
+20	how to search crates	find-library,bank:Search crates from cargo
 20	screen is dark why	oled-nothing
 20	how to clear serial garbage	serial-settings
 20	How test state machine	host-tests
@@ -520,7 +520,7 @@
 19	how save power	sleep
 19	how do i show numbers on this screen	sensor-on-screen
 19	how to use pico w wifi	pico-wifi
-19	why does it stop	led-stops
+19	why does it stop	led-stops,it-crashes
 19	adc 12 bit	adc-resolution
 19	why is the relay not clicking	relay-silent
 19	what does move mean in rust code	pin-one-owner,ownership
@@ -538,7 +538,7 @@
 19	is board broken	board-broken
 19	is the pin 5v tolerant	levels
 19	where is the cargo file	cargo-toml
-19	how to test without hardware	host-tests
+19	how to test without hardware	host-tests,simulator
 19	pico i2c scl sda	rule:pin-for-this
 19	it says no device found	i2c-scan
 19	logic analyzer shows nothing	analyzer-nothing
@@ -546,7 +546,7 @@
 19	check wiring	is-wiring-right
 19	can this pin do pwm	pwm-pins
 19	Code blink not working	blink-fails
-19	how to test pin	pin-dead
+19	how to test pin	pin-dead,bank:Testing Arduino digital pins
 19	show me the register map	see-registers
 19	what resistor value	led
 19	Pins are confusing me	pin-map
@@ -578,7 +578,7 @@
 18	where is ground	rule:pin-where
 18	Is it normal for the board to get warm	warm-board
 18	I am getting a port busy error when I try to upload	ports
-18	distance sensor says 0 why	sensor-nothing
+18	distance sensor says 0 why	sensor-nothing,rule:next-sound-nothing
 18	how do i save the code to the board	upload
 18	the code runs on my pc but not on the board	debug-or-board
 18	is my wire in the right pin	is-wiring-right

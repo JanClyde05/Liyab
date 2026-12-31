@@ -4,7 +4,7 @@
 # assistant that develops Liyab, 28 December 2026. The sets are open: they guard, and measure nothing any more.
 newcomer	what is the difference between Liyab and the Arduino IDE	liyab-or-arduino
 newcomer	why should I use Liyab and not the Arduino IDE	liyab-or-arduino
-newcomer	can I use Liyab and the Arduino IDE on the same computer	back-to-arduino
+newcomer	can I use Liyab and the Arduino IDE on the same computer	back-to-arduino,liyab-or-arduino
 newcomer	can I still use my board with Arduino after I used Liyab	back-to-arduino
 newcomer	how do I go back to Arduino after uploading with Liyab	back-to-arduino
 newcomer	does uploading with Liyab damage my board	can-it-break,back-to-arduino
@@ -111,7 +111,7 @@ blind-1	where is my sketch folder	save-sketch
 blind-1	how do i delete a sketch	sketch-options
 blind-1	can i rename a sketch	sketch-options
 blind-1	how do i change the board	choose-board
-blind-1	my esp32 is not detected	ports,usb-driver
+blind-1	my esp32 is not detected	ports,usb-driver,bank:ESP32 board not detected
 blind-1	what does the padlock mean	choose-port
 blind-1	how do i see the value of a variable	see-a-value
 blind-1	how do i run my code one line at a time	simulator
@@ -291,7 +291,7 @@ blind-5	must i pay for the microsoft store version	licence
 blind-5	what does verify check	upload
 blind-5	how do i see variables while the program runs	see-a-value
 blind-5	what happens to my sketch when i open an example	examples-list,unsaved-changes
-blind-5	how do i make a new file for a web page	data-files
+blind-5	how do i make a new file for a web page	data-files,page-in-program
 blind-5	how do i install liyab without admin rights	window-where-to-get-liyab
 blind-5	who is jan clyde	rule:talk-maker
 blind-5	what is the crab in lia's hair	rule:talk-crab

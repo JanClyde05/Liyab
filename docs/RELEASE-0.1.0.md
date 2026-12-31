@@ -1,5 +1,21 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
+**Status, 1 January 2027: not released, and the package of 22 December is older than the source.** Rounds 20 to 29 came after it: a
+bank of 91,253 answers, a judge that was taught anew, words for an error, tips before an upload, programs for a wish, a talk that goes
+on, a serial monitor that holds still, seven lessons, a library for LED strips. Each round ran the tests of the core, the guard set and
+the older contracts. What belongs to a release has not been run on this source: the whole window at four sizes, the lines of all
+examples and lessons for ten boards, the package, the certification kit, the clean Windows and the start without a network. The path
+is the one of 22 December below, some five hours of this computer.
+
+Three of the older contracts are left failing on purpose ([TESTS.md](TESTS.md), its first section): three questions of daily life get
+a guess or a question back where a plain "I have no note on that" is wanted.
+
+**About Lia:** the owner's goal of 90 of 100 is not reached. What she says for sure is right 77 to 89 times of 100, and what she
+shows as her best guess 41 to 60 times, by strict grades of an AI and of no person. She picks from what is written and does not put an answer
+together ([study 43](research/43-what-is-stored-and-what-is-chosen.md)). The listing has to say that.
+
+## What was said on 22 December 2026
+
 **Status, 22 December 2026, 10:51: not released. The deep check the owner asked for is done, its 28 mends
 are verified in one piece, the package is made from that program, and it passed the certification kit and the tests on
 a clean Windows.** At 03:15 on 21 December the owner said: "keep working on this. so we can upload it soon to MS

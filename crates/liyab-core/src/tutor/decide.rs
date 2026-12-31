@@ -117,19 +117,48 @@ impl<'a> Asked<'a> {
     }
 }
 
-/// The net that weighs the measurements, and where the three replies begin.
+/// A net of one layer: signs go in, and how probable a thing is comes out.
 #[derive(Deserialize)]
-struct Rule {
-    names: Vec<String>,
-    /// The middle and the spread of each measurement over the pairs it learned from.
+pub(super) struct Net {
+    /// The middle and the spread of each sign over what it learned from.
     middle: Vec<f32>,
     spread: Vec<f32>,
-    /// What every unit makes of the measurements, a row for each, and what it adds by itself.
+    /// What every unit makes of the signs, a row for each, and what it adds by itself.
     units: Vec<Vec<f32>>,
     unit_bias: Vec<f32>,
     /// What the units are worth.
     worth: Vec<f32>,
     bias: f32,
+}
+
+impl Net {
+    pub(super) fn chance(&self, signs: &[f32]) -> f32 {
+        // Each as so many spreads from the middle, and none so far that it speaks for all others.
+        let signs: Vec<f32> =
+            signs.iter().zip(self.middle.iter().zip(&self.spread)).map(|(sign, (middle, spread))| ((sign - middle) / spread).clamp(-6.0, 6.0)).collect();
+        let mut sum = self.bias;
+        for ((unit, bias), worth) in self.units.iter().zip(&self.unit_bias).zip(&self.worth) {
+            let inside: f32 = unit.iter().zip(&signs).map(|(weight, sign)| weight * sign).sum();
+            sum += worth * (inside + bias).max(0.0);
+        }
+        1.0 / (1.0 + (-sum).exp())
+    }
+
+    /// Whether every part of it is there for so many signs.
+    #[cfg(test)]
+    pub(super) fn is_whole(&self, signs: usize) -> bool {
+        let of_signs = self.middle.len() == signs && self.spread.len() == signs && self.units.iter().all(|unit| unit.len() == signs);
+        let of_units = !self.units.is_empty() && self.unit_bias.len() == self.units.len() && self.worth.len() == self.units.len();
+        of_signs && of_units && self.spread.iter().all(|spread| *spread > 0.0)
+    }
+}
+
+/// The net that weighs the measurements, and where the three replies begin.
+#[derive(Deserialize)]
+struct Rule {
+    names: Vec<String>,
+    #[serde(flatten)]
+    net: Net,
     /// How quickly a graded question counts for less the further it is away.
     kernel: f32,
     /// Where the three replies begin when the net decides alone.
@@ -191,29 +220,38 @@ fn read_rule(file: &str) -> Rule {
 
 /// Round 21: what the word of the judge is worth beside that of the net. The judge is a second network,
 /// which reads the question and the note together and gives one number (`sense::judge`). It sees what the
-/// signs cannot: that a note is about the same thing and does not say what is asked. A line weighs four
-/// numbers: what the net makes of the note, what the judge does, and how far each puts it ahead of the best
-/// of the others.
+/// signs cannot: that a note is about the same thing and does not say what is asked. Four numbers are weighed:
+/// what the net makes of the note, what the judge does, and how far each puts it ahead of the best of the
+/// others.
+///
+/// Round 29: until then a line weighed them, the same at every question. Where graded questions lie near, the net
+/// knows more than the judge, and at a sentence of a class it is the other way round. So a small net weighs them
+/// now, and sees seven of the measurements too (`docs/research/round29/line.py`).
 #[derive(Deserialize)]
 struct Second {
     /// The judge it was fitted with, by the SHA-256 of its weights.
     judge: String,
-    middle: [f32; 4],
-    spread: [f32; 4],
-    worth: [f32; 4],
-    bias: f32,
+    signs: Vec<String>,
+    #[serde(flatten)]
+    net: Net,
     /// Where the three replies begin when it is heard.
     #[serde(flatten)]
     bars: Bars,
 }
 
-impl Second {
-    fn helps(&self, measures: [f32; 4]) -> f32 {
-        let sum = (0..4).fold(self.bias, |sum, at| {
-            sum + self.worth[at] * ((measures[at] - self.middle[at]) / self.spread[at]).clamp(-6.0, 6.0)
-        });
-        1.0 / (1.0 + (-sum).exp())
-    }
+/// The measurements that tell how much the net can know of a question: how near graded ones lie and what they come
+/// to, how long it is, whether the note was graded before, and what the note declares.
+const TELL_MORE: [&str; 7] =
+    ["nearest_taught", "evidence_weight", "best_evidence", "word_count", "graded_before", "declared", "yes_minus_no"];
+
+/// The signs of the net that weighs the two, in their order.
+fn signs_of_both() -> Vec<&'static str> {
+    [&["net", "judge", "net_ahead", "judge_ahead"][..], &TELL_MORE].concat()
+}
+
+fn told_more(measures: &[f32; MANY]) -> [f32; TELL_MORE.len()] {
+    static PLACES: OnceLock<[usize; TELL_MORE.len()]> = OnceLock::new();
+    PLACES.get_or_init(|| TELL_MORE.map(|name| NAMES.iter().position(|other| *other == name).expect("a measurement"))).map(|at| measures[at])
 }
 
 /// The judge and the line that weighs its word. None in a Liyab without it, or with another judge than the
@@ -222,12 +260,17 @@ fn second() -> Option<(&'static sense::Encoder, &'static Second)> {
     static READ: OnceLock<Option<Second>> = OnceLock::new();
     let judge = sense::judge()?;
     let second = READ.get_or_init(|| serde_json::from_str(include_str!("../../training/judge.json")).ok()).as_ref()?;
-    (second.judge == judge.weights_sha256).then_some((judge, second))
+    (second.judge == judge.weights_sha256 && second.signs == signs_of_both()).then_some((judge, second))
 }
 
 /// Whether the judge has a say in this Liyab.
 pub(super) fn judge_is_heard() -> bool {
     second().is_some()
+}
+
+/// Whether a note that is as probable as this is said.
+pub(super) fn is_sure(helps: f32) -> bool {
+    helps >= bars().sure
 }
 
 /// The natural logarithm of how many times more probable a thing is than its opposite.
@@ -237,7 +280,7 @@ fn odds(probability: f32) -> f32 {
 }
 
 /// How far each number is ahead of the largest of the others. A number that is alone is ahead of none.
-fn ahead(numbers: &[f32]) -> Vec<f32> {
+pub(super) fn ahead(numbers: &[f32]) -> Vec<f32> {
     let (_, first, second) = two_largest(numbers);
     numbers
         .iter()
@@ -245,25 +288,25 @@ fn ahead(numbers: &[f32]) -> Vec<f32> {
         .collect()
 }
 
-/// What the judge says of a question and each of these notes, a thread for each: it takes a fifth of a second
-/// to read one. A question is weighed more than once on its way through `ask_next`, so its last words are kept.
-fn words_of_the_judge(judge: &sense::Encoder, read_as: &str, notes: &[&'static Note]) -> Vec<f32> {
-    const KEPT: usize = 32;
-    static SAID: Mutex<VecDeque<(String, &'static str, f32)>> = Mutex::new(VecDeque::new());
-    let kept = |said: &VecDeque<(String, &'static str, f32)>, note: &Note| {
-        said.iter().find(|(question, id, _)| question == read_as && *id == note.id).map(|(_, _, word)| *word)
+/// What the judge says of a question and each of these answers, a thread for each: it takes a fifth of a second to read one. Each has a
+/// name under which its word is kept: a question is weighed more than once on its way through `ask_next`.
+fn words_for(judge: &sense::Encoder, read_as: &str, answers: &[(String, String)]) -> Vec<f32> {
+    const KEPT: usize = 64;
+    static SAID: Mutex<VecDeque<(String, String, f32)>> = Mutex::new(VecDeque::new());
+    let kept = |said: &VecDeque<(String, String, f32)>, name: &str| {
+        said.iter().find(|(question, of, _)| question == read_as && of == name).map(|(_, _, word)| *word)
     };
     let known: Vec<Option<f32>> = match SAID.lock() {
-        Ok(said) => notes.iter().map(|note| kept(&said, note)).collect(),
-        Err(_) => vec![None; notes.len()],
+        Ok(said) => answers.iter().map(|(name, _)| kept(&said, name)).collect(),
+        Err(_) => vec![None; answers.len()],
     };
     let words: Vec<f32> = std::thread::scope(|scope| {
-        let reading: Vec<_> = notes
+        let reading: Vec<_> = answers
             .iter()
             .zip(&known)
-            .map(|(note, known)| match known {
+            .map(|((_, says), known)| match known {
                 Some(word) => Err(*word),
-                None => Ok(scope.spawn(move || judge.check(read_as, &note.checked_text()))),
+                None => Ok(scope.spawn(move || judge.check(read_as, says))),
             })
             .collect();
         reading
@@ -275,8 +318,8 @@ fn words_of_the_judge(judge: &sense::Encoder, read_as: &str, notes: &[&'static N
             .collect()
     });
     if let Ok(mut said) = SAID.lock() {
-        for ((note, word), _) in notes.iter().zip(&words).zip(&known).filter(|(_, known)| known.is_none()) {
-            said.push_back((read_as.to_string(), note.id.as_str(), *word));
+        for (((name, _), word), _) in answers.iter().zip(&words).zip(&known).filter(|(_, known)| known.is_none()) {
+            said.push_back((read_as.to_string(), name.clone(), *word));
         }
         while said.len() > KEPT {
             said.pop_front();
@@ -285,11 +328,16 @@ fn words_of_the_judge(judge: &sense::Encoder, read_as: &str, notes: &[&'static N
     words
 }
 
+/// The same for whoever weighs answers that are no notes (Round 29): `sentences`. None in a Liyab without the judge.
+pub(super) fn judged(read_as: &str, answers: &[(String, String)]) -> Option<Vec<f32>> {
+    second().map(|(judge, _)| words_for(judge, read_as, answers))
+}
+
 /// The judge reads the question with each of the first notes, and they are put in order anew. A question
 /// that a note declares itself needs no judge, and neither does one that no note comes near.
 fn hear_the_judge(read_as: &str, found: &mut [Weighed]) {
     let first = found.first().map_or(0.0, |first| first.helps);
-    if !(NOT_WORTH_READING..AS_SURE_AS_CAN_BE).contains(&first) {
+    if JUDGE_LEFT_OUT.get() || !(NOT_WORTH_READING..AS_SURE_AS_CAN_BE).contains(&first) {
         return;
     }
     let Some((judge, second)) = second() else {
@@ -298,10 +346,12 @@ fn hear_the_judge(read_as: &str, found: &mut [Weighed]) {
     let many = found.len().min(READ_TOGETHER);
     let (read, rest) = found.split_at_mut(many);
     let net: Vec<f32> = read.iter().map(|one| odds(one.helps)).collect();
-    let notes: Vec<&'static Note> = read.iter().map(|one| one.note).collect();
-    let word = words_of_the_judge(judge, read_as, &notes);
+    let notes: Vec<(String, String)> = read.iter().map(|one| (one.note.id.clone(), one.note.checked_text())).collect();
+    let word = words_for(judge, read_as, &notes);
     for ((one, own), (net, word)) in read.iter_mut().zip(ahead(&net).iter().zip(ahead(&word))).zip(net.iter().zip(&word)) {
-        one.helps = second.helps([*net, *word, *own.0, own.1]);
+        let mut signs = vec![*net, *word, *own.0, own.1];
+        signs.extend(one.tells);
+        one.helps = second.net.chance(&signs);
     }
     in_order(read);
     // What the judge has not read stays behind what it has.
@@ -323,6 +373,8 @@ pub(super) struct Weighed {
     pub helps: f32,
     /// What the net makes of the signs alone, before the judge is heard.
     by_signs: f32,
+    /// What tells how much it can know of the question.
+    tells: [f32; TELL_MORE.len()],
 }
 
 /// How sure the signs are of the best note, whatever the judge says: what the line of the lessons was
@@ -653,31 +705,13 @@ fn set_against_each_other(notes: &mut [(&'static Note, [f32; MANY])]) {
 /// none of these. Where two notes declare one question, the net says which comes first.
 fn probability(measures: &[f32; MANY], is_named: bool) -> f32 {
     let rule = if measures[GRADED_BEFORE] > 0.5 { rule() } else { rule_for_new() };
-    let helps = rule.helps(&measures[..GRADED_BEFORE]);
+    let helps = rule.net.chance(&measures[..GRADED_BEFORE]);
     // Round 24 tried the same for a question that was graded word for word, and took it out again: "where do I put my wifi
     // password" is as near as that to "where do I store it", and another note answers it.
     if is_named || measures[DECLARED] >= DECLARED_ITSELF {
         AS_SURE_AS_CAN_BE + 0.02 * helps
     } else {
         helps.min(AS_SURE_AS_CAN_BE)
-    }
-}
-
-impl Rule {
-    /// How probable it is that a note helps, by its measurements.
-    fn helps(&self, measures: &[f32]) -> f32 {
-        // Each as so many spreads from the middle, and none so far that it speaks for all others.
-        let measures: Vec<f32> = measures
-            .iter()
-            .enumerate()
-            .map(|(at, measure)| ((measure - self.middle[at]) / self.spread[at]).clamp(-6.0, 6.0))
-            .collect();
-        let mut sum = self.bias;
-        for ((unit, bias), worth) in self.units.iter().zip(&self.unit_bias).zip(&self.worth) {
-            let inside: f32 = unit.iter().zip(&measures).map(|(weight, measure)| weight * measure).sum();
-            sum += worth * (inside + bias).max(0.0);
-        }
-        1.0 / (1.0 + (-sum).exp())
     }
 }
 
@@ -690,7 +724,7 @@ pub(super) fn weighed(asked: &Asked) -> Vec<Weighed> {
         .map(|(note, measures)| {
             let is_named = named.iter().any(|other| other.id == note.id);
             let helps = probability(&measures, is_named);
-            Weighed { note, helps, by_signs: helps }
+            Weighed { note, helps, by_signs: helps, tells: told_more(&measures) }
         })
         .collect();
     in_order(&mut found);
@@ -730,6 +764,17 @@ pub fn taught_texts() -> (Vec<(String, String)>, Vec<sense::Graded>) {
 thread_local! {
     /// For the study only: a question that was graded itself is measured as if it had never been seen.
     static ITSELF_LEFT_OUT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+thread_local! {
+    /// For the study only: her net is measured alone.
+    static JUDGE_LEFT_OUT: std::cell::Cell<bool> = const { std::cell::Cell::new(false) };
+}
+
+/// For the study: from now on the judge is not heard. It takes nine tenths of the time, and where thousands of questions are measured its
+/// words come from a graphics card.
+pub fn leave_the_judge_out() {
+    JUDGE_LEFT_OUT.set(true);
 }
 
 /// For the study: from now on a question that was graded itself is measured as one that was not. Without that its own grade
@@ -827,10 +872,7 @@ mod tests {
     #[test]
     fn the_rule_is_whole_and_its_three_replies_follow_each_other() {
         for rule in [rule(), rule_for_new()] {
-            assert_eq!((rule.middle.len(), rule.spread.len()), (GRADED_BEFORE, GRADED_BEFORE));
-            assert!(!rule.units.is_empty() && rule.units.iter().all(|unit| unit.len() == GRADED_BEFORE));
-            assert_eq!((rule.unit_bias.len(), rule.worth.len()), (rule.units.len(), rule.units.len()));
-            assert!(rule.spread.iter().all(|spread| *spread > 0.0) && rule.kernel > 0.0);
+            assert!(rule.net.is_whole(GRADED_BEFORE) && rule.kernel > 0.0);
         }
         for bars in [rule().bars, bars()] {
             assert!(1.0 > bars.sure && bars.sure > bars.fair && bars.fair >= bars.offered && bars.offered > 0.0);
@@ -849,9 +891,9 @@ mod tests {
             let mut measures = [0.0; GRADED_BEFORE];
             for (at, measure) in measures.iter_mut().enumerate() {
                 let by = changes.iter().find(|(name, _)| *name == NAMES[at]).map_or(0.0, |(_, by)| *by);
-                *measure = rule.middle[at] + by * rule.spread[at];
+                *measure = rule.net.middle[at] + by * rule.net.spread[at];
             }
-            rule.helps(&measures)
+            rule.net.chance(&measures)
         };
         let middle = of(&[]);
         assert!((0.1..0.9).contains(&middle), "{middle}");
@@ -918,13 +960,20 @@ mod tests {
     /// fitted again, and until then she would answer without it, unnoticed.
     #[test]
     fn the_line_was_fitted_with_the_judge_that_is_there() {
-        let line: Second = serde_json::from_str(include_str!("../../training/judge.json")).expect("training/judge.json");
-        assert!(line.spread.iter().all(|spread| *spread > 0.0));
+        let second: Second = serde_json::from_str(include_str!("../../training/judge.json")).expect("training/judge.json");
+        assert_eq!(second.signs, signs_of_both());
+        assert!(second.net.is_whole(second.signs.len()));
         // What the net says and what the judge says both speak for a note.
-        let at = |by: f32| std::array::from_fn(|index| line.middle[index] + by * line.spread[index]);
-        assert!(line.helps(at(1.0)) > line.helps(at(0.0)) && line.helps(at(0.0)) > line.helps(at(-1.0)));
+        let at = |of: std::ops::Range<usize>, by: f32| {
+            let moved = |index: usize| if of.contains(&index) { by * second.net.spread[index] } else { 0.0 };
+            second.net.chance(&(0..second.signs.len()).map(|index| second.net.middle[index] + moved(index)).collect::<Vec<f32>>())
+        };
+        for of in [0..4, 0..1, 1..2] {
+            let [less, middle, more] = [-1.0, 0.0, 1.0].map(|by| at(of.clone(), by));
+            assert!(more > middle && middle > less, "{of:?}: {less}, {middle}, {more}");
+        }
         match sense::judge() {
-            Some(judge) => assert_eq!(judge.weights_sha256, line.judge, "fit training/judge.json with this judge"),
+            Some(judge) => assert_eq!(judge.weights_sha256, second.judge, "fit training/judge.json with this judge"),
             None => eprintln!("no assets/lia-check.bin: this build has no judge, and the check is for one that does"),
         }
     }

@@ -1,0 +1,4469 @@
+{
+ "forms": 127746,
+ "cases": [
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "add a button to the traffic light",
+   "near": 0.712107,
+   "others": [
+    0.710567,
+    0.700505
+   ],
+   "second": 0.665421,
+   "hers": -1.075274,
+   "raw": 0.712107,
+   "note": true,
+   "word": -1.2865,
+   "ahead": -2.17186,
+   "chance": 0.40229
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "how do i make a button switch the light",
+   "near": 0.710567,
+   "others": [
+    0.712107,
+    0.700505
+   ],
+   "second": 0.704066,
+   "hers": -1.075274,
+   "raw": 0.710567,
+   "note": true,
+   "word": 0.88536,
+   "ahead": 0.12166,
+   "chance": 0.68397
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "how do i turn on the light with a button",
+   "near": 0.700505,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.674896,
+   "hers": -1.075274,
+   "raw": 0.700505,
+   "note": true,
+   "word": 0.31764,
+   "ahead": -0.56772,
+   "chance": 0.61334
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "push button with light",
+   "near": 0.674619,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.619911,
+   "hers": -1.075274,
+   "raw": 0.674619,
+   "note": false,
+   "word": -2.03212,
+   "ahead": -2.91748,
+   "chance": 0.15008
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "esp32 button led control",
+   "near": 0.668035,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.568035,
+   "hers": -1.075274,
+   "raw": 0.668035,
+   "note": false,
+   "word": -0.48113,
+   "ahead": -1.36649,
+   "chance": 0.31321
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "add a button",
+   "near": 0.659671,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.641598,
+   "hers": -1.075274,
+   "raw": 0.659671,
+   "note": true,
+   "word": 0.7637,
+   "ahead": -0.12166,
+   "chance": 0.56947
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "traffic light button",
+   "near": 0.636476,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.598968,
+   "hers": -1.075274,
+   "raw": 0.636476,
+   "note": false,
+   "word": -1.36666,
+   "ahead": -2.25202,
+   "chance": 0.20555
+  },
+  {
+   "sentence": "Add button to change lights?",
+   "stored": "How do I make the light follow the button?",
+   "near": 0.640993,
+   "others": [
+    0.712107,
+    0.710567
+   ],
+   "second": 0.627133,
+   "hers": -1.075274,
+   "raw": 0.640993,
+   "note": true,
+   "word": 0.11204,
+   "ahead": -0.77332,
+   "chance": 0.53458
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "buzzer sound button",
+   "near": 0.764216,
+   "others": [
+    0.753457,
+    0.74228
+   ],
+   "second": 0.664216,
+   "hers": 2.334544,
+   "raw": 0.764216,
+   "note": false,
+   "word": -0.06784,
+   "ahead": -1.14995,
+   "chance": 0.46815
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "how does a buzzer make sound",
+   "near": 0.753457,
+   "others": [
+    0.764216,
+    0.74228
+   ],
+   "second": 0.742041,
+   "hers": 2.334544,
+   "raw": 0.753457,
+   "note": false,
+   "word": -2.3126,
+   "ahead": -3.39471,
+   "chance": 0.14483
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "buzzer sound",
+   "near": 0.74228,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.698336,
+   "hers": 2.334544,
+   "raw": 0.74228,
+   "note": true,
+   "word": 1.08211,
+   "ahead": 0.78477,
+   "chance": 0.68552
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "how to use a buzzer",
+   "near": 0.727298,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.627298,
+   "hers": 2.334544,
+   "raw": 0.727298,
+   "note": false,
+   "word": -0.86138,
+   "ahead": -1.94349,
+   "chance": 0.31202
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "sound sensor buzzer",
+   "near": 0.722072,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.622072,
+   "hers": 2.334544,
+   "raw": 0.722072,
+   "note": false,
+   "word": -0.26279,
+   "ahead": -1.3449,
+   "chance": 0.38802
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "how do i use a buzzer",
+   "near": 0.716946,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.616946,
+   "hers": 2.334544,
+   "raw": 0.716946,
+   "note": false,
+   "word": -0.75359,
+   "ahead": -1.8357,
+   "chance": 0.30443
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "how to make a buzzer alarm",
+   "near": 0.657703,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.652179,
+   "hers": 2.334544,
+   "raw": 0.657703,
+   "note": true,
+   "word": -0.90003,
+   "ahead": -1.98214,
+   "chance": 0.369
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "wire a buzzer",
+   "near": 0.678577,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.651265,
+   "hers": 2.334544,
+   "raw": 0.678577,
+   "note": true,
+   "word": 0.2135,
+   "ahead": -0.86861,
+   "chance": 0.56636
+  },
+  {
+   "sentence": "Add sound to timer, buzzer pin?",
+   "stored": "Why does my buzzer make no sound?",
+   "near": 0.661145,
+   "others": [
+    0.764216,
+    0.753457
+   ],
+   "second": 0.65493,
+   "hers": 2.334544,
+   "raw": 0.661145,
+   "note": true,
+   "word": 0.29734,
+   "ahead": -0.78477,
+   "chance": 0.57982
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "alarm sound",
+   "near": 0.699035,
+   "others": [
+    0.608082,
+    0.599943
+   ],
+   "second": 0.669577,
+   "hers": 3.738112,
+   "raw": 0.827953,
+   "note": true,
+   "word": 1.46875,
+   "ahead": 1.07569,
+   "chance": 0.78044
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "make an alarm",
+   "near": 0.608082,
+   "others": [
+    0.699035,
+    0.599943
+   ],
+   "second": 0.593796,
+   "hers": 3.738112,
+   "raw": 0.777751,
+   "note": true,
+   "word": 0.37124,
+   "ahead": -1.09752,
+   "chance": 0.54818
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "sound sensor alarm",
+   "near": 0.599943,
+   "others": [
+    0.699035,
+    0.608082
+   ],
+   "second": 0.499943,
+   "hers": 3.738112,
+   "raw": 0.775916,
+   "note": false,
+   "word": -1.85666,
+   "ahead": -3.32541,
+   "chance": 0.21393
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "how does alarm clock make sound",
+   "near": 0.574599,
+   "others": [
+    0.699035,
+    0.608082
+   ],
+   "second": 0.474599,
+   "hers": 3.738112,
+   "raw": 0.71256,
+   "note": false,
+   "word": -1.94598,
+   "ahead": -3.41473,
+   "chance": 0.16695
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "alarm when the door opens",
+   "near": 0.563921,
+   "others": [
+    0.699035,
+    0.608082
+   ],
+   "second": 0.518271,
+   "hers": 3.738112,
+   "raw": 0.681866,
+   "note": true,
+   "word": -0.60103,
+   "ahead": -2.06978,
+   "chance": 0.4174
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "how to make an alarm with arduino",
+   "near": 0.563021,
+   "others": [
+    0.699035,
+    0.608082
+   ],
+   "second": 0.549106,
+   "hers": 3.738112,
+   "raw": 0.735505,
+   "note": false,
+   "word": -1.77749,
+   "ahead": -3.24624,
+   "chance": 0.19992
+  },
+  {
+   "sentence": "Alarm sound, how to write that in Rust?",
+   "stored": "Why does my buzzer make no sound?",
+   "near": 0.360664,
+   "others": [
+    0.699035,
+    0.608082
+   ],
+   "second": 0.358985,
+   "hers": 3.738112,
+   "raw": 0.461618,
+   "note": true,
+   "word": 0.39306,
+   "ahead": -1.07569,
+   "chance": 0.44144
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "is it finished",
+   "near": 0.549667,
+   "others": [
+    0.538437,
+    0.502502
+   ],
+   "second": 0.503703,
+   "hers": 1.253529,
+   "raw": 0.549667,
+   "note": true,
+   "word": -0.34777,
+   "ahead": -0.4917,
+   "chance": 0.42349
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "how do i make my code look nice",
+   "near": 0.538437,
+   "others": [
+    0.549667,
+    0.502502
+   ],
+   "second": 0.470431,
+   "hers": 1.253529,
+   "raw": 0.538437,
+   "note": true,
+   "word": -1.2872,
+   "ahead": -1.43113,
+   "chance": 0.28228
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "ready",
+   "near": 0.502502,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.402502,
+   "hers": 1.253529,
+   "raw": 0.502502,
+   "note": true,
+   "word": -2.2208,
+   "ahead": -2.36473,
+   "chance": 0.12542
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "good code",
+   "near": 0.46523,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.36523,
+   "hers": 1.253529,
+   "raw": 0.46523,
+   "note": true,
+   "word": -1.42134,
+   "ahead": -1.56527,
+   "chance": 0.17427
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "how do i make it go on",
+   "near": 0.464026,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.364026,
+   "hers": 1.253529,
+   "raw": 0.464026,
+   "note": true,
+   "word": -2.12501,
+   "ahead": -2.26893,
+   "chance": 0.14133
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "What do I look at before I order?",
+   "near": 0.463344,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.363344,
+   "hers": 1.253529,
+   "raw": 0.463344,
+   "note": true,
+   "word": -1.2426,
+   "ahead": -1.38653,
+   "chance": 0.24541
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "quick fix",
+   "near": 0.457128,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.409159,
+   "hers": 1.253529,
+   "raw": 0.457128,
+   "note": true,
+   "word": -1.29463,
+   "ahead": -1.43856,
+   "chance": 0.20875
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "is it running",
+   "near": 0.432987,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.426097,
+   "hers": 1.253529,
+   "raw": 0.432987,
+   "note": true,
+   "word": -0.63531,
+   "ahead": -0.77924,
+   "chance": 0.29522
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "the words are too close",
+   "near": 0.425725,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.408093,
+   "hers": 1.253529,
+   "raw": 0.425725,
+   "note": true,
+   "word": -1.93553,
+   "ahead": -2.07946,
+   "chance": 0.17215
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "Tell me what you see",
+   "near": 0.427702,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.411867,
+   "hers": 1.253529,
+   "raw": 0.427702,
+   "note": true,
+   "word": 0.14393,
+   "ahead": 0.4917,
+   "chance": 0.41519
+  },
+  {
+   "sentence": "Almost done, looks good.",
+   "stored": "change the look",
+   "near": 0.401621,
+   "others": [
+    0.549667,
+    0.538437
+   ],
+   "second": 0.379898,
+   "hers": 1.253529,
+   "raw": 0.401621,
+   "note": true,
+   "word": -1.17814,
+   "ahead": -1.32207,
+   "chance": 0.22367
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "define electronics snubber",
+   "near": 0.902794,
+   "others": [
+    0.886114,
+    0.8855
+   ],
+   "second": 0.857904,
+   "hers": 3.789651,
+   "raw": 0.902795,
+   "note": false,
+   "word": 1.29553,
+   "ahead": -0.38254,
+   "chance": 0.74165
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "how does rc snubber work",
+   "near": 0.886114,
+   "others": [
+    0.902794,
+    0.8855
+   ],
+   "second": 0.786114,
+   "hers": 3.789651,
+   "raw": 0.886114,
+   "note": false,
+   "word": 0.13724,
+   "ahead": -1.54083,
+   "chance": 0.50781
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "purpose of a snubber",
+   "near": 0.8855,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.867346,
+   "hers": 3.789651,
+   "raw": 0.8855,
+   "note": false,
+   "word": 0.60135,
+   "ahead": -1.07671,
+   "chance": 0.69869
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "how does a snubber diode work",
+   "near": 0.880738,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.780738,
+   "hers": 3.789651,
+   "raw": 0.880738,
+   "note": false,
+   "word": 0.26593,
+   "ahead": -1.41214,
+   "chance": 0.52383
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "how does a snubber line work",
+   "near": 0.879858,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.779858,
+   "hers": 3.789651,
+   "raw": 0.879858,
+   "note": false,
+   "word": 1.19864,
+   "ahead": -0.47942,
+   "chance": 0.66363
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "how does a snubber valve work",
+   "near": 0.863379,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.763379,
+   "hers": 3.789651,
+   "raw": 0.863379,
+   "note": false,
+   "word": 1.67807,
+   "ahead": 0.38254,
+   "chance": 0.71881
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "A relay",
+   "near": 0.470582,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.427391,
+   "hers": 3.789651,
+   "raw": 0.470582,
+   "note": true,
+   "word": -3.00509,
+   "ahead": -4.68316,
+   "chance": 0.06406
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "sntp",
+   "near": 0.456949,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.242305,
+   "hers": 3.789651,
+   "raw": 0.456949,
+   "note": true,
+   "word": -2.91955,
+   "ahead": -4.59762,
+   "chance": 0.05886
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "what is attenuation",
+   "near": 0.425896,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.380467,
+   "hers": 3.789651,
+   "raw": 0.425896,
+   "note": true,
+   "word": -3.25976,
+   "ahead": -4.93783,
+   "chance": 0.05416
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "why is there no vec",
+   "near": 0.380297,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.378383,
+   "hers": 3.789651,
+   "raw": 0.380297,
+   "note": true,
+   "word": -2.30631,
+   "ahead": -3.98438,
+   "chance": 0.11654
+  },
+  {
+   "sentence": "how does snubber circuit work",
+   "stored": "A short circuit",
+   "near": 0.406358,
+   "others": [
+    0.902794,
+    0.886114
+   ],
+   "second": 0.399618,
+   "hers": 3.789651,
+   "raw": 0.406358,
+   "note": true,
+   "word": -2.93684,
+   "ahead": -4.61491,
+   "chance": 0.09259
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "how to make notch filter",
+   "near": 0.884186,
+   "others": [
+    0.805691,
+    0.791852
+   ],
+   "second": 0.784186,
+   "hers": 1.818926,
+   "raw": 0.954494,
+   "note": false,
+   "word": 1.20097,
+   "ahead": -0.44679,
+   "chance": 0.67332
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "what is a notch filter",
+   "near": 0.805691,
+   "others": [
+    0.884186,
+    0.791852
+   ],
+   "second": 0.785313,
+   "hers": 1.818926,
+   "raw": 0.872912,
+   "note": false,
+   "word": 1.07173,
+   "ahead": -0.57603,
+   "chance": 0.56096
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "how do notch filters work",
+   "near": 0.791852,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.691852,
+   "hers": 1.818926,
+   "raw": 0.875768,
+   "note": false,
+   "word": 1.64776,
+   "ahead": 0.44679,
+   "chance": 0.61899
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "what is a notch filter confused with",
+   "near": 0.788257,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.584794,
+   "hers": 1.818926,
+   "raw": 0.852233,
+   "note": false,
+   "word": -0.98819,
+   "ahead": -2.63595,
+   "chance": 0.23385
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "notch filter arduino",
+   "near": 0.779589,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.741352,
+   "hers": 1.818926,
+   "raw": 0.85385,
+   "note": false,
+   "word": -0.43105,
+   "ahead": -2.07881,
+   "chance": 0.34116
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "notch filter transfer function",
+   "near": 0.761818,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.661818,
+   "hers": 1.818926,
+   "raw": 0.817973,
+   "note": false,
+   "word": 0.89406,
+   "ahead": -0.7537,
+   "chance": 0.49752
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "filter",
+   "near": 0.510385,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.419812,
+   "hers": 1.818926,
+   "raw": 0.554095,
+   "note": true,
+   "word": -2.87861,
+   "ahead": -4.52636,
+   "chance": 0.07121
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "filter",
+   "near": 0.510385,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.300766,
+   "hers": 1.818926,
+   "raw": 0.554095,
+   "note": true,
+   "word": -1.28211,
+   "ahead": -2.92987,
+   "chance": 0.17735
+  },
+  {
+   "sentence": "how to design a notch filter",
+   "stored": "how do i smooth the sensor",
+   "near": 0.423227,
+   "others": [
+    0.884186,
+    0.805691
+   ],
+   "second": 0.379099,
+   "hers": 1.818926,
+   "raw": 0.435129,
+   "note": true,
+   "word": -1.81922,
+   "ahead": -3.46698,
+   "chance": 0.10025
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "twisted pair impedance",
+   "near": 0.836962,
+   "others": [
+    0.718732,
+    0.672028
+   ],
+   "second": 0.736962,
+   "hers": 2.609666,
+   "raw": 0.878943,
+   "note": false,
+   "word": 0.08035,
+   "ahead": -0.58585,
+   "chance": 0.57506
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to measure differential pair impedance",
+   "near": 0.718732,
+   "others": [
+    0.836962,
+    0.672028
+   ],
+   "second": 0.618732,
+   "hers": 2.609666,
+   "raw": 0.836096,
+   "note": false,
+   "word": 0.6662,
+   "ahead": 0.58585,
+   "chance": 0.38948
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to measure impedance of a cable",
+   "near": 0.672028,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.572028,
+   "hers": 2.609666,
+   "raw": 0.811067,
+   "note": false,
+   "word": -0.45811,
+   "ahead": -1.12431,
+   "chance": 0.22323
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "why wire twisted pair",
+   "near": 0.662442,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.562442,
+   "hers": 2.609666,
+   "raw": 0.665905,
+   "note": false,
+   "word": -1.3198,
+   "ahead": -1.986,
+   "chance": 0.21627
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to measure impedance",
+   "near": 0.648989,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.548989,
+   "hers": 2.609666,
+   "raw": 0.794154,
+   "note": false,
+   "word": -0.59303,
+   "ahead": -1.25923,
+   "chance": 0.22961
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to find impedance",
+   "near": 0.647653,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.547653,
+   "hers": 2.609666,
+   "raw": 0.722219,
+   "note": false,
+   "word": -1.38404,
+   "ahead": -2.05024,
+   "chance": 0.17817
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to measure impedance with multimeter",
+   "near": 0.612519,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.512519,
+   "hers": 2.609666,
+   "raw": 0.773309,
+   "note": false,
+   "word": -0.27768,
+   "ahead": -0.94388,
+   "chance": 0.21761
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how to measure impedance of an antenna",
+   "near": 0.624716,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.524716,
+   "hers": 2.609666,
+   "raw": 0.75968,
+   "note": false,
+   "word": -1.0681,
+   "ahead": -1.7343,
+   "chance": 0.16653
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "how do i measure resistance",
+   "near": 0.461934,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.439021,
+   "hers": 2.609666,
+   "raw": 0.6245,
+   "note": true,
+   "word": -2.10796,
+   "ahead": -2.77416,
+   "chance": 0.15618
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "measure resistance",
+   "near": 0.442691,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.441485,
+   "hers": 2.609666,
+   "raw": 0.582686,
+   "note": true,
+   "word": -2.86428,
+   "ahead": -3.53048,
+   "chance": 0.09831
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "How do I read a sensor that changes resistance?",
+   "near": 0.394694,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.31288,
+   "hers": 2.609666,
+   "raw": 0.545579,
+   "note": true,
+   "word": -2.26144,
+   "ahead": -2.92763,
+   "chance": 0.10767
+  },
+  {
+   "sentence": "how to measure impedance of twisted pair",
+   "stored": "How do I read the colored rings of a resistor?",
+   "near": 0.387019,
+   "others": [
+    0.836962,
+    0.718732
+   ],
+   "second": 0.367575,
+   "hers": 2.609666,
+   "raw": 0.431469,
+   "note": true,
+   "word": -1.85482,
+   "ahead": -2.52101,
+   "chance": 0.13324
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "mt3608 max output voltage",
+   "near": 0.689256,
+   "others": [
+    0.657651,
+    0.654363
+   ],
+   "second": 0.613394,
+   "hers": 4.366832,
+   "raw": 0.689256,
+   "note": false,
+   "word": 0.02991,
+   "ahead": -0.05247,
+   "chance": 0.51313
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "how many amps can mt3608 output",
+   "near": 0.657651,
+   "others": [
+    0.689256,
+    0.654363
+   ],
+   "second": 0.647871,
+   "hers": 4.366832,
+   "raw": 0.657651,
+   "note": false,
+   "word": -0.14872,
+   "ahead": -0.2311,
+   "chance": 0.40007
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "mg996r voltage",
+   "near": 0.654363,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.554363,
+   "hers": 4.366832,
+   "raw": 0.654363,
+   "note": false,
+   "word": -1.07146,
+   "ahead": -1.15383,
+   "chance": 0.27257
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "is milliamps voltage",
+   "near": 0.651196,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.551196,
+   "hers": 4.366832,
+   "raw": 0.651196,
+   "note": false,
+   "word": -1.35957,
+   "ahead": -1.44195,
+   "chance": 0.1839
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "serial communication voltage",
+   "near": 0.643478,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.543478,
+   "hers": 4.366832,
+   "raw": 0.643478,
+   "note": false,
+   "word": -0.84509,
+   "ahead": -0.92747,
+   "chance": 0.25559
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "mt3608 precision",
+   "near": 0.640953,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.581624,
+   "hers": 4.366832,
+   "raw": 0.640953,
+   "note": false,
+   "word": 0.08238,
+   "ahead": 0.05247,
+   "chance": 0.42143
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "raw adc value to voltage",
+   "near": 0.582707,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.535294,
+   "hers": 4.366832,
+   "raw": 0.582707,
+   "note": true,
+   "word": -1.30897,
+   "ahead": -1.39135,
+   "chance": 0.34224
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "adc reference voltage",
+   "near": 0.581385,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.53557,
+   "hers": 4.366832,
+   "raw": 0.581385,
+   "note": true,
+   "word": -2.30708,
+   "ahead": -2.38945,
+   "chance": 0.1974
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "voltmeter",
+   "near": 0.574024,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.565624,
+   "hers": 4.366832,
+   "raw": 0.574024,
+   "note": true,
+   "word": -1.78224,
+   "ahead": -1.86461,
+   "chance": 0.23483
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "how to read a voltage",
+   "near": 0.526721,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.512093,
+   "hers": 4.366832,
+   "raw": 0.526721,
+   "note": true,
+   "word": -1.86522,
+   "ahead": -1.9476,
+   "chance": 0.26616
+  },
+  {
+   "sentence": "mt voltage value",
+   "stored": "measure voltage",
+   "near": 0.501386,
+   "others": [
+    0.689256,
+    0.657651
+   ],
+   "second": 0.490958,
+   "hers": 4.366832,
+   "raw": 0.501386,
+   "note": true,
+   "word": -1.5288,
+   "ahead": -1.61117,
+   "chance": 0.26773
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "how do i pass a variable to a function",
+   "near": 0.839071,
+   "others": [
+    0.713017,
+    0.709827
+   ],
+   "second": 0.807188,
+   "hers": 2.236717,
+   "raw": 0.829764,
+   "note": true,
+   "word": 0.82876,
+   "ahead": -0.25732,
+   "chance": 0.77549
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "programming pass by value",
+   "near": 0.713017,
+   "others": [
+    0.839071,
+    0.709827
+   ],
+   "second": 0.613017,
+   "hers": 2.236717,
+   "raw": 0.712697,
+   "note": false,
+   "word": -0.45367,
+   "ahead": -1.53975,
+   "chance": 0.32393
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "variable moved when i pass it to a function",
+   "near": 0.709827,
+   "others": [
+    0.839071,
+    0.713017
+   ],
+   "second": 0.700175,
+   "hers": 2.236717,
+   "raw": 0.689152,
+   "note": true,
+   "word": 0.29734,
+   "ahead": -0.78874,
+   "chance": 0.57929
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "pass a function as an argument",
+   "near": 0.69469,
+   "others": [
+    0.839071,
+    0.713017
+   ],
+   "second": 0.693153,
+   "hers": 2.236717,
+   "raw": 0.662645,
+   "note": true,
+   "word": 1.08608,
+   "ahead": 0.25732,
+   "chance": 0.64747
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "how do i pass a number to a function",
+   "near": 0.694674,
+   "others": [
+    0.839071,
+    0.713017
+   ],
+   "second": 0.645611,
+   "hers": 2.236717,
+   "raw": 0.669889,
+   "note": true,
+   "word": -0.11251,
+   "ahead": -1.19859,
+   "chance": 0.47075
+  },
+  {
+   "sentence": "Lia, could you please explain how I can pass a variable to a function in my coding project?",
+   "stored": "pass by reference",
+   "near": 0.68345,
+   "others": [
+    0.839071,
+    0.713017
+   ],
+   "second": 0.657703,
+   "hers": 2.236717,
+   "raw": 0.663898,
+   "note": true,
+   "word": -0.38886,
+   "ahead": -1.47494,
+   "chance": 0.38369
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "why is my sensor light staying on",
+   "near": 0.663282,
+   "others": [
+    0.657616,
+    0.646788
+   ],
+   "second": 0.563282,
+   "hers": -2.103784,
+   "raw": 0.741789,
+   "note": false,
+   "word": -0.75921,
+   "ahead": 0.13814,
+   "chance": 0.15415
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "why does my sensor light stay on",
+   "near": 0.657616,
+   "others": [
+    0.663282,
+    0.646788
+   ],
+   "second": 0.557616,
+   "hers": -2.103784,
+   "raw": 0.738927,
+   "note": false,
+   "word": -1.33468,
+   "ahead": -0.57547,
+   "chance": 0.0941
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "why does my sensor light keep coming on",
+   "near": 0.646788,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.546788,
+   "hers": -2.103784,
+   "raw": 0.72679,
+   "note": false,
+   "word": -2.58163,
+   "ahead": -1.82242,
+   "chance": 0.03729
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "why does bulb light up in closed circuit",
+   "near": 0.641126,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.541126,
+   "hers": -2.103784,
+   "raw": 0.669497,
+   "note": false,
+   "word": -2.25131,
+   "ahead": -1.49209,
+   "chance": 0.05495
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "sensor light stays on",
+   "near": 0.638323,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.538323,
+   "hers": -2.103784,
+   "raw": 0.736378,
+   "note": false,
+   "word": -1.90157,
+   "ahead": -1.14235,
+   "chance": 0.08734
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "why does my sensor light come on for no reason",
+   "near": 0.635577,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.535577,
+   "hers": -2.103784,
+   "raw": 0.699505,
+   "note": false,
+   "word": -1.07721,
+   "ahead": -0.318,
+   "chance": 0.0982
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "Why does my light never go off?",
+   "near": 0.618819,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.612051,
+   "hers": -2.103784,
+   "raw": 0.671647,
+   "note": true,
+   "word": -1.89045,
+   "ahead": -1.13123,
+   "chance": 0.21662
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "Why does my light go off by itself?",
+   "near": 0.602415,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.549144,
+   "hers": -2.103784,
+   "raw": 0.663388,
+   "note": true,
+   "word": -2.02413,
+   "ahead": -1.26492,
+   "chance": 0.1901
+  },
+  {
+   "sentence": "My project uses a light sensor to control a room lamp, but the bulb stays illuminated even after I trigger the sensor, why is that?",
+   "stored": "Why does my board's LED light when the pin is low?",
+   "near": 0.460377,
+   "others": [
+    0.663282,
+    0.657616
+   ],
+   "second": 0.417066,
+   "hers": -2.103784,
+   "raw": 0.495124,
+   "note": true,
+   "word": -0.89736,
+   "ahead": -0.13814,
+   "chance": 0.17917
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "what is soil humidity sensor",
+   "near": 0.863996,
+   "others": [
+    0.788742,
+    0.779825
+   ],
+   "second": 0.763996,
+   "hers": 1.061943,
+   "raw": 0.896367,
+   "note": false,
+   "word": 0.78741,
+   "ahead": 0.76517,
+   "chance": 0.65774
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "what is soil moisture sensor",
+   "near": 0.788742,
+   "others": [
+    0.863996,
+    0.779825
+   ],
+   "second": 0.725029,
+   "hers": 1.061943,
+   "raw": 0.832036,
+   "note": false,
+   "word": 0.00322,
+   "ahead": -0.78419,
+   "chance": 0.40257
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "what is soil moisture sensor and how it works",
+   "near": 0.779825,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.679825,
+   "hers": 1.061943,
+   "raw": 0.854758,
+   "note": false,
+   "word": -0.19837,
+   "ahead": -0.98578,
+   "chance": 0.33226
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "what is soil moisture sensor used for",
+   "near": 0.749244,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.743771,
+   "hers": 1.061943,
+   "raw": 0.811531,
+   "note": false,
+   "word": -0.24108,
+   "ahead": -1.02849,
+   "chance": 0.39849
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "soil moisture sensor function",
+   "near": 0.747807,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.647807,
+   "hers": 1.061943,
+   "raw": 0.81873,
+   "note": false,
+   "word": -0.27388,
+   "ahead": -1.06129,
+   "chance": 0.30388
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "how soil moisture sensor works",
+   "near": 0.747451,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.647451,
+   "hers": 1.061943,
+   "raw": 0.843401,
+   "note": false,
+   "word": 0.02224,
+   "ahead": -0.76517,
+   "chance": 0.32826
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "soil sensor values",
+   "near": 0.648038,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.61459,
+   "hers": 1.061943,
+   "raw": 0.665363,
+   "note": true,
+   "word": -0.89826,
+   "ahead": -1.68567,
+   "chance": 0.33381
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "Understanding Soil Moisture Sensor Values",
+   "near": 0.729919,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.656015,
+   "hers": 1.061943,
+   "raw": 0.778113,
+   "note": true,
+   "word": -0.83252,
+   "ahead": -1.61993,
+   "chance": 0.37723
+  },
+  {
+   "sentence": "Lia, I am a beginner, so could you please explain to me what a soil humidity sensor actually is?",
+   "stored": "humidity sensor code",
+   "near": 0.680524,
+   "others": [
+    0.863996,
+    0.788742
+   ],
+   "second": 0.637478,
+   "hers": 1.061943,
+   "raw": 0.684624,
+   "note": true,
+   "word": -0.54814,
+   "ahead": -1.33555,
+   "chance": 0.42676
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "is robot an ai",
+   "near": 0.740192,
+   "others": [
+    0.626594,
+    0.599291
+   ],
+   "second": 0.640192,
+   "hers": 0.07212,
+   "raw": 0.818475,
+   "note": false,
+   "word": -1.06731,
+   "ahead": 0.45169,
+   "chance": 0.21403
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "is machine learning considered ai",
+   "near": 0.626594,
+   "others": [
+    0.740192,
+    0.599291
+   ],
+   "second": 0.526594,
+   "hers": 0.07212,
+   "raw": 0.670025,
+   "note": false,
+   "word": -1.80304,
+   "ahead": -0.73573,
+   "chance": 0.06102
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "can the board use ai",
+   "near": 0.599291,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.58001,
+   "hers": 0.07212,
+   "raw": 0.645663,
+   "note": true,
+   "word": -1.59345,
+   "ahead": -0.52614,
+   "chance": 0.3095
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "is algorithm ai",
+   "near": 0.592818,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.492818,
+   "hers": 0.07212,
+   "raw": 0.621686,
+   "note": false,
+   "word": -2.44028,
+   "ahead": -1.37297,
+   "chance": 0.03667
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "does machine learning count as ai",
+   "near": 0.587792,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.487792,
+   "hers": 0.07212,
+   "raw": 0.638568,
+   "note": false,
+   "word": -2.38951,
+   "ahead": -1.3222,
+   "chance": 0.03771
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "is robot and ai the same",
+   "near": 0.587169,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.487169,
+   "hers": 0.07212,
+   "raw": 0.710734,
+   "note": false,
+   "word": -1.519,
+   "ahead": -0.45169,
+   "chance": 0.06406
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "are you an ai",
+   "near": 0.583162,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.275791,
+   "hers": 0.07212,
+   "raw": 0.593493,
+   "note": true,
+   "word": -2.52196,
+   "ahead": -1.45464,
+   "chance": 0.08837
+  },
+  {
+   "sentence": "We are designing an autonomous vehicle for a school competition, so could you tell me if a robot is considered to be an AI?",
+   "stored": "what is an algorithm",
+   "near": 0.382082,
+   "others": [
+    0.740192,
+    0.626594
+   ],
+   "second": 0.375148,
+   "hers": 0.07212,
+   "raw": 0.416194,
+   "note": true,
+   "word": -2.9707,
+   "ahead": -1.90339,
+   "chance": 0.09075
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "dma channel",
+   "near": 0.730457,
+   "others": [
+    0.712609,
+    0.692789
+   ],
+   "second": 0.601241,
+   "hers": -0.66333,
+   "raw": 0.72482,
+   "note": true,
+   "word": -1.61312,
+   "ahead": -3.0664,
+   "chance": 0.21945
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "what are dma channels",
+   "near": 0.712609,
+   "others": [
+    0.730457,
+    0.692789
+   ],
+   "second": 0.660423,
+   "hers": -0.66333,
+   "raw": 0.726172,
+   "note": false,
+   "word": -1.3734,
+   "ahead": -2.82668,
+   "chance": 0.28961
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "how to setup dma",
+   "near": 0.692789,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.547649,
+   "hers": -0.66333,
+   "raw": 0.700388,
+   "note": false,
+   "word": -0.31402,
+   "ahead": -1.76729,
+   "chance": 0.28035
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "dma configuration steps",
+   "near": 0.692407,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.629868,
+   "hers": -0.66333,
+   "raw": 0.748119,
+   "note": false,
+   "word": -1.74096,
+   "ahead": -3.19423,
+   "chance": 0.10845
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "set up dma",
+   "near": 0.684714,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.615666,
+   "hers": -0.66333,
+   "raw": 0.695865,
+   "note": true,
+   "word": 1.45328,
+   "ahead": 1.76729,
+   "chance": 0.72697
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "how to start dma",
+   "near": 0.649309,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.549309,
+   "hers": -0.66333,
+   "raw": 0.669068,
+   "note": false,
+   "word": -0.62461,
+   "ahead": -2.07788,
+   "chance": 0.26824
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "setting up dma registers",
+   "near": 0.61359,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.538813,
+   "hers": -0.66333,
+   "raw": 0.614131,
+   "note": false,
+   "word": -1.74721,
+   "ahead": -3.20048,
+   "chance": 0.1008
+  },
+  {
+   "sentence": "I am looking for information on how to configure a DMA channel for my project and I am not sure where to start with the settings.",
+   "stored": "settings file",
+   "near": 0.386565,
+   "others": [
+    0.730457,
+    0.712609
+   ],
+   "second": 0.381909,
+   "hers": -0.66333,
+   "raw": 0.421382,
+   "note": true,
+   "word": -0.80507,
+   "ahead": -2.25835,
+   "chance": 0.16583
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "latency of an interrupt",
+   "near": 0.836346,
+   "others": [
+    0.783989,
+    0.749285
+   ],
+   "second": 0.793777,
+   "hers": 3.107679,
+   "raw": 0.89882,
+   "note": true,
+   "word": -0.0151,
+   "ahead": -0.86998,
+   "chance": 0.60077
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "calculate interrupt latency",
+   "near": 0.783989,
+   "others": [
+    0.836346,
+    0.749285
+   ],
+   "second": 0.783709,
+   "hers": 3.107679,
+   "raw": 0.854787,
+   "note": false,
+   "word": 0.85487,
+   "ahead": 0.1635,
+   "chance": 0.5194
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "what is the unit of interrupt latency",
+   "near": 0.749285,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.697376,
+   "hers": 3.107679,
+   "raw": 0.776498,
+   "note": false,
+   "word": 0.10796,
+   "ahead": -0.74691,
+   "chance": 0.44219
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "arduino interrupt latency",
+   "near": 0.744683,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.644683,
+   "hers": 3.107679,
+   "raw": 0.841056,
+   "note": false,
+   "word": -1.10421,
+   "ahead": -1.95908,
+   "chance": 0.18065
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "interrupt latency explanation",
+   "near": 0.709663,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.662635,
+   "hers": 3.107679,
+   "raw": 0.779106,
+   "note": false,
+   "word": 0.32606,
+   "ahead": -0.52881,
+   "chance": 0.33561
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "what are typical interrupt values",
+   "near": 0.709634,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.567337,
+   "hers": 3.107679,
+   "raw": 0.738971,
+   "note": false,
+   "word": -0.88283,
+   "ahead": -1.7377,
+   "chance": 0.22415
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "can i use delay in my interrupt handler",
+   "near": 0.610711,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.593725,
+   "hers": 3.107679,
+   "raw": 0.655624,
+   "note": true,
+   "word": 0.69137,
+   "ahead": -0.1635,
+   "chance": 0.48662
+  },
+  {
+   "sentence": "I am using interrupts for my school project, so what is the typical latency of an interrupt on this microcontroller?",
+   "stored": "How many interrupts can I have?",
+   "near": 0.581901,
+   "others": [
+    0.836346,
+    0.783989
+   ],
+   "second": 0.581155,
+   "hers": 3.107679,
+   "raw": 0.634467,
+   "note": true,
+   "word": -0.7474,
+   "ahead": -1.60227,
+   "chance": 0.25093
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "end of line",
+   "near": 0.756602,
+   "others": [
+    0.619965,
+    0.575002
+   ],
+   "second": 0.466993,
+   "hers": 3.052307,
+   "raw": 0.787701,
+   "note": true,
+   "word": -0.78961,
+   "ahead": 0.08216,
+   "chance": 0.57204
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "end of the list",
+   "near": 0.619965,
+   "others": [
+    0.756602,
+    0.575002
+   ],
+   "second": 0.577074,
+   "hers": 3.052307,
+   "raw": 0.648888,
+   "note": true,
+   "word": -1.57962,
+   "ahead": -0.79,
+   "chance": 0.28743
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "what does encryption end to end mean",
+   "near": 0.575002,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.475002,
+   "hers": 3.052307,
+   "raw": 0.621741,
+   "note": false,
+   "word": -1.50024,
+   "ahead": -0.71062,
+   "chance": 0.12357
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "purpose of end effector",
+   "near": 0.552836,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.526812,
+   "hers": 3.052307,
+   "raw": 0.551533,
+   "note": false,
+   "word": -2.33579,
+   "ahead": -1.54618,
+   "chance": 0.07782
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "What happens if I read past the end of an array?",
+   "near": 0.55052,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.45052,
+   "hers": 3.052307,
+   "raw": 0.533978,
+   "note": true,
+   "word": -1.46778,
+   "ahead": -0.67817,
+   "chance": 0.26955
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "what is an end effector",
+   "near": 0.547933,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.447933,
+   "hers": 3.052307,
+   "raw": 0.549671,
+   "note": false,
+   "word": -2.08972,
+   "ahead": -1.3001,
+   "chance": 0.08273
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "why is there a dot next to the line",
+   "near": 0.540266,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.520296,
+   "hers": 3.052307,
+   "raw": 0.500115,
+   "note": true,
+   "word": -1.36588,
+   "ahead": -0.57627,
+   "chance": 0.27844
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "what is the line under a word",
+   "near": 0.530644,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.459792,
+   "hers": 3.052307,
+   "raw": 0.538444,
+   "note": true,
+   "word": -1.04836,
+   "ahead": -0.25874,
+   "chance": 0.29313
+  },
+  {
+   "sentence": "I keep seeing the term end of line in my code and documentation, could you explain what this means in this context?",
+   "stored": "explain this error",
+   "near": 0.348601,
+   "others": [
+    0.756602,
+    0.619965
+   ],
+   "second": 0.339646,
+   "hers": 3.052307,
+   "raw": 0.394479,
+   "note": true,
+   "word": -0.87178,
+   "ahead": -0.08216,
+   "chance": 0.32589
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to test pwm ic with multimeter",
+   "near": 0.889905,
+   "others": [
+    0.827465,
+    0.756613
+   ],
+   "second": 0.817428,
+   "hers": 0.115546,
+   "raw": 0.961879,
+   "note": false,
+   "word": 1.08759,
+   "ahead": 0.195,
+   "chance": 0.56589
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "test pwm with multimeter",
+   "near": 0.827465,
+   "others": [
+    0.889905,
+    0.756613
+   ],
+   "second": 0.818902,
+   "hers": 0.115546,
+   "raw": 0.915422,
+   "note": false,
+   "word": 0.89259,
+   "ahead": -0.195,
+   "chance": 0.58935
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to test pwm signal",
+   "near": 0.756613,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.754223,
+   "hers": 0.115546,
+   "raw": 0.828839,
+   "note": false,
+   "word": 0.84805,
+   "ahead": -0.23954,
+   "chance": 0.41314
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to test pwm fan",
+   "near": 0.705469,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.7012,
+   "hers": 0.115546,
+   "raw": 0.785134,
+   "note": false,
+   "word": -1.5846,
+   "ahead": -2.67219,
+   "chance": 0.14669
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to read pwm",
+   "near": 0.682239,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.582239,
+   "hers": 0.115546,
+   "raw": 0.664819,
+   "note": false,
+   "word": 0.64525,
+   "ahead": -0.44234,
+   "chance": 0.29178
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to code pwm",
+   "near": 0.66721,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.56721,
+   "hers": 0.115546,
+   "raw": 0.628351,
+   "note": false,
+   "word": -2.93832,
+   "ahead": -4.02591,
+   "chance": 0.02977
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "read pwm",
+   "near": 0.667112,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.402868,
+   "hers": 0.115546,
+   "raw": 0.664123,
+   "note": false,
+   "word": -2.1388,
+   "ahead": -3.22639,
+   "chance": 0.05577
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "How do I measure whether PWM runs?",
+   "near": 0.64019,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.58452,
+   "hers": 0.115546,
+   "raw": 0.707846,
+   "note": true,
+   "word": 0.48353,
+   "ahead": -0.60406,
+   "chance": 0.32394
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how do i use my multimeter",
+   "near": 0.554373,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.547541,
+   "hers": 0.115546,
+   "raw": 0.644871,
+   "note": true,
+   "word": 0.23228,
+   "ahead": -0.85531,
+   "chance": 0.35014
+  },
+  {
+   "sentence": "I am debugging my electronics project, so what is the procedure to test a PWM IC using a multimeter?",
+   "stored": "how to test npn or pnp with a multimeter",
+   "near": 0.490461,
+   "others": [
+    0.889905,
+    0.827465
+   ],
+   "second": 0.354873,
+   "hers": 0.115546,
+   "raw": 0.623036,
+   "note": true,
+   "word": -0.73207,
+   "ahead": -1.81966,
+   "chance": 0.33162
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "what is mealy",
+   "near": 0.371453,
+   "others": [
+    0.363714,
+    0.357305
+   ],
+   "second": 0.271453,
+   "hers": 3.257486,
+   "raw": 0.36984,
+   "note": false,
+   "word": -2.66573,
+   "ahead": -1.97524,
+   "chance": 0.02686
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "mealy circuit example",
+   "near": 0.363714,
+   "others": [
+    0.371453,
+    0.357305
+   ],
+   "second": 0.263714,
+   "hers": 3.257486,
+   "raw": 0.409665,
+   "note": false,
+   "word": -3.12967,
+   "ahead": -2.43918,
+   "chance": 0.01301
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "what happens when you ssh into a server",
+   "near": 0.357305,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.257305,
+   "hers": 3.257486,
+   "raw": 0.374545,
+   "note": false,
+   "word": -3.18748,
+   "ahead": -2.49699,
+   "chance": 0.01311
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "what happens when.you ssh",
+   "near": 0.356969,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.256969,
+   "hers": 3.257486,
+   "raw": 0.351197,
+   "note": false,
+   "word": -2.89733,
+   "ahead": -2.20684,
+   "chance": 0.015
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "mealy moore circuit",
+   "near": 0.355586,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.255586,
+   "hers": 3.257486,
+   "raw": 0.34358,
+   "note": false,
+   "word": -3.14105,
+   "ahead": -2.45056,
+   "chance": 0.01481
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "what is mealy machine mixed up with",
+   "near": 0.346674,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.321524,
+   "hers": 3.257486,
+   "raw": 0.372095,
+   "note": false,
+   "word": -2.76224,
+   "ahead": -2.07175,
+   "chance": 0.02612
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "duty cycle zero",
+   "near": 0.256996,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.247572,
+   "hers": 3.257486,
+   "raw": 0.286124,
+   "note": true,
+   "word": -2.14042,
+   "ahead": -1.44993,
+   "chance": 0.0773
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "liyab at school",
+   "near": 0.189577,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.189144,
+   "hers": 3.257486,
+   "raw": 0.192472,
+   "note": true,
+   "word": -2.06629,
+   "ahead": -1.3758,
+   "chance": 0.0638
+  },
+  {
+   "sentence": "What happens at your family dinner during Passover each year?",
+   "stored": "scheduler",
+   "near": 0.218811,
+   "others": [
+    0.371453,
+    0.363714
+   ],
+   "second": 0.217478,
+   "hers": 3.257486,
+   "raw": 0.304088,
+   "note": true,
+   "word": -0.69049,
+   "ahead": 1.3758,
+   "chance": 0.12171
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "cargo publish secrets danger",
+   "near": 0.426774,
+   "others": [
+    0.412815,
+    0.40835
+   ],
+   "second": 0.326774,
+   "hers": -1.106806,
+   "raw": 0.471566,
+   "note": false,
+   "word": -2.51545,
+   "ahead": -2.2533,
+   "chance": 0.03076
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "what happens without encryption",
+   "near": 0.412815,
+   "others": [
+    0.426774,
+    0.40835
+   ],
+   "second": 0.312815,
+   "hers": -1.106806,
+   "raw": 0.378208,
+   "note": false,
+   "word": -2.94119,
+   "ahead": -2.67904,
+   "chance": 0.0188
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "private",
+   "near": 0.40835,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.373396,
+   "hers": -1.106806,
+   "raw": 0.416812,
+   "note": true,
+   "word": -0.74151,
+   "ahead": -0.47937,
+   "chance": 0.1439
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "broker",
+   "near": 0.407568,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.307568,
+   "hers": -1.106806,
+   "raw": 0.405186,
+   "note": true,
+   "word": -2.12523,
+   "ahead": -1.86309,
+   "chance": 0.05112
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "What should a device do when it loses the broker?",
+   "near": 0.402079,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.302079,
+   "hers": -1.106806,
+   "raw": 0.335851,
+   "note": true,
+   "word": -1.37708,
+   "ahead": -1.11493,
+   "chance": 0.13416
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "unsafe contract",
+   "near": 0.400296,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.300296,
+   "hers": -1.106806,
+   "raw": 0.446781,
+   "note": true,
+   "word": -2.23426,
+   "ahead": -1.97211,
+   "chance": 0.07585
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "share data without global variables",
+   "near": 0.285208,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.281365,
+   "hers": -1.106806,
+   "raw": 0.418068,
+   "note": true,
+   "word": -0.26215,
+   "ahead": 0.47937,
+   "chance": 0.21883
+  },
+  {
+   "sentence": "How do you manage the gate of information shared with external vendors during sensitive contract negotiations cycles?",
+   "stored": "share data",
+   "near": 0.321366,
+   "others": [
+    0.426774,
+    0.412815
+   ],
+   "second": 0.289801,
+   "hers": -1.106806,
+   "raw": 0.427543,
+   "note": true,
+   "word": -0.99051,
+   "ahead": -0.72837,
+   "chance": 0.15481
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "email notification",
+   "near": 0.418076,
+   "others": [
+    0.410032,
+    0.398081
+   ],
+   "second": 0.359397,
+   "hers": -4.19645,
+   "raw": 0.402197,
+   "note": true,
+   "word": -2.30872,
+   "ahead": -0.87949,
+   "chance": 0.06079
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "How do I sync the clock with the internet?",
+   "near": 0.410032,
+   "others": [
+    0.418076,
+    0.398081
+   ],
+   "second": 0.378764,
+   "hers": -4.19645,
+   "raw": 0.522498,
+   "note": true,
+   "word": -1.42923,
+   "ahead": 0.39173,
+   "chance": 0.11284
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "embassy synchronization",
+   "near": 0.398081,
+   "others": [
+    0.418076,
+    0.410032
+   ],
+   "second": 0.383075,
+   "hers": -4.19645,
+   "raw": 0.444223,
+   "note": false,
+   "word": -2.45228,
+   "ahead": -1.02304,
+   "chance": 0.02276
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "esp32 email client",
+   "near": 0.384127,
+   "others": [
+    0.418076,
+    0.410032
+   ],
+   "second": 0.284127,
+   "hers": -4.19645,
+   "raw": 0.394105,
+   "note": false,
+   "word": -1.82096,
+   "ahead": -0.39173,
+   "chance": 0.033
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "how do i send an email",
+   "near": 0.379916,
+   "others": [
+    0.418076,
+    0.410032
+   ],
+   "second": 0.348131,
+   "hers": -4.19645,
+   "raw": 0.386102,
+   "note": true,
+   "word": -1.85581,
+   "ahead": -0.42658,
+   "chance": 0.08021
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "use for synchronization",
+   "near": 0.377206,
+   "others": [
+    0.418076,
+    0.410032
+   ],
+   "second": 0.277206,
+   "hers": -4.19645,
+   "raw": 0.424005,
+   "note": false,
+   "word": -3.19729,
+   "ahead": -1.76805,
+   "chance": 0.01125
+  },
+  {
+   "sentence": "How do I sync my calendar app with my work email account now",
+   "stored": "how do i send it to my phone",
+   "near": 0.33033,
+   "others": [
+    0.418076,
+    0.410032
+   ],
+   "second": 0.323373,
+   "hers": -4.19645,
+   "raw": 0.361831,
+   "note": true,
+   "word": -2.31016,
+   "ahead": -0.88092,
+   "chance": 0.0614
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "electronics projects for kids",
+   "near": 0.431541,
+   "others": [
+    0.42556,
+    0.424734
+   ],
+   "second": 0.331541,
+   "hers": -0.135189,
+   "raw": 0.499964,
+   "note": false,
+   "word": -3.02646,
+   "ahead": -1.2906,
+   "chance": 0.01071
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "electronics project kit for kids",
+   "near": 0.42556,
+   "others": [
+    0.431541,
+    0.424734
+   ],
+   "second": 0.32556,
+   "hers": -0.135189,
+   "raw": 0.487114,
+   "note": false,
+   "word": -2.71207,
+   "ahead": -0.97622,
+   "chance": 0.01338
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "electronics for 11 year olds",
+   "near": 0.424734,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.324734,
+   "hers": -0.135189,
+   "raw": 0.44249,
+   "note": false,
+   "word": -2.47409,
+   "ahead": -0.73823,
+   "chance": 0.01637
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "robotics kit for kids",
+   "near": 0.414632,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.314632,
+   "hers": -0.135189,
+   "raw": 0.4883,
+   "note": false,
+   "word": -3.05271,
+   "ahead": -1.31685,
+   "chance": 0.01013
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "circuit design for children",
+   "near": 0.41457,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.365013,
+   "hers": -0.135189,
+   "raw": 0.436022,
+   "note": false,
+   "word": -2.95933,
+   "ahead": -1.22348,
+   "chance": 0.01326
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "final year projects",
+   "near": 0.405334,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.305334,
+   "hers": -0.135189,
+   "raw": 0.42833,
+   "note": false,
+   "word": -3.59816,
+   "ahead": -1.8623,
+   "chance": 0.00552
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "roadmap",
+   "near": 0.33373,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.32152,
+   "hers": -0.135189,
+   "raw": 0.438607,
+   "note": true,
+   "word": -1.91903,
+   "ahead": -0.18317,
+   "chance": 0.04502
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "what should i buy for my first project",
+   "near": 0.334483,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.327371,
+   "hers": -0.135189,
+   "raw": 0.388148,
+   "note": true,
+   "word": -1.75916,
+   "ahead": -0.0233,
+   "chance": 0.08224
+  },
+  {
+   "sentence": "What are the key milestones I should look for in my toddler?",
+   "stored": "what must a kit have",
+   "near": 0.379981,
+   "others": [
+    0.431541,
+    0.42556
+   ],
+   "second": 0.34967,
+   "hers": -0.135189,
+   "raw": 0.38222,
+   "note": true,
+   "word": -1.73586,
+   "ahead": 0.0233,
+   "chance": 0.06978
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "what is a dead zone",
+   "near": 0.808713,
+   "others": [
+    0.794854,
+    0.745077
+   ],
+   "second": 0.700757,
+   "hers": 3.003822,
+   "raw": 0.899045,
+   "note": false,
+   "word": 1.65543,
+   "ahead": 0.45629,
+   "chance": 0.68698
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "what is a dead zone for",
+   "near": 0.794854,
+   "others": [
+    0.808713,
+    0.745077
+   ],
+   "second": 0.722,
+   "hers": 3.003822,
+   "raw": 0.890201,
+   "note": false,
+   "word": 1.19915,
+   "ahead": -0.45629,
+   "chance": 0.61091
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "what is a typical dead zone",
+   "near": 0.745077,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.71304,
+   "hers": 3.003822,
+   "raw": 0.817906,
+   "note": false,
+   "word": -0.00722,
+   "ahead": -1.66266,
+   "chance": 0.42015
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "what causes a dead zone",
+   "near": 0.716401,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.616401,
+   "hers": 3.003822,
+   "raw": 0.809432,
+   "note": false,
+   "word": 0.94844,
+   "ahead": -0.70699,
+   "chance": 0.49832
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "dead zone examples",
+   "near": 0.710541,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.610541,
+   "hers": 3.003822,
+   "raw": 0.785634,
+   "note": false,
+   "word": 1.17324,
+   "ahead": -0.4822,
+   "chance": 0.46246
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "does esp32 support dead zone",
+   "near": 0.708218,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.690705,
+   "hers": 3.003822,
+   "raw": 0.780374,
+   "note": false,
+   "word": 0.14641,
+   "ahead": -1.50902,
+   "chance": 0.44207
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "time zone",
+   "near": 0.476649,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.433102,
+   "hers": 3.003822,
+   "raw": 0.467697,
+   "note": true,
+   "word": -2.37227,
+   "ahead": -4.0277,
+   "chance": 0.10504
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "is the sensor dead",
+   "near": 0.459808,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.2454,
+   "hers": 3.003822,
+   "raw": 0.511464,
+   "note": true,
+   "word": -2.60121,
+   "ahead": -4.25665,
+   "chance": 0.08272
+  },
+  {
+   "sentence": "what is dead zone in ut",
+   "stored": "dead time",
+   "near": 0.523769,
+   "others": [
+    0.808713,
+    0.794854
+   ],
+   "second": 0.44022,
+   "hers": 3.003822,
+   "raw": 0.588046,
+   "note": true,
+   "word": -3.10087,
+   "ahead": -4.75631,
+   "chance": 0.08119
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "flip flop failure causes",
+   "near": 0.518025,
+   "others": [
+    0.468286,
+    0.460465
+   ],
+   "second": 0.39684,
+   "hers": -2.419422,
+   "raw": 0.623886,
+   "note": false,
+   "word": -1.16623,
+   "ahead": 0.04027,
+   "chance": 0.06328
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "are flip-flops dangerous",
+   "near": 0.468286,
+   "others": [
+    0.518025,
+    0.460465
+   ],
+   "second": 0.368286,
+   "hers": -2.419422,
+   "raw": 0.616174,
+   "note": false,
+   "word": -1.2065,
+   "ahead": -0.04027,
+   "chance": 0.08
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "what if i leave out a flip flop",
+   "near": 0.460465,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.404337,
+   "hers": -2.419422,
+   "raw": 0.567835,
+   "note": false,
+   "word": -1.33103,
+   "ahead": -0.16481,
+   "chance": 0.0627
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "stop flip flop errors",
+   "near": 0.453833,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.353833,
+   "hers": -2.419422,
+   "raw": 0.568717,
+   "note": false,
+   "word": -2.09746,
+   "ahead": -0.93124,
+   "chance": 0.05159
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "why are flip flops good",
+   "near": 0.453079,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.353079,
+   "hers": -2.419422,
+   "raw": 0.578172,
+   "note": false,
+   "word": -1.81481,
+   "ahead": -0.64858,
+   "chance": 0.05126
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "flip flop artinya",
+   "near": 0.446439,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.346439,
+   "hers": -2.419422,
+   "raw": 0.570795,
+   "note": false,
+   "word": -2.03752,
+   "ahead": -0.87129,
+   "chance": 0.04207
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "the input jumps when i touch it",
+   "near": 0.304207,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.213685,
+   "hers": -2.419422,
+   "raw": 0.37929,
+   "note": true,
+   "word": -2.25401,
+   "ahead": -1.08778,
+   "chance": 0.07586
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "flip-link",
+   "near": 0.269068,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.256644,
+   "hers": -2.419422,
+   "raw": 0.335188,
+   "note": true,
+   "word": -3.08612,
+   "ahead": -1.9199,
+   "chance": 0.04445
+  },
+  {
+   "sentence": "do flip flops cause plantar fasciitis",
+   "stored": "the board restarts when i move the wire",
+   "near": 0.298779,
+   "others": [
+    0.518025,
+    0.468286
+   ],
+   "second": 0.272628,
+   "hers": -2.419422,
+   "raw": 0.311968,
+   "note": true,
+   "word": -2.22022,
+   "ahead": -1.05399,
+   "chance": 0.09392
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "what does rc car stand for",
+   "near": 0.627924,
+   "others": [
+    0.609724,
+    0.604087
+   ],
+   "second": 0.527924,
+   "hers": -1.702195,
+   "raw": 0.677321,
+   "note": false,
+   "word": -2.12065,
+   "ahead": -1.29726,
+   "chance": 0.09105
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "how far does rc car go",
+   "near": 0.609724,
+   "others": [
+    0.627924,
+    0.604087
+   ],
+   "second": 0.509724,
+   "hers": -1.702195,
+   "raw": 0.655891,
+   "note": false,
+   "word": -1.46648,
+   "ahead": -0.6431,
+   "chance": 0.16472
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "how do rc cars turn",
+   "near": 0.604087,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.504087,
+   "hers": -1.702195,
+   "raw": 0.599148,
+   "note": false,
+   "word": -1.46044,
+   "ahead": -0.63705,
+   "chance": 0.12766
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "can rc cars go in water",
+   "near": 0.600768,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.500768,
+   "hers": -1.702195,
+   "raw": 0.648682,
+   "note": false,
+   "word": -1.37651,
+   "ahead": -0.55312,
+   "chance": 0.09209
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "how to make rc car",
+   "near": 0.589521,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.489521,
+   "hers": -1.702195,
+   "raw": 0.600719,
+   "note": false,
+   "word": -1.10358,
+   "ahead": -0.28019,
+   "chance": 0.18469
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "what do you need for a rc car",
+   "near": 0.588981,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.555941,
+   "hers": -1.702195,
+   "raw": 0.628273,
+   "note": false,
+   "word": -1.28009,
+   "ahead": -0.4567,
+   "chance": 0.16523
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "nrf24",
+   "near": 0.33542,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.333081,
+   "hers": -1.702195,
+   "raw": 0.414727,
+   "note": true,
+   "word": -3.10432,
+   "ahead": -2.28093,
+   "chance": 0.08683
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "can transceiver",
+   "near": 0.360646,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.35793,
+   "hers": -1.702195,
+   "raw": 0.406907,
+   "note": true,
+   "word": -0.82339,
+   "ahead": 0.28019,
+   "chance": 0.26741
+  },
+  {
+   "sentence": "can rc cars go on planes",
+   "stored": "over the air",
+   "near": 0.281599,
+   "others": [
+    0.627924,
+    0.609724
+   ],
+   "second": 0.281246,
+   "hers": -1.702195,
+   "raw": 0.331669,
+   "note": true,
+   "word": -3.25036,
+   "ahead": -2.42697,
+   "chance": 0.06879
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "insulation explained for kids",
+   "near": 0.458388,
+   "others": [
+    0.451348,
+    0.440195
+   ],
+   "second": 0.358388,
+   "hers": -1.558443,
+   "raw": 0.557752,
+   "note": false,
+   "word": -1.464,
+   "ahead": -0.08548,
+   "chance": 0.05053
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "why does insulation work",
+   "near": 0.451348,
+   "others": [
+    0.458388,
+    0.440195
+   ],
+   "second": 0.351348,
+   "hers": -1.558443,
+   "raw": 0.547738,
+   "note": false,
+   "word": -1.43689,
+   "ahead": -0.05837,
+   "chance": 0.05171
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "what happens when insulation gets wet",
+   "near": 0.440195,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.403095,
+   "hers": -1.558443,
+   "raw": 0.549469,
+   "note": false,
+   "word": -1.37853,
+   "ahead": 0.04168,
+   "chance": 0.06476
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "is the itsybitsy supposed to be hot",
+   "near": 0.440139,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.410045,
+   "hers": -1.558443,
+   "raw": 0.454576,
+   "note": false,
+   "word": -2.24203,
+   "ahead": -0.86351,
+   "chance": 0.03467
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "why does insulation burn",
+   "near": 0.434663,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.334663,
+   "hers": -1.558443,
+   "raw": 0.566189,
+   "note": false,
+   "word": -1.47404,
+   "ahead": -0.09552,
+   "chance": 0.04862
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "why conductor are insulated",
+   "near": 0.418528,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.318528,
+   "hers": -1.558443,
+   "raw": 0.486826,
+   "note": false,
+   "word": -1.4202,
+   "ahead": -0.04168,
+   "chance": 0.04935
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "my board gets warm",
+   "near": 0.332982,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.329104,
+   "hers": -1.558443,
+   "raw": 0.380033,
+   "note": true,
+   "word": -2.58378,
+   "ahead": -1.20526,
+   "chance": 0.07059
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "it smells burnt",
+   "near": 0.330947,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.323117,
+   "hers": -1.558443,
+   "raw": 0.36639,
+   "note": true,
+   "word": -2.61637,
+   "ahead": -1.23785,
+   "chance": 0.0644
+  },
+  {
+   "sentence": "why does insulation make you itchy",
+   "stored": "humidity and electronics",
+   "near": 0.243579,
+   "others": [
+    0.458388,
+    0.451348
+   ],
+   "second": 0.237425,
+   "hers": -1.558443,
+   "raw": 0.337292,
+   "note": true,
+   "word": -2.96319,
+   "ahead": -1.58466,
+   "chance": 0.04936
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "mock vs fake",
+   "near": 0.962843,
+   "others": [
+    0.882488,
+    0.787218
+   ],
+   "second": 0.96222,
+   "hers": 0.932489,
+   "raw": 0.962843,
+   "note": true,
+   "word": 2.61891,
+   "ahead": 0.98351,
+   "chance": 0.82313
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "what is a mock",
+   "near": 0.882488,
+   "others": [
+    0.962843,
+    0.787218
+   ],
+   "second": 0.702644,
+   "hers": 0.932489,
+   "raw": 0.882488,
+   "note": false,
+   "word": 1.6354,
+   "ahead": -0.98351,
+   "chance": 0.677
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "what are mocks in testing",
+   "near": 0.787218,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.725296,
+   "hers": 0.932489,
+   "raw": 0.787218,
+   "note": false,
+   "word": 0.88719,
+   "ahead": -1.73172,
+   "chance": 0.46312
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "what are mocks in rust testing",
+   "near": 0.769502,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.697991,
+   "hers": 0.932489,
+   "raw": 0.769502,
+   "note": false,
+   "word": 0.11042,
+   "ahead": -2.50849,
+   "chance": 0.33188
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "mock a sensor",
+   "near": 0.737199,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.698362,
+   "hers": 0.932489,
+   "raw": 0.737199,
+   "note": true,
+   "word": -0.92787,
+   "ahead": -3.54678,
+   "chance": 0.23843
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "difference between real and fake arduino",
+   "near": 0.722837,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.622837,
+   "hers": 0.932489,
+   "raw": 0.722837,
+   "note": false,
+   "word": -0.38553,
+   "ahead": -3.00444,
+   "chance": 0.35251
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "test on the real chip",
+   "near": 0.643298,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.593645,
+   "hers": 0.932489,
+   "raw": 0.643298,
+   "note": true,
+   "word": -3.33302,
+   "ahead": -5.95193,
+   "chance": 0.05749
+  },
+  {
+   "sentence": "what is mock vs fake",
+   "stored": "how do i test my code",
+   "near": 0.569505,
+   "others": [
+    0.962843,
+    0.882488
+   ],
+   "second": 0.541131,
+   "hers": 0.932489,
+   "raw": 0.569505,
+   "note": true,
+   "word": -2.73402,
+   "ahead": -5.35293,
+   "chance": 0.05323
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "save the graph as a picture",
+   "near": 0.836098,
+   "others": [
+    0.62389,
+    0.586809
+   ],
+   "second": 0.830793,
+   "hers": 0.417936,
+   "raw": 0.894832,
+   "note": true,
+   "word": 3.0388,
+   "ahead": 4.55123,
+   "chance": 0.89917
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "how to use the plotter",
+   "near": 0.62389,
+   "others": [
+    0.836098,
+    0.586809
+   ],
+   "second": 0.6043,
+   "hers": 0.417936,
+   "raw": 0.669817,
+   "note": true,
+   "word": -1.51243,
+   "ahead": -4.55123,
+   "chance": 0.29578
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "Why is the plotter empty?",
+   "near": 0.586809,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.566639,
+   "hers": 0.417936,
+   "raw": 0.631636,
+   "note": true,
+   "word": -3.15061,
+   "ahead": -6.18941,
+   "chance": 0.09422
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "why is the plotter empty",
+   "near": 0.579267,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.570331,
+   "hers": 0.417936,
+   "raw": 0.619807,
+   "note": true,
+   "word": -2.8435,
+   "ahead": -5.8823,
+   "chance": 0.11527
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "how to use arduino plotter",
+   "near": 0.562275,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.458519,
+   "hers": 0.417936,
+   "raw": 0.628172,
+   "note": false,
+   "word": -2.20626,
+   "ahead": -5.24507,
+   "chance": 0.12337
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "picture in my sketch",
+   "near": 0.531232,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.431232,
+   "hers": 0.417936,
+   "raw": 0.526874,
+   "note": true,
+   "word": -2.64689,
+   "ahead": -5.68569,
+   "chance": 0.10951
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "save what the monitor shows",
+   "near": 0.403956,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.396084,
+   "hers": 0.417936,
+   "raw": 0.511446,
+   "note": true,
+   "word": -2.47507,
+   "ahead": -5.51387,
+   "chance": 0.12561
+  },
+  {
+   "sentence": "is there a way to save the plotter graph as a picture",
+   "stored": "real time graph",
+   "near": 0.422425,
+   "others": [
+    0.836098,
+    0.62389
+   ],
+   "second": 0.170094,
+   "hers": 0.417936,
+   "raw": 0.450536,
+   "note": true,
+   "word": -2.50427,
+   "ahead": -5.54307,
+   "chance": 0.0806
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "the value comes too late",
+   "near": 0.447404,
+   "others": [
+    0.440733,
+    0.439961
+   ],
+   "second": 0.424462,
+   "hers": 2.969032,
+   "raw": 0.446248,
+   "note": true,
+   "word": -2.3713,
+   "ahead": -2.01132,
+   "chance": 0.16958
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "play a tune",
+   "near": 0.439961,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.404306,
+   "hers": 2.969032,
+   "raw": 0.480324,
+   "note": true,
+   "word": -2.54816,
+   "ahead": -2.18818,
+   "chance": 0.14937
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "what is time step too small",
+   "near": 0.43944,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.33944,
+   "hers": 2.969032,
+   "raw": 0.532786,
+   "note": false,
+   "word": -2.38688,
+   "ahead": -2.0269,
+   "chance": 0.05023
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "Jitter: a beat that is not even",
+   "near": 0.439296,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.433217,
+   "hers": 2.969032,
+   "raw": 0.497394,
+   "note": true,
+   "word": -1.72096,
+   "ahead": -1.36098,
+   "chance": 0.31573
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "make it faster",
+   "near": 0.433614,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.333614,
+   "hers": 2.969032,
+   "raw": 0.513027,
+   "note": true,
+   "word": -2.94575,
+   "ahead": -2.58577,
+   "chance": 0.10868
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "is it normal that it takes long",
+   "near": 0.391674,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.391246,
+   "hers": 2.969032,
+   "raw": 0.441426,
+   "note": true,
+   "word": -2.53782,
+   "ahead": -2.17784,
+   "chance": 0.16861
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "why is it so slow",
+   "near": 0.3511,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.344685,
+   "hers": 2.969032,
+   "raw": 0.437729,
+   "note": true,
+   "word": -2.17422,
+   "ahead": -1.81424,
+   "chance": 0.18659
+  },
+  {
+   "sentence": "if my drum code takes too long will it miss the beat",
+   "stored": "Why does my async loop drift?",
+   "near": 0.242545,
+   "others": [
+    0.447404,
+    0.440733
+   ],
+   "second": 0.206123,
+   "hers": 2.969032,
+   "raw": 0.306967,
+   "note": true,
+   "word": -0.35998,
+   "ahead": 1.36098,
+   "chance": 0.28533
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "export the serial data to csv",
+   "near": 0.871482,
+   "others": [
+    0.782059,
+    0.663845
+   ],
+   "second": 0.655563,
+   "hers": 1.676733,
+   "raw": 0.987547,
+   "note": true,
+   "word": 2.30607,
+   "ahead": 0.53159,
+   "chance": 0.7761
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "export serial data",
+   "near": 0.782059,
+   "others": [
+    0.871482,
+    0.663845
+   ],
+   "second": 0.540274,
+   "hers": 1.676733,
+   "raw": 0.905295,
+   "note": false,
+   "word": -1.71195,
+   "ahead": -4.01802,
+   "chance": 0.20923
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "export the data to excel",
+   "near": 0.663845,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.607304,
+   "hers": 1.676733,
+   "raw": 0.707393,
+   "note": true,
+   "word": 1.77448,
+   "ahead": -0.53159,
+   "chance": 0.60346
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "how make csv file",
+   "near": 0.62719,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.52719,
+   "hers": 1.676733,
+   "raw": 0.665501,
+   "note": false,
+   "word": -1.77267,
+   "ahead": -4.07875,
+   "chance": 0.13324
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "how to serial print",
+   "near": 0.610465,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.510465,
+   "hers": 1.676733,
+   "raw": 0.714491,
+   "note": false,
+   "word": -2.02216,
+   "ahead": -4.32824,
+   "chance": 0.13792
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "how create csv file",
+   "near": 0.604852,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.504852,
+   "hers": 1.676733,
+   "raw": 0.646156,
+   "note": false,
+   "word": -1.11539,
+   "ahead": -3.42146,
+   "chance": 0.18286
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "export the plot",
+   "near": 0.456043,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.268142,
+   "hers": 1.676733,
+   "raw": 0.490102,
+   "note": true,
+   "word": -0.46748,
+   "ahead": -2.77356,
+   "chance": 0.28696
+  },
+  {
+   "sentence": "I need to export the serial data to CSV",
+   "stored": "print a number and text",
+   "near": 0.41913,
+   "others": [
+    0.871482,
+    0.782059
+   ],
+   "second": 0.407374,
+   "hers": 1.676733,
+   "raw": 0.435808,
+   "note": true,
+   "word": -2.33278,
+   "ahead": -4.63886,
+   "chance": 0.09117
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "how do i stop core starvation",
+   "near": 0.851744,
+   "others": [
+    0.782043,
+    0.5171
+   ],
+   "second": 0.762411,
+   "hers": 1.993327,
+   "raw": 0.851744,
+   "note": false,
+   "word": -0.54673,
+   "ahead": 0.80489,
+   "chance": 0.35418
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "which algorithm causes starvation",
+   "near": 0.782043,
+   "others": [
+    0.851744,
+    0.5171
+   ],
+   "second": 0.682043,
+   "hers": 1.993327,
+   "raw": 0.782043,
+   "note": false,
+   "word": -1.35163,
+   "ahead": -0.80489,
+   "chance": 0.2573
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "slow down gradually",
+   "near": 0.5171,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.500651,
+   "hers": 1.993327,
+   "raw": 0.5171,
+   "note": true,
+   "word": -2.93202,
+   "ahead": -2.38529,
+   "chance": 0.07752
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "how do i stop a task if it takes too long?",
+   "near": 0.517035,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.50754,
+   "hers": 1.993327,
+   "raw": 0.517035,
+   "note": true,
+   "word": -2.74386,
+   "ahead": -2.19713,
+   "chance": 0.09104
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "how to fix cache thrashing",
+   "near": 0.514516,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.414516,
+   "hers": 1.993327,
+   "raw": 0.514516,
+   "note": false,
+   "word": -1.79951,
+   "ahead": -1.25278,
+   "chance": 0.08657
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "why does linux keep freezing",
+   "near": 0.505615,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.405615,
+   "hers": 1.993327,
+   "raw": 0.505615,
+   "note": false,
+   "word": -2.02689,
+   "ahead": -1.48016,
+   "chance": 0.08373
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "what is the best way to do a delay without freezing everything",
+   "near": 0.439642,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.405765,
+   "hers": 1.993327,
+   "raw": 0.439642,
+   "note": true,
+   "word": -2.0325,
+   "ahead": -1.48576,
+   "chance": 0.20279
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "program stops with more tasks",
+   "near": 0.486064,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.40119,
+   "hers": 1.993327,
+   "raw": 0.486064,
+   "note": true,
+   "word": -2.70414,
+   "ahead": -2.1574,
+   "chance": 0.1033
+  },
+  {
+   "sentence": "how to fix starvation",
+   "stored": "my code runs slow",
+   "near": 0.45424,
+   "others": [
+    0.851744,
+    0.782043
+   ],
+   "second": 0.452803,
+   "hers": 1.993327,
+   "raw": 0.45424,
+   "note": true,
+   "word": -2.63381,
+   "ahead": -2.08708,
+   "chance": 0.11138
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "lesson from the beginning",
+   "near": 0.633362,
+   "others": [
+    0.633099,
+    0.618801
+   ],
+   "second": 0.599554,
+   "hers": 0.804891,
+   "raw": 0.710264,
+   "note": true,
+   "word": -0.5661,
+   "ahead": -0.32747,
+   "chance": 0.46714
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "leave the lesson",
+   "near": 0.633099,
+   "others": [
+    0.633362,
+    0.618801
+   ],
+   "second": 0.613017,
+   "hers": 0.804891,
+   "raw": 0.6763,
+   "note": true,
+   "word": -1.8619,
+   "ahead": -1.62327,
+   "chance": 0.27847
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "what lesson is next",
+   "near": 0.618801,
+   "others": [
+    0.633362,
+    0.633099
+   ],
+   "second": 0.613363,
+   "hers": 0.804891,
+   "raw": 0.710297,
+   "note": true,
+   "word": -0.51721,
+   "ahead": -0.27858,
+   "chance": 0.47176
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "Finding a lesson",
+   "near": 0.607503,
+   "others": [
+    0.633362,
+    0.633099
+   ],
+   "second": 0.600677,
+   "hers": 0.804891,
+   "raw": 0.705953,
+   "note": true,
+   "word": -0.82375,
+   "ahead": -0.58513,
+   "chance": 0.41689
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "I am stuck in a lesson, what now?",
+   "near": 0.60528,
+   "others": [
+    0.633362,
+    0.633099
+   ],
+   "second": 0.519418,
+   "hers": 0.804891,
+   "raw": 0.680855,
+   "note": true,
+   "word": -0.23863,
+   "ahead": 0.27858,
+   "chance": 0.42264
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "hear the lesson again",
+   "near": 0.592288,
+   "others": [
+    0.633362,
+    0.633099
+   ],
+   "second": 0.492288,
+   "hers": 0.804891,
+   "raw": 0.651156,
+   "note": true,
+   "word": -1.75171,
+   "ahead": -1.51309,
+   "chance": 0.23877
+  },
+  {
+   "sentence": "what does the lesson want from me",
+   "stored": "What does the green tick beside a lesson mean?",
+   "near": 0.482583,
+   "others": [
+    0.633362,
+    0.633099
+   ],
+   "second": 0.474054,
+   "hers": 0.804891,
+   "raw": 0.474009,
+   "note": true,
+   "word": -0.76615,
+   "ahead": -0.52752,
+   "chance": 0.37566
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "how do i silence you",
+   "near": 0.550774,
+   "others": [
+    0.461017,
+    0.457383
+   ],
+   "second": 0.508876,
+   "hers": 0.417574,
+   "raw": 0.607472,
+   "note": true,
+   "word": -2.63854,
+   "ahead": -1.3703,
+   "chance": 0.12503
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "how do i make it sing",
+   "near": 0.461017,
+   "others": [
+    0.550774,
+    0.457383
+   ],
+   "second": 0.448925,
+   "hers": 0.417574,
+   "raw": 0.492873,
+   "note": true,
+   "word": -1.26824,
+   "ahead": 0.23142,
+   "chance": 0.19925
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "why is my arduino tone silent",
+   "near": 0.457383,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.357383,
+   "hers": 0.417574,
+   "raw": 0.518969,
+   "note": false,
+   "word": -1.60299,
+   "ahead": -0.33475,
+   "chance": 0.06153
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "how to stop antenna whistle",
+   "near": 0.447008,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.347008,
+   "hers": 0.417574,
+   "raw": 0.485036,
+   "note": false,
+   "word": -2.68327,
+   "ahead": -1.41503,
+   "chance": 0.02898
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "can the board hear me",
+   "near": 0.446644,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.413986,
+   "hers": 0.417574,
+   "raw": 0.439458,
+   "note": true,
+   "word": -2.63501,
+   "ahead": -1.36677,
+   "chance": 0.11263
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "esp32 buzzer song",
+   "near": 0.436352,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.336352,
+   "hers": 0.417574,
+   "raw": 0.514249,
+   "note": false,
+   "word": -1.91018,
+   "ahead": -0.64195,
+   "chance": 0.06422
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "A knob that sets a speed or a limit",
+   "near": 0.25792,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.249506,
+   "hers": 0.417574,
+   "raw": 0.286727,
+   "note": true,
+   "word": -3.25392,
+   "ahead": -1.98569,
+   "chance": 0.05336
+  },
+  {
+   "sentence": "if silence could whistle what song would it play",
+   "stored": "buzzer too quiet",
+   "near": 0.357464,
+   "others": [
+    0.550774,
+    0.461017
+   ],
+   "second": 0.346851,
+   "hers": 0.417574,
+   "raw": 0.417707,
+   "note": true,
+   "word": -1.49966,
+   "ahead": -0.23142,
+   "chance": 0.18761
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "how do i connect a phone with bluetooth",
+   "near": 0.864431,
+   "others": [
+    0.771552,
+    0.738882
+   ],
+   "second": 0.863765,
+   "hers": -0.754482,
+   "raw": 0.864431,
+   "note": true,
+   "word": -0.44605,
+   "ahead": -1.75465,
+   "chance": 0.61263
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "how to connect bluetooth",
+   "near": 0.771552,
+   "others": [
+    0.864431,
+    0.738882
+   ],
+   "second": 0.653044,
+   "hers": -0.754482,
+   "raw": 0.771552,
+   "note": false,
+   "word": -0.37258,
+   "ahead": -1.68117,
+   "chance": 0.38062
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "connect bluetooth",
+   "near": 0.738882,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.638882,
+   "hers": -0.754482,
+   "raw": 0.738882,
+   "note": false,
+   "word": -1.55523,
+   "ahead": -2.86382,
+   "chance": 0.18089
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "how to connect",
+   "near": 0.735201,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.635201,
+   "hers": -0.754482,
+   "raw": 0.735201,
+   "note": false,
+   "word": -2.07352,
+   "ahead": -3.38212,
+   "chance": 0.15813
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "How do I send data from my board to a phone?",
+   "near": 0.726596,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.626596,
+   "hers": -0.754482,
+   "raw": 0.726596,
+   "note": true,
+   "word": -1.25094,
+   "ahead": -2.55954,
+   "chance": 0.33422
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "how do i get a message to my phone",
+   "near": 0.706279,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.682486,
+   "hers": -0.754482,
+   "raw": 0.706279,
+   "note": true,
+   "word": 1.3086,
+   "ahead": 1.48941,
+   "chance": 0.70084
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "Testing Bluetooth from a phone",
+   "near": 0.604164,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.603999,
+   "hers": -0.754482,
+   "raw": 0.604164,
+   "note": true,
+   "word": -0.18081,
+   "ahead": -1.48941,
+   "chance": 0.43692
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "phone does not see the board bluetooth",
+   "near": 0.665539,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.631087,
+   "hers": -0.754482,
+   "raw": 0.665539,
+   "note": true,
+   "word": -1.51073,
+   "ahead": -2.81932,
+   "chance": 0.35433
+  },
+  {
+   "sentence": "how connect to phone",
+   "stored": "How do I control the board from my phone?",
+   "near": 0.671624,
+   "others": [
+    0.864431,
+    0.771552
+   ],
+   "second": 0.657844,
+   "hers": -0.754482,
+   "raw": 0.671624,
+   "note": true,
+   "word": -0.65139,
+   "ahead": -1.95999,
+   "chance": 0.349
+  }
+ ]
+}

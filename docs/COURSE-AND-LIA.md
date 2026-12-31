@@ -664,6 +664,29 @@ It costs something: at 173 questions of the same lists that are none of hers she
 
 The assistant that develops Liyab graded all of them. See the [round 28 study](research/41-why-she-misses.md).
 
+## Round 29: what is stored and what is chosen
+
+**The bank grew where it was thin.** Electricity as a school teaches it, computers, C, Rust in general and whole projects: 91,253 answers now, asked in 127,746 ways. On a sealed list about the same things she came from 34 to 63 right of 100, and on one about other things from 30 to 34. Answers reach as far as the things they were written for.
+
+**An answer that holds in C says so.** "In C", "In C++" or "With Arduino" stands at the front of 1,221 of them, and rows below lead to the same in Rust.
+
+**Then all that could be said was graded, and not only what she said.** For 4,800 sentences of a class something that is stored answered 89 of 100, and what she showed answered 44. So the choosing was the weak part. The network that judges an answer had never been asked about a whole sentence or about a line of the bank. It was taught on both, and one small net chooses among all of them now: the six nearest, her own first three notes, and what she would have said.
+
+**Taught on the new, the network forgot the old.** Questions about the window of Liyab went wrong that she had known for weeks. A short lesson with some of both, and the middle of the weights before and after it, brought them back.
+
+**Measured on lists that stayed sealed until the program was frozen,** and graded without knowing which program an answer was from:
+
+| List | Hers | Before | After |
+|---|---:|---:|---:|
+| Sentences of a class that a language model played, two lists | 200 | 54.5 | **68.5** |
+| Search words, two lists | 184 | 66.3 | **73.9** |
+
+"Before" is the program after the first half of the round. It costs something: at the 16 search words that are none of hers she spoke 3 times before and 7 times now.
+
+**For sure is only what two voices agree on.** At 628 old questions out of forums the new choice alone was sure of 105 answers that were beside the question. Now the older voice has to say the same, or it is shown as her best guess: 22 are left, and of what she says for sure there 87 of 100 are right.
+
+The assistant that develops Liyab graded all of them. See the studies [42](research/42-a-sentence-and-the-question-in-it.md) and [43](research/43-what-is-stored-and-what-is-chosen.md).
+
 ## Improvement loop
 
 1. Reproduce an issue with a synthetic question, selected board and no private data. Keep

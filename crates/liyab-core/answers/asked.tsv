@@ -4458,3 +4458,103 @@ to-a-database	how do i send the data to google sheets	newcomer round25
 to-a-database	how do i send the readings to google sheets	newcomer round25
 to-a-database	how do i send the values to google sheets	newcomer round25
 to-a-database	save the readings in google sheets	newcomer round25
+loose-wire	my wire broken	guard round29
+loose-wire	a wire is broken	guard round29
+loose-wire	i think one of my wires is loose	guard round29
+interrupt-write	how to use interrupts	guard round29
+interrupt-write	how do i use an interrupt	guard round29
+pump-silent	pump not turning on	guard round29
+pump-silent	my pump does not turn on	guard round29
+long-error	how to fix syntax error	guard round29
+long-error	how do i fix a syntax error	guard round29
+serial-tools	Save plotter to csv please.	guard round29
+serial-tools	save the values of the plotter as csv	guard round29
+embassy-start	how to use embassy	guard round29
+embassy-start	how do i use embassy	guard round29
+raw-to-volts	how get voltage from adc reading	guard round29
+raw-to-volts	how do i get the voltage from an adc reading	guard round29
+flash-overflow	buffer too big	guard round29
+flash-overflow	buffer overflowed the memory	guard round29
+flash-overflow	my buffer is too big for the memory	guard round29
+readings-to-excel	Need the csv	guard round29
+readings-to-excel	i need the readings as csv	guard round29
+ports	is my usb cable broken	guard round29
+ports	how do i know that my usb cable is good	guard round29
+attenuation	adc range	guard round29
+attenuation	what range does the adc have	guard round29
+host-tests	how to use cargo test on my pc	guard round29
+host-tests	run cargo test on my computer	guard round29
+one-more-task	why does my code just stop and hang when I await?	guard round29
+one-more-task	my code hangs at an await	guard round29
+sensor-register	read sensor i2c	guard round29
+sensor-register	read a sensor over i2c	guard round29
+short-circuit	This wire is hot	guard round29
+short-circuit	my wire gets hot	guard round29
+pin-high-nothing	why voltage is 0	guard round29
+pin-high-nothing	why is there no voltage at my pin	guard round29
+can-it-break	does uploading with Liyab damage my board	guard round29
+can-it-break	can an upload damage my board	guard round29
+find-replace	how do I find a word in my code	guard round29
+find-replace	search for a word in my sketch	guard round29
+liyab-or-arduino	my classmates use arduino, can i still work with them if i use liyab	guard round29
+liyab-or-arduino	can the arduino ide open my liyab sketch	guard round29
+liyab-or-arduino	is this better than platformio	guard round29
+c-vs-rust	i only learned c++ at school, is that a problem	guard round29
+c-vs-rust	i only know c++	guard round29
+privacy	will you tell my teacher	guard round29
+privacy	can my teacher see what i ask you	guard round29
+add-library	how do i install the dht library	guard round29
+add-library	how do i install a library	guard round29
+window-whole-screen-or-window	how do i make the serial monitor bigger	guard round29
+memory-left	can i see the memory my program uses	guard round29
+memory-left	how much memory does my program use	guard round29
+unsaved-changes	is my work saved when the power goes out	guard round29
+unsaved-changes	do i lose my sketch when the computer turns off	guard round29
+window-size-of-text	the code is too small to read on my monitor	guard round29
+window-size-of-text	the letters of the editor are too small	guard round29
+window-focus-editor-alone	how do i bring back the lessons list	guard round29
+window-focus-editor-alone	the list on the left is gone	guard round29
+window-focus-editor-alone	how can i see the whole code at once	guard round29
+window-focus-editor-alone	show only the code please	guard round29
+window-hearing-step-again	how do i go to the previous step	guard round29
+window-hearing-step-again	go back one step in the lesson	guard round29
+what-computer	does this run on my phone	guard round29
+what-computer	can i use liyab on a phone	guard round29
+leave-lesson	how do i get back to my own code after a lesson	guard round29
+leave-lesson	where is my own sketch after a lesson	guard round29
+several-sketches	how do i compare two sketches	guard round29
+build-log	where do i see what went wrong	guard round29
+build-log	where are the errors of the build	guard round29
+share-sketch	how do i send my code by email	guard round29
+share-sketch	send my sketch to a friend	guard round29
+fix-it-for-me	can you correct my spelling in the code	guard round29
+wifi-credentials	i typed the password of my wifi in the code, can others see it	guard round29
+archive	how do i get my program from this computer to my school computer	guard round29
+archive	take my sketch to another computer	guard round29
+two-boards	can i run two boards with one sketch	guard round29
+window-opening-of-liyab	the program opens very slowly	guard round29
+window-opening-of-liyab	liyab takes long to open	guard round29
+sound-off	how do i tell lia to stop explaining	guard round29
+sound-off	how do I make Lia quiet	guard round29
+comments	can i write notes in my sketch	guard round29
+simulator	how to test without hardware	guard round29
+simulator	test my sketch without a board	guard round29
+how-two-lights	blink two leds	guard round29
+light-flickers	why the lamp flickers	guard round29
+light-flickers	why does my light flicker	guard round29
+interrupt-write	what is an interrupt, how do i write one	guard round29
+interrupt-write	how do i write an interrupt	guard round29
+how-two-lights	how do i blink an led, how do i blink two	guard round29
+how-two-lights	how do i blink two	guard round29
+second-rust-file	how do i use a function, how to access it from other module	guard round29
+second-rust-file	how do i use a function from another file	guard round29
+how-held	why does my led turn on when i press the button?	guard round29
+how-held	why does the light follow the button	guard round29
+board-broken	is board broken	guard round29
+board-broken	is the board broken	guard round29
+borrowing	what is borrowing, how many can i have	guard round29
+borrowing	how many borrows can i have at once	guard round29
+how-sound-light	how do I blink an LED to the beat of a song	guard round29
+how-sound-light	make an led blink with the music	guard round29
+regulator	Arduino USB Power vs External Power Supply	guard round29
+regulator	should i power the board over usb or with an external supply	guard round29

@@ -250,3 +250,51 @@ final	electronics	16767	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75e
 final	stackoverflow	60659065	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	stackoverflow	55521365	a96d79b49b9cb6427e8cd25c728de3d4c66baa53d75f0b740730e215d11cb9c0	outside	helpful	nyyyy	Using staticlib for Rust
 final	arduino	77221	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	13448	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	23645	61c195b784a5a16e24ae1271e13b56adeecc86a26535c637120b5c7c89fe15e6	key	off-target	nyyny	Pull-up and pull-down
+final	arduino	1784	5ed1c8ae76db447a8a58fae3890bd2e55fd072519f2f8beefe41bfff6d3cc9de	outside	off-target	nyyny	How many interrupts can there be?
+final	electronics	12601	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	210	332d789b3528b69c95ad3fa218b0e706e3da78e3d2328d50926bb7919992a26c	outside	off-target	nyyny	Which pins can do PWM
+dev	electronics	1983	012214800afcd2363f73520fcdf6f99f0cd8a7b52b9546c75fe3bf7388082ceb	outside	off-target	nyyny	PWM
+final	arduino	5396	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4076	5c59a1c1a6bcd1f03d24c06647c67cc3ed3d72a6522636a096eb5d6feb3b91e9	outside	off-target	nyyny	A servo that does not stop
+final	electronics	118390	7eb24a291cd93d1b792aa89711b2f96f5524a4aa2b8a40fddf3240e326a0500f	outside	helpful	nyyyy	How a servo is told its angle
+final	arduino	21850	5b51bc02afd81dbe3affc4492add3e5612c23a0b3d051b0344a4d9dbfef59ae9	outside	helpful	nyyyy	Definition of NACK signal
+dev	arduino	13167	c765e96608afc4b2092543f8dbe21979ac9bae28c53bf114350c1a18116b7c08	outside	off-target	nyyny	Sleep and saving power
+final	electronics	7348	7fee9444b407aa7bccd81f2553fc0bedf3a39331d76312117ed66c4d265269f6	outside	helpful	nyyyy	Light sleep or deep sleep?
+final	electronics	350158	ffb15b1d16b09fb69e21d628346da1225e626be75d2e4a9f4c661f42a3d6c2bf	outside	helpful	nyyyy	The pins while the chip sleeps
+final	arduino	4952	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	17798	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	70033	598fe8914ef3347796d80ffa247041b8bb22ae85028965909d0ac60afad3e06b	key	helpful	nyyyy	A voltage divider
+final	arduino	78768	11abbe84e3c82e56fb0020d0af5ab053dafe3a8d437409f26cd25703731462c8	outside	helpful	nyyyy	Which resistors for a divider?
+final	arduino	16722	598fe8914ef3347796d80ffa247041b8bb22ae85028965909d0ac60afad3e06b	outside	off-target	nyyny	A voltage divider
+dev	arduino	38287	39b4a6c28139f3b42ca279e1eb02356771ca1323a40d54d02acc363c595cc7b6	outside	helpful	nyyyy	A transistor, a MOSFET or a relay
+final	electronics	72582	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	18885	2b32651c1b3dcce374f5469c5775d23769cdc995f899d17fb4e70bfe4fe53c5c	outside	off-target	nyyny	A transistor as a switch
+final	arduino	17022	2272cf1d95103c6a8249df9afb9b69e4f118d548ad147b81a95b538195acef0d	outside	off-target	nyyny	Connecting relay module to Arduino
+dev	electronics	40341	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	273548	29e96b7179266f408ad4bcab61814090b310953fb2e2f50771114951de7ac34f	outside	helpful	nyyyy	RMS voltage explanation
+dev	arduino	13983	87017611b6f97ab7a4a6c267d8319f0f90ce03eb710aa0f58478fdc36cfb869f	outside	off-target	nyyny	ATtiny85 internal clock speed
+final	electronics	16767	baabce3622eb2612dbf1740a32b48731c9f07cbf9ed4323d6c7bb27ee2fa712b	outside	helpful	nyyyy	Verilog vs VHDL for beginners
+final	arduino	3270	05e45f11e398d0430ca0f619726262874758a870a72857bba2973269a64ac861	outside	off-target	nyyny	The nRF24L01 radio
+dev	arduino	20447	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	25869	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	51547	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	8588	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	631386	7377a1630eece0f602d5d4477355965a18cdb7c720bf3d345ab8576e9cc99c60	outside	off-target	nyyny	A number that stays without power
+dev	electronics	122926	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	48956996	cf574c49661ec29a6a2f5b3ddef231ac1e9cbbed9abd31a9f29423b008d4131e	outside	off-target	nyyny	The stack pointer
+final	stackoverflow	76052746	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	stackoverflow	69892019	3568cb6594e39573daa7105a8456c76fe3dd8d63870173cf0abedb181bbbd91c	outside	off-target	nyyny	A queue without locks
+final	stackoverflow	74174211	065f507aa9b219d5d9effee43a47e19b495b4032251998557a1c57b14589d5af	outside	off-target	nyyny	self, &self and &mut self
+dev	stackoverflow	76535572	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	76330918	1c6f081078957eb7a40d8db3491d2ed2ab201da9962d52763caa11c392527327	outside	helpful	nyyyy	An interrupt or an async task?
+final	stackoverflow	70192753	5b51de79d13147548f21db8e22a9c4149b7bed19fe4da320d78ff5126dc04e03	outside	off-target	nyyny	Handling an embedded Rust panic
+final	stackoverflow	64475200	be94c5b13abcc88e10b55c99242a331485e6c35359a899c04f8b8994eae7c053	outside	helpful	nyyyy	Counting the cycles of the processor
+final	arduino	86710	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	78247	680478c3418b1df7387235f2427d436298ebd6df9c7768314def2638ac0cf287	outside	off-target	nyyny	Programming ESP32-CAM in Arduino IDE
+dev	arduino	96070	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	7348	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	273548	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	13983	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	74566785	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

@@ -30,13 +30,13 @@ from lia_study import require
 
 C3 = study.C3
 COMMON_FILE = 'common-600.tsv'
-COMMON_SHA = '33089b2a04ac59c7fed3c9fa7587d2466db70a08f496dc1ee42c62f6d380ca51'
+COMMON_SHA = 'ea5cf11653dcd30a546e0d3195bfdaa59f200ae58fd55aeabfdffc46527767b1'
 OFTEN = 600
 ABOUT_FILE = 'about-liyab.tsv'
-ABOUT_SHA = '62b8bea3c4c6e507fb73ef56304fa712d32c0804a2ce2e4745143f18892edc58'
+ABOUT_SHA = 'c958ef948f04ae3a60b37e71dc8935d050c8968f6bf8333694983bd435047cc5'
 ABOUT = 300
 TALKS_FILE = 'talks.tsv'
-TALKS_SHA = '40ccd5db81a4e8b899d337e89dbd6913c7c7650ee5fb97c697c8cd3d28986f57'
+TALKS_SHA = 'cd7157bbc4ad86ae7776aef4f64f7ca49238a4d44e3c247ee25d7e0b692b585c'
 TALKS = 576
 COMMON_TOTAL = OFTEN + ABOUT + TALKS
 # The files as they are, for the evidence.

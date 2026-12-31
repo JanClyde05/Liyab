@@ -195,3 +195,61 @@ final	arduino	699	f3d465bbb4cb6b11815f1895d28d15c0ffc97daefd919612348d06ad1a13c8
 final	arduino	44047	b667ecd7f5e2fba5b5ebb2adc43e64effd28ef56596dc5d3a0de262f166ae9f4	outside	helpful	nyyyy	Arduino loop execution frequency
 dev	electronics	4951	c38f6db80cb9eedf195e4e19b8266e7434c9a9ad3c3b7de8ecd045058332ef80	outside	helpful	nyyyy	Capacitor discharge time
 final	arduino	79011	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	68540	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	66840114	005b29c70ede4b079056a2116737e3bf743a2ec551f640e31af9a7701df00a99	outside	off-target	nyyny	What thumbv6m-none-eabi means
+dev	stackoverflow	70551050	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	75490517	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	stackoverflow	76382019	9c306dfda44b7ce4c2444588ddfde1f526d629d92d972ebeaff2de9ef2383cf6	outside	helpful	nyyyy	The steps to use SPI
+final	stackoverflow	79407021	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4919	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	36865	9fec8eb2b19cbecf0b97247c29461d5f4631012f45673b9a22c26445654ec306	outside	off-target	nyyny	ADC: measuring a voltage
+dev	electronics	55823	207c3d38b081775b64c28acb22f712e0000cccd5db190379fef51556a2ef74ec	outside	off-target	nyyny	An LED and its resistor
+dev	arduino	72684	69dd25d50ce1fdb3b0095687141c2ee29a69aec58170c49c7eecd1cbbb0135db	outside	helpful	nyyyy	MQTT that nobody can read along
+final	arduino	84091	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	64073	658b8dd61035bd20b495e21596317f9c301d2121cee81250db22997c5e84262a	outside	helpful	nyyyy	A screen that updates slowly
+dev	electronics	72522	1380a0ac366bd59cbad6928288a6d7788a233b1083f7aea0684b0981f5280dac	outside	helpful	nyyyy	TFT display vs OLED
+final	arduino	8514	0f4fa2f17f2e3d7a5cc84b203c29fb23571079fd4b768cbc3a462dccad477a61	outside	off-target	nyyny	Control RGB LED with Arduino
+final	electronics	106810	591aa499faab1ad66cf2429e7365ece8d9614f2e858144c54b07e486eeab95b9	outside	off-target	nyyny	Common cathode vs common anode
+dev	electronics	536900	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	8425	614710ef16a969f8b72b488a18cc1953c997c660d6bcba7da32f9f388986ee9a	outside	off-target	nyyny	Using two SPI devices on Arduino
+dev	electronics	433	9c306dfda44b7ce4c2444588ddfde1f526d629d92d972ebeaff2de9ef2383cf6	outside	off-target	nyyny	The steps to use SPI
+dev	arduino	156	e5ae27b7e57c7fc7a174b7b7b56f789fd23120298b55e4bd4ba6e0e04cfd4eb2	outside	helpful	nyyyy	Connect Arduino UART
+final	arduino	24868	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	38197	ef8581481fb1e55c6dd55bd47587720f54a5ad1949a7cee438bc464693611b95	outside	helpful	nyyyy	Troubleshoot analogRead error
+final	electronics	16564	bca5a19ebabd90b6a506c7ff8e04fdf5be51a6c6c81fd7585f90de65855ce575	outside	helpful	nyyyy	Reading voltage with analogRead
+final	electronics	471667	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	1096	c765e96608afc4b2092543f8dbe21979ac9bae28c53bf114350c1a18116b7c08	outside	helpful	nyyyy	Sleep and saving power
+final	arduino	13072	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	55235	8e02df81a82704b5ad9afb66b6a0bdf1bfa3203ca21965b4e2f94c3fecb8e81b	outside	helpful	nyyyy	Reading a button
+final	electronics	344574	8e02df81a82704b5ad9afb66b6a0bdf1bfa3203ca21965b4e2f94c3fecb8e81b	outside	off-target	nyyny	Reading a button
+dev	electronics	629840	5f547ad4157f34040a595c34ea11b1df5208565124203195c14c3fdf0b05cf4e	key	helpful	nyyyy	Telling a long press from a short one
+final	arduino	8357	50ea77a8c265cb4a1552358c3d750d11367005e741ecf2a5eb4a0fffe5036a13	outside	helpful	nyyyy	Driving a piezo buzzer
+dev	arduino	32926	57fe211d7246d51f3e40fc4c3464db895a7ec8cc3d3b96d3fa797a53f6e1f667	key	off-target	nyyny	A beep and a tune
+final	electronics	100627	fca2b7b6e308d78f721fc45df7f27b45292ff528c23c4448588c83d98d7899cc	outside	helpful	nyyyy	Calculating RSSI distance
+final	electronics	154039	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	outside	off-target	nyyny	Smoothing a reading by its average
+final	arduino	1439	731e60b32667b5626a0014369c22924d9eb6fffe0da9b914a60b71df1017fad9	outside	helpful	nyyyy	What is a motor shield
+final	arduino	30822	627f6fd7f98b382249f545f8abcbd7b0f2ffc53053fec8e7ffbb2c1f957ebe45	outside	helpful	nyyyy	DS18B20 temperature sensor wiring
+dev	electronics	1885	98eca84766fb481aa94066d283893a50e4099f457079ced333ceea73d6aa0f2d	outside	off-target	nyyny	Temperature sensor Wi-Fi connectivity
+dev	electronics	35956	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	161967	bb12f4de9974280f515d546590b4dba37d349de9ec087db3354ce93c59cc527d	outside	off-target	nyyny	An interrupt from a timer
+final	arduino	3219	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	56	a973931a5b994a268ec4a0e77e1dec3667dba8aebbea2205df2c6db79901475f	outside	off-target	nyyny	Measuring a distance
+final	arduino	44047	acc3b5720c2c63819642db5c8a65918321d92d4a6d4b8717ad44916a96ee7639	outside	off-target	nyyny	When the loop is too slow
+final	arduino	77909	5f547ad4157f34040a595c34ea11b1df5208565124203195c14c3fdf0b05cf4e	key	off-target	nyyny	Telling a long press from a short one
+dev	electronics	79279	5bf0b5e6ce610dd00c63d6f1153fbf7c83c6c68f1fd22f2031c688ce3ff92248	outside	helpful	nyyyy	Meaning of mAh for batteries
+final	arduino	13178	4bc5427c081c61ce4a222a67f728084f2edf9a96432a52b590bf332997d65262	outside	off-target	nyyny	Rust has no classes
+final	arduino	78237	4d920d72710036df148a67a4877c464e66da28e1b0bea8906d5cf012de302758	outside	helpful	nyyyy	How much a pin can drive
+final	arduino	10368	6a6f1e90c4048d1f49bb49895ab080f965208b24da73c72e832f33ca4239d8e3	outside	helpful	nyyyy	Pin current limit of ATmega32U4
+final	arduino	19331	990659c33b1aadfa541652b93991f45f0d2a281559814420f18861884bca98fe	outside	helpful	nyyyy	Arduino pin current limits
+final	electronics	146482	207c3d38b081775b64c28acb22f712e0000cccd5db190379fef51556a2ef74ec	outside	off-target	nyyny	An LED and its resistor
+final	electronics	163319	a8485b3b7561874e7b797c785ff5f5dc82ae58624fdca724202ee1eca7affbae	outside	off-target	nyyny	How long will the battery last?
+final	arduino	55639	207c3d38b081775b64c28acb22f712e0000cccd5db190379fef51556a2ef74ec	key	helpful	nyyyy	An LED and its resistor
+final	electronics	18368	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	398059	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	38255	1049be7193348aedb3723b4ce9b0ae1743405b96bc0c27d1ea18c45ed98f7658	outside	off-target	nyyny	Choosing a standard resistor
+final	electronics	106810	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	433	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	38197	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	55235	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	100627	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	13178	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

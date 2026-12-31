@@ -186,3 +186,43 @@ final	electronics	1092	cbda501935bbb87b4cb5415348f773a921547bbf602d51846d7578a93
 final	electronics	224421	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 final	electronics	12686	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
 dev	electronics	447517	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	arduino	5291	ba6aee975ad23d7b077d50c754b16acf791334765565babeb7a150ada3e549d7	stop	helpful	ATtiny85 LED blink
+final	arduino	1430	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	3734	00c8f6b8a56c8f6f9cdad5f82df93f56dbed014fc921bb65aa6276c635cab474	off-target	off-target	Blinking an LED of your own
+dev	arduino	79793	b767fb0850abdd4eb753ccaaa866e47bc341b06e3adc968203b49d7d9e1d5249	off-target	off-target	Sweeping a servo
+final	electronics	484675	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	547697	027122bd5fecb56392767a7eb7106ddfb0e85561ea02ad9bd7679989cd813809	stop	off-target	Doing two things without waiting
+dev	arduino	113	1506312b5068243372a0946285bb9d38c68ad52b8de0a385e1dfca85a96e8aa3	off-target	helpful	Measuring how long something takes
+final	arduino	22212	2121dc0b18d5d593227c1eaa73697e8b758a61a9e83632ca68469a75ad7b47fb	off-target	off-target	Writing an interrupt handler
+dev	arduino	80078	4193a0a47e37f2b631d0857d8d0fb9a5416f7f6f328447c219c0852d7f7fdea5	stop	off-target	On for a while, and then off
+final	arduino	86702	5c3cc6005df8652d98f2c584c4d6805533a43a0d47ffefe9174e9f55b3a5abdb	stop	helpful	Two LEDs, each at its own speed
+final	electronics	490435	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	arduino	26289	f5743711cda56b585a68d91bd795e3141363cdc41ecefc148ee9f4a39f698847	helpful	helpful	Troubleshoot WebSocket connection failure
+final	arduino	53962	2121dc0b18d5d593227c1eaa73697e8b758a61a9e83632ca68469a75ad7b47fb	off-target	off-target	Writing an interrupt handler
+final	electronics	429595	c344966af86c9e3c46674d80212b230a448e93a6e80cfc426ccf46cda89e7282	off-target	off-target	Smoothing a reading by its average
+final	arduino	246	8defdbd37e59377bea48f6fabd87e2b0f8c9ed99fd84b00265873620341234da	helpful	off-target	Can I use an Arduino library?
+final	electronics	224421	294a94103b84589e37ce9a5e7c33edd6cb88966039635833682be680df8fc3d6	stop	helpful	A capacitor with other numbers
+dev	arduino	93179	000b067997398b80a08d2039aad4a963bd409d24c2056329e317be719a5f201a	helpful	helpful	Switching at a level, without flicker
+dev	electronics	12312	000b067997398b80a08d2039aad4a963bd409d24c2056329e317be719a5f201a	helpful	helpful	Switching at a level, without flicker
+final	electronics	447940	c3268f2fb40e874b1eff064162ddc1f4233359d7937c8688b45674e8ff822a06	stop	off-target	Joining a small pump
+dev	electronics	601497	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	178084	79200b4f33be07e7a672221c379a5e20c12a989cae5abfd187ce17683d5b1097	stop	off-target	How full is the battery?
+dev	arduino	21340	4f179c0c126e56cf5f917cceed0548360ff880a8575f84662ad136f924943ff4	helpful	helpful	Printing values: {} and {:?}
+dev	arduino	35759	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+final	electronics	652705	4f179c0c126e56cf5f917cceed0548360ff880a8575f84662ad136f924943ff4	off-target	off-target	Printing values: {} and {:?}
+dev	arduino	6543	2d169b13d1094f68cccc1e925fa96d4041d990a1b667777683a41a5aed7c5f93	off-target	off-target	Reading temperature and humidity
+final	arduino	17237	4ed7fef809398d20973594eb509bf1ef1764d3ac0804a1b28e5edf690150d9d4	off-target	helpful	A DHT22 that will not read
+dev	arduino	18745	4ed7fef809398d20973594eb509bf1ef1764d3ac0804a1b28e5edf690150d9d4	off-target	off-target	A DHT22 that will not read
+final	electronics	411383	4ed7fef809398d20973594eb509bf1ef1764d3ac0804a1b28e5edf690150d9d4	off-target	off-target	A DHT22 that will not read
+final	electronics	39979	062631daea3a29788698ed1971fe7e86ba43f6b9cf23ba376ddf0771e32b1088	off-target	off-target	Reading temperature and humidity
+final	electronics	415559	062631daea3a29788698ed1971fe7e86ba43f6b9cf23ba376ddf0771e32b1088	off-target	off-target	Reading temperature and humidity
+final	electronics	177019	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	off-target	stop	Which of these do you mean?
+dev	arduino	10357	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+final	electronics	660535	3575718ddd74c194b184c62e925ec07bd4faacd10dc5da021ec54f724512fd9d	stop	off-target	Colored lights on one wire
+final	electronics	391998	b88b40433d64d59412fb3e1934307e74fea34bad286b30a095bb558de8f31bc8	misleading	helpful	Power and wiring for an LED strip
+final	arduino	40	fb4ffacbaba387844366cd768c5b168eeb678f0b8207def5f7fba5376cc46ff9	off-target	off-target	Liyab beside the Arduino IDE
+final	arduino	1013	d0d9f9a44313b1c5b2eae086eb72d86586391c6c2b84adde8d70e087b26fd23d	stop	helpful	Split a Rust string
+dev	arduino	179	33a0dfe9f2f7dc3588b08fe046ca461bfbced7a8c315471a694d46f3613a4251	misleading	off-target	Bringing an Arduino sketch over
+dev	arduino	176	4f179c0c126e56cf5f917cceed0548360ff880a8575f84662ad136f924943ff4	helpful	helpful	Printing values: {} and {:?}
+dev	electronics	1069	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?
+dev	arduino	5291	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	Which of these do you mean?

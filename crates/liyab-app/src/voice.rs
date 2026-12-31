@@ -936,6 +936,25 @@ mod tests {
         }
     }
 
+    /// Cargo goes by the date of a file. A bank that had been copied with its old date was not built in, and for a night
+    /// the program carried the recordings of the day before (found on 1 January 2027).
+    #[test]
+    fn the_bank_in_the_program_is_the_one_in_the_folder() {
+        use std::io::Read;
+        let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("../../assets/lia.bank");
+        let Ok(mut file) = std::fs::File::open(path) else {
+            return;
+        };
+        let do_this = "another bank than assets/lia.bank was built in: give that file a new date, and build again";
+        assert_eq!(file.metadata().unwrap().len(), built_in().len() as u64, "{do_this}");
+        // The list at the front has every recording with its words, its place and its length.
+        let mut size = [0; 4];
+        file.read_exact(&mut size).unwrap();
+        let mut list = vec![0; u32::from_le_bytes(size) as usize];
+        file.read_exact(&mut list).unwrap();
+        assert!(built_in()[4..4 + list.len()] == list[..], "{do_this}");
+    }
+
     #[test]
     fn all_voice_clips_decode_and_have_a_signal() {
         // In a Liyab built without the bank there is nothing to decode: the test of the

@@ -11,6 +11,36 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## What is stored and what is chosen, 31 December 2026 and 1 January 2027
+
+What changed in the program: the bank holds 91,253 short answers in 127,746 ways, 1,221 of them say in which language they hold, and 93 words of C and Arduino lead to the same in Rust (`tutor/known/in_rust.rs`). A whole sentence takes one step towards the short question in it (`answers/sentence-step.bin`). The judge network was taught anew (`training/judge.delta`, `assets/lia-check.bin`). One small net chooses among all that could be said, notes and bank alike (`tutor/known/sentences.rs`, `training/sentences.json`), another weighs the judge against her own net (`training/judge.json`), and she says for sure only what two voices agree on. A line of the bank may stand below a sure note. The studies are
+[42](research/42-a-sentence-and-the-question-in-it.md) and [43](research/43-what-is-stored-and-what-is-chosen.md).
+
+The lists stayed sealed until the program was frozen. "Right" is what is said at once or shown as her best guess, of 100 questions that are hers. The last four lists were graded without knowing which program an answer was from:
+
+| List | Programs | Hers | Right, before | after |
+|---|---|---:|---:|---:|
+| Whole questions that people typed, same things as the new answers, twenty-two and twenty-three | 94d, 95d and 97d | 144 | 31.2 | 58.3 |
+| The same with other things, twenty-four and twenty-five | 94d, 95d and 97d | 98 | 31.6 | 34.7 |
+| Sentences of a class, nine | 94d, 97d | 109 | 61.5 | 60.6 |
+| Sentences of a class, ten and eleven | 97d, 98q | 200 | 54.5 | 68.5 |
+| Search words, ten and fifteen | 97d, 98q | 184 | 66.3 | 73.9 |
+
+What it costs: at the 16 search words of ten and fifteen that are none of hers she spoke 3 times before and 7 times now.
+
+After the lists were read, two things were changed, and neither changes what is shown on them but for a question or two: four questions more are declared by their notes, and what is said for sure needs two voices (program 98s). At 628 old questions out of forums, before the round, with 98r and with 98s: said for sure and helpful 153, 212, 144. Said for sure and beside the question 14, 105, 22. Asked, stopped or shown as a guess 461, 311, 462.
+
+Every grade stands beside its answer in `docs/research/round29/`. An AI assistant wrote the scripts and the program, and graded the replies. No person did.
+
+- **The tests of the core:** 723 of 723. The run before it had one red: a test of Round 27 holds eleven old questions to a full answer, and at three of them the right note is shown as her best guess now, because her own net is at 0.65 to 0.71 where 0.765 is needed to be sure. The test names the three.
+- **The tests of the window:** 157 of 157. **Of all parts together 914 pass, and none fails.** The run before it had one red here as well, and it had found a real fault: the program had been built with the recordings of the night before, for the new bank had been copied with its old date and Cargo goes by the date. In one lesson she would have shown one step and spoken the next. A new test compares the bank in the program with the file (`the_bank_in_the_program_is_the_one_in_the_folder`), and the program was built again.
+- **The verifier's own tests:** 80 of 80.
+- **The guard set** of 1,476 questions with known answers: 1,433 right at once or as her best guess, 39 offered, 4 rightly refused, none lost. For 51 questions a second answer is accepted now, each read beside its question, 6 of these out of the bank. 53 questions that had gone to a wrong place are declared by the right note, most with a second way to ask it.
+- **The contracts of Rounds 2 to 13:** all pass **but three questions**. "Print a photo in full color", "When will the rain stop?" and "What is the voltage in this wall outlet?" get a guess or a question back, and the contract wants a plain "I have no note on that". They are left failing on purpose: the verification before a release stops at them until she knows better what is none of hers. 240 answers to old public questions had changed: 223 were read and graded, and the other 17 only ask or stop.
+- **At 914 sentences of a class** about projects that no net had seen: the wanted thing is in what she shows at 61 of 100, before the round's second half at 48. In something that is stored it is at 89.
+- **The quicker judge** gives the same words as before to two millionths. The time of an answer was not taken on a quiet machine yet.
+- **Not run with this program yet:** the window in all its sizes, the ten boards, the package and the test without a network. They belong to the verification before a release.
+
 ## Why she misses, 29 to 31 December 2026
 
 What changed in the program: a bank of 57,509 short answers, asked in 91,880 ways (`answers/known.tsv`, `tutor/known.rs`), a second judge for notes that are new, a long question is read by its heart and a sentence of her world gets a best guess in the place of a question back (`tutor/heart.rs`, `tutor.rs`), more to say after a dot, a library for LED strips, 92 kinds of question about a part, 408 lessons, 1,044 notes and an answer for a gas or a smoke alarm that goes off. The study is

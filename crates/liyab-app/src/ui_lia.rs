@@ -722,6 +722,13 @@ impl App {
         use crate::app::Rail;
         use liyab_core::project::LIBRARIES;
 
+        // What she answers with is read once, beside the window, as soon as there is a box to ask in.
+        static READ: std::sync::Once = std::sync::Once::new();
+        let board = self.board;
+        READ.call_once(|| {
+            std::thread::spawn(move || liyab_core::tutor::make_ready(board));
+        });
+
         ui.horizontal(|ui| {
             widgets::words(ui, "Ask Lia", theme::heading(14.0), theme::TEXT);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
@@ -1004,6 +1011,9 @@ impl App {
         if !reply.rows.is_empty() && !is_of_the_part {
             self.answer_table(ui, &reply);
         }
+        if let Some((title, words)) = &reply.noted {
+            self.notebook_page(ui, title, words);
+        }
         if !reply.wires.is_empty() {
             // Round 22: each leg of the part with its wire, and the pin it goes to.
             ui.add_space(8.0);
@@ -1144,6 +1154,29 @@ impl App {
         ui.add_space(8.0);
         let drawn = crate::table::draw(ui, &reply.rows, &reply.bands, self.settings.reduced_motion);
         self.places.insert("answer.rows", drawn);
+    }
+
+    /// Round 29: what her notebook has on the very question, below a note that is on the thing in general. A page of its own, so
+    /// that it is seen where one stops and the other begins.
+    fn notebook_page(&mut self, ui: &mut Ui, title: &str, words: &str) {
+        ui.add_space(9.0);
+        let page = egui::Frame::new()
+            .fill(theme::with_alpha(theme::BLUE, 0.08))
+            .stroke(Stroke::new(1.0, theme::with_alpha(theme::BLUE, 0.35)))
+            .corner_radius(theme::radius(9))
+            .inner_margin(egui::Margin::symmetric(11, 9))
+            .show(ui, |ui| {
+                ui.set_width(ui.available_width());
+                ui.horizontal(|ui| {
+                    ui.spacing_mut().item_spacing.x = 7.0;
+                    let (dot, _) = ui.allocate_exact_size(vec2(15.0, 17.0), Sense::hover());
+                    icons::paint(ui.painter(), Rect::from_center_size(dot.center(), vec2(13.0, 13.0)), Icon::Lessons, theme::BLUE);
+                    widgets::words(ui, &format!("In my notebook: {title}"), theme::heading(12.5), theme::BLUE);
+                });
+                ui.add_space(4.0);
+                widgets::words(ui, words, theme::body(12.5), theme::TEXT);
+            });
+        self.places.insert("answer.noted", page.response.rect);
     }
 
     /// The lessons and the notes that come nearest to a question she has no note on. Says whether one
@@ -2519,6 +2552,9 @@ fn report_url(question: &str, board: &str, reply: &liyab_core::tutor::Answer) ->
     if !reply.also.is_empty() {
         answer.push_str("\n\n");
         answer.push_str(&reply.also);
+    }
+    if let Some((title, words)) = &reply.noted {
+        answer.push_str(&format!("\n\nIn my notebook: {title}: {words}"));
     }
     for row in &reply.rows {
         answer.push_str(&format!("\n{}: {}", row.name, row.value));

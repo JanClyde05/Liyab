@@ -12,7 +12,7 @@ read temperature and humidity	it shows nan	dht-reads
 connect esp32 to wifi	how do i know the ip	wifi-is-it-on
 what is Option	how do i get the value out	rule:next-option-value
 how to use the soil sensor	water the plant automatically	how-water-when-dry
-what is Option	why not just null	option
+what is Option	why not just null	option,rule:in-there
 what is borrowing	and with mut	borrowing
 what is a variable	how do i change it	mutability
 when it is dark turn on the light	and off after 10 seconds	rule:wish-state
@@ -41,7 +41,7 @@ blink an led	on pin 4	how-blink-own
 how to measure distance	in inches	units
 E0382	what does moved mean	ownership
 what resistor for a red led at 5v	and for 3.3v	rule:a-formula
-how do i make a function	that returns a number	how-function-returns
+how do i make a function	that returns a number	how-function-returns,return
 ano ang pwm	para saan yun	pwm-for
 what is ownership	how do i use the oled	rule:wire-oled-display
 how to measure distance	it always says 0	rule:next-sound-nothing
@@ -113,7 +113,7 @@ ldr sensor	why do i need a resistor there	rule:next-ldr-resistor
 ldr sensor	turn on a relay at night	rule:wish-level
 error E0499	what does that mean	borrowing
 the board is not detected	i tried another cable	ports
-how do i add a library	which ones are there	find-library
+how do i add a library	which ones are there	find-library,rule:in-there
 how do i add a library	how do i remove it	window-taking-library-out
 power the esp32 with a battery	which one	rule:next-battery-which
 power the esp32 with a battery	how long will it last	battery-life
@@ -140,9 +140,9 @@ how do i debug my sketch	can i see the variables	see-a-value
 how do i debug my sketch	how do i set a breakpoint	breakpoints
 how do i connect 8 leds	with fewer pins	shift-register
 how do i connect 8 leds	how much current is that	current-total
-please explain await	can you give me 5 more?	future
+please explain await	can you give me 5 more?	future,forgotten-await
 why does it say error	Keep going.	errors
-what mean by pullup	What else?	floating
+what mean by pullup	What else?	floating,how-pin-read
 how to see ram usage	This is a nice program. Thanks!	rule:talk-thanks
 how to blink led	Can you explain what each line does?	rule:line-by-line
 sensor not found	it helps	rule:talk-okay
@@ -151,10 +151,10 @@ how to wire sensor	Thank you, that is all I need for now!	rule:talk-thanks
 what is pub used for in my code	Ok, show me	rule:its-lines
 why is the interrupt not firing	How would I Put that in my code?	window-putting-lines-into-your-sketch
 need boot button	Can you put it in a simpler way?	rule:go-further
-why is the value zero	I is not a clear answer. Can you give more detail?	division
+why is the value zero	I is not a clear answer. Can you give more detail?	division,sensor-nothing
 heap vs stack	could you give me a shorter answer?	rule:in-short
 no port appear	That works! Thanks!	rule:talk-thanks
-how to test without hardware	tell me more about this	simulator
+how to test without hardware	tell me more about this	simulator,debugging
 difference pac and hal	That looks right, thank you.	rule:talk-thanks
 what is a memory.x file and why does the linker need it	Please can you answer my question	no-answer
 how fix red line error	yes, you too	rule:talk-okay
@@ -176,7 +176,7 @@ where is the memory address	Thank you very much then!	rule:talk-thanks
 paano mag-debounce ng button	Thanks, that helps a lot.	rule:talk-thanks
 help me choose between pico and esp32	How would I fix this?	what-do-you-see,board-broken
 Help the code says expected semicolon	Very useful, thank you.	rule:talk-thanks
-Blocking vs async	That didn't work, what else can I try?	rule:other-ways
+Blocking vs async	That didn't work, what else can I try?	rule:other-ways,blocking
 the upload button is grey what now	Are there any other?	rule:other-ways
 how to use cargo test on my pc	yeah, i will try that	rule:talk-okay
 the led not blink why	Could you please provide me with a sample of it?	rule:its-lines
@@ -185,7 +185,7 @@ why linker error	Awesome, now which one is the best?	rule:which-two
 i need to make code smaller	can you make it shorter?	rule:in-short
 sensor power	Explain like i'm five	rule:plainer-with-lesson
 what is a struct and why i need it	Can you explain this to me like i am 5?	rule:go-further
-why do i need a critical section	Now write it in more detail	static-mut
+why do i need a critical section	Now write it in more detail	static-mut,critical-or-atomic
 where does main.rs go	Any others??	rule:other-ways
 clear pending interrupt flag how	Too long. Rewrite it in one sentence.	rule:in-short
 what does result mean in my code	Summarize it, please.	rule:in-short
@@ -198,7 +198,7 @@ where is the stack trace	Please explain the pros and cons of each in detail.	rul
 Code blink not working	Could you please rewrite it using different words?	rule:go-further
 analog input pins	Yes this should help a lot. Thank you.	rule:talk-thanks
 how i check pin	Can you summarize it more?	rule:in-short
-My computer not seeing the board	Ok, can you elaborate on all three of those please?	usb
+My computer not seeing the board	Ok, can you elaborate on all three of those please?	usb,board-broken
 how to test pin	How much would that cost?	project-cost
 need wait time	I meant the question you need to answer, please.	rule:talk-wrong
 check my i2c wiring	Ah, right. I see then.	rule:talk-okay
@@ -214,7 +214,7 @@ how to see where it crash	Thank you for the code	rule:talk-thanks
 why does my program hang	thank you that fixed my problem	rule:talk-thanks
 why no println	see you then	rule:talk-bye
 how check voltage on pin	I am doing well as well	rule:talk-okay
-why does my code stop	try again please	led-stops
+why does my code stop	try again please	led-stops,it-crashes
 the sensor is giving wrong numbers	Are you sure about that	when-i-am-wrong
 Is Pico W better than normal Pico for my first project?	where can I get it	where-to-buy
 The board is plugged in but nothing happens	Can you simplify this?	rule:go-further,rule:plainer
@@ -232,7 +232,7 @@ how do i use mqtt	esp32 ota update over it using update h	ota
 how do i use an led	turning off it	how-light-on
 how do i use a dht22	whats wrong with it	dht-reads
 how do i use a dht22	it does not update	rule:next-reading-same,dht-reads
-how do i use a led matrix	how to use it	rule:its-lines
+how do i use a led matrix	how to use it	rule:its-lines,max7219
 how do i use an hc-sr04	why do we add delay when using it	rule:next-sound-often
 how do i use a stepper motor	it with limit switches	rule:next-stepper-zero
 how do i use a servo	how to run it 180 degrees and stop	how-servo-sweep
@@ -244,8 +244,8 @@ how do i use a button	debouncing it with interrupt	debounce
 how do i use a 7 segment display	it with common anode	rule:next-common-leg
 how do i use a button	it state changing randomly	floating
 how do i use a dht22	temperature control using it	hold-temperature
-how do i use an ir receiver	error in it project	long-error
-how do i use pwm	why do some pins have a different it frequency	pwm-wrap
+how do i use an ir receiver	error in it project	long-error,ir-remote
+how do i use pwm	why do some pins have a different it frequency	pwm-wrap,pwm-pins
 how do i use a dht22	help with it sensor and using get request	dht-reads
 how do i use a stepper motor	make it move	rule:next-stepper-steps
 how do i use a ds3231	how to set alarm on it sensor	how-at-a-time
@@ -264,7 +264,7 @@ how do i use an hc-05	corrupted output from it module	serial-settings
 how do i use a ds18b20	it temperature a bit off	rule:next-too-warm
 how do i use an hc-05	how to connect esp32 to it	rule:in-there
 how do i use a dc motor	pid controlled it speed	pid
-how do i use i2c	why is my sensor not showing on it	sensor-nothing
+how do i use i2c	why is my sensor not showing on it	sensor-nothing,i2c-scan
 how do i use borrowing	error message say something about it	borrow-error
 how do i use an led	my simulated it stays on forever	stays-on
 how do i use an mosfet	which works with 3 3v signal	rule:next-gate-half-on
@@ -279,9 +279,9 @@ how do i use a variable	is it okay to use global it here	rule:next-variable-ever
 how do i use i2c	which pins for it on the little board	bus-pins
 how do i use a button	it not closing circuit	button-nothing
 how do i use uart	it sends bytes but they come out as weird symbols	serial-settings
-how do i use wi-fi	how to start it	wifi
+how do i use wi-fi	how to start it	wifi,wifi-lines
 how do i use async	can i run it without executor	rule:in-there
-how do i use a water level sensor	how to measure it	how-tank-level
+how do i use a water level sensor	how to measure it	how-tank-level,rule:in-there
 how do i use borrowing	rust it error in my test	borrow-error
 how do i use an oled display	how to initialize it	rule:its-lines,rule:wire-oled-display
 how do i use an led	what ohm for it	led
@@ -294,7 +294,7 @@ how do i use an hc-sr04	is it 5v or 3 3v	hc-sr04-plus
 how do i use async	how to use delay in it	rule:next-async-wait
 how do i use i2c	is this wiring correct for it	i2c-wiring,is-wiring-right
 how do i use i2c	need to wire it sensor where does it go	where-wires-go
-how do i use a transistor	can i use it for this load	switch-choice
+how do i use a transistor	can i use it for this load	switch-choice,transistor
 how do i use a dht22	rust code for it	rule:whole-sketch,rule:wire-dht22
 how do i use a servo	how set duty cycle for it	duty-cycle
 how do i use a loop	what happens if the power cuts it the firmware is writing	power-lost
@@ -302,7 +302,7 @@ how do i use pwm	pin for it candle	pwm-pins
 how do i use a function	rust interrupt it attribute	interrupt-write
 how do i use an array	can i put static it in interrupt	static-mut
 how do i use a loop	why the timing is all shaky when i use it	timing-off
-how do i use a battery	how save it morning	battery
+how do i use a battery	how save it morning	battery,rule:which-one,rule:in-there
 how do i use a loop	why is the serial print slowing down the timing it	slower-print
 how do i use a dc motor	how write test it	rule:its-lines
 how do i use a function	how to call pub it from another module	visibility
@@ -327,9 +327,9 @@ how do i use a buzzer	rice it no port	ports
 how do i use a result	is it just for errors	rule:next-result-errors
 how do i use wi-fi	how to keep it credentials hidden	wifi-credentials
 how do i use a water level sensor	it not working	sensor-nothing,rule:next-analog-still
-how do i use a transistor	is it wired backwards	is-wiring-right
-how do i use a result	how to make it type stop the board from crashing	rule:in-there
-how do i use an ldr	timing issue with it	timing-off
+how do i use a transistor	is it wired backwards	is-wiring-right,rule:which-one
+how do i use a result	how to make it type stop the board from crashing	rule:in-there,rule:which-one
+how do i use an ldr	timing issue with it	timing-off,ldr
 how do i use wi-fi	it keeps dropping	connection-drops
 how do i use a soil moisture sensor	how to make it signal	soil-calibrate
 how do i use a soil moisture sensor	it pin	rule:another-pin
@@ -530,13 +530,13 @@ if statement	is there a switch	match
 what is a pull up resistor	is there one inside the chip	rule:in-there
 how do i use a servo	make it go back and forth	how-servo-sweep
 when it is dark turn on the light	what if it flickers	light-flickers
-blink an led	with a button	how-button-light
+blink an led	with a button	how-button-light,rule:wish-moment
 blink an led	every 2 seconds	how-blink
 what is i2c	how do i find the address	i2c-scan
 what is i2c	my sketch is gone	window-sketch-that-is-gone
 analogRead in rust	convert it to volts	raw-to-volts
 how to use a buzzer	only when the button is pressed	rule:wish-moment
-what is borrowing	how many can i have	rule:in-there
+what is borrowing	how many can i have	rule:in-there,rule:which-one
 what is pwm	is it analog	rule:next-pwm-volts
 count button presses	show it on the oled	rule:wish-count
 how to use a buzzer	it is too loud	rule:next-buzzer-loud
@@ -572,9 +572,9 @@ blink an led	why do i need a resistor	led-why-resistor
 for loop in rust	how do i get out of it	rule:next-loop-stop
 how to read a button	what if i hold it	how-long-press
 arduino millis in rust	how do i use it to blink	how-blink
-how do i use an hc-sr04	sending midi messages using ping it	stop
-how do i use pwm	does millis conflict with it associated with timer 0	stop
-how do i use a ws2812 strip	midi controlled analog it code problem	stop
+how do i use an hc-sr04	sending midi messages using ping it	stop,rule:which-one
+how do i use pwm	does millis conflict with it associated with timer 0	stop,rule:which-one
+how do i use a ws2812 strip	midi controlled analog it code problem	stop,rule:which-one
 how do i use a bme280	pen it code	stop
-how do i use an oled display	display rice time on it	stop
-how do i use a function	make my embroidery it work in the sketch	stop
+how do i use an oled display	display rice time on it	stop,rule:which-one
+how do i use a function	make my embroidery it work in the sketch	stop,rule:which-one

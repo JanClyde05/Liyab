@@ -18,7 +18,7 @@
 //! `liyab-check declared`, into `answers/declared.bin`, which is in the repository. A test
 //! holds it to the notes as they are now.
 pub use liyab_sense::{
-    dot, graded_of, lines_sha256, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Lines, Spoken, Subjects, Taught,
+    dot, graded_of, lines_sha256, taught_sha256, texts_sha256, words, Declared, Encoder, Graded, Lines, Spoken, Step, Subjects, Taught,
     CHECKED_PIECES, WIDTH,
 };
 use std::sync::OnceLock;
@@ -44,6 +44,8 @@ static NEXT: &[u8] = include_bytes!("../answers/next.bin");
 static NEXT_SPELLED: &[u8] = include_bytes!("../answers/next-spelled.bin");
 /// Round 28: the numbers of every way the bank of answers is asked, worked out by `liyab-check known`.
 static KNOWN: &[u8] = include_bytes!("../answers/known.bin");
+/// Round 29: from the numbers of a whole sentence to those of the question in it, made by `docs/research/round29/sentences.py`.
+static SENTENCE_STEP: &[u8] = include_bytes!("../answers/sentence-step.bin");
 
 /// A network file that is used: the one built in, or the file of that name beside the program
 /// or in Liyab's home.
@@ -119,6 +121,12 @@ pub fn next_spelled() -> Option<&'static Declared> {
 pub fn known() -> Option<&'static Lines> {
     static READ: OnceLock<Option<Lines>> = OnceLock::new();
     READ.get_or_init(|| Lines::read(KNOWN)).as_ref().filter(|lines| encoder().is_some_and(|encoder| encoder.weights_sha256 == lines.model))
+}
+
+/// The step from the numbers of a whole sentence to those of the short question in it, when the file reads and belongs to the encoder.
+pub fn sentence_step() -> Option<&'static Step> {
+    static READ: OnceLock<Option<Step>> = OnceLock::new();
+    READ.get_or_init(|| Step::read(SENTENCE_STEP)).as_ref().filter(|step| encoder().is_some_and(|encoder| encoder.weights_sha256 == step.model))
 }
 
 /// What was learned from graded questions, when the file reads and the encoder made it.

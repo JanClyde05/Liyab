@@ -195,3 +195,53 @@ final	electronics	84841	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75e
 final	electronics	303956	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	321780	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	396386	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	249	35fbc07885bd772d4aa66836597620f489c68f126a6caf642b4b545223f61f5a	outside	helpful	nyyyy	IR remote Arduino control
+dev	arduino	1162	a973931a5b994a268ec4a0e77e1dec3667dba8aebbea2205df2c6db79901475f	outside	off-target	nyyny	Measuring a distance
+dev	arduino	12746	9c293896c0be545cd47724a84b06b3c6cb5d9da62354b0fa49a00977eadce8b0	outside	helpful	nyyyy	Fewer or more bits from an ADC
+dev	arduino	24437	580ef428f0898f9c23a3c277920c4f4a1481a04783e34d0c54e946b6814eef3f	outside	helpful	nyyyy	Rotary encoder for DC motor
+dev	arduino	44937	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	arduino	65990	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	96	4768b442cfdb496d1a8469c45cedc4022a02e7701871b5225f3504ea7a820969	outside	off-target	nyyny	Measuring temperature
+dev	electronics	18669	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	33886	ac4803504531f5727a377fdbdea0a43b419b680a4ea2aef741de5d8231bf5a35	outside	helpful	nyyyy	UART versus USART
+dev	electronics	57642	a8485b3b7561874e7b797c785ff5f5dc82ae58624fdca724202ee1eca7affbae	outside	off-target	nyyny	How long will the battery last?
+dev	electronics	567679	df8e4d7d3f81769b9d92761d9baf17de6726557c6d66f6175d1791f2c42b73b5	outside	off-target	nyyny	Arduino words and their Liyab words
+dev	stackoverflow	77881329	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	332	f6d188cf5afed378a1efc754eeb18bfb04a0ccba32b07513bf54e3bf48cec70b	outside	helpful	nyyyy	Program stepper motor with Arduino
+final	arduino	1132	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	1338	0c14c07074bd5364d9abed03d6afd6b9785c4c1f52fdd62ff7a5f3db7c12ae0a	outside	helpful	nyyyy	Stepper motor rpm calculation
+final	arduino	1448	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	3354	26e8513f62ed64f7703612f3ec6e35c298ccc7eec50ebfbf8237796fc5d7fd88	outside	off-target	nyyny	Using a clock module: DS3231
+final	arduino	4114	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	4801	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	5097	9c306dfda44b7ce4c2444588ddfde1f526d629d92d972ebeaff2de9ef2383cf6	outside	helpful	nyyyy	The steps to use SPI
+final	arduino	8957	d0d8a8f8ed11dc61f5138e857e579f9521eff37ce4fe10d580479584d26f23b3	outside	helpful	nyyyy	Hosting ESP8266 web server
+final	arduino	9963	3fae1167563388d8d3277d30f208b2de495e5a4432a4a77ddc1914dda9adc8d9	outside	helpful	nyyyy	A motion sensor (PIR)
+final	arduino	12676	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	12882	cf05f6b7d866dc535a0c3164520a7072ce423dd103bc4147cfb6c220a588099b	outside	helpful	nyyyy	Resetting an Arduino
+final	arduino	16534	8edfaa5927fc4084d8ca9017f4dff80e798284a656e4c29d977f97d218ba8d11	outside	helpful	nyyyy	Arduino nano current draw
+final	arduino	17766	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	18259	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	19217	8d173494ed696764c5a86d5ba2df36b21139c0363839a8eaa26ffa01dc4a994b	outside	off-target	nyyny	Using GPS with Arduino
+final	arduino	24620	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	25118	bb12f4de9974280f515d546590b4dba37d349de9ec087db3354ce93c59cc527d	outside	helpful	nyyyy	An interrupt from a timer
+final	arduino	26525	104762edd13275b176a9283f6274b2e54d77850a72d0e3cc014a45bf89c5c6f1	outside	off-target	nyyny	The pull-up as a bit in a register
+final	arduino	41812	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	47216	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	51519	63bb406df5c6e8e3ee513de7a5bc3e4c0e243cfc6eb446a2c6122131ca577889	outside	off-target	nyyny	ESP8266 with Arduino IDE
+final	arduino	52676	4f179c0c126e56cf5f917cceed0548360ff880a8575f84662ad136f924943ff4	outside	off-target	nyyny	Printing values: {} and {:?}
+final	arduino	53850	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	arduino	85597	0e7687aa1d33de257c8d2cf7a933b1fa46511b955065aee499013a5f09ac334f	outside	off-target	nyyny	Level shifting ESP32 for 12V
+final	arduino	91229	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	17962	4d920d72710036df148a67a4877c464e66da28e1b0bea8906d5cf012de302758	key	off-target	nyyny	How much a pin can drive
+final	electronics	22851	2deaefbb53822b4b36ed72bbf866b095f7c2895b2358e9e1a197c24d80d4cf58	outside	off-target	nyyny	Running from a battery
+final	electronics	33372	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	56186	68f0f33f1e51dbea8629474d57843595904aa18c8060ce3693e817efd036900a	outside	off-target	nyyny	What is regenerative braking
+final	electronics	63667	3987114d5e8fa53c744b38d47240132928be26561abe79f114ea77b56d73b923	outside	helpful	nyyyy	Reducing stepper motor noise
+final	electronics	65436	3fae1167563388d8d3277d30f208b2de495e5a4432a4a77ddc1914dda9adc8d9	outside	off-target	nyyny	A motion sensor (PIR)
+final	electronics	140960	b5a4baa16b95f243f9b52a83be1561cf6b0a1f47022f006cb15783c610fa3123	outside	off-target	nyyny	How much a pin can drive
+final	electronics	268033	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	395870	c82132f6b8a68a8c6f2277f37457c67c2b0da29973e7619e4eb2b3c683a2c98f	outside	off-target	nyyny	Shift register IC function
+final	stackoverflow	79496840	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+dev	electronics	96	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	56186	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?

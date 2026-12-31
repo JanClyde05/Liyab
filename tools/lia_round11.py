@@ -74,7 +74,8 @@ def guard_plan():
         ('subject-offline-no', 'how do I download a program from a board', dict(not_voice='ask/offline')),
         ('subject-offline-yes', 'does Liyab work without internet', dict(voice='ask/offline')),
         ('subject-decoupling-yes', 'what is a decoupling capacitor', dict(voice='ask/decoupling')),
-        ('subject-c-yes', 'what is a null pointer', dict(voices=['ask/option', 'ask/c-vs-rust'])),
+        # Round 29: the bank says what it is, and that Rust has Option in its place.
+        ('subject-c-yes', 'what is a null pointer', dict(voices=['ask/option', 'ask/c-vs-rust', 'ask/known-2'])),
         # A later candidate stands in for a vetoed one only if it speaks every word the first was found by.
         ('stand-in-no', 'blink an LED using only a capacitor',
          dict(not_voices=['ask/how-blink', 'ask/decoupling'])),
@@ -249,4 +250,4 @@ def release_reasons(summary):
 
 
 GRADES_SHA = '8cd567feb4f4d676a8529e53a804a002350b2fe424f632658fe571af37c7367f'
-REGRADES_SHA = '3018e911be80033c09487c1f7687d5308274adce6245165a6978a25c9e5a2bee'
+REGRADES_SHA = 'ac627a31822424809475379def98f445cdb4c978b262738a26ea6617c7eb3466'

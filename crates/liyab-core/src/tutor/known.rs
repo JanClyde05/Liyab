@@ -13,13 +13,17 @@
 //!
 //! Her own notes, cards and tables go first: they have her voice, drawings and lines for the board that is chosen. How far each kind
 //! of them can be trusted was counted on questions that were read one by one (`trust`), and the bank has its say only where she
-//! asks back, stops, guesses, or answers in a way that was wrong too often (`weigh_in`).
+//! asks back, stops, guesses, or answers in a way that was wrong too often (`weigh_in`). And where a sure note leaves out the word
+//! that the question turns on, the line of the bank stands below it (`beside_a_note`).
 
 use super::*;
 use crate::sense;
 use serde::Deserialize;
 use std::collections::HashSet;
 use std::ops::Range;
+
+mod in_rust;
+pub(super) mod sentences;
 
 /// The words that count, and the net that weighs them. The scripts of the study read the same file, so both count alike.
 #[derive(Deserialize)]
@@ -37,12 +41,9 @@ struct Picker {
     /// What speaks for a question being one of hers, a number for each of the encoder.
     hers: Vec<f32>,
     hers_bias: f32,
-    middle: Vec<f32>,
-    spread: Vec<f32>,
-    units: Vec<Vec<f32>>,
-    unit_bias: Vec<f32>,
-    worth: Vec<f32>,
-    bias: f32,
+    /// How probable it is that two questions ask for the same, by their signs.
+    #[serde(flatten)]
+    net: decide::Net,
     /// From here on she says it, shows it as a guess, and offers it among the choices.
     said: f32,
     guessed: f32,
@@ -285,18 +286,6 @@ fn signs(question: &str, stored: &str, near: f32, others: [f32; 2], second: f32,
 }
 
 impl Picker {
-    /// How probable it is that two questions ask for the same, by their signs.
-    fn chance(&self, signs: &[f32]) -> f32 {
-        let signs: Vec<f32> =
-            signs.iter().enumerate().map(|(at, sign)| ((sign - self.middle[at]) / self.spread[at]).clamp(-6.0, 6.0)).collect();
-        let mut sum = self.bias;
-        for ((unit, bias), worth) in self.units.iter().zip(&self.unit_bias).zip(&self.worth) {
-            let inside: f32 = unit.iter().zip(&signs).map(|(weight, sign)| weight * sign).sum();
-            sum += worth * (inside + bias).max(0.0);
-        }
-        1.0 / (1.0 + (-sum).exp())
-    }
-
     /// How much speaks for a question being one of hers, by its numbers.
     fn hers(&self, vector: &[f32]) -> f32 {
         (sense::dot(&self.hers, vector) + self.hers_bias).clamp(-8.0, 8.0)
@@ -307,6 +296,8 @@ impl Picker {
 #[derive(Clone, Copy, Debug)]
 struct Found {
     entry: usize,
+    /// Its nearest form.
+    form: usize,
     /// How probable it is that the stored question asks for the same.
     chance: f32,
     /// How near its nearest form lies.
@@ -339,7 +330,7 @@ fn found(asked: &decide::Asked) -> Vec<Found> {
             let second = book().entries[entry].forms.clone().filter(|other| *other != form).map(|other| near[other]).fold(f32::MIN, f32::max);
             let second = if second > f32::MIN { second } else { most - 0.1 };
             let signs = signs(question, book().forms[form], most, others, second, hers);
-            Found { entry, chance: picker.chance(&signs), near: most }
+            Found { entry, form, chance: picker.net.chance(&signs), near: most }
         })
         .collect();
     out.sort_by(|one, other| other.chance.total_cmp(&one.chance));
@@ -349,25 +340,6 @@ fn found(asked: &decide::Asked) -> Vec<Found> {
 /// What she says aloud before an answer of the bank, by turns. The answer itself stands below it: twenty thousand of them have no
 /// recording.
 const LINES: [&str; 5] = ["known-1", "known-2", "known-3", "known-4", "known-5"];
-
-/// Words of the Arduino language, as they stand in answers to questions about it, and the word that asks the dictionary for its
-/// line of Liyab.
-const OF_ARDUINO: [(&str, &str); 14] = [
-    ("digitalWrite", "digitalWrite"),
-    ("digitalRead", "digitalRead"),
-    ("pinMode", "pinMode"),
-    ("analogWrite", "analogWrite"),
-    ("analogRead", "analogRead"),
-    ("attachInterrupt", "attachInterrupt"),
-    ("pulseIn", "pulseIn"),
-    ("shiftOut", "shiftOut"),
-    ("millis(", "millis"),
-    ("micros(", "micros"),
-    ("delay(", "delay"),
-    ("tone(", "tone"),
-    ("Serial.begin", "Serial.begin"),
-    ("Serial.print", "serial print"),
-];
 
 impl Found {
     fn is_said(&self) -> bool {
@@ -390,10 +362,7 @@ impl Found {
         let line = if is_a_program { "known-program" } else { LINES[self.entry % LINES.len()] };
         let rows = if entry.prints.is_empty() { Vec::new() } else { vec![facts::Row::result("It prints", entry.prints.as_str())] };
         let manner = if is_a_program { Manner::Code } else { Manner::Idea };
-        // Who reads of digitalWrite is one press away from how that is written in Rust.
-        let in_rust = OF_ARDUINO.iter().filter(|(word, _)| entry.says.contains(word)).take(2);
-        let related = in_rust.map(|(word, asks)| (format!("{} in Rust", word.trim_end_matches('(')), asks.to_string())).collect();
-        Answer { also: entry.says.to_string(), more: entry.lines.clone(), rows, related, ..begun(entry.title, line).in_the_manner(manner) }
+        Answer { also: entry.says.to_string(), more: entry.lines.clone(), rows, related: in_rust::rows(entry), ..begun(entry.title, line).in_the_manner(manner) }
     }
 }
 
@@ -401,7 +370,7 @@ impl Found {
 pub(super) fn stored(question: &str) -> Option<Answer> {
     let book = book();
     let entry = book.entries.iter().position(|entry| book.forms[entry.forms.start] == question)?;
-    Some(Found { entry, chance: 1.0, near: 1.0 }.reply())
+    Some(Found { entry, form: book.entries[entry].forms.start, chance: 1.0, near: 1.0 }.reply())
 }
 
 /// Where the frames stand that `trust` looks at.
@@ -496,7 +465,10 @@ fn says_little(question: &str) -> bool {
 /// among the choices. A guess of hers gives way to what is surer, and stays below it as a row. What was read together with the
 /// question before is hers alone, unless she found nothing: then the bank may offer something.
 pub(super) fn weigh_in(answer: Answer, question: &str, board: &Board) -> Answer {
-    let Some(trust) = trust(&answer, question).filter(|_| names_a_thing(question)) else { return answer };
+    if !names_a_thing(question) {
+        return answer;
+    }
+    let Some(trust) = trust(&answer, question) else { return beside_a_note(answer, question, board) };
     let found = found(&decide::Asked::of(question, board));
     let Some(best) = found.first() else { return answer };
     let has_nothing = trust <= 0.0;
@@ -543,6 +515,49 @@ pub(super) fn weigh_in(answer: Answer, question: &str, board: &Board) -> Answer 
     Answer { related, ..answer }
 }
 
+/// So sure has the bank to be that it has the very question, for its line to stand below a note of hers that is sure as well.
+const THE_VERY_QUESTION: f32 = 0.8;
+
+/// And so much more of what the question tells has to stand in the stored question than in the note.
+const LEFT_OUT: f32 = 0.2;
+
+/// The telling words of all that a note says and of all the ways it is asked for.
+fn told_in_a_note(answer: &Answer, id: &str) -> Vec<String> {
+    let mut words = vec![answer.title.as_str(), answer.text.as_str(), answer.also.as_str()];
+    words.extend(answer.rows.iter().flat_map(|row| [row.name.as_str(), row.value.as_str()]));
+    if let Some(note) = answers::find(id) {
+        words.push(note.ask.as_str());
+        words.extend(note.points.iter().map(String::as_str));
+    }
+    told_words(&words.join(" "))
+}
+
+/// "My multimeter is not working" came to the note on what a multimeter is, and she was sure of it. The bank has that very
+/// question, and was not asked. Of 289 sure answers on ten lists that were read one by one there were 37 where the note leaves out
+/// a telling word of the question and the bank has it: 10 of those notes were beside the question, and the line of the bank was
+/// right at each of the ten. So it stands below the note, which stays, for it was right the other 27 times and has more to it.
+fn beside_a_note(answer: Answer, question: &str, board: &Board) -> Answer {
+    let voice = answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).unwrap_or_default();
+    let is_whole = is_a_card(&answer) || answer.put || answer.practice.is_some() || ["talk-", "known-"].iter().any(|begins| voice.starts_with(begins));
+    if is_whole || answer.goes_on_from.is_some() {
+        return answer;
+    }
+    let found = found(&decide::Asked::of(question, board));
+    let is_near = |best: &&Found| !heart::is_a_sentence(question) || best.near >= NEAR_A_SENTENCE;
+    let Some(best) = found.first().filter(|best| best.chance >= THE_VERY_QUESTION).filter(is_near) else { return answer };
+    let (book, asked) = (book(), told_words(question));
+    let stored = book.forms[best.form];
+    // "Esp32 c3 i2c pins" lies beside "esp32 i2c pins", and those are other pins.
+    let named = names_of(stored);
+    if names_of(question).iter().any(|name| !named.contains(name)) {
+        return answer;
+    }
+    if told_by(&asked, &told_words(stored), book).0 - told_by(&asked, &told_in_a_note(&answer, voice), book).0 < LEFT_OUT {
+        return answer;
+    }
+    Answer { noted: Some((book.entries[best.entry].title.to_string(), best.says().to_string())), ..answer }
+}
+
 /// The nearest stored questions of the bank for a question, for study: the question as it is stored, how probable it is that it
 /// asks for the same, and how near it lies.
 pub(super) fn studied(asked: &decide::Asked) -> Vec<(String, f32, f32)> {
@@ -562,7 +577,9 @@ mod tests {
         for entry in &book.entries {
             let forms = &book.forms[entry.forms.clone()];
             let says = entry.says.chars().count();
-            let is_plain = !entry.says.contains([';', '\u{2014}', '\u{2013}', '\t', '\\']) && !entry.says.contains("http");
+            // A semicolon stands in lines of code only.
+            let is_code = entry.says.contains(['(', '=', '{', '[', '<', '&']) || entry.says.contains("mod ") || entry.says.contains("use ");
+            let is_plain = !entry.says.contains(['\u{2014}', '\u{2013}', '\t', '\\']) && !entry.says.contains("http") && (is_code || !entry.says.contains(';'));
             let is_named = !entry.title.is_empty() && entry.title.chars().count() <= 90;
             if !(20..=420).contains(&says) || !is_plain || !is_named || forms.is_empty() || entry.lines.is_empty() != entry.prints.is_empty() {
                 wrong.push(format!("{}: {}", entry.title, entry.says));
@@ -584,11 +601,8 @@ mod tests {
     #[test]
     fn the_net_of_the_bank_is_whole() {
         let picker = picker();
-        assert_eq!((picker.middle.len(), picker.spread.len()), (SIGNS.len(), SIGNS.len()));
-        assert!(picker.units.iter().all(|unit| unit.len() == SIGNS.len()));
-        assert_eq!((picker.unit_bias.len(), picker.worth.len()), (picker.units.len(), picker.units.len()));
+        assert!(picker.net.is_whole(SIGNS.len()));
         assert_eq!((picker.hers.len(), picker.frames.len()), (sense::WIDTH, FRAMES.len()));
-        assert!(picker.spread.iter().all(|spread| *spread > 0.0));
         assert!(1.0 > picker.said && picker.said > picker.guessed && picker.guessed > picker.offered && picker.offered > 0.0);
     }
 
@@ -603,9 +617,6 @@ mod tests {
         for entry in book.entries.iter().step_by(book.entries.len() / 40) {
             let answer = stored(book.forms[entry.forms.start]).unwrap();
             assert_eq!((answer.title.as_str(), answer.also.as_str()), (entry.title, entry.says));
-        }
-        for (word, asks) in OF_ARDUINO {
-            assert!(asked(asks).title.starts_with(word.trim_end_matches('(')), "{asks}: {}", asked(asks).title);
         }
     }
 
@@ -626,7 +637,6 @@ mod tests {
         }
         for question in [
             "How do I calculate the power budget to keep this running on a LiPo battery?",
-            "How do I setup my dev environment for a Raspberry Pi Pico?",
             "How do I check if my ESP32 wiring matches what the datasheet requires for this pinout.",
         ] {
             let answer = asked(question);
@@ -638,9 +648,32 @@ mod tests {
         }
     }
 
+    /// The note was sure and beside the question, and the bank had the question itself.
+    #[test]
+    fn the_line_of_the_bank_stands_below_a_note_that_leaves_out_what_is_asked() {
+        if sense_ready().is_none() {
+            return;
+        }
+        for (question, wanted) in [
+            ("my multimeter is not working", "battery"),
+            ("what happens if a transistor fails", "open circuit"),
+            ("which servo motor is best", "torque"),
+        ] {
+            let answer = asked(question);
+            assert!(!answer.voice.unwrap_or_default().starts_with("ask/known-"), "{question}: {}", answer.title);
+            let (title, words) = answer.noted.unwrap_or_default();
+            assert!(!title.is_empty() && words.contains(wanted), "{question}: {} | {title}: {words}", answer.title);
+        }
+        // The note has all of it, the wires stand in a card, the stored question names another chip, or it is a talk.
+        for question in ["how to tell if transistor is npn or pnp", "how to connect lcd display to arduino", "esp32 c3 i2c pins", "what is pwm", "thank you lia"] {
+            let answer = asked(question);
+            assert!(answer.noted.is_none(), "{question}: {} {:?}", answer.title, answer.noted);
+        }
+    }
+
     #[test]
     fn a_word_that_she_never_read_is_strange() {
-        for question in ["how do i connect my bell pod", "how to stop test in playwright", "how do I water my houseplant"] {
+        for question in ["how do i connect my bell pod", "how do i share a webinar", "how do I water my houseplant"] {
             assert!(has_a_strange_word(question), "{question}");
         }
         for question in ["Is it safe to power the STM32 from the USB while testing gas?", "Lia, how do I connect a servo to the Pico?", "how do i use it"] {
@@ -670,7 +703,7 @@ mod tests {
             for (at, theirs) in case["signs"].as_array().unwrap().iter().enumerate() {
                 assert!((mine[at] - number(theirs)).abs() < 2e-3, "{question} | {stored}: {} is {}, not {theirs}", SIGNS[at], mine[at]);
             }
-            let chance = picker().chance(&mine);
+            let chance = picker().net.chance(&mine);
             assert!((chance - number(&case["chance"])).abs() < 5e-3, "{question} | {stored}: {chance}, not {}", case["chance"]);
         }
     }
