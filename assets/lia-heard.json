@@ -8309,11 +8309,11 @@
   "heard_in": "a742db29c405f13d7d4e"
  },
  "lia-and-ask/8": {
-  "mark": "9413712de6bf1ca2ac6d",
-  "heard": "I am not a person, and I am not a large language model. I know what is in my notes. The lessons, the Liab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up.",
+  "mark": "131b972f8a2fb1adf1f9",
+  "heard": "No question is lost. The button history opens the page of your chats by the day with a search above them. A press shows an answer again as it was with its lines and its buttons. The bin beside a chat deletes it. They are kept on this computer and nobody else gets them.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "22a25669ddfa38aa70bc"
+  "heard_in": "0326cf61e4e16c01d6f0"
  },
  "lost1": {
   "mark": "d59d6e6f6c267428eb9a",
@@ -11060,11 +11060,11 @@
   "heard_in": "29517f2752d7a38e6978"
  },
  "ask/kit-oled": {
-  "mark": "f30d3482a664bce9ff92",
-  "heard": "Text on a small screen, SSD 1306. It needs SD and SCL. Text goes onto it with print or with write as onto any writer. For drawing, the crates SSD 1306 and embedded graphics are the next step.",
+  "mark": "777edacbaffcf15dc950",
+  "heard": "Text and drawings on a small screen. It needs SD and SCL. Text goes onto it with print or with write as onto any writer. Lines, circles, and logos are drawn in a picture and show puts it on the screen.",
   "by": "small.en",
   "alike": 0.997,
-  "heard_in": "a5fee80eee0b0e88a22f"
+  "heard_in": "3fde7df30621bc4fed0a"
  },
  "ask/kit-lcd": {
   "mark": "1bf579a29528b23c6e9d",
@@ -12432,11 +12432,11 @@
   "heard_in": "3ff29bb4cdfc2849e01c"
  },
  "lia-and-ask/9": {
-  "mark": "d2328b17eee2ecabdff1",
-  "heard": "A lesson always speaks from the first tab, so I will go back to it.",
+  "mark": "38309a884746e17fb90b",
+  "heard": "I am not a person, and I am not a large language model. I know what is in my notes—the lessons, the Liab libraries, the errors of the compiler. When I do not know, I say so. I do not make an answer up.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "e8b9dfcba57bb0ed81b7"
+  "heard_in": "ad90e208545dd7146cad"
  },
  "your-sketches/6": {
   "mark": "f3d9dc9c096d166224c6",
@@ -25137,11 +25137,11 @@
   "heard_in": "c485a8089bea41e587b8"
  },
  "ask/privacy": {
-  "mark": "fac2775af14beb2644bc",
-  "heard": "No, I read your question and your sketch here on this computer and they are sent to nobody. There is no account and nothing is counted or collected. The network is used for two things that you start yourself. Get ready fetches the tools and verify fetches a crate that is new to this computer. Report, the button under an answer of mine, opens a page in your browser and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch.",
+  "mark": "69a870e2374a7da1f73a",
+  "heard": "No, I read your question and your sketch here on this computer, and they are sent to nobody. Your chats with me are kept here as well, and history deletes them. There is no account, and nothing is collected. The network is used for two things that you start. Get ready fetches the tools, and verify fetches a crate that is new here. Report opens a page in your browser, and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch.",
   "by": "small.en",
   "alike": 1.0,
-  "heard_in": "bdc2c86c0489dd3db0a4"
+  "heard_in": "fd112f3fa8f78a6b00c7"
  },
  "ask/see-a-value": {
   "mark": "53ebf0cf657d584440a5",
@@ -31080,11 +31080,11 @@
   "heard_in": "41a72b62d0b8af3aad1c"
  },
  "ask/how-bar-on-screen": {
-  "mark": "2e43b09a8a1771d6d383",
-  "heard": "The displays of these libraries write letters, so a bar is a row of signs, 20 of them, and each stands for 5%. As long as the step lies below the value, it is a full sign, and behind it, a thin one, which also wipes out what stood there before. Put your own number from zero to 100 in the place of the knob. For a smooth bar or a curve, take the crate-embedded graphics, which draws filled boxes.",
+  "mark": "15b30eef953dfc01adc1",
+  "heard": "On an OLED, draw the bar into a picture, a rectangle for the frame, and in it a block that is as wide as the number says. Show the picture, wait a little, clear it, and draw the next one. All of it goes to the screen at once, so nothing flickers. Put your own number from 0 to 100 in the place of the knob. An LCD has only letters. There a bar is a row of signs, one for each part that is full.",
   "by": "small.en",
-  "alike": 0.994,
-  "heard_in": "e19c6833b2f79ff3fb02"
+  "alike": 1.0,
+  "heard_in": "ae9bd7b1cd23f3b16f46"
  },
  "ask/how-table": {
   "mark": "051cd525424c3b818f69",
@@ -39316,5 +39316,152 @@
   "heard": "So there are three helpers. The list offers words while you type. The card mends what the compiler can name, and Ask gives you lines for a thing you want done. None of them writes the program for you, they spell the words, and you say what they are for.",
   "by": "small.en",
   "alike": 1.0
+ },
+ "lia-and-ask/10": {
+  "mark": "d2328b17eee2ecabdff1",
+  "heard": "A lesson always speaks from the first tab, so I will go back to it.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e8b9dfcba57bb0ed81b7"
+ },
+ "ask/next-oled-kinds": {
+  "mark": "0ebeb52d36b8e2342299",
+  "heard": "The library speaks to the usual one. 128 by 64 dots with the chip SSD1306, as most of 0.96 inch have it. One of 128 by 32 has its rows wired in another way, so letters come out torn. For that one, take the crate SSD1306. Most of 1.3 inch have an SH1106, which shows only a muddle. Take a screen with the usual chip instead.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "648f4a4024821d2b6a96"
+ },
+ "ask/next-oled-light": {
+  "mark": "bc5e77d181cf8f380c84",
+  "heard": "Brightness takes a number from 0 to 100. Off makes it dark and keeps what stands on it, and on shows it again. Invert turns light and dark round. An OLED has no lamp behind it. Each dot shines by itself, so a screen with few letters needs little current and a full one some 20 milliamps.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ba61f4a90c04ac498da0"
+ },
+ "ask/chat-history": {
+  "mark": "602dfec0421036740dfe",
+  "heard": "Every question you ask me is kept with its answer, on this computer. Press History at the top of Ask. They stand there by the day with a search above them. A press shows one again as it was with its lines and its buttons. The bin beside it deletes it and delete all deletes everything. Untick Keep My Chats at the foot of that page and new ones are not kept. Save a copy writes all of them into a file.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "d58313cd30d0255b465c"
+ },
+ "ask/how-draw": {
+  "mark": "a6d5d8ff6e9bb97cdddd",
+  "heard": "Make a picture, draw into it, and give it to the screen with show. It is 128 dots wide and 64 high, and the dot zero, zero is the upper left one. It knows lines, rectangles, circles and letters, and block and disk are filled. For a logo, the webpage image two CPP turns a picture in black and white into bytes, and Bitmap draws those. What moves is cleared, drawn and shown again in every round.",
+  "by": "small.en",
+  "alike": 0.997,
+  "heard_in": "62737e8d412d0df4188e"
+ },
+ "ask/word-oled-show": {
+  "mark": "cee6924114467c8b1133",
+  "heard": "puts a picture on the whole screen in place of what stood there.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "84b0905e71cbddece35d"
+ },
+ "ask/word-oled-invert": {
+  "mark": "a3c8970e5f4c859dbc6b",
+  "heard": "with true dark letters on a lit screen. With false, lit letters on a dark one again.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "a69b57fc3edf83d4965b"
+ },
+ "ask/word-oled-brightness": {
+  "mark": "6d9feb7a897c26358de5",
+  "heard": "how bright the dots are from 0 to 100. At 0 they can still be seen, off makes it dark.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "f261337fbef7b3d4aec8"
+ },
+ "ask/word-oled-off": {
+  "mark": "e7738c286130f718b146",
+  "heard": "switches the screen off, what stands on it is kept, and on shows it again.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "e88a1d81d335502c1200"
+ },
+ "ask/word-oled-on": {
+  "mark": "80a2cb8cbcebbe07c97f",
+  "heard": "switches the screen on again with what stood there.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "8b23e526d489760b15aa"
+ },
+ "ask/word-picture-new": {
+  "mark": "d684a03dd164693d02c8",
+  "heard": "A Dark Picture",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "90ff5a018138597a1c48"
+ },
+ "ask/word-picture-clear": {
+  "mark": "576430321abb171ddc3d",
+  "heard": "makes all of it dark again.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "37b7e409ae8e1129b25f"
+ },
+ "ask/word-picture-dot": {
+  "mark": "da4a5d042dfcdd2e4a20",
+  "heard": "Lights 1 dot, how far it is to the right and how far down.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b5b8c8b2b18c9224f6bc"
+ },
+ "ask/word-picture-line": {
+  "mark": "1c03e860c3382f2bb2d4",
+  "heard": "Align from one dot to another.",
+  "by": "small.en",
+  "alike": 0.955,
+  "heard_in": "8883354d11187943c0f0"
+ },
+ "ask/word-picture-rectangle": {
+  "mark": "45f7f7d2c751a93f66e1",
+  "heard": "the outline of a rectangle, its upper left corner, its width and its height.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "cb91d200bc4be0fbd24a"
+ },
+ "ask/word-picture-block": {
+  "mark": "08e8625f6fb9ec3f743b",
+  "heard": "A rectangle that is filled. For a bar, its width says how much.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "ed2c0447ba259ffb12f8"
+ },
+ "ask/word-picture-circle": {
+  "mark": "c66d4ac922e6e19f664b",
+  "heard": "the outline of a circle, its middle and its radius.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "9d09b3ee91f80f5b38c5"
+ },
+ "ask/word-picture-disc": {
+  "mark": "e976758de5740010f7de",
+  "heard": "A circle that is filled, a ball or an eye.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "b7a3699b4cf569cb8883"
+ },
+ "ask/word-picture-text": {
+  "mark": "a6c13a07fb70f56ddfdc",
+  "heard": "Letters of five by seven dots, with the upper left corner of the first at a dot. It takes whatever print line takes—a text, a number, a reading.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "976751a47051bee6164e"
+ },
+ "ask/word-picture-stamp": {
+  "mark": "ac4bf341b3d21c8d486b",
+  "heard": "A small drawing, row by row as on squared paper. Every hash is a lit dot, and every other sign a dark one.",
+  "by": "small.en",
+  "alike": 0.978,
+  "heard_in": "5559ad75baa96e153363"
+ },
+ "ask/word-picture-bitmap": {
+  "mark": "a65583627426c81deb25",
+  "heard": "A logo as a converter such as image2cpp writes it, horizontal, one bit per pixel. Its corner, its width in dots, and its bytes.",
+  "by": "small.en",
+  "alike": 1.0,
+  "heard_in": "c9c0054f931967951c71"
  }
 }

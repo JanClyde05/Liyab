@@ -9,7 +9,7 @@ All 401 titles in the original plan have teaching content, and seven lessons cam
 has an explanation, a worked example, a prediction with three choices and feedback, and
 a transfer exercise. 62 include a runnable calculation or state model, explicitly labeled
 as such. These measure no physical signals. The remaining workshops use diagrams, reading,
-reasoning, design or bench-planning exercises. In total: 408 lessons, 2,488 steps and 391 quizzes.
+reasoning, design or bench-planning exercises. In total: 408 lessons, 2,489 steps and 391 quizzes.
 
 | Shelf | Full lessons | Workshops | Rust models in them | Quizzes in all |
 |---|---:|---:|---:|---:|
@@ -49,7 +49,7 @@ reasoning, design or bench-planning exercises. In total: 408 lessons, 2,488 step
 
 ### What is voiced
 
-The course has 2,488 narrated steps, including 936 workshop steps. The 3,055 clips in the
+The course has 2,489 narrated steps, including 936 workshop steps. The 3,055 clips in the
 local bank also include 613 Ask lines and 40 short reactions. The UI still says Read if
 an installation lacks a recording. A rendering check includes decoding, matching the
 captions and checking the measured recognition records. That is not a human listening test.
@@ -686,6 +686,36 @@ The assistant that develops Liyab graded all of them. See the [round 28 study](r
 **For sure is only what two voices agree on.** At 628 old questions out of forums the new choice alone was sure of 105 answers that were beside the question. Now the older voice has to say the same, or it is shown as her best guess: 22 are left, and of what she says for sure there 87 of 100 are right.
 
 The assistant that develops Liyab graded all of them. See the studies [42](research/42-a-sentence-and-the-question-in-it.md) and [43](research/43-what-is-stored-and-what-is-chosen.md).
+
+## Round 30: what was asked for and what she gave
+
+**Nobody had measured how often somebody who wants a program gets the program he wants.** The owner had asked her for an OLED and for a servo "using the Liyab library", and got a card about a library, or how a servo works. She read the library as the
+thing he asks about, and of a request with details she heard the part and lost the rest.
+
+**So a request is read by what it is made of:** what sets it off, what is done, how far, how long, and in which order. "Turn the servo to 45, wait 2 seconds and go back to 0", "turn on the pump for 10 seconds every 6 hours", "show hello in the center of
+the OLED", "start the stepper with one switch and stop it with another". Each word has to be known, or she says which ones she left out. What nobody said she puts in, and names it: "For how long you did not say: 5 seconds stand here." The title says what
+she understood, and the program stands above its wires.
+
+**Measured on three sealed lists of titles that strangers had written in forums,** each opened after a program was frozen, and graded without knowing which program an answer was from:
+
+| Sealed list | Titles | A fitting program, before | After |
+|---|---:|---:|---:|
+| First | 113 | 29 | **38** |
+| Second | 125 | 30 | **43** |
+| Third | 63 | 9 | **14** |
+
+That is 23 and 32 of 100. Another half get the right part or a piece of the task, and one in six gets nothing that helps. Her own list, which the assistant had written itself, had stood at 100 of 100 on the same evening: whoever writes a test knows the
+words that are known.
+
+**Tables found what titles did not.** Every thing with every cause, every deed with every cause, two things for the same time, a cause that has to last, a thing with a number: 5,403 requests. They showed that an LED of three colors had no program with any of 27 inputs, and that
+"turn on the pump and the valve for 10 seconds" left the pump running. 97 of 100 of them get their program now, and each verification asks them again.
+
+**She reads her own program before she gives it.** "Turn the stepper one turn 5 times" had a title with the 5 in it, and a program that turned once. Now the numbers of a request are looked for in the lines, and what is missing is said: "Not in
+these lines yet: 3 times."
+
+**Her chats are kept,** on the student's own computer, under History, until they are deleted there. Under an answer stand "It helped" and "Not this".
+
+The assistant that develops Liyab graded all of it, and no part was wired: the programs build for every board, and none of those with parts has run with its part. See [study 44](research/44-what-was-asked-for-and-what-she-gave.md).
 
 ## Improvement loop
 

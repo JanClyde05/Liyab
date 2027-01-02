@@ -144,13 +144,17 @@ fn asleep_after(code: &str, seconds: u32) -> String {
 }
 
 /// For whoever builds them all: the sleep by itself, and behind every reading that is told or shown.
-pub(super) fn every_kind() -> Vec<(String, String)> {
-    let mut programs = vec![("sleep".to_string(), sleep_made(&Asleep { seconds: Some(600), shown: None }, &mut Draft::default()).code)];
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
+    let mut programs = vec![("sleep".to_string(), sleep_made(&Asleep { seconds: Some(600), shown: None }, &mut Draft::on(on)).code)];
     for place in pieces().place.iter().filter(|place| matches!(place.name.as_str(), "in the Serial tab" | "on the OLED")) {
         for reading in pieces().reading.iter().filter(|reading| goes_there(reading, place)) {
             let shown = Shown { reading, place, times: Times::default(), is_large: false, pin: None, is_once: false, range: None };
-            let made = sleep_made(&Asleep { seconds: Some(600), shown: Some(shown) }, &mut Draft::default());
-            programs.push((format!("{} ({}) {}, then sleep", reading.name, reading.part, place.name), made.code));
+            let mut draft = Draft::on(on);
+            let made = sleep_made(&Asleep { seconds: Some(600), shown: Some(shown) }, &mut draft);
+            // A keypad and a display want more pins than there are, and no such program is given.
+            if !draft.is_crowded {
+                programs.push((format!("{} ({}) {}, then sleep", reading.name, reading.part, place.name), made.code));
+            }
         }
     }
     programs

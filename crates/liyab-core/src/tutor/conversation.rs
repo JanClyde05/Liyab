@@ -1518,7 +1518,9 @@ fn surety(answer: &Answer, question: &str, is_a_wish: bool, cx: &Context<'_>) ->
         return 0.0;
     }
     let recording = answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).unwrap_or("");
-    let is_put_together = answer.practice.is_some() || recording.starts_with("wish-") || recording.starts_with("coach-");
+    // Round 30: the card of a part and that of a project can open a sketch as well, and are as exact as any table.
+    let is_a_card = ["wire-", "project-", "its-"].iter().any(|begins| recording.starts_with(begins));
+    let is_put_together = answer.practice.is_some() && !is_a_card || recording.starts_with("wish-") || recording.starts_with("coach-");
     if is_put_together {
         if is_a_wish {
             return 0.95;
@@ -2331,7 +2333,8 @@ mod tests {
         assert_eq!(again.voice.as_deref(), Some("ask/wire-servo"));
         // The buttons under lines ask what she understands.
         let servo = after(&["how do i use a servo"]);
-        assert_eq!(servo.may_be_asked.len(), 2, "{:?}", servo.may_be_asked);
+        // Round 30: all of it in one sketch is a press on "New sketch" now, so only the lines are left to ask about.
+        assert!(servo.may_be_asked.len() == 1 && servo.practice.is_some(), "{:?}", servo.may_be_asked);
     }
 
     #[test]

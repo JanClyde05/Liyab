@@ -12,6 +12,7 @@
 
 pub mod answers;
 pub mod boards;
+pub mod chats;
 pub mod data;
 pub mod debug;
 pub mod edit;

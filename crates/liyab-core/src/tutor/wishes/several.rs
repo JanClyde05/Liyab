@@ -168,10 +168,10 @@ impl Draft {
 }
 
 /// One program for every kind, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     ["turn on all the leds", "turn off all leds", "blink four leds", "blink two leds in turn", "make the leds go back and forth", "flash all the leds in a random pattern"]
         .into_iter()
-        .filter_map(|wish| Some((wish.to_string(), several_made(&several_in(wish)?, &mut Draft::default()).code)))
+        .filter_map(|wish| Some((wish.to_string(), several_made(&several_in(wish)?, &mut Draft::on(on)).code)))
         .collect()
 }
 

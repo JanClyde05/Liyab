@@ -1,0 +1,64 @@
+site	question	title	before the round	frozen 2 January 05:03	frozen 2 January 16:04	what the last one answered
+arduino	92501	How to change between loops? IR Remote + led strip	no answer	no answer	no answer	I have no note on that yet
+stackoverflow	65792443	How to make LED sequence loop forever?	no answer	no answer	no answer	Doing a thing once, and then nothing
+arduino	56071	FastLED - How to Control specific LEDs	fits	fits	fits	One light of the strip in red
+arduino	25009	Motor control using arduino board	fits	fits	fits	DC motor: wires and code
+arduino	58139	how to code LED turning signals on smart car	no answer	no answer	no answer	A project: robot
+arduino	85333	How to fade LED in a defined time using FastLED	a piece	a piece	a piece	Fading an LED
+arduino	75741	Trying to move servo motor via 3 buttons	a piece	fits	fits	A button for each angle of the servo: 0, 90, 180 degrees
+arduino	34674	Controlling 4 LED strips	a piece	a piece	a piece	Power and wiring for an LED strip
+stackoverflow	39322114	led light show using arduino	a piece	a piece	a piece	LED: wires and code
+arduino	92217	RGB LED randomized colors and LDR fading at the same time	no answer	no answer	no answer	Which of these do you mean?
+arduino	10212	Motion sensored speaker with display screen?	a piece	a piece	a piece	A motion sensor (PIR)
+arduino	29783	Fading RGB LED between 10 and 60 cm	a piece	a piece	a piece	Fading an LED
+arduino	21700	Tower Pro MG996R 180° high torque servo controlling using Arduino	a piece	a piece	a piece	Using MG996R servo with Arduino
+arduino	14320	Multiple buttons activating different methods for an LED strip	a piece	a piece	a piece	A button that lights an LED of your own
+arduino	13099	Outlet switcher using servo motor	a piece	a piece	a piece	How a servo is told its angle
+arduino	33754	Fading LED Lights	fits	a piece	a piece	Two LEDs: one grows brighter while the other one fades
+arduino	36386	Run motor for a set amount of depending of Pressure Sensor	no answer	no answer	no answer	Which of these do you mean?
+arduino	75446	RGB LED color control with a single value	a piece	a piece	a piece	RGB LED: wires and code
+stackoverflow	26111918	blink an LED for 5seconds and stay on for 15minutes	no answer	no answer	no answer	One detail first
+arduino	67902	Motor with sinusoidal motion	no answer	no answer	no answer	When somebody moves, the motor runs
+arduino	67537	Fade In/Fade Out with multiple LED strips	a piece	a piece	a piece	Fading an LED
+arduino	62970	Program to run two motors with Motor driver	a piece	a piece	a piece	Driving a motor
+arduino	16803	Parallel servo control?	a piece	a piece	a piece	How a servo is told its angle
+stackoverflow	73880816	LED blink & delay period	fits	fits	fits	Doing two things without waiting
+arduino	97445	Alternate LED Blinking Using PushButton	a piece	a piece	a piece	When the button is pressed, the light blinks
+arduino	61676	Keep motor moving	a piece	a piece	a piece	Driving a motor
+arduino	54565	Control multiple LEDs with multiple buttons	a piece	fits	fits	Two buttons, each with an LED of its own
+arduino	40038	Fading red to white to blue continuous loop on ws2812 LED strip	no answer	no answer	no answer	Check the board
+arduino	30457	Gradual change of PWM motor control	fits	fits	fits	Changing a speed little by little
+arduino	79062	How can I PWM 4 LEDs from 0 to full brightness using a two axiz resistive joystick?	a piece	a piece	a piece	How bright an LED is
+arduino	53910	How to achieve smooth motion with a servo motor?	fits	no answer	no answer	When somebody moves, the servo turns
+stackoverflow	70587498	Using Pushbutton to toggle a blinking LED	a piece	a piece	a piece	When the button is pressed, the light blinks
+arduino	5079	Change the backlight of 2x16 LCD	no answer	fits	fits	The light behind the LCD goes on and off
+arduino	62185	Using two leds with one push button	a piece	a piece	a piece	A button that lights an LED of your own
+stackoverflow	34976665	How to synchronously illuminate four LED lights with analogWrite	a piece	a piece	a piece	A light that runs along a row
+arduino	40129	Arduino code to control 4 led's from 4 buttons	a piece	a piece	a piece	A button that lights an LED of your own
+arduino	70715	Multiple Loops to control on and off LEDs	a piece	a piece	a piece	Several lights on together
+arduino	89759	How to turn led lights off and on in order when below a certain photovalue?	a piece	a piece	a piece	Three LEDs go on one after another
+arduino	14803	Running both sensor and addressable LED strips at a same time?	no answer	no answer	no answer	Power and wiring for an LED strip
+stackoverflow	43981296	Trying to change the brightness of a LED in Arduino by entering characters in c	a piece	a piece	a piece	How bright an LED is
+arduino	68298	How can I stop a loop when using a servo with a Key input?	no answer	no answer	no answer	A servo that should not go too far
+arduino	18920	RGB Led - mixing colors using analogWrite	fits	fits	fits	RGB LED: wires and code
+arduino	63049	How to stop motor after a desired time?	a piece	a piece	a piece	On for a while, and then off
+stackoverflow	55567742	PIR Sensor that turns on DC Motors	fits	fits	fits	When somebody moves, the motor runs
+arduino	37845	Easy bipolar motor control?	no answer	no answer	no answer	Switching a motor, a pump or a fan
+stackoverflow	69562408	Trying to press a button and toggle an LED flash at 2Hz until i press the button again	a piece	a piece	a piece	A press that makes the light blink
+arduino	76164	Stopping a motor after a given time period	a piece	a piece	a piece	Stopping a motor at once
+arduino	11928	How to fade in and fade out led strip connected to arduino based on continous analog input from capacitative sensor?	a piece	a piece	a piece	Fading an LED
+arduino	10387	Serial LED control	a piece	fits	fits	1 switches the light on, and 0 switches it off
+arduino	88644	Using Arduino to allow continuous servo to go in the opposite direction	a piece	a piece	fits	The servo turns round and round, one way and then the other
+stackoverflow	20958854	Arduino Switch and LED dimmer code	a piece	a piece	a piece	A project: dimmer
+arduino	26176	Arduino Dim RGB LED	a piece	a piece	a piece	Making colored lights less bright
+arduino	41496	polynomial change of LED brightness arduino	a piece	a piece	a piece	How bright an LED is
+arduino	51088	On a motor after a continuous input of a certain amount of time	no answer	no answer	no answer	On for a while, and then off
+arduino	20153	Switching LED on and off using microcontroller	fits	fits	fits	Switching the light of the board
+arduino	79952	controlling 2 sensor and 3 pump using millis	a piece	a piece	a piece	Joining a small pump
+arduino	68998	Push Button to Drive Power to Servo	a piece	a piece	a piece	How a servo is told its angle
+arduino	71085	Arduino code for turning an led on by one clap and then off by one clap	a piece	a piece	a piece	A light that follows the sound
+arduino	95232	LED control with a string variable	a piece	a piece	a piece	LED: wires and code
+arduino	66992	Controlling 16x2 LCD backlight (I2C module)	a piece	fits	fits	The light behind the LCD goes on and off
+arduino	43582	Stopping motor DC with 2 limit switches	a piece	fits	fits	The motor goes from one limit switch to the other and back
+arduino	75840	Fading LED with different frequencies	a piece	a piece	a piece	Fading an LED
+arduino	18644	Rotating a motor with L293D	a piece	a piece	a piece	Controlling motors with L293D

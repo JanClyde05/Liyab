@@ -443,7 +443,11 @@ pub(super) fn goes_before(near: f32, helps: f32, is_made: bool) -> bool {
 /// note, and `is_made` whether a program was put together for it.
 pub(super) fn answer(question: &str, helps: f32, is_one: bool, is_made: bool) -> Option<Answer> {
     let (one, near) = named(question)?;
-    let goes_first = near >= WORD_FOR_WORD && !is_made || near >= THE_SAME && helps < 0.97 || near >= NEAR_ALONE && !is_made && !(is_one && helps >= SURE_NOTE);
+    // Round 30: "show the temperature on the OLED" had come to a row that says how it is done, with the program for it left out. Where there
+    // is one, only a row with lines of its own goes before it.
+    let has_lines = !one.lines.is_empty() || one.note().is_some_and(|note| !note.more.is_empty());
+    let is_the_same = near >= THE_SAME && helps < 0.97 && (!is_made || has_lines);
+    let goes_first = near >= WORD_FOR_WORD && !is_made || is_the_same || near >= NEAR_ALONE && !is_made && !(is_one && helps >= SURE_NOTE);
     goes_first.then(|| one.reply())
 }
 

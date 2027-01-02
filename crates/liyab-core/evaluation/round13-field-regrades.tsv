@@ -245,3 +245,5 @@ final	electronics	395870	c82132f6b8a68a8c6f2277f37457c67c2b0da29973e7619e4eb2b3c
 final	stackoverflow	79496840	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 dev	electronics	96	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
 final	electronics	56186	f411688a6a37ec8afa1a90ba279bfdd18781468fe7963ba74bd4a75eb74af594	stop	stop	yyyyy	Which of these do you mean?
+final	electronics	147	a70383c6709deac6308c4f92e892ea08078caaa92ef25d9f27213b9209189f13	outside	helpful	nyyyy	Joystick: wires and code
+dev	arduino	24437	babb4ee96c442cf2e465622f32ca0cb3a9e9510d5c98c58cfbb8c1dd62522e6b	outside	helpful	nyyyy	How many turns a minute the motor makes, in the Serial tab

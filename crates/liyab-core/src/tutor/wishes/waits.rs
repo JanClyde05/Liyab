@@ -208,24 +208,24 @@ pub(super) fn wait_made(awaited: &Awaited, draft: &mut Draft) -> Made {
 }
 
 /// One program for every cause, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     let made = |cause: &'static Cause| {
-        let caused = Caused { cause, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
+        let caused = Caused { cause, limit: None, back: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
         let awaited = Awaited { caused, deeds: vec![Deed::of(Thing::Light { is_own: true }, Act::On)], times: Times::default(), presses: None, typed: None };
-        (format!("wait until {}", cause.name), wait_made(&awaited, &mut Draft::default()).code)
+        (format!("wait until {}", cause.name), wait_made(&awaited, &mut Draft::on(on)).code)
     };
     let lasting = |cause: &'static Cause, thing: Thing, act: Act| {
-        let caused = Caused { cause, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
+        let caused = Caused { cause, limit: None, back: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
         let name = format!("until {}: {act:?}", cause.name);
-        (name, lasting_made(&Lasting { deeds: vec![Deed::of(thing, act)], stepper: None, caused }, &mut Draft::default()).code)
+        (name, lasting_made(&Lasting { deeds: vec![Deed::of(thing, act)], stepper: None, caused }, &mut Draft::on(on)).code)
     };
     let causes = || pieces().cause.iter();
     let runs = causes().map(|cause| lasting(cause, Thing::Switched("pump".into()), Act::On));
     let beeps = causes().map(|cause| lasting(cause, Thing::Buzzer, Act::Once));
     let said = ["wait for three presses then beep", "wait for me to type start"];
-    let said = said.into_iter().filter_map(|wish| Some((wish.to_string(), wait_made(&awaited_in(wish)?, &mut Draft::default()).code)));
+    let said = said.into_iter().filter_map(|wish| Some((wish.to_string(), wait_made(&awaited_in(wish)?, &mut Draft::on(on)).code)));
     let steps = ["turn the stepper until the button is pressed", "run the stepper slowly to the left until the button is pressed"];
-    let steps = steps.into_iter().filter_map(|wish| Some((wish.to_string(), lasting_made(&lasting_in(wish)?, &mut Draft::default()).code)));
+    let steps = steps.into_iter().filter_map(|wish| Some((wish.to_string(), lasting_made(&lasting_in(wish)?, &mut Draft::on(on)).code)));
     causes().map(made).chain(runs).chain(beeps).chain(said).chain(steps).collect()
 }
 

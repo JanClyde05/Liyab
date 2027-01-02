@@ -218,6 +218,7 @@ points = [
     "Can I open Liyab twice?",
 ]
 say = "Both may be plugged in, for each has a port of its own. One window works with one of them: choose its port at the top, upload, and then choose the other. To watch both, open Liyab a second time and choose the other port there, since a port belongs to one program at a time. How the boards talk to each other is another matter: a wire with UART, or ESP-NOW through the air."
+example = "esp-now"
 lesson = "boards-that-talk"
 manner = "tool"
 see = ["choose-port", "uart", "esp-now"]
@@ -1706,6 +1707,7 @@ points = [
     "Do I need an app?",
 ]
 say = "You need no app. Let the board serve a small page, and open its address in the browser of the phone, in the same Wi-Fi. The examples A light switched from a phone and A live page have it ready to change. From outside your home a service has to stand in between: the board sends to an MQTT broker, and a dashboard app shows it. If the page does not open, look whether both are in the same network, and whether the phone went over to its mobile data."
+example = "web-page"
 lesson = "a-live-page"
 manner = "radio"
 see = ["web-server", "outside", "ip-address", "thingspeak"]
@@ -1720,6 +1722,7 @@ points = [
     "How do I connect an ESP32 to Wi-Fi in Rust?",
 ]
 say = "Take them from the example, for there are many and they belong together: Examples, The internet of things, Joining Wi-Fi. The crate esp-radio drives the radio, embassy-net does the addresses, and a task keeps the network alive beside your program. Put the name and the password of your network between the quotes, and upload. The examples with a web page and with MQTT begin with the same lines. And the lesson of the same name goes through them one at a time."
+example = "wifi-join"
 lesson = "joining-wifi"
 manner = "radio"
 see = ["wifi", "ssid-password", "wifi-fails", "examples-list"]
@@ -1887,6 +1890,7 @@ points = [
     "Can the board take the time from my computer?",
 ]
 say = "A board wakes up without any idea of the time, so something has to tell it. There are three ways. On a chip with Wi-Fi, ask a time server at every start: the lesson Time from the internet does it, with NTP. Without Wi-Fi, join a clock with a battery, a DS3231: you set it once, and it keeps the time for years. Or type the time into the serial monitor and let the sketch read it. A board does not take the time from the computer by itself."
+example = "sntp-time"
 lesson = "time-from-the-internet"
 manner = "time"
 see = ["ntp", "rtc", "how-at-a-time", "time-zone"]
@@ -3457,6 +3461,22 @@ manner = "warn"
 see = ["before-power", "board-broken", "safe-to-touch", "short-circuit"]
 
 [[note]]
+id = "chat-history"
+title = "Your chats with me"
+ask = "chat history|my chats|old chats|our chats|past questions|clear the chat|clear history|delete my chats|delete chat history|save our chat|export my chats|i lost your answer|what did i ask before|do you save my questions"
+points = [
+    "Where are my old questions?",
+    "How do I delete my chat history?",
+    "Do you save what I ask you?",
+    "How do I see your last answer again?",
+    "How do I save our chats into a file?",
+]
+say = "Every question you ask me is kept with its answer, on this computer. Press History at the top of Ask: they stand there by the day, with a search above them. A press shows one again as it was, with its lines and its buttons. The bin beside it deletes it, and Delete all deletes everything. Untick Keep my chats at the foot of that page, and new ones are not kept. Save a copy writes all of them into a file."
+lesson = "lia-and-ask"
+manner = "tool"
+see = ["privacy", "who-is-lia", "offline"]
+
+[[note]]
 id = "privacy"
 title = "Does anything leave this computer?"
 ask = "is my code private|do you send my code|who can see my code|does lia send my questions|do you collect my data|is my data safe with you|are you spying on me|does liyab track me"
@@ -3466,10 +3486,10 @@ points = [
     "Does Liyab collect anything about me?",
     "Can somebody else see my sketches?",
 ]
-say = "No. I read your question and your sketch here, on this computer, and they are sent to nobody. There is no account, and nothing is counted or collected. The network is used for two things that you start yourself: Get ready fetches the tools, and Verify fetches a crate that is new to this computer. Report, the button under an answer of mine, opens a page in your browser, and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch."
+say = "No. I read your question and your sketch here, on this computer, and they are sent to nobody. Your chats with me are kept here as well, and History deletes them. There is no account, and nothing is collected. The network is used for two things that you start: Get ready fetches the tools, and Verify fetches a crate that is new here. Report opens a page in your browser, and you decide whether to send it. What your board sends by Wi-Fi is up to your sketch."
 lesson = "lia-and-ask"
 manner = "idea"
-see = ["offline", "who-is-lia", "security", "share-sketch"]
+see = ["chat-history", "offline", "security", "share-sketch"]
 
 [[note]]
 id = "see-a-value"
@@ -3929,6 +3949,7 @@ points = [
     "Can I use an analog pin as a digital one?",
 ]
 say = "Digital knows two states: the wire is high or it is low. A button and a motion sensor are digital, and any pin reads them. Analog is everything between: a knob or a light sensor gives a voltage that slides from 0 to 3.3 volts. Only some pins can measure that, through a part called the ADC, and those pins do digital as well. A sensor that speaks I2C, SPI or over one wire is digital: it measures by itself and sends you the number."
+example = "kit-knob"
 lesson = "analog-input"
 manner = "chip"
 see = ["gpio", "adc", "analog-sensors", "how-read-knob"]
@@ -5127,7 +5148,7 @@ points = [
     "How do I draw a battery bar?",
     "How do I get a smooth bar?",
 ]
-say = "The displays of these libraries write letters, so a bar is a row of signs: 20 of them, and each stands for five percent. As long as the step lies below the value it is a full sign, and behind it a thin one, which also wipes out what stood there before. Put your own number from 0 to 100 in the place of the knob. For a smooth bar or a curve take the crate embedded-graphics, which draws filled boxes."
+say = "On an OLED draw the bar into a Picture: a rectangle for the frame, and in it a block that is as wide as the number says. Show the picture, wait a little, clear it and draw the next one. All of it goes to the screen at once, so nothing flickers. Put your own number from 0 to 100 in the place of the knob. An LCD has only letters: there a bar is a row of signs, one for each part that is full."
 more = '''
 let bus = board.i2c(SDA, SCL);
 let Some(mut screen) = Oled::new(&bus) else {
@@ -5137,19 +5158,52 @@ let Some(mut screen) = Oled::new(&bus) else {
     }
 };
 let mut knob = board.analog(ANALOG);
+let mut picture = Picture::new();
 loop {
     let percent = knob.kilo() / 10;
-    screen.go_to(0, 3);
-    for step in 0..20 {
-        screen.print(if step * 5 < percent { "#" } else { "-" });
-    }
-    wait_ms(200);
+    picture.clear();
+    picture.rectangle(12, 24, 104, 16);  // the frame: its corner, its width and its height
+    picture.block(14, 26, percent as i32, 12);  // as many dots wide as the number says
+    screen.show(&picture);
+    wait_ms(100);
 }
 '''
 put = true
 lesson = "an-oled-display"
 manner = "code"
-see = ["how-bar", "how-big-text", "draw-target"]
+see = ["how-draw", "how-bar", "how-big-text"]
+
+
+[[note]]
+id = "how-draw"
+title = "Drawing on the OLED"
+ask = "draw on the oled|draw shapes on the oled|draw a circle on the oled|lines and rectangles on the oled|show my logo on the oled|put a picture on the oled|pixel art on the oled|draw a graph on the oled|animation on the oled|how do i use a picture"
+points = [
+    "How do I draw a circle on an OLED?",
+    "How do I show my logo on an OLED?",
+    "How do I make a small animation on an OLED?",
+]
+say = "Make a Picture, draw into it, and give it to the screen with show. It is 128 dots wide and 64 high, and the dot 0, 0 is the upper left one. It knows lines, rectangles, circles and letters, and block and disc are filled. For a logo the web page image2cpp turns a picture in black and white into bytes, and bitmap draws those. What moves is cleared, drawn and shown again in every round."
+more = '''
+let bus = board.i2c(SDA, SCL);
+let Some(mut screen) = Oled::new(&bus) else {
+    println!("no screen answers");
+    loop {
+        wait_ms(1000);
+    }
+};
+let mut picture = Picture::new();
+picture.rectangle(0, 0, 128, 64);  // its corner, its width and its height
+picture.line(0, 63, 127, 0);  // from one dot to another
+picture.circle(40, 24, 14);  // its middle, and its radius
+picture.text(76, 44, "Liyab");
+screen.show(&picture);
+'''
+put = true
+lesson = "displays-sound-and-motion"
+manner = "code"
+see = ["how-screen", "how-bar-on-screen", "draw-target"]
+
 
 [[note]]
 id = "how-table"
@@ -5489,6 +5543,7 @@ points = [
     "Why does my board not see my network?",
 ]
 say = "The board listens on one channel after the other and lists what it hears: name, channel and strength of each network. That takes a few seconds and needs no password. The strength is in dBm, below zero, and nearer to zero is stronger: minus 50 is very good, and minus 85 hardly enough. These chips hear 2.4 gigahertz only, so a network on 5 is not in the list. The example wifi-scan does it, on an ESP32. An RP2040 and an STM32 have no Wi-Fi of their own."
+example = "wifi-scan"
 lesson = "scanning-for-networks"
 manner = "radio"
 see = ["wifi", "access-point", "wifi-fails"]
@@ -5889,6 +5944,7 @@ points = [
     "What takes the place of FreeRTOS in Rust?",
 ]
 say = "FreeRTOS is a small operating system that shares the chip between tasks. The Arduino core of the ESP32 runs on it, and a Liyab sketch does not. In Rust the crate Embassy does that work: a task is an async function, the spawner starts it, a timer lets it wait, and a channel stands in for the queue. Tasks take turns where one awaits. For FreeRTOS itself there are the crates of Espressif with the standard library: each thread there is one of its tasks."
+example = "two-tasks"
 lesson = "lab-embedded-os"
 manner = "code"
 see = ["cooperative", "embassy-start", "std-or-no-std", "threads"]
@@ -6305,6 +6361,7 @@ points = [
     "How do I make an app that controls my ESP32?",
 ]
 say = "The quickest app is a web page that the board itself serves: every phone opens it, and nothing is installed. With MIT App Inventor you put an app together from blocks. Its Web block fetches a page from the address of the board, such as /value or /on, and its Bluetooth block talks to an HC-05. Begin with the page: once a browser shows the number, the block gets it too."
+example = "web-led"
 manner = "radio"
 see = ["web-server", "see-on-phone", "how-phone-switches"]
 

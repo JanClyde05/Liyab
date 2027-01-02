@@ -121,7 +121,7 @@ fn without_a_cause(parts: &Parts, board: &Board) -> Option<Answer> {
         return None;
     }
     let press = pieces().cause.iter().find(|cause| cause.name == "press")?;
-    let caused = Caused { cause: press, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
+    let caused = Caused { cause: press, limit: None, back: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
     let mut draft = Draft { board: Some(*board), named: pinned::all_in(&deed_words), ..Draft::default() };
     let made = made(&Wish { caused: Some(caused), deeds, times, ..Wish::default() }, &mut draft)?;
     let when = parts.cause.join(" ");

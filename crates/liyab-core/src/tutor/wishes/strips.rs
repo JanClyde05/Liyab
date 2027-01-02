@@ -224,6 +224,10 @@ pub(super) fn strip_in(question: &str, board: &Board) -> Option<Wished> {
     }
     let (mut words, pin) = pinned::apart(&words_in(question))?;
     without_volts(&mut words)?;
+    // "Turn on a LED strip using a switch", "with a timer": something else has a part in it, and it is not to be lost.
+    if words.windows(2).any(|pair| is_in(&pair[0], "a an the with using by") && is_in(&pair[1], "switch timer rtc")) {
+        return None;
+    }
     // "On and off" is one thing, and no strip that is on.
     if let Some(at) = words.windows(3).position(|three| three[0] == "on" && three[1] == "and" && three[2] == "off") {
         words.splice(at..at + 3, ["blinking".to_string()]);
@@ -509,7 +513,10 @@ pub(crate) fn to_run() -> Vec<(String, String, Option<String>)> {
 }
 
 /// Every effect once, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
+    if on.is_some() {
+        return effects().iter().map(|effect| (format!("strip: {}", effect.name), strip_made(&plain(effect), &mut Draft::on(on)).code)).collect();
+    }
     to_run().into_iter().map(|(name, lines, _)| (format!("strip: {name}"), lines)).collect()
 }
 
@@ -674,7 +681,7 @@ mod tests {
             assert_eq!(effect.lines.contains("{wait}"), effect.pace > 0, "{}", effect.name);
             assert!(effect.lines.contains("show();"), "{}", effect.name);
         }
-        for (name, code) in every_kind() {
+        for (name, code) in every_kind(None) {
             assert!(!code.contains("{color}") && !code.contains("{wait}") && !code.contains("{1}"), "{name}:\n{code}");
         }
     }

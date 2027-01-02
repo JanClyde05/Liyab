@@ -1476,8 +1476,8 @@ const FONT: [[u8; 5]; 95] = [
 
 /// An OLED screen of 128 by 64 dots with an SSD1306, for text: 21 letters on 8 rows.
 ///
-/// Text goes onto it with `print`, or with `write!` as onto any writer. For drawing, the
-/// crates `ssd1306` and `embedded-graphics` are the next step.
+/// Text goes onto it with `print`, or with `write!` as onto any writer. Lines, circles and
+/// logos are drawn in a `Picture`, and `show` puts it on the screen.
 pub struct Oled<B> {
     bus: B,
     address: u8,
@@ -1578,6 +1578,189 @@ impl<B: Bus> Oled<B> {
             }
         }
         let _ = fmt::Write::write_fmt(&mut Big(self), format_args!("{what}"));
+    }
+
+    /// Puts a picture on the whole screen, in place of what stood there.
+    pub fn show(&mut self, picture: &Picture) {
+        self.window(0, 127, 0, 7);
+        let mut part = [0x40u8; 33];
+        for row in &picture.dots {
+            for dots in row.chunks(32) {
+                part[1..].copy_from_slice(dots);
+                let _ = self.bus.write(self.address, &part);
+            }
+        }
+    }
+
+    /// With true, dark letters on a lit screen. With false, lit letters on a dark one again.
+    pub fn invert(&mut self, on: bool) {
+        let _ = self.bus.write(self.address, &[0x00, if on { 0xA7 } else { 0xA6 }]);
+    }
+
+    /// How bright the dots are, from 0 to 100. At 0 they can still be seen: `off` makes it dark.
+    pub fn brightness(&mut self, percent: u32) {
+        let _ = self.bus.write(self.address, &[0x00, 0x81, (percent.min(100) * 255 / 100) as u8]);
+    }
+
+    /// Switches the screen off. What stands on it is kept, and `on` shows it again.
+    pub fn off(&mut self) {
+        let _ = self.bus.write(self.address, &[0x00, 0xAE]);
+    }
+
+    /// Switches the screen on again, with what stood there.
+    pub fn on(&mut self) {
+        let _ = self.bus.write(self.address, &[0x00, 0xAF]);
+    }
+}
+
+/// A picture for an OLED screen, 128 dots wide and 64 high. You draw it in the memory of the
+/// board, and `show` of the screen puts it there at once.
+///
+/// The dot 0, 0 is the upper left one, and 127, 63 the lower right one. What lies outside is
+/// left out. A picture takes 1 KB of memory.
+pub struct Picture {
+    /// Eight rows of 128 columns, as the screen wants them: the lowest bit is the top dot.
+    dots: [[u8; 128]; 8],
+}
+
+impl Picture {
+    /// A dark picture.
+    #[allow(clippy::new_without_default)]
+    pub const fn new() -> Picture {
+        Picture { dots: [[0; 128]; 8] }
+    }
+
+    /// Makes all of it dark again.
+    pub fn clear(&mut self) {
+        self.dots = [[0; 128]; 8];
+    }
+
+    /// Lights one dot: how far it is to the right, and how far down.
+    pub fn dot(&mut self, x: i32, y: i32) {
+        if (0..128).contains(&x) && (0..64).contains(&y) {
+            self.dots[y as usize / 8][x as usize] |= 1 << (y % 8);
+        }
+    }
+
+    /// A line from one dot to another.
+    pub fn line(&mut self, x: i32, y: i32, to_x: i32, to_y: i32) {
+        let (right, down) = ((to_x - x).abs(), (to_y - y).abs());
+        let (step_x, step_y) = ((to_x - x).signum(), (to_y - y).signum());
+        let (mut at_x, mut at_y, mut rest) = (x, y, right - down);
+        loop {
+            self.dot(at_x, at_y);
+            if at_x == to_x && at_y == to_y {
+                return;
+            }
+            let twice = 2 * rest;
+            if twice > -down {
+                rest -= down;
+                at_x += step_x;
+            }
+            if twice < right {
+                rest += right;
+                at_y += step_y;
+            }
+        }
+    }
+
+    /// The outline of a rectangle: its upper left corner, its width and its height.
+    pub fn rectangle(&mut self, x: i32, y: i32, width: i32, height: i32) {
+        if width < 1 || height < 1 {
+            return;
+        }
+        let (right, bottom) = (x + width - 1, y + height - 1);
+        self.line(x, y, right, y);
+        self.line(x, bottom, right, bottom);
+        self.line(x, y, x, bottom);
+        self.line(right, y, right, bottom);
+    }
+
+    /// A rectangle that is filled: for a bar, its width says how much.
+    pub fn block(&mut self, x: i32, y: i32, width: i32, height: i32) {
+        for down in y.max(0)..(y + height).min(64) {
+            for across in x.max(0)..(x + width).min(128) {
+                self.dot(across, down);
+            }
+        }
+    }
+
+    /// Every dot that is no farther from the middle than the radius, or only those at its edge.
+    fn round(&mut self, x: i32, y: i32, radius: i32, is_filled: bool) {
+        let twice = 2 * i64::from(radius.max(0));
+        let (outer, inner) = ((twice + 1) * (twice + 1), (twice - 1) * (twice - 1));
+        for down in 0..64 {
+            for across in 0..128 {
+                let (right, low) = (i64::from(across) - i64::from(x), i64::from(down) - i64::from(y));
+                let far = 4 * (right * right + low * low);
+                if far < outer && (is_filled || far >= inner) {
+                    self.dot(across, down);
+                }
+            }
+        }
+    }
+
+    /// The outline of a circle: its middle and its radius.
+    pub fn circle(&mut self, x: i32, y: i32, radius: i32) {
+        self.round(x, y, radius, false);
+    }
+
+    /// A circle that is filled: a ball, or an eye.
+    pub fn disc(&mut self, x: i32, y: i32, radius: i32) {
+        self.round(x, y, radius, true);
+    }
+
+    /// Letters of 5 by 7 dots, with the upper left corner of the first at a dot. It takes
+    /// whatever `println!` takes: a text, a number, a reading.
+    pub fn text(&mut self, x: i32, y: i32, what: impl fmt::Display) {
+        struct Pen<'a> {
+            picture: &'a mut Picture,
+            start: i32,
+            x: i32,
+            y: i32,
+        }
+        impl fmt::Write for Pen<'_> {
+            fn write_str(&mut self, text: &str) -> fmt::Result {
+                for letter in text.chars() {
+                    if letter == '\n' {
+                        self.x = self.start;
+                        self.y += 8;
+                        continue;
+                    }
+                    for (across, column) in (0..).zip(shape_of(letter)) {
+                        for down in (0..8).filter(|down| column & (1 << down) != 0) {
+                            self.picture.dot(self.x + across, self.y + down);
+                        }
+                    }
+                    self.x += 6;
+                }
+                Ok(())
+            }
+        }
+        let _ = fmt::Write::write_fmt(&mut Pen { picture: self, start: x, x, y }, format_args!("{what}"));
+    }
+
+    /// A small drawing, row by row as on squared paper: every `#` is a lit dot, and every other
+    /// sign a dark one.
+    pub fn stamp(&mut self, x: i32, y: i32, rows: &[&str]) {
+        for (down, row) in (0..).zip(rows) {
+            for (across, _) in (0..).zip(row.chars()).filter(|(_, sign)| *sign == '#') {
+                self.dot(x + across, y + down);
+            }
+        }
+    }
+
+    /// A logo as a converter such as image2cpp writes it, "horizontal, 1 bit per pixel": its
+    /// corner, its width in dots, and its bytes.
+    pub fn bitmap(&mut self, x: i32, y: i32, width: i32, bytes: &[u8]) {
+        let in_a_row = ((width.max(1) + 7) / 8) as usize;
+        for (down, row) in (0..).zip(bytes.chunks(in_a_row)) {
+            for (at, byte) in (0..).zip(row) {
+                for bit in (0..8).filter(|bit| byte & (0x80 >> bit) != 0 && at * 8 + bit < width) {
+                    self.dot(x + at * 8 + bit, y + down);
+                }
+            }
+        }
     }
 }
 
@@ -2229,6 +2412,77 @@ mod tests {
             assert_eq!(told[1][1 + 2 * at], told[1][2 + 2 * at], "it is twice as wide as well");
         }
         assert_eq!((screen.column, screen.row), (2, 2));
+    }
+
+    /// A part of a picture as rows of signs.
+    fn drawn(picture: &Picture, width: usize, height: usize) -> std::vec::Vec<std::string::String> {
+        let is_lit = |x: usize, y: usize| picture.dots[y / 8][x] & (1 << (y % 8)) != 0;
+        (0..height).map(|y| (0..width).map(|x| if is_lit(x, y) { '#' } else { '.' }).collect()).collect()
+    }
+
+    #[test]
+    fn a_picture_has_the_shapes_that_were_drawn() {
+        let mut picture = Picture::new();
+        picture.circle(3, 3, 3);
+        assert_eq!(drawn(&picture, 7, 7), ["..###..", ".#...#.", "#.....#", "#.....#", "#.....#", ".#...#.", "..###.."]);
+        picture.clear();
+        picture.disc(2, 2, 2);
+        assert_eq!(drawn(&picture, 5, 5), [".###.", "#####", "#####", "#####", ".###."]);
+        picture.clear();
+        picture.rectangle(1, 1, 4, 3);
+        picture.line(0, 4, 5, 4);
+        assert_eq!(drawn(&picture, 6, 5), ["......", ".####.", ".#..#.", ".####.", "######"]);
+        picture.clear();
+        picture.line(4, 4, 0, 0);
+        picture.block(3, 0, 2, 2);
+        assert_eq!(drawn(&picture, 5, 5), ["#..##", ".#.##", "..#..", "...#.", "....#"]);
+        picture.clear();
+        picture.stamp(1, 0, &["#.#", " # "]);
+        assert_eq!(drawn(&picture, 5, 3), [".#.#.", "..#..", "....."]);
+        picture.clear();
+        // Ten dots wide: two bytes for each row, and what is behind the tenth is not drawn.
+        picture.bitmap(0, 0, 10, &[0b1000_0001, 0b1111_1111, 0b0000_0000, 0b0100_0000]);
+        assert_eq!(drawn(&picture, 12, 2), ["#......###..", ".........#.."]);
+        picture.clear();
+        picture.text(0, 0, 1);
+        let one = shape_of('1');
+        assert!((0..5).all(|x| picture.dots[0][x] == one[x]));
+    }
+
+    #[test]
+    fn what_lies_outside_is_left_out() {
+        let mut picture = Picture::new();
+        picture.dot(-1, 5);
+        picture.dot(128, 5);
+        picture.dot(5, 64);
+        picture.rectangle(-10, -10, 200, 200);
+        picture.block(200, 10, 20, 20);
+        picture.circle(-500, 30, 20);
+        picture.text(124, 60, "");
+        picture.stamp(126, 62, &["...#", "", "####"]);
+        assert!(picture.dots.iter().flatten().all(|dots| *dots == 0));
+        picture.disc(127, 63, 1);
+        assert_eq!((picture.dots[7][127], picture.dots[7][126]), (0b1100_0000, 0b1100_0000));
+    }
+
+    #[test]
+    fn a_picture_goes_to_the_screen_in_its_own_order() {
+        let told = std::rc::Rc::new(core::cell::RefCell::new(std::vec::Vec::new()));
+        let mut screen = Oled { bus: Screen(told.clone()), address: 0x3C, column: 0, row: 0 };
+        let mut picture = Picture::new();
+        picture.dot(33, 9);
+        screen.show(&picture);
+        screen.invert(true);
+        screen.brightness(100);
+        screen.off();
+        let told = told.borrow();
+        assert_eq!(told[0], [0x00, 0x21, 0, 127, 0x22, 0, 7], "the whole screen");
+        assert_eq!(told.len(), 1 + 32 + 3, "1024 bytes, 32 at a time");
+        assert!(told[1..33].iter().all(|part| part.len() == 33 && part[0] == 0x40));
+        // The second row of eight dots begins with the fifth part, and dot 33 is the second of the next one.
+        assert_eq!(told[6][2], 0b10);
+        assert_eq!(told[1..33].iter().flat_map(|part| &part[1..]).filter(|dots| **dots != 0).count(), 1);
+        assert_eq!(told[33..], [[0x00, 0xA7].to_vec(), [0x00, 0x81, 255].to_vec(), [0x00, 0xAE].to_vec()]);
     }
 
     #[test]

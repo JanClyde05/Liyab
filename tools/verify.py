@@ -32,6 +32,8 @@ import lia_round11 as round11
 import lia_round12 as round12
 import lia_round13 as round13
 import lia_common as common
+import lia_asked_for as asked_for
+import lia_tables as tables
 import lia_formulas as formulas
 import lia_pieces as pieces
 import lia_strips as strips
@@ -361,7 +363,7 @@ def lock_files(env: dict) -> dict:
 def checked_cli(release: Path, env: dict, args, timeout=90) -> str:
     # Deliberately narrow: none of these commands communicate with a device.
     check(args[0] in ('inventory', 'library-guide', 'curriculum', 'ask-lines', 'program', 'pieces', 'strips',
-                      'ask', 'trace', 'boards', 'marks', 'routes', 'gate'), 'not a read-only command')
+                      'ask', 'ask-each', 'trace', 'boards', 'marks', 'routes', 'gate'), 'not a read-only command')
     result = subprocess.run(
         [release / 'liyab-check.exe', *args], cwd=ROOT, env=env, timeout=timeout,
         stdin=subprocess.DEVNULL, capture_output=True, text=True, encoding='utf-8', errors='replace',
@@ -674,11 +676,14 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     current = round13.evaluate(ask, CORE)
     # Here a best guess counts for what it is: right, or an offer when the right note stands below it.
     often = common.evaluate(talk.ask, CORE)
+    wanted = asked_for.evaluate(talk.ask, CORE)
+    # Every combination of what a request is made of, by the rules alone and without the network.
+    combined = tables.evaluate(lambda source: checked_cli(release, env, ['ask-each', str(source), '--by-request'], 900), run)
     drawn = formulas.evaluate(ask)
     small = json.loads(checked_cli(release, env, ['pieces']))
     effects = json.loads(checked_cli(release, env, ['strips']))
     alone = talk.agrees()
-    write_json(evidence, dict(schema=13, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
+    write_json(evidence, dict(schema=14, checker=checker, gate=gate, probes=lia.ROUTING_SHA,
                               boundary_set=lia.BOUNDARY_SHA, novel_set=lia.NOVEL_SHA,
                               numeric=calculations, exposure=shown,
                               contrast_set=lia.CONTRAST_SHA, audit_set=lia.AUDIT_SHA,
@@ -695,7 +700,9 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                               regrades12_set=round12.REGRADES_SHA, round13=current,
                               field13_set=round13.FIELD_SHA, grades13_set=round13.GRADES_SHA,
                               regrades13_set=round13.REGRADES_SHA, common=often,
-                              common_set=common.SETS, formulas=drawn, pieces=small,
+                              common_set=common.SETS, asked_for=wanted, asked_for_set=asked_for.SHA,
+                              tables=combined, tables_set=tables.SHA,
+                              formulas=drawn, pieces=small,
                               strips=effects))
     summary = dict(routing=lia.score_routing(CORE, routes), answers=lia.score_answers(answers),
                    transfer=reliability.transfer(CORE, exported, routes),
@@ -707,6 +714,7 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
                    round10=round10.score(CORE, latest) | dict(spec=round10.spec_routes(CORE, routes)),
                    round11=round11.score(CORE, newest), round12=round12.score(CORE, fresh),
                    round13=round13.score(CORE, current), common=common.score(CORE, often),
+                   asked_for=asked_for.score(CORE, wanted), tables=tables.score(combined),
                    formulas=formulas.score(drawn))
     check(checker == sha(release / 'liyab-check.exe'), 'checker changed during Lia tests')
     regressions = round9.engineering(summary['round9'])
@@ -721,6 +729,10 @@ def study_with(run: Path, release: Path, env: dict, talk: Talk) -> dict:
     check(not regressions, 'Round 13 regression: ' + '; '.join(regressions))
     regressions = common.engineering(summary['common'])
     check(not regressions, 'Common questions: ' + '; '.join(regressions))
+    regressions = asked_for.engineering(summary['asked_for'])
+    check(not regressions, 'Requests for a program: ' + '; '.join(regressions))
+    regressions = tables.engineering(summary['tables'])
+    check(not regressions, 'Tables of requests: ' + '; '.join(regressions))
     regressions = formulas.engineering(summary['formulas'])
     check(not regressions, 'Drawn sums: ' + '; '.join(regressions))
     summary['pieces'] = run_pieces(run, env, small)
@@ -1076,6 +1088,42 @@ def board_matrix(run: Path, release: Path, env: dict, update) -> dict:
                 reviewed_warnings=len(reviewed))
 
 
+GIVEN_BOARDS = ('esp32-c3-supermini', 'rp2040-zero', 'bluepill')
+
+
+def programs_of_hers(run: Path) -> dict:
+    """Every different program that Lia gave to the requests and to the tables, with the first question that got it."""
+    evidence = read_json(run / 'lia.json')
+    programs = tables.programs(evidence['tables'])
+    for record in evidence['asked_for']:
+        answer = record['answer']
+        if answer.get('code') and answer.get('put'):
+            programs.setdefault(answer['code'], record['question'])
+    check(len(programs) >= tables.DIFFERENT, 'programs that Lia gives are missing')
+    return programs
+
+
+def check_given(run: Path) -> dict:
+    wanted = len(programs_of_hers(run))
+    for board in GIVEN_BOARDS:
+        log = run / 'boards' / board / 'given.log'
+        check(log.is_file() and f': {wanted} different programs, 0 warnings, ok=true' in log.read_text(encoding='utf-8', errors='replace'),
+              f'{board}: a program that Lia gives does not build; see boards/{board}/given.log')
+    return dict(given=wanted, given_boards=len(GIVEN_BOARDS))
+
+
+def given_programs(run: Path, release: Path, env: dict) -> dict:
+    """All of them in one sketch, built for a board of each family.
+
+    The marks in the lines prove nothing by themselves: eight programs had all of theirs, and used a name that no line had made."""
+    source = run / 'lia-given.jsonl'
+    replace_file(source, ''.join(json.dumps(dict(question=question.replace('\t', ' '), code=code, put=True), ensure_ascii=False) + '\n'
+                                 for code, question in programs_of_hers(run).items()))
+    for board in GIVEN_BOARDS:
+        execute([release / 'liyab-check.exe', 'lines', source, '--board', board], ROOT, env, run / 'boards' / board / 'given.log', 3600)
+    return check_given(run)
+
+
 TITLES = {
     'host': 'Rust and libraries', 'course': 'Lessons and source', 'speech': 'Voice and captions',
     'assistant': 'Lia and Debug', 'windows': 'Desktop interaction', 'boards': 'Firmware builds',
@@ -1182,6 +1230,16 @@ def release_state(info: dict) -> dict:
             reasons.append('Missing evidence of the common questions.')
         else:
             reasons.extend(common.release_reasons(often))
+        wanted = result.get('asked_for')
+        if not wanted:
+            reasons.append('Missing evidence of the requests for a program.')
+        else:
+            reasons.extend(asked_for.release_reasons(wanted))
+        combined = result.get('tables')
+        if not combined:
+            reasons.append('Missing evidence of the tables of requests.')
+        else:
+            reasons.extend(tables.release_reasons(combined))
         drawn = result.get('formulas')
         if not drawn:
             reasons.append('Missing evidence of the drawn sums.')
@@ -1205,7 +1263,7 @@ def release_state(info: dict) -> dict:
                                                + numeric.KINDS['program'])):
             reasons.append('At least one answer, stop or practice contract is unmet.')
     return dict(version='0.1.0', status='Held', finite_checks='Unmet' if reasons else 'Met',
-                reasons=reasons + ['Finite tests cannot guarantee every future answer. Owner release hold remains.'])
+                reasons=reasons + ['Finite tests cannot guarantee every future answer. This check never publishes: the owner gave his word for the Store on 1 January 2027, and sending it in is his.'])
 
 
 def audit_firmware(run: Path, checker: str) -> dict:
@@ -1259,7 +1317,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     record = info['stages']['assistant']['metrics']['lia']
     check(sha(evidence) == record['sha256'], 'changed Lia evidence')
     data = read_json(evidence)
-    check(data['schema'] == 13 and data['probes'] == lia.ROUTING_SHA
+    check(data['schema'] == 14 and data['probes'] == lia.ROUTING_SHA
           and data['boundary_set'] == lia.BOUNDARY_SHA and data['novel_set'] == lia.NOVEL_SHA
           and data['contrast_set'] == lia.CONTRAST_SHA and data['audit_set'] == lia.AUDIT_SHA
           and data['transfer_set'] == lia.TRANSFER_SHA and data['spec_set'] == round9.SPEC_SHA
@@ -1271,7 +1329,8 @@ def check_release(run: Path, info: dict, source: str) -> int:
           and data['field12_set'] == round12.FIELD_SHA and data['grades12_set'] == round12.GRADES_SHA
           and data['regrades12_set'] == round12.REGRADES_SHA and data['field13_set'] == round13.FIELD_SHA
           and data['grades13_set'] == round13.GRADES_SHA and data['regrades13_set'] == round13.REGRADES_SHA
-          and data['common_set'] == common.SETS,
+          and data['common_set'] == common.SETS and data['asked_for_set'] == asked_for.SHA
+          and data['tables_set'] == tables.SHA,
           'wrong review set')
     check(data['gate'] == record['gate'] and reads_with_both(data['gate']),
           'Lia was not verified with the gate of meaning and the judge at work')
@@ -1289,6 +1348,9 @@ def check_release(run: Path, info: dict, source: str) -> int:
     check(round12.score(CORE, data['round12']) == record['round12'], 'incorrect Round 12 evidence')
     check(round13.score(CORE, data['round13']) == record['round13'], 'incorrect Round 13 evidence')
     check(common.score(CORE, data['common']) == record['common'], 'incorrect evidence of the common questions')
+    check(asked_for.score(CORE, data['asked_for']) == record['asked_for'],
+          'incorrect evidence of the requests for a program')
+    check(tables.score(data['tables']) == record['tables'], 'incorrect evidence of the tables of requests')
     check(formulas.score(data['formulas']) == record['formulas'], 'incorrect evidence of the drawn sums')
     check(check_pieces(run, data['pieces']) == record['pieces'], 'incorrect evidence of the small programs')
     check(check_strips(run, data['strips']) == record['strips'], 'incorrect evidence of the effects for a strip')
@@ -1306,7 +1368,7 @@ def check_release(run: Path, info: dict, source: str) -> int:
     check(sha(window_dir / 'liyab.exe') == host_result['liyab.exe']
           and validate_windows(run, window_dir) == info['stages']['windows']['metrics'],
           'inconsistent window evidence')
-    check(audit_firmware(run, data['checker']) == info['stages']['boards']['metrics'],
+    check(check_given(run) | audit_firmware(run, data['checker']) == info['stages']['boards']['metrics'],
           'inconsistent board coverage')
     print('v0.1.0:', gate['status'], '| Finite checks:', gate['finite_checks'])
     for reason in gate['reasons']:
@@ -1397,12 +1459,14 @@ def summary(name: str, data: dict) -> str:
                 + round9_line(study.get('round9')) + round10_line(study.get('round10'))
                 + round11_line(study.get('round11')) + round12_line(study.get('round12'))
                 + round13_line(study.get('round13')) + common.line(study.get('common'))
+                + asked_for.line(study.get('asked_for')) + tables.line(study.get('tables'))
                 + formulas.line(study.get('formulas')) + pieces.line(study.get('pieces')) + strips.line(study.get('strips'))
                 + "See the release hold.")
     if name == 'windows':
         return f"{data['runs']} runs, {data['expectations']:,} assertions, {data['screenshots']} captures"
     return (f"{data['programs']:,} compiler cases on {data['profiles']} targets including deliberate errors. "
-            f"{data['reviewed_warnings']} reviewed timer warnings with clean fixes.")
+            f"{data['reviewed_warnings']} reviewed timer warnings with clean fixes."
+            + (f" {data['given']:,} programs that Lia gives, on {data['given_boards']} targets." if data.get('given') else ''))
 
 
 def dashboard(info: dict) -> str:
@@ -1610,7 +1674,8 @@ def verify(run: Path, profile: str, source: str, target: Path) -> int:
         if profile in ('desktop', 'full'):
             output.stage('windows', exercise)
         if profile == 'full':
-            output.stage('boards', lambda: board_matrix(run, release, env, output.firmware_progress))
+            # Hers first: it takes a minute, and the boards take hours.
+            output.stage('boards', lambda: given_programs(run, release, env) | board_matrix(run, release, env, output.firmware_progress))
         check(all(row['state'] == 'Passed' for row in output.info['stages'].values()), 'incomplete run')
         if source_id() != source:
             output.finish('Stale', 'Input files changed during the run. Start a new verification.')

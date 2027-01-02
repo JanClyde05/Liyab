@@ -401,7 +401,7 @@ const TALK: &[Talk] = &[
         id: "sees",
         title: "What I can see",
         manner: Manner::Hello,
-        heard: "can you see me|are you watching me|do you spy on me|do you see my screen|can you see my screen|can you see my code|do you save my questions|do you listen to me|can you hear me",
+        heard: "can you see me|are you watching me|do you spy on me|do you see my screen|can you see my screen|can you see my code|do you listen to me|can you hear me",
         says: &["Only the sketch that is open, and only on this computer. Nothing that you type here is sent anywhere."],
         next: &["offline"],
     },

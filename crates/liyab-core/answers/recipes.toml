@@ -418,10 +418,11 @@ points = [
 ]
 say = "Make a Servo at a pin and tell it turn_to with an angle from 0 to 180 and how long to hold it there, in milliseconds. A for over a row of angles moves it step by step. Power the servo from 5 volts and join its ground to the ground of the board."
 more = '''
-let mut servo = Servo::new(board.pin(PIN_A));
+let mut servo = Servo::new(PIN_A);
+servo.turn_to(90, 500);  // to 90 degrees, with half a second to get there
 loop {
-    for angle in [0, 45, 90, 135, 180, 90] {
-        servo.turn_to(angle, 600);
+    for angle in (0..=180).chain((0..180).rev()) {
+        servo.turn_to(angle, 20);  // there and back, one degree every 20 ms
     }
 }
 '''

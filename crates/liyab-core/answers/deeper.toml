@@ -1890,6 +1890,7 @@ points = [
     "Why does an ESP-NOW broadcast never report success?",
 ]
 say = "The radio of the other board confirms each message, and your program is told whether that came. It says that the radio got it, not that the program used it. A message to everybody is never confirmed. When every send fails, the two boards are on different channels, or the address is wrong. When it must be certain, let the other program answer, number the messages, and send again when no answer comes."
+example = "esp-now-peer"
 lesson = "lab-now-confirm"
 manner = "radio"
 see = ["esp-now", "mac-address", "espnow-range", "timeout"]
@@ -2229,6 +2230,7 @@ points = [
     "Which sleep mode should I use?",
 ]
 say = "Light sleep is a pause: the RAM and the pins stay as they are, and the program goes on with the next line about a millisecond after it is woken. Deep sleep switches nearly everything off: the program starts again from the beginning, and only a small memory of the clock part is kept. Light sleep takes a fraction of a milliamp, and deep sleep a few microamps. Take the first for pauses of seconds, and the second for minutes and hours."
+example = "kit-sleep"
 lesson = "lab-light-sleep"
 manner = "time"
 see = ["sleep", "battery", "wifi-power", "rtc"]
@@ -2288,6 +2290,7 @@ const PAGE: &str = r#"<!doctype html>
 <h1 style="color:tomato">Hello</h1>
 <button onclick="fetch('/on')">Light on</button>"#;
 '''
+example = "web-server"
 lesson = "a-page-of-its-own"
 manner = "code"
 see = ["data-files", "web-server", "strings", "flash-files"]

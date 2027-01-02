@@ -333,7 +333,7 @@ pub enum Command {
 
 /// What a script can hold to its word, by the name it gives after `expect`.
 pub const PLACES: &[&str] = &[
-    "bar", "lia", "card", "output", "editor", "ask", "ask.box", "peek", "pointer", "caret", "debug", "zoom",
+    "bar", "lia", "card", "output", "editor", "ask", "ask.box", "chats", "peek", "pointer", "caret", "debug", "zoom",
     "window", "light", "port", "serial", "file", "menu", "find", "box", "selection", "copied", "stops",
     "sketches", "archive", "offer", "lesson", "scene", "data", "marks",
 ];
@@ -654,7 +654,7 @@ mod tests {
         assert!(parse("expect").unwrap_err().contains("WHERE"));
         assert!(parse("expect roof It builds")
             .unwrap_err()
-            .contains("bar, lia, card, output, editor, ask, ask.box, peek, pointer, caret, debug, zoom, window, light, port, serial, file, menu, find, box"));
+            .contains("bar, lia, card, output, editor, ask, ask.box, chats, peek, pointer, caret, debug, zoom, window, light, port, serial, file, menu, find, box"));
         // The File menu, and the files of a person.
         assert_eq!(
             parse("file\nnew-sketch\nsave\nsave-as scratch\\class\\my light.rs\nopen-file scratch\\class\\my light.rs\nexpect file my light.rs").unwrap(),

@@ -40,9 +40,11 @@
 //!                                        what Lia answers in Ask, as the window would show
 //!                                        it: the sketch is the board's first example unless
 //!                                        one is named
-//! liyab-check ask-each FILE [--board ID]
+//! liyab-check ask-each FILE [--board ID] [--by-request]
 //!                                        what Lia answers to each line of FILE, a line of
-//!                                        JSON each (Round 14)
+//!                                        JSON each (Round 14). With --by-request only the
+//!                                        programs that are put together for a request,
+//!                                        without the network: thousands in a minute
 //! liyab-check sense QUESTION [--top N]   how near the question comes to what each note
 //!                                        declares it answers, the nearest first
 //! liyab-check declared FILE              works out the numbers of every declared question
@@ -1313,10 +1315,17 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
     let sure = args.iter().any(|word| word == "--sure");
     // Round 24, with --by-half: only the wishes of which one half is known, whatever the notes say.
     let by_half = args.iter().any(|word| word == "--by-half");
+    // Round 30, with --by-request: the programs that are put together for a request, and by which way, for study.
+    let by_request = args.iter().any(|word| word == "--by-request");
     for question in questions.lines().map(str::trim).filter(|line| !line.is_empty()) {
         let context = Context { board, source: &source, help: None, problem: None, lesson: None };
+        let mut way = "";
         let answer = if by_half {
             let Some(answer) = tutor::by_half(question, &context) else { continue };
+            answer
+        } else if by_request {
+            let Some((found_by, answer)) = tutor::by_request(question, &context) else { continue };
+            way = found_by;
             answer
         } else if by_rule {
             let Some(answer) = tutor::by_rule(question, &context) else { continue };
@@ -1326,6 +1335,9 @@ fn ask_each(args: &[String]) -> Result<bool, String> {
         };
         let mut report = answer_json(board, &answer);
         report["question"] = serde_json::Value::from(question);
+        if by_request {
+            report["way"] = serde_json::Value::from(way);
+        }
         if let (Some(most), Some((encoder, declared))) = (near, liyab_core::sense::ready()) {
             let mut nearness: Vec<(&str, (f32, usize))> = declared.nearness(&encoder.embed(question)).into_iter().collect();
             nearness.sort_by(|a, b| b.1 .0.total_cmp(&a.1 .0).then_with(|| a.0.cmp(b.0)));
@@ -1851,7 +1863,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] [--by-rule] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | go-on FILE | numbers FILE OUT | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
+            println!("liyab-check doctor | setup [--yes] | inventory | routes | route QUESTION [--task intent|timing|revision] | boards | ports | examples | lessons | libraries | notes | program LESSON [NAME] [--to FILE] | build FILE | upload FILE | listen | curriculum [FILE] | library-guide [FILE] | ask QUESTION [--then QUESTION] [--sketch FILE] [--practice] [--why] | ask-each FILE [--board ID] [--sense N] [--fits] [--by-rule] [--by-half] [--by-request] | sense QUESTION [--top N] | declared FILE | declared --texts | taught FILE | steps FILE | gate | talk | go-on FILE | numbers FILE OUT | check-each FILE [--checker FILE] [--pieces] | ask-lines [FILE] | recipes [--to FILE] | trace FILE [--values] | marks | seed-locks --from HOME [--to DIR]   [--board ID] [--port PORT] [--only NAME] [--loud]");
             Ok(true)
         }
     };

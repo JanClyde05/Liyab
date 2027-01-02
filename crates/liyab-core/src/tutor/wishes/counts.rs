@@ -94,10 +94,10 @@ pub(super) fn count_made(caused: &Caused, place: &'static Place, draft: &mut Dra
 }
 
 /// Every cause counted in the Serial tab, and one of them in every place, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     let counted = |cause: &'static Cause, place: &'static Place| {
-        let caused = Caused { cause, limit: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
-        (format!("how often {} {}", cause.name, place.name), count_made(&caused, place, &mut Draft::default()).code)
+        let caused = Caused { cause, limit: None, back: None, upper: None, thing: "door".into(), held_for: None, pin: None, is_a_moment: false };
+        (format!("how often {} {}", cause.name, place.name), count_made(&caused, place, &mut Draft::on(on)).code)
     };
     let pieces = pieces();
     let mut programs: Vec<_> = pieces.cause.iter().map(|cause| counted(cause, &pieces.place[0])).collect();

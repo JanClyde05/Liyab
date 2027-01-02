@@ -1204,8 +1204,8 @@ pub const KIT_LIBRARIES: &[KitLibrary] = &[
         name: "Oled",
         word: "Oled",
         signs: &[],
-        blurb: "Text on a small screen (SSD1306).",
-        also: "display 128x64 0.96",
+        blurb: "Text and drawings on a small screen.",
+        also: "display 128x64 0.96 ssd1306 picture drawing",
         wires: "SDA and SCL",
         example: "kit-oled",
         sample: concat!(
@@ -2327,9 +2327,9 @@ mod tests {
             .expect("the kit has its parts")
             .1;
         let parts = parts.split("#[cfg(test)]").next().unwrap();
-        // What a part gives back is a type too, and is no library.
-        const VALUES: [&str; 8] = [
-            "Climate", "IrCode", "Time", "Date", "Motion", "Weather", "Place", "Degrees",
+        // What a part gives back is a type too, and is no library. Nor is what is handed to one: a Picture for the Oled.
+        const VALUES: [&str; 9] = [
+            "Climate", "IrCode", "Time", "Date", "Motion", "Weather", "Place", "Degrees", "Picture",
         ];
         let mut in_the_kit: Vec<&str> = parts
             .lines()

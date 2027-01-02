@@ -1,5 +1,4 @@
-# Store picture 5: a question about how a thing is done, answered with lines of a program. The
-# first lines of tools\scripts\27-ask-lines.script.
+# Store picture 5: a program that was asked for in the student's own words, with the pins of the board.
 board esp32-c3-supermini
 wait 0.5
 example kit-blink
@@ -7,10 +6,10 @@ wait 0.3
 rail none
 think 0
 side ask
-ask how do I blink the led 3 times
-wait 0.6
-expect ask Blinking a number of times
-expect ask for _ in 0..3 {
+ask turn on a fan when it is above 30 degrees and show the temperature on the oled
+wait 0.9
+expect ask When it is hotter than 30 degrees, the fan runs, with the number on the OLED
+expect ask if degrees > 30 {
 expect ask (these lines can be put in)
 shot scratch\shots\5-ask.png
 quit

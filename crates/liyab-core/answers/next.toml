@@ -42,7 +42,7 @@ see = ["common-ground", "motor-upsets"]
 id = "servo-still"
 of = "servo"
 title = "A servo that does not turn"
-ask = "it does not turn|it does not move|nothing happens|it is not moving|it only moves once|it is not working|it does not work"
+ask = "it does not turn|it does not move|nothing happens|it is not moving|not moving|not turning|does not move|no movement|it only moves once|it is not working|it does not work"
 say = "Look at three things. The brown or black wire goes to ground, the red one to 5 volts, and the orange or yellow one to the pin. The grounds of both are joined. And it needs time: hold an angle for half a second or more, or it has not got there before the next one comes."
 see = ["servo", "common-ground"]
 
@@ -725,9 +725,45 @@ ask = "how do i make the text bigger|how do i change the font size|the letters a
 note = "how-big-text"
 
 [[next]]
-of = "OLED display|TFT display|e-paper display"
+of = "OLED display"
+ask = "can it show a picture|how do i draw a line|how do i draw a circle|how do i draw a box|how do i show an image|how do i show a graph|how do i show my logo|how do i make an animation"
+note = "how-draw"
+
+[[next]]
+of = "TFT display|e-paper display"
 ask = "can it show a picture|how do i draw a line|how do i draw a circle|how do i draw a box|how do i show an image|how do i show a graph|how do i change the font"
 note = "draw-target"
+
+[[next]]
+id = "oled-kinds"
+of = "OLED display"
+title = "Which OLED the library knows"
+ask = "can i use an sh1106|does it work with the sh1106|can i use the 1.3 inch one|can i use a 128x32 one|how do i use the small one with 32 rows|is a 128x32 different|which one works with the liyab library|does it work with 128x32"
+say = "The library speaks to the usual one: 128 by 64 dots with the chip SSD1306, as most of 0.96 inch have it. One of 128 by 32 has its rows wired in another way, so letters come out torn: for that one take the crate ssd1306. Most of 1.3 inch have an SH1106, which shows only a muddle. Take a screen with the usual chip instead."
+see = ["how-screen", "draw-target", "oled-nothing"]
+
+[[next]]
+id = "oled-light"
+of = "OLED display"
+title = "How bright an OLED is, and off"
+ask = "it is too dark|it is too bright|how do i dim it|how do i make it brighter|how do i turn it off|how do i turn it on again|how do i save power with it|how do i invert it|how do i make it black on white"
+say = "brightness takes a number from 0 to 100. off makes it dark and keeps what stands on it, and on shows it again. invert turns light and dark round. An OLED has no lamp behind it: each dot shines by itself, so a screen with few letters needs little current, and a full one some 20 milliamps."
+lines = '''
+let bus = board.i2c(SDA, SCL);
+let Some(mut screen) = Oled::new(&bus) else {
+    println!("no screen answers");
+    loop {
+        wait_ms(1000);
+    }
+};
+screen.print("Hello");
+screen.brightness(30);  // from 0 to 100
+wait_ms(3000);
+screen.invert(true);  // dark letters on a lit screen
+wait_ms(3000);
+screen.off();
+'''
+see = ["how-draw", "how-screen"]
 
 [[next]]
 of = "OLED display"
@@ -950,6 +986,15 @@ of = "stepper motor|A4988"
 title = "Finding the zero of a stepper"
 ask = "how do i find its zero position|does it know where it is|how do i know its position|how do i bring it home|it forgets its position|where does it start|how do i use a limit switch with it|with a limit switch"
 say = "When the power comes, it does not know where it stands. So let it turn slowly toward a small switch at one end, and stop when that is pressed. That place is zero, and from there your program counts the steps."
+lines = '''
+let mut stepper = Stepper::new([PIN_A, PIN_B, PIN_C, PIN_D]);
+let mut end = Button::at(CS);  // the small switch at one end, between the pin and GND
+while !end.is_pressed() {
+    stepper.turn(-1);  // one degree at a time, toward the switch
+}
+println!("here is zero");
+stepper.turn(90);  // from here on every angle is known
+'''
 see = ["stepper", "how-own-button"]
 
 [[next]]

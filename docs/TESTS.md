@@ -11,6 +11,51 @@ the second, the program of 11:42:07, and where a check was made with the first i
 All of it was run on the owner's laptop: Windows 10 Pro (10.0.19045), an Intel Core i5-8250U,
 20 GB of memory. The logs are in `docs/runs/`, and `docs/runs/READ-ME.txt` says which is which.
 
+## What was asked for and what she gave, 1 and 2 January 2027
+
+What changed in the program: a request for a program is read by what sets it off, what is done, how long and in which order (`tutor/wishes/`, with `turns.rs`, `in_order.rs`, `screens.rs`, `shown_too.rs`, `steppers.rs`, `motors.rs`, `by_hand.rs`, `typed.rs`, `two_keys.rs`, `more_ways.rs`, `colors.rs`, `matrix.rs`, `heard.rs` and `read_again.rs` new). The words "using the Liyab library" are taken off before a question is read (`tutor/with_the_library.rs`). A program that was asked for stands above its wires. Where she only has words on a part that somebody wants to do something with, the wires and the first lines of that part stand below them. The library draws on an OLED (`Picture`). The chats are kept (`chats.rs`, History). The study is
+[44](research/44-what-was-asked-for-and-what-she-gave.md).
+
+| List | Requests | Before the round (98s) | Now |
+|---|---:|---:|---:|
+| One part, asked for in ways that were open | 993 | 838 | 989 |
+| One part, in ways that were sealed until the first evening | 331 | 244 | 330 |
+| Two parts in one program | 240 | 152 | 239 |
+| The part asked for behind another question | 112 | 101 | 112 |
+| A request with details, written for the round | 185 | 60 | 185 |
+
+These were graded by rules, and the programs of the last one were read one by one. The four of the first list that get none ask for an ESP8266, and Liyab does not build for it. 36 titles out of forums, sealed until that evening, stood at 11 when they were opened and at 34 after they had been worked on. The lists of strangers were sealed until a program was frozen, and graded by reading, without knowing which program an answer was from:
+
+| Sealed list of strangers | Titles | Fits, before the round | Fits, 1 January 23:42 | Fits, 2 January 05:03 | Fits, 2 January 16:04 |
+|---|---:|---:|---:|---:|---:|
+| First | 113 | 29 | 38 | | |
+| Second | 125 | 30 | 36 | 43 | |
+| Third | 63 | 9 | | 13 | 14 |
+
+So 95 of 301 titles get a program that fits, and 68 did before the round: 32 of 100 in place of 23. Another 52 of 100 get the right part or a piece of the task, and one in six gets nothing that helps. After the third list "smooth motion" was mended and the lines of a part came below an answer in words: 9 of the 188 titles of the last two lists get another answer by that, and no number of the table counts them.
+
+Five tables of requests that are put together (`tools/lia_tables.py`), by the rules alone:
+
+| Table | Requests | At first | Now |
+|---|---:|---:|---:|
+| A thing and what sets it off | 3,780 | 2,724 | 3,648 |
+| A deed and its cause | 900 | 673 | 852 |
+| Two things for the same time | 224 | 21 | 224 |
+| A cause that has to last | 360 | 0 | 360 |
+| A thing and a number, "print hello 5 times" | 139 | 95 | 139 |
+
+An AI assistant wrote the scripts and the program, and graded the replies. No person did.
+
+- **The tests of the core:** 781 of 781. **The tests of the window:** 158 of 158. All parts together: 973 pass, and none fails.
+- **The verifier's own tests:** 86 of 86. New: 704 requests are pinned, and one that loses its program fails the verification (`tools/lia_asked_for.py`). So does a table that falls below its floor (`tools/lia_tables.py`), and a program of either that does not build for three boards.
+- **The guard set** of 1,476 questions with known answers: 1,433 right at once or as her best guess, 39 offered, 4 rightly refused, none lost. On the way it had found nine that had come out worse, most of them second questions of a talk, and they are mended.
+- **The contracts of Rounds 2 to 13:** all pass, and each of their 628 old forum questions has a grade by reading. The three questions of daily life that had been left failing since Round 28 get a plain "I have no note on that" now.
+- **The programs:** 3,375 recipes build for each of the ten boards with no warning (`liyab-check recipes`), and each takes no pin twice on any of them. On the last evening every different program of the tables was built as well: eight of 1,030 used a name that no line had made, and had been counted as right. They are mended, and 3,076 different programs, with those of 4,800 further requests, build for the ESP32-C3, the RP2040 and the Blue Pill with no warning.
+- **Numbers that only the title had:** of 2,537 programs for further requests 303 had lost one ("the stepper turns 5 times", and it turned once). Now she looks for the numbers of a request in the lines and says what is missing. No program of these lists loses one without a word, and at the 704 requests, whose programs had been read as right, she says it at none.
+- **The voice:** 26 new sentences, each heard again by a speech recognizer at 0.95 or better. 5,798 clips, 330.6 MB.
+- **The window:** All 47 scripts pass at 1366x705, one after another and with the program of the evening. Two of them wait longer for the board's tools than before, for the laptop had other work (`28-debug-mode`, `31-life`). The other three sizes belong to the long verification. A new script presses History, the arrows between the answers, It helped and Not this, the switch and the two Delete buttons (`47-chats.script`).
+- **Not run:** no servo, display, stepper or relay was wired. The programs build, and what they do on a table nobody has seen yet.
+
 ## What is stored and what is chosen, 31 December 2026 and 1 January 2027
 
 What changed in the program: the bank holds 91,253 short answers in 127,746 ways, 1,221 of them say in which language they hold, and 93 words of C and Arduino lead to the same in Rust (`tutor/known/in_rust.rs`). A whole sentence takes one step towards the short question in it (`answers/sentence-step.bin`). The judge network was taught anew (`training/judge.delta`, `assets/lia-check.bin`). One small net chooses among all that could be said, notes and bank alike (`tutor/known/sentences.rs`, `training/sentences.json`), another weighs the judge against her own net (`training/judge.json`), and she says for sure only what two voices agree on. A line of the bank may stand below a sure note. The studies are
@@ -825,8 +870,7 @@ a new run. The night's (`20261221-230006`, on `68118cd`) is the one this release
   (`a5574f70...`) is kept beside it in `scratch/msix/earlier-a5574f70`.
 - **The certification kit, the clean-PC test and the test with no network on this package.** The sandbox of the kit
   was opened at 02:57 and Windows Sandbox refused its logon command ("0x800705b4, the timeout period expired", as on
-  19 December): the owner's own jobs had started meanwhile and held all eight processors (his model server and his
-  SHM-Capstone scripts, at above-normal priority). The sandbox was closed and not opened again while his work ran. At
+  19 December): other work of the owner had started on the laptop meanwhile and held all eight processors. The sandbox was closed and not opened again while his work ran. At
   03:27 they had gone quiet: the kit and the clean-PC test ran on this package then, passed, and showed the 27th fault
   (the section above).
 - **The nine pictures of the listing** were taken again by the program of this run (`packaging/store-pictures.ps1

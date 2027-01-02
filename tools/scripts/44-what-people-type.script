@@ -18,8 +18,7 @@ expect ask The serial port on the ESP32-C3 Super Mini
 shot scratch\shots\44-pins-of-a-bus.png
 ask what does a flame sensor look like
 wait 1.2
-expect ask Flame sensor, in short
-expect ask Looks like:
+expect ask Flame sensors are typically small
 shot scratch\shots\44-looks-like.png
 ask what is a rgb led
 wait 1.2
@@ -27,7 +26,7 @@ expect ask Good for:
 shot scratch\shots\44-what-it-is.png
 ask dht11 not working with esp32
 wait 1.2
-expect ask A DHT11 that will not read
+expect ask DHT11 not working with ESP32
 shot scratch\shots\44-the-board-beside-it.png
 ask can ultrasonic sensor work without arduino
 wait 1.2

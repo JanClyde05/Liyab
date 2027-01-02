@@ -209,6 +209,8 @@ fn responses(icon: Icon) -> (Moment, &'static [Pose]) {
         }
         Lock | Unlock => (Moment::Circuit, &[Pose::Wrench, Pose::Inspect, Pose::Plug]),
         Tick => (Moment::Tap, &[Pose::Yes, Pose::Listen, Pose::Note]),
+        ThumbUp => (Moment::Heart, &[Pose::Thumb, Pose::Heart, Pose::Clap]),
+        ThumbDown => (Moment::Question, &[Pose::Note, Pose::Ponder, Pose::Shrug]),
     }
 }
 

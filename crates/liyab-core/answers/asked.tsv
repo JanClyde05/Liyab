@@ -4558,3 +4558,17 @@ how-sound-light	how do I blink an LED to the beat of a song	guard round29
 how-sound-light	make an led blink with the music	guard round29
 regulator	Arduino USB Power vs External Power Supply	guard round29
 regulator	should i power the board over usb or with an external supply	guard round29
+chat-history	where are my old chats	newcomer round30
+chat-history	how do i delete my chat history	newcomer round30
+chat-history	do you save my questions	newcomer round30
+chat-history	clear the chat	newcomer round30
+chat-history	show me my last question again	newcomer round30
+chat-history	where is the answer you gave me yesterday	newcomer round30
+chat-history	can i see what i asked before	newcomer round30
+chat-history	do you remember what i asked yesterday	newcomer round30
+chat-history	how do i export my chats	newcomer round30
+chat-history	save our conversation	newcomer round30
+chat-history	i lost your answer	newcomer round30
+chat-history	how to clear the history	newcomer round30
+chat-history	turn off the chat history	newcomer round30
+chat-history	are my chats private	newcomer round30

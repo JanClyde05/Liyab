@@ -22,6 +22,7 @@ points = [
     "Why must the program wait after joining Wi-Fi?",
 ]
 say = "A board joins a network the way a phone does: it gives the name of the network and its password, and the router gives it an address. It is then called a station. Joining and getting an address are two steps, and a program waits for both before it uses the network. These chips hear 2.4 gigahertz networks only."
+example = "wifi-join"
 lesson = "joining-wifi"
 manner = "radio"
 see = ["ssid-password", "ip-address", "wifi-fails"]
@@ -69,6 +70,7 @@ points = [
     "Can a board be an access point and join a network at once?",
 ]
 say = "A board can make a network of its own instead of joining one: it is then an access point, and a phone joins it directly. No router is needed, and there is no internet behind it. It is how many devices let you type in the password of your real network the first time. A board can also do both at once: be an access point and join a network, on one channel."
+example = "wifi-portal"
 lesson = "joining-wifi"
 manner = "radio"
 see = ["wifi", "web-server"]
@@ -113,6 +115,7 @@ points = [
     "Is UDP reliable?",
 ]
 say = "TCP is a connection: what goes in at one end comes out at the other, whole and in order, or you are told it failed. UDP sends single packets with no promise at all, which is lighter and quicker. The web and MQTT ride on TCP. A reading sent every second can go by UDP, since the next one is on its way."
+example = "udp-messages"
 lesson = "tcp-by-hand"
 manner = "radio"
 see = ["ports-network", "http", "mqtt"]
@@ -149,6 +152,7 @@ GET /index.html HTTP/1.1
 Host: example.com
 Connection: close
 '''
+example = "http-get"
 lesson = "http-by-hand"
 manner = "radio"
 see = ["https", "web-server", "json"]
@@ -177,6 +181,7 @@ points = [
     "How do I switch a light from my phone over Wi-Fi?",
 ]
 say = "A board can be the server: it listens on port 80, and when a browser connects it sends back a page it builds from text. So any phone shows its readings and switches its light, with no app to install: a link that the board looks for in the next request is enough. It works inside your own network, where its address can be reached. The whole program is in the Examples list, under The internet of things. Put the name and password of your Wi-Fi at its top."
+example = "web-server"
 lesson = "a-web-server"
 manner = "radio"
 see = ["http", "ip-address", "websocket", "outside"]
@@ -205,6 +210,7 @@ points = [
     "How can a board push readings to a web page?",
 ]
 say = "An HTTP request gets one answer and ends. A WebSocket starts as one and then stays open, so either side can send at any moment: a board can push each new reading to a page with no asking. It begins as an HTTP request that asks for an upgrade, and after that carries messages in small frames. The lessons on WebSocket build one, and draw a live graph with it."
+example = "web-socket"
 lesson = "a-live-page"
 manner = "radio"
 see = ["http", "web-server", "mqtt"]
@@ -221,6 +227,7 @@ points = [
     "What is an MQTT topic?",
 ]
 say = "MQTT is a way for small devices to exchange short messages through a server called a broker. A device publishes a message under a topic, which is a name like home/desk/temperature, and every device that subscribed to that topic gets it. Neither needs to know the other. It is the common language of home automation."
+example = "mqtt-publish"
 lesson = "mqtt"
 manner = "radio"
 see = ["tcp-udp", "outside", "json", "security"]
@@ -257,6 +264,7 @@ points = [
     "How does a board know the date?",
 ]
 say = "A chip counts time from when it started and knows nothing of the date. On a network it asks a time server by a protocol called NTP, and counts on from the answer. With no network, a clock chip with a coin cell, such as the DS3231, keeps the time through a power cut."
+example = "sntp-time"
 lesson = "time-from-the-internet"
 manner = "time"
 see = ["timers", "wifi"]
@@ -272,6 +280,7 @@ points = [
     "Can ESP-NOW run together with Wi-Fi?",
 ]
 say = "ESP-NOW lets Espressif boards send short messages straight to one another by radio, with no router and no joining. A message is at most 250 bytes and goes to a board by its address, or to all that listen. Both boards must be on the same channel: a board that is also joined to Wi-Fi sends on the channel of its router, so its partners must use that one. It reaches about as far as Wi-Fi does. It suits sensors that report to one hub."
+example = "esp-now"
 lesson = "boards-that-talk"
 manner = "radio"
 see = ["mac-address", "wifi", "ble"]
@@ -417,6 +426,7 @@ points = [
     "Why does no setup page open when I join the board's network?",
 ]
 say = "A captive portal is the page that opens by itself when a phone joins a network. On joining, the phone asks for a test page on the internet. A board that is an access point answers every name the phone looks up with its own address, so the test lands on the board, which sends back its own page. The phone sees that this is not the internet, and shows the page as a sign-in window. If no window opens, type the address of the board."
+example = "wifi-portal"
 lesson = "a-setup-page"
 manner = "radio"
 see = ["setup-page", "access-point", "dns"]
@@ -432,6 +442,7 @@ points = [
     "How do I join a network without its password in the program?",
 ]
 say = "Let the board ask on a page. The example, a setup page that opens by itself, shows how on an ESP32. The board makes a network of its own and lists the networks it hears. You join it with a phone, tap your network and type the password, and the board joins. The page is in a file beside the sketch. The board forgets the password when its power goes. To keep it, write it into the flash once the board has joined."
+example = "wifi-portal"
 lesson = "a-setup-page"
 manner = "radio"
 see = ["captive-portal", "wifi-credentials", "access-point"]
@@ -446,6 +457,7 @@ points = [
     "How do I change the Wi-Fi password without a new upload?",
 ]
 say = "A sketch with the name and the password written in it works, and must never be shared as it is. A finished device keeps them in the part of its flash that is set aside for settings. The first time, or when joining fails, it starts as an access point with a small page where you type them in from a phone. It saves them, restarts, and joins. They stay through resets and power cuts, until a new program erases that part of the flash."
+example = "wifi-portal"
 lesson = "lab-settings-nvs"
 manner = "radio"
 see = ["setup-page", "ssid-password", "eeprom"]
@@ -462,6 +474,7 @@ points = [
     "What should a device do when it loses the broker?",
 ]
 say = "In MQTT, the quality of service, QoS, says how hard a message is tried: at 0 it is sent once, at 1 it is repeated until the broker confirms it, so it may come twice, and at 2 it comes exactly once. Retain makes the broker keep the last message of a topic for whoever subscribes later. A last will is a message that the broker sends out for a device that dropped off without saying goodbye. A device that loses the broker connects and subscribes again."
+example = "mqtt-light"
 lesson = "lab-mqtt-will"
 manner = "radio"
 see = ["mqtt", "tcp-udp", "wifi-fails"]

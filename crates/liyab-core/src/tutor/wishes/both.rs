@@ -54,7 +54,7 @@ pub(super) fn both_in(question: &str) -> Option<Both> {
 }
 
 /// The names that some lines make: "let mut ldr = ..." makes `ldr`.
-fn names_made(lines: &str) -> BTreeSet<&str> {
+pub(super) fn names_made(lines: &str) -> BTreeSet<&str> {
     let made = lines.lines().filter_map(|line| line.trim().strip_prefix("let "));
     made.map(|line| line.trim_start_matches("mut ").trim_start_matches("Some(")).filter_map(|line| line.split(|sign: char| !(sign.is_alphanumeric() || sign == '_')).next()).collect()
 }
@@ -121,7 +121,7 @@ pub(super) fn both_made(both: &Both, draft: &mut Draft) -> Option<Made> {
 }
 
 /// One program for every pair that goes together, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     [
         "turn on the light when it is dark and somebody moves",
         "turn on the fan when the temperature is high or the humidity is high",
@@ -133,7 +133,7 @@ pub(super) fn every_kind() -> Vec<(String, String)> {
         "fade the light when it is dark and somebody moves",
     ]
     .into_iter()
-    .filter_map(|wish| Some((wish.to_string(), both_made(&both_in(wish)?, &mut Draft::default())?.code)))
+    .filter_map(|wish| Some((wish.to_string(), both_made(&both_in(wish)?, &mut Draft::on(on))?.code)))
     .collect()
 }
 

@@ -65,10 +65,10 @@ pub fn paint_line(
     size.x
 }
 
-/// A title that takes a second line where one is too short for it, and ends in dots where two are.
-pub fn in_two_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32) -> std::sync::Arc<egui::Galley> {
+/// A title that takes more lines where one is too short for it, and ends in dots where `most` of them are.
+pub fn in_lines(ui: &Ui, text: &str, font: FontId, color: Color32, width: f32, most: usize) -> std::sync::Arc<egui::Galley> {
     let mut job = egui::text::LayoutJob::simple(text.to_owned(), font, color, width.max(40.0));
-    job.wrap.max_rows = 2;
+    job.wrap.max_rows = most;
     ui.fonts(|fonts| fonts.layout_job(job))
 }
 

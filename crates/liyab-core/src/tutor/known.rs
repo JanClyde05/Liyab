@@ -461,6 +461,20 @@ fn says_little(question: &str) -> bool {
     flat_words(question).iter().any(|word| matches!(word.as_str(), "help" | "error" | "errors" | "problem" | "problems" | "issue" | "issues" | "question"))
 }
 
+/// Round 30: who names one part and what it shall do gets its wires and its lines below an answer that is words alone. "She doesn't give the
+/// answer I want" was said of such ones: "using an MG996R servo with Arduino" told of its torque.
+pub(super) fn with_its_lines(answer: Answer, question: &str, board: &Board) -> Answer {
+    let voice = answer.voice.as_deref().and_then(|voice| voice.strip_prefix("ask/")).unwrap_or_default();
+    let is_told = voice.starts_with("known-") || answers::find(voice).is_some();
+    if !is_told || !answer.more.is_empty() || !answer.wires.is_empty() || answer.goes_on_from.is_some() {
+        return answer;
+    }
+    let Some(card) = wires::beside_words(question, &answer.title, board) else { return answer };
+    let Answer { more, wires, put, kit, example, practice, pins, show_board, on_a_strip, .. } = card;
+    let also = format!("{} The wires and the lines below are those of its card.", answer.also).trim().to_string();
+    Answer { more, wires, put, kit, example, practice, pins, show_board, on_a_strip, also, ..answer }
+}
+
 /// The bank has its say on an answer of hers. Where she asked back or stopped, what is stored is said, or shown as a guess, or stands
 /// among the choices. A guess of hers gives way to what is surer, and stays below it as a row. What was read together with the
 /// question before is hers alone, unless she found nothing: then the bank may offer something.
@@ -567,6 +581,36 @@ pub(super) fn studied(asked: &decide::Asked) -> Vec<(String, f32, f32)> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Round 30: words alone, where somebody names a part and what it shall do.
+    #[test]
+    fn who_names_one_part_and_a_deed_gets_its_lines_below_the_words() {
+        let board = boards::find("esp32-c3-supermini").unwrap();
+        let told = |title: &str, question: &str| with_its_lines(begun(title, "known-1"), question, board);
+        for (title, question, line) in [
+            ("Using MG996R servo with Arduino", "Tower Pro MG996R high torque servo controlling using Arduino", "Servo::new("),
+            ("Wiring a relay module", "Activating a Relay with Wemos D1", "relay.high();"),
+            ("Turning on an Arduino LED", "Turning On Arduino LED", "Light::at("),
+            ("Controlling motors with L293D", "Rotating a motor with L293D", "motor"),
+            ("Debouncing", "minimal code for a button", "Button::at("),
+        ] {
+            let answer = told(title, question);
+            assert!(answer.more.contains(line) && !answer.wires.is_empty() && answer.title == title, "{question}: {}", answer.more);
+        }
+        for (title, question) in [
+            ("A web server on the board", "Controlling LED from web server"),
+            ("A motion sensor (PIR)", "Issues with PIR Sensor triggering by itself"),
+            ("A DHT22 that will not read", "DHT22 reading weird values"),
+            ("How a servo works", "what does a servo do when it turns"),
+            ("Servo and stepper", "using a servo and a stepper motor"),
+            ("Coding an LED blink", "blink a second led"),
+            ("Several buttons", "minimal code for multiple buttons"),
+            ("Driving servos", "controlling 3 servos with arduino"),
+            ("Power and wiring for an LED strip", "Controlling 4 LED strips"),
+        ] {
+            assert!(told(title, question).more.is_empty(), "{question}");
+        }
+    }
 
     #[test]
     fn the_bank_is_whole() {

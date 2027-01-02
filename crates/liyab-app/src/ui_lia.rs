@@ -72,28 +72,24 @@ fn how_it_begins(says: &str) -> &str {
 /// The picture that stands before a note where a few are offered, and its color: what kind of
 /// thing it is about.
 fn look_of_a_note(note: Option<&answers::Note>) -> (Icon, Color32) {
-    match note.map(|note| note.manner) {
-        Some(Manner::Idea) => (Icon::Bulb, theme::AMBER),
-        Some(Manner::Code) => (Icon::Code, theme::EMBER),
-        Some(Manner::Chip) => (Icon::Boards, theme::BLUE),
-        Some(Manner::Wire) => (Icon::Breadboard, theme::GREEN),
-        Some(Manner::Radio) => (Icon::Wifi, theme::BLUE),
-        Some(Manner::Tool) => (Icon::Tools, theme::VIOLET),
-        Some(Manner::Fix) => (Icon::Debug, theme::GREEN),
-        Some(Manner::Count) => (Icon::Symbols, theme::VIOLET),
-        Some(Manner::Time) => (Icon::Clock, theme::GREEN),
-        Some(Manner::Warn) => (Icon::Warning, theme::AMBER),
-        Some(Manner::Crate) => (Icon::Crate, theme::EMBER),
-        Some(
-            Manner::Look
-            | Manner::Choose
-            | Manner::Unknown
-            | Manner::Hello
-            | Manner::Glad
-            | Manner::Care
-            | Manner::Play,
-        )
-        | None => (Icon::Chat, theme::TEXT_DIM),
+    note.map_or((Icon::Chat, theme::TEXT_DIM), |note| look_of_a_manner(note.manner))
+}
+
+/// The same for an answer that was given, on the page of the chats.
+pub(crate) fn look_of_a_manner(manner: Manner) -> (Icon, Color32) {
+    match manner {
+        Manner::Idea => (Icon::Bulb, theme::AMBER),
+        Manner::Code => (Icon::Code, theme::EMBER),
+        Manner::Chip => (Icon::Boards, theme::BLUE),
+        Manner::Wire => (Icon::Breadboard, theme::GREEN),
+        Manner::Radio => (Icon::Wifi, theme::BLUE),
+        Manner::Tool => (Icon::Tools, theme::VIOLET),
+        Manner::Fix => (Icon::Debug, theme::GREEN),
+        Manner::Count => (Icon::Symbols, theme::VIOLET),
+        Manner::Time => (Icon::Clock, theme::GREEN),
+        Manner::Warn => (Icon::Warning, theme::AMBER),
+        Manner::Crate => (Icon::Crate, theme::EMBER),
+        Manner::Look | Manner::Choose | Manner::Unknown | Manner::Hello | Manner::Glad | Manner::Care | Manner::Play => (Icon::Chat, theme::TEXT_DIM),
     }
 }
 
@@ -495,9 +491,10 @@ impl App {
         let paused = playing && player.paused();
         // An answer may be called by a whole question, or by a pin and the board it is on: it has two
         // lines, so that nobody misses which board that is. So has the title of a lesson, in letters small
-        // enough that the row grows no higher: two of three were cut off here until 28 December 2026.
+        // enough that the row grows no higher: two of three were cut off here until 28 December 2026. What a program does stands in its
+        // title, with every part it has, and that takes a third line.
         let room = (ui.available_width() - if lesson { 118.0 } else { 66.0 }).max(40.0);
-        let laid_out = |size: f32| widgets::in_two_lines(ui, title, theme::heading(size), theme::TEXT, room);
+        let laid_out = |size: f32| widgets::in_lines(ui, title, theme::heading(size), theme::TEXT, room, if lesson { 2 } else { 3 });
         let mut title = laid_out(14.0);
         if lesson && title.rows.len() > 1 {
             title = laid_out(12.0);
@@ -730,13 +727,26 @@ impl App {
         });
 
         ui.horizontal(|ui| {
-            widgets::words(ui, "Ask Lia", theme::heading(14.0), theme::TEXT);
+            let title = if self.chat_page.open { "Chat history" } else { "Ask Lia" };
+            widgets::words(ui, title, theme::heading(14.0), theme::TEXT);
             ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
+                if !self.chat_page.open {
+                    // Round 30: every question and its answer is kept, and stands behind this button.
+                    let history = widgets::button(ui, Some(Icon::Clock), "History", Look::Quiet, true).on_hover_text("Your chats with me: find one again, or delete it");
+                    self.places.insert("ask.history", history.rect);
+                    if history.clicked() {
+                        self.open_chats();
+                    }
+                }
                 widgets::tag(ui, "Offline", theme::GREEN)
                     .on_hover_text("Search the lessons and notes on this computer");
             });
         });
         ui.add_space(4.0);
+        if self.chat_page.open {
+            self.chats_page(ui);
+            return;
+        }
         let revisable = self.lesson.is_none() && self.studio.reply.as_ref().is_some_and(|r| r.can_revise());
         let hint = self.studio.reply.as_ref().and_then(|r| r.clarification_hint());
         let has_question = self.lesson.is_none() && hint.is_some();
@@ -841,6 +851,7 @@ impl App {
             return;
         }
         let Some(reply) = self.studio.reply.clone() else {
+            self.where_it_was_left(ui);
             // The questions are actions, not text put into the student's field.
             widgets::words(ui, "Try a question", theme::medium(11.5), theme::TEXT_DIM);
             for (icon, question) in [
@@ -869,14 +880,7 @@ impl App {
         };
         // The question stands over its answer, since the box no longer holds it.
         if !self.studio.asked.is_empty() {
-            let question = format!("You asked: {}", self.studio.asked);
-            if reply.can_revise() && ui.available_width() < 276.0 {
-                let (rect, full) = ui.allocate_exact_size(vec2(ui.available_width(), 17.0), Sense::hover());
-                widgets::paint_line(ui, rect.left_center(), &question, theme::body(12.0), theme::TEXT_DIM, rect.width());
-                full.on_hover_text(question);
-            } else {
-                widgets::words(ui, &question, theme::body(12.0), theme::TEXT_DIM);
-            }
+            self.asked_line(ui);
             // Round 25: "can I use two" was read as going on from the servo. Whoever meant something else sees it.
             if let Some(before) = &reply.goes_on_from {
                 let (rect, seen) = ui.allocate_exact_size(vec2(ui.available_width(), 16.0), Sense::hover());
@@ -967,11 +971,31 @@ impl App {
             });
             ui.add_space(4.0);
         }
+        // Round 30: where a whole program stands in the Examples list and no lines are shown, it is one press away.
+        let example = reply.example.and_then(|id| liyab_core::examples::find(self.board.family, id));
+        let is_all_there_is = reply.practice.is_none() && reply.more.is_empty();
+        if let Some(example) = example.filter(|_| is_all_there_is) {
+            ui.horizontal_wrapped(|ui| {
+                let open = widgets::button(ui, Some(Icon::Examples), "Open the example", Look::Primary, self.lesson.is_none() && !self.building())
+                    .on_hover_text("The whole program for this, ready to Verify. Your own sketch stays as it is.");
+                self.places.insert("answer.example", open.rect);
+                if open.clicked() {
+                    self.show_example(example.id);
+                }
+                widgets::words(ui, example.title, theme::body(11.5), theme::TEXT_DIM);
+            });
+            ui.add_space(4.0);
+        }
         if let Some(show) = &reply.on_a_strip {
             // Round 28: what a strip will do is seen before anything is read about it.
             let drawn = crate::strip_show::draw(ui, show, self.settings.reduced_motion);
             self.places.insert("answer.strip", drawn);
             ui.add_space(7.0);
+        }
+        let has_lines_first = reply.lines_first && !reply.more.is_empty();
+        if has_lines_first {
+            self.answer_lines(ui, &reply);
+            ui.add_space(8.0);
         }
         // Which of these is meant? They stand right under the question and above her words, so that
         // all of them are seen on a short screen. What is only near to it comes after her words, for
@@ -1025,7 +1049,7 @@ impl App {
             ui.add_space(8.0);
             self.pin_map(ui, &reply.pins);
         }
-        if !reply.more.is_empty() {
+        if !reply.more.is_empty() && !has_lines_first {
             // Lines of a program, or the words of a part: shown, and never spoken.
             ui.add_space(6.0);
             self.answer_lines(ui, &reply);
@@ -1112,6 +1136,14 @@ impl App {
                     self.open_lesson(&lesson.id);
                 }
             }
+            if let Some(example) = example.filter(|_| !is_all_there_is) {
+                let open = widgets::button(ui, Some(Icon::Examples), "Example", Look::Quiet, self.lesson.is_none() && !self.building())
+                    .on_hover_text(format!("Open \u{201C}{}\u{201D}, a whole program for it. Your own sketch stays as it is.", example.title));
+                self.places.insert("answer.example", open.rect);
+                if open.clicked() {
+                    self.show_example(example.id);
+                }
+            }
             // An answer can be wrong, or answer another question: the student can say so.
             let report = widgets::button(ui, Some(Icon::Info), "Report", Look::Bare, true)
                 .on_hover_text("Is this answer wrong, or not what you asked? This opens a page in your browser to tell Liyab's maker, with your question and the answer filled in. Nothing is sent unless you send it there.");
@@ -1119,6 +1151,7 @@ impl App {
             if report.clicked() {
                 self.report_answer(&reply);
             }
+            self.whether_it_helped(ui);
         });
         if let Some(asks) = asked_of_it {
             self.ask_lia(asks);

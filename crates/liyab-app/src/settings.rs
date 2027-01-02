@@ -44,6 +44,8 @@ pub struct Settings {
     pub output_height: Option<f32>,
     /// How many times a person has opened Liyab: Lia greets differently after the first.
     pub starts: u32,
+    /// Whether what is asked of Lia is written down on this computer, with her answers.
+    pub keep_chats: bool,
 }
 
 impl Default for Settings {
@@ -66,6 +68,7 @@ impl Default for Settings {
             lia_width: None,
             output_height: None,
             starts: 0,
+            keep_chats: true,
         }
     }
 }

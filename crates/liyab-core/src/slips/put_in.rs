@@ -79,9 +79,15 @@ fn first_made(block: &[&str]) -> usize {
         ["let ", "const ", "use "].iter().any(|begins| line.starts_with(begins))
             && (is_whole(line) || line.rsplit_once("//").is_some_and(|(code, _)| is_whole(code)))
     };
+    // And so does a row that is too long for one line: "const LOGO: [u8; 32] = [", with its "];" some lines below.
     let made_over_lines = |at: usize| {
-        let begins = block[at].starts_with("let ") && block[at].trim_end().ends_with("else {");
-        block[at..].iter().position(|line| begins && line.trim_end() == "};").map(|end| end + 1)
+        let first = block[at].trim_end();
+        let end = match first {
+            _ if first.starts_with("let ") && first.ends_with("else {") => "};",
+            _ if (first.starts_with("let ") || first.starts_with("const ")) && first.ends_with('[') => "];",
+            _ => return None,
+        };
+        block[at..].iter().position(|line| line.trim_end() == end).map(|end| end + 1)
     };
     // A remark behind the last of them belongs to what follows.
     let (mut at, mut made) = (0, 0);
@@ -101,9 +107,9 @@ fn first_made(block: &[&str]) -> usize {
     made
 }
 
-/// "wait_ms(20_000);  // it has to get warm first": a gas sensor has its time before what is made of it.
+/// "wait_ms(20_000);  // it has to get warm first": a gas sensor has its time before what is made of it, and a scale is set to zero.
 fn warms_up(line: &str) -> bool {
-    line.starts_with("wait_ms(") && line.trim_end().ends_with(" first")
+    line.starts_with("wait_ms(") && line.trim_end().ends_with(" first") || line.split("//").next().is_some_and(|code| code.trim_end().ends_with(".tare();"))
 }
 
 /// The lines inside of a loop, where a loop is all there is: put into the loop of the sketch, it is that one that goes round.
@@ -189,12 +195,31 @@ mod tests {
     fn no_program_that_is_put_together_stops_there_either() {
         let board = boards::find("esp32-c3-supermini").unwrap();
         let mut wrong = Vec::new();
-        for (of, name, lines) in crate::tutor::card_programs() {
+        // What is put together for a wish has the pins of a board, and is looked at below.
+        for (of, name, lines) in crate::tutor::card_programs().filter(|(of, ..)| *of != "wishes") {
             let done = lines_put_in(FRAME, 13, lines);
             if syn::parse_file(&done.text).is_err() {
                 wrong.push(format!("{of} {name}: it is no Rust any more"));
             } else if let Some(tip) = tips::of(&done.text, board).first() {
                 wrong.push(format!("{of} {name}: {}", tip.message));
+            }
+        }
+        assert!(wrong.is_empty(), "{} of them:\n{}", wrong.len(), wrong.join("\n"));
+    }
+
+    /// Round 30: and with the pins that each board has for them, as whoever asks gets them. The key of a keypad over a serial port had
+    /// two wires on one pin, on the smallest board there is.
+    #[test]
+    fn no_program_for_a_board_takes_a_pin_twice() {
+        let mut wrong = Vec::new();
+        for board in boards::all().iter().filter(|board| board.can_build() && board.wires().is_some()) {
+            for (name, lines) in crate::tutor::wish_programs_on(board) {
+                let done = lines_put_in(FRAME, 13, &lines);
+                if syn::parse_file(&done.text).is_err() {
+                    wrong.push(format!("{} {name}: it is no Rust any more", board.id));
+                } else if let Some(tip) = tips::of(&done.text, board).first() {
+                    wrong.push(format!("{} {name}: {}", board.id, tip.message));
+                }
             }
         }
         assert!(wrong.is_empty(), "{} of them:\n{}", wrong.len(), wrong.join("\n"));

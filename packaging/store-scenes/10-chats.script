@@ -1,0 +1,25 @@
+# Store picture 10: the page of the chats, with a few questions of a first week.
+board esp32-c3-supermini
+wait 0.5
+example kit-blink
+wait 0.3
+rail none
+think 0
+side ask
+ask how do I blink the led 3 times
+wait 0.6
+ask what is ownership
+wait 0.6
+ask show hello on the oled
+wait 0.6
+ask why does my servo shake
+wait 0.6
+ask sweep the servo slowly from 0 to 90
+wait 0.6
+ask turn on a fan when it is above 30 degrees and show the temperature on the oled
+wait 0.6
+do chats
+wait 1.2
+expect chats 6 kept, the page is open
+shot scratch\shots\10-chats.png
+quit

@@ -625,7 +625,7 @@ pub(super) fn in_english(question: &str) -> Cow<'_, str> {
     let Some(tongue) = tongue_of(question) else {
         return Cow::Borrowed(question);
     };
-    let mut said = question.to_string();
+    let mut said = super::wires::in_one_piece(question);
     for (typed, read) in TOGETHER_SAY {
         // Whole words only: "kailangan" is a need, and has "ilang" in it.
         let small = said.to_ascii_lowercase();
@@ -716,7 +716,7 @@ fn in_english_word(model: &Model, tongue: Tongue, piece: &str) -> Option<String>
         }
     }
     let is_a_name = piece.contains('_') || piece.chars().any(|letter| letter.is_ascii_digit() || letter.is_uppercase());
-    if is_a_name {
+    if is_a_name || super::wires::is_of_a_name(&small) {
         return Some(piece.to_string());
     }
     if let Some(verb) = without_what_is_before(model, tongue, &small).filter(|_| small.contains('-') || !is_known(model, &small)) {
@@ -834,6 +834,9 @@ mod tests {
             ("buksan mo yung pinto kapag pinindot yung button", "open door when press button"),
             ("ipakita yung init sa lcd kada oras", "shows heat lcd every hour"),
             ("kung mas mataas sa 30 yung temperature buksan yung fan", "if above 30 temperature turn on fan"),
+            // Round 30: the name of a part that is letters only, and no word of any list.
+            ("paano mag code ng ssr", "how code ssr"),
+            ("pano gumamit ng atomizer", "how use atomizer"),
         ] {
             assert_eq!(in_english(typed), read, "{typed}");
         }

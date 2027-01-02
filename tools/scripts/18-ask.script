@@ -56,7 +56,7 @@ expect ask I would rather say so than guess
 wait 1.0
 shot scratch\shots\18-no-note.png
 # Something is near: she says so all the same, and offers it.
-ask who invented the resistor
+ask when was the led invented
 expect ask Here is what I know that is nearest to it.
 wait 1.0
 shot scratch\shots\18-nearest.png

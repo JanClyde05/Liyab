@@ -1,0 +1,126 @@
+site	question	title	before the round	frozen 1 January 23:42	frozen 2 January 05:03	what the last one answered
+arduino	1222	Turning a DC motor a set number of Rotations using an encoder	a piece	a piece	a piece	Reading the encoder of a motor
+arduino	1265	Control/count rotations of a DC motor	a piece	a piece	a piece	DC motor: wires and code
+arduino	3533	RGB LED strip with Arduino	fits	fits	fits	WS2812 strip: wires and code
+arduino	3535	RGB LED Strips with Arduino	fits	fits	fits	WS2812 strip: wires and code
+arduino	5375	Using a relay to control a lamp	fits	fits	fits	A relay
+arduino	6689	How to rotate a servo continuously?	a piece	a piece	a piece	Sweeping a servo
+arduino	8430	Controlling image display on LED matrix by buttons	a piece	a piece	a piece	A light matrix with a MAX7219
+arduino	10064	Arduino PWM LED blinking on four pins, each pin's intensity and time period based on the previous pin	a piece	a piece	a piece	PWM
+arduino	13160	Servo Speed Control	a piece	a piece	a piece	Arduino servo speed control
+arduino	13193	Counting revolutions of a DC motor with a Photo Interrupter	a piece	a piece	a piece	Reading the encoder of a motor
+arduino	17422	Arduino Temperature sensor with a LED	no answer	fits	fits	The temperature sets how bright the light is
+arduino	17578	Turning on led every half hour	fits	fits	fits	Every 30 minutes, the light goes on for 5 seconds
+arduino	17998	Arduino using LCD	fits	fits	fits	LCD 1602: wires and code
+arduino	20384	Controlling 3 stepper motors simultaneously	a piece	a piece	fits	Three steppers at the same time
+arduino	20444	Control brightness of 20 watt street LED light using Arduino	a piece	a piece	a piece	Control LED brightness with Arduino
+arduino	21793	How to program pressure sensor and motor with motor shield	a piece	a piece	a piece	BME280 and L298N
+arduino	21910	Running Steppers with servo	a piece	a piece	a piece	Stepper motor and servo
+arduino	21954	Random Blink LEDs	fits	fits	fits	Doing something at random
+arduino	23136	Control speed of linear actuator servo	no answer	no answer	no answer	Speed control for linear actuator
+arduino	23174	How to get neopixel to fade colorwipe?	a piece	a piece	a piece	Colored lights on one wire
+arduino	24368	Trying to print text on LCD display from Arduino trinket	a piece	a piece	fits	A text on the LCD
+arduino	24838	7 segment with arduino	fits	fits	fits	7 segment display: wires and code
+arduino	25866	How to run stepper motor at its maximum speed	a piece	a piece	a piece	The stepper turns on and on
+arduino	26099	How to control a DC Motor with Hall Encoder using Arduino and Motor Driver?	a piece	a piece	a piece	Reading the encoder of a motor
+arduino	26328	Relay for controlling a water pump motor	fits	fits	fits	Switching a motor, a pump or a fan
+arduino	29159	7-segment display code	fits	fits	fits	7 segment display: wires and code
+arduino	29320	Making three led's blink at different times in Arduino	no answer	no answer	fits	Three LEDs blink, each at a pace of its own
+arduino	29750	Code for activating a led after 2 minutes and will blink after 30 seconds interval	a piece	a piece	a piece	On for a while, and then off
+arduino	30468	Controling pump while displaying moisture value on a LCD at the same time with soil moisture sensor?	a piece	a piece	a piece	Watering when the soil is dry
+arduino	30634	How to add toggle button for LCD display text and backlight?	a piece	a piece	a piece	A press that switches the light
+arduino	31478	control vibrator motor speed with ultrasonic sensors	no answer	no answer	no answer	Which of these do you mean?
+arduino	32926	Multiple tones with one piezo buzzer	fits	fits	fits	A beep and a tune
+arduino	33417	Multi-LED Toggle Switch	a piece	a piece	a piece	A press that switches the light
+arduino	33419	Using both a stepper motor and a DC motor with Arduino motor shield R3	a piece	a piece	a piece	Program stepper motor with Arduino
+arduino	34296	How to make the motor move after a certain period of time?	no answer	no answer	no answer	On for a while, and then off
+arduino	34998	Toggle a led with a switch	fits	fits	fits	When the switch is on, the light goes on
+arduino	38852	Stepper motor control	fits	fits	fits	A stepper motor
+arduino	44876	Two data outputs to be displayed on one 16x1 lcd display	no answer	no answer	no answer	Which of these do you mean?
+arduino	45815	Arduino program to Blink L LED when input matches a set pattern	a piece	a piece	a piece	Blinking the light
+arduino	46551	Turning a motor on and a led at the same time for a given time period	a piece	a piece	a piece	The motor and the light, one after another
+arduino	46598	Using a button to toggle an LED ON/OFF	fits	fits	fits	A press that switches the light
+arduino	46766	How can I make a rotary encoder change between neopixel programs?	no answer	no answer	no answer	A menu on the display, with two buttons
+arduino	47141	How to drive a stepper motor, by having it go even steps forward and odd steps back?	a piece	a piece	a piece	A stepper motor
+arduino	47549	Stop Buzzer after some seconds/time?	a piece	a piece	fits	It beeps for 5 seconds
+arduino	50240	Create a sketch that allows me to run a DC motor and LED sequence at the same time	a piece	a piece	a piece	Three lights in turn
+arduino	51250	LCD Display many numbers?	a piece	a piece	a piece	A reading on a display
+arduino	51925	Controlling DC motor with Pololu shield Arduino	fits	fits	fits	DC motor: wires and code
+arduino	52287	making a LCD dice for catan	a piece	a piece	a piece	A project: dice
+arduino	52842	Turn on LEDS one after another	fits	fits	fits	Three LEDs go on one after another
+arduino	54177	Make system with ultrasonic sensor and servo	fits	fits	fits	When something is nearer than 20 cm, the servo turns
+arduino	55589	Looking to blink entire led strip	no answer	no answer	no answer	Blinking the light
+arduino	55803	Arduino with 8 LEDs and a switch	a piece	a piece	a piece	LED: wires and code
+arduino	57887	How to write a script if water sensor comes into contact with water for more than 2 mins and LED lights up	no answer	no answer	no answer	The light goes on for 2 minutes
+arduino	61260	Using pushbutton to make Stepper motor rotate 90 degrees	no answer	fits	fits	Each press turns the stepper by 90 degrees
+arduino	61401	How to Home a stepper and make it move 45 degree after that	a piece	a piece	a piece	The stepper turns by 45 degrees
+arduino	61614	Accelstepper run stepper backward	no answer	no answer	no answer	I have no note on that yet
+arduino	64858	Controlling a Stepper Motor - sending to specific positions on a 'buttonPushCounter ==' cue, forwards and backwards	no answer	no answer	no answer	I have no note on that yet
+arduino	65011	Make one button print different sentences on LCD	no answer	no answer	no answer	Which of these do you mean?
+arduino	66453	Activating a Relay with Wemos D1	a piece	a piece	a piece	Wiring a relay module
+arduino	67451	how to set buzzer on and off	a piece	a piece	a piece	A beep and a tune
+arduino	68622	Attiny85: how to rotate the servo continuously with a press of a button?	a piece	a piece	a piece	When the button is pressed, the servo turns
+arduino	70876	DC Motor Control L298N	fits	fits	fits	L298N: wires and code
+arduino	73146	Scroll Left to Right on MAX7219 Display	a piece	a piece	a piece	Text that runs across a display
+arduino	73228	Interrupting a servo sweep with a force sensor	a piece	a piece	a piece	When the force sensor is pressed, the servo turns
+arduino	74753	Toggling a blinking led ON & OFF	a piece	a piece	a piece	A press that switches the light
+arduino	77192	Integrating blinking light code and time on/off code	a piece	a piece	a piece	Blinking the light
+arduino	78609	2 stepper drivers speed control	a piece	a piece	a piece	Two steppers at the same time
+arduino	78971	Using an Arduino to rotate a DC motor once a minute (edited)	no answer	fits	fits	Every minute, the motor runs for 5 seconds
+arduino	79769	DC motor fan speed control with Temperature Sensor	fits	fits	fits	The temperature sets how fast the motor turns
+arduino	84704	State machine controlling dc motor/ buzzer/ lcd / ultrasonic	a piece	a piece	a piece	A state machine
+arduino	84824	ESP32 send data while blinking LED	no answer	no answer	no answer	Blink LED with ESP32
+arduino	93302	How to drive two Stepper motors and use an Ultrasonic sensor together?	a piece	a piece	a piece	Measuring a distance
+arduino	93558	NodeMCU code that both display OLED and control WS2812 LED Ring	a piece	a piece	a piece	Writing on a small screen
+arduino	94675	Print text at any Y-value on SSD1306?	no answer	no answer	a piece	The knob on the OLED
+arduino	102329	Controling a stepper motor with three potentiometers	a piece	a piece	a piece	Control stepper motor speed
+electronics	906	Arduino PWM controlling high-power LED	a piece	a piece	a piece	Controlling PWM in Arduino
+electronics	7319	DC Motor driver with Arduino	fits	fits	fits	L298N: wires and code
+electronics	56520	Using a TIP122 to control a motor	fits	fits	fits	DC motor: wires and code
+electronics	78142	control four motors with Motor Driver 1A Dual TB6612FNG	a piece	a piece	a piece	Two motors on one driver
+electronics	83919	H-Bridge motor with Arduino	fits	fits	fits	L298N: wires and code
+electronics	90343	Motor speed control using arduino and quadrature encoders	a piece	a piece	a piece	The knob sets how fast the motor turns
+electronics	95044	How can I scroll through all colors of an RGB LED using an Arduino microcontroller and a single Potentiometer?	a piece	a piece	a piece	Going through the colors
+electronics	101371	Controlling a DC motor speed with Arduino	fits	fits	fits	The knob sets how fast the motor turns
+electronics	198403	Counting number of motor rotations?	a piece	a piece	a piece	Reading the encoder of a motor
+electronics	204333	Stepper Motor Controller With Arduino	a piece	a piece	a piece	Stepper motor and L298N
+electronics	409374	Control the relay using an arduino	fits	fits	fits	Relay module: wires and code
+electronics	533504	Turning on and off two set of Leds with two tactile button (push buttons)	a piece	fits	fits	Two buttons, each with an LED of its own
+stackoverflow	4982641	How to write a program that controls a motor	fits	fits	fits	DC motor: wires and code
+stackoverflow	10868718	Control servo with keyboard or other hardware buttons?	a piece	a piece	a piece	How a servo is told its angle
+stackoverflow	11856409	Arduino scroll on sparkfun 2x16 LCD	a piece	a piece	fits	A text that runs over the LCD
+stackoverflow	14091998	How to write dynamic text to LED Display over Serial w/ Arduino	a piece	a piece	a piece	Writing on a small screen
+stackoverflow	18625864	continuous rotation servo (arduino) responding to button press	a piece	a piece	a piece	When the button is pressed, the servo turns
+stackoverflow	20554426	Turning On Arduino LED	a piece	a piece	a piece	Turning on an Arduino LED
+stackoverflow	21827072	Control motor and servo over serial (Arduino)	no answer	no answer	a piece	The servo goes to the angle you type
+stackoverflow	25615266	I want to control my motor using an arduino serial monitor	no answer	no answer	fits	The motor turns as fast as the number you type
+stackoverflow	28862468	slider to control an LED	fits	fits	fits	The knob sets how bright the light is
+stackoverflow	30167719	Sending integers via serial port and printing to LCD	no answer	no answer	no answer	Printing through the probe: RTT and defmt
+stackoverflow	31768214	Looking for accelerometer to control a relay	a piece	a piece	a piece	Wiring a relay module
+stackoverflow	32240496	Using arduino to control leds as a pattern	a piece	a piece	a piece	LED: wires and code
+stackoverflow	37127798	Arduino with servo and RTC	no answer	no answer	fits	At 8:00, the servo turns
+stackoverflow	37352146	Arduino Button with LED	no answer	fits	fits	When the button is pressed, the LED goes on or off
+stackoverflow	38263102	Fade in and out portions of an LED-strip at a time	a piece	a piece	a piece	Fading an LED
+stackoverflow	38332124	Accelstepper motor button stop and continue to next position	no answer	no answer	no answer	I have no note on that yet
+stackoverflow	39658510	Indicate AM/PM on LCD Display for RTC	no answer	no answer	no answer	A clock display with a TM1637
+stackoverflow	40564050	Scroll long text on OLED display	fits	fits	fits	A text that runs over the OLED
+stackoverflow	41654845	Get value from a slider to control a servo with Arduino	fits	fits	fits	The knob sets where the servo stands
+stackoverflow	42763912	Servo with Arduino	fits	fits	fits	Servo: wires and code
+stackoverflow	43026807	How can I make a stepper motor run until I press a specific keypad button on Arduino?	no answer	no answer	no answer	Waiting until a button is pressed
+stackoverflow	45377025	How to display the variable in a seven segment LED?	no answer	no answer	no answer	LEDs in seven segment display
+stackoverflow	45632536	C++ buzzer to play piano notes for an Arduino	fits	fits	fits	A beep and a tune
+stackoverflow	49547964	Control DC gear motor using a rotary encoder	no answer	no answer	no answer	Connecting rotary encoders to motors
+stackoverflow	50251876	How can I blink a LED differently when I press a toggle button?	a piece	a piece	a piece	When the button is pressed, the light blinks
+stackoverflow	54874405	Make Servo motors move more smoothly using a joystick?	a piece	a piece	a piece	How a servo is told its angle
+stackoverflow	57567345	I'm trying to power up a toy motor using 3 different velocities like a fan would	no answer	no answer	no answer	The kinds of motors
+stackoverflow	58440326	Arduino control servo with 2 LDRS	a piece	a piece	a piece	How a servo is told its angle
+stackoverflow	58564213	How to turn motor counter-clockwise	no answer	no answer	no answer	Switching a motor, a pump or a fan
+stackoverflow	61077704	Turn on peristaltic pump relay for x amount of time using millis	a piece	a piece	a piece	Joining a small pump
+stackoverflow	62541901	Button Push turning on an OLED ESP32	a piece	no answer	no answer	A text on the OLED
+stackoverflow	65219616	How to turn motor on/ff automatically using Arduino	fits	fits	fits	Switching a motor, a pump or a fan
+stackoverflow	67301424	How to make a servo push a button with Arduino?	a piece	a piece	a piece	When the button is pressed, the servo turns
+stackoverflow	67775133	Need diffrent LEDS to turn on at diffrent levels of a potentiometer on arduino	a piece	a piece	a piece	Control LED brightness with Arduino
+stackoverflow	68359259	arduino accelerometer with servo motor	a piece	fits	fits	The tilt sets where the servo stands
+stackoverflow	68726697	random moving character on lcd	no answer	no answer	no answer	Fixing LCD random characters
+stackoverflow	75107768	control the movement of LED with rotary encoder	no answer	no answer	no answer	Adding LEDs to rotary encoders
+stackoverflow	77147927	LED PWM with Tact switch	a piece	a piece	a piece	When the button is pressed, the light goes on or off

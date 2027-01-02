@@ -149,7 +149,7 @@ pub(super) fn command_made(command: &Command, draft: &mut Draft) -> Option<Made>
 }
 
 /// One program for every kind, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     [
         "turn on the light when i type on",
         "if i type start turn on the motor",
@@ -161,7 +161,7 @@ pub(super) fn every_kind() -> Vec<(String, String)> {
         "restart the board when the serial input is 1",
     ]
     .into_iter()
-    .filter_map(|wish| Some((wish.to_string(), command_made(&command_in(wish)?, &mut Draft::default())?.code)))
+    .filter_map(|wish| Some((wish.to_string(), command_made(&command_in(wish)?, &mut Draft::on(on))?.code)))
     .collect()
 }
 

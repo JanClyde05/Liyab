@@ -119,11 +119,11 @@ pub(super) fn fade_made(fade: &Fade, draft: &mut Draft) -> Made {
 }
 
 /// One program of each kind, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     let kinds = [("in", Way::In, true), ("out", Way::Out, false), ("in and out", Way::Both, true), ("like a candle", Way::Flicker, false)];
     let made = |(name, way, is_own): (&str, Way, bool)| {
         let fade = Fade { is_own, pin: None, way, lasts: None };
-        (format!("fade {name}"), fade_made(&fade, &mut Draft::default()).code)
+        (format!("fade {name}"), fade_made(&fade, &mut Draft::on(on)).code)
     };
     kinds.into_iter().map(made).collect()
 }

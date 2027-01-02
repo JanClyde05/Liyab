@@ -475,6 +475,11 @@ pub struct App {
     pub asks: u32,
     /// The question whose answer is being worked out beside the window.
     pondering: Option<Pondering>,
+    /// Round 30: what was asked of Lia and what she said, on this computer, and the page that shows it.
+    pub(crate) chats: liyab_core::chats::Chats,
+    pub(crate) chat_page: crate::ui_chats::ChatPage,
+    /// Which of them stands in Ask.
+    pub(crate) chat_at: Option<u64>,
     /// A script asked for the list of ports to be opened, for a picture of it.
     pub open_port_list: bool,
     /// The menus at the top: which is open, and what a script or a lesson asked of them.
@@ -579,6 +584,8 @@ pub struct App {
 pub(crate) const HELLO: &str = "Hello, I am Lia. Want to make your first LED blink?";
 /// How long she thinks before she answers in Ask, in seconds: long enough to be seen to.
 pub(crate) const THINKS_FOR: f64 = 0.65;
+/// Where the chats with Lia are kept, in Liyab's home.
+const CHATS_FILE: &str = "chats.jsonl";
 
 impl App {
     pub fn new(cc: &eframe::CreationContext<'_>, args: Args) -> App {
@@ -618,6 +625,7 @@ impl App {
                 .unwrap_or_default()
         };
         let scripted = !args.commands.is_empty();
+        let chats = if scripted { liyab_core::chats::Chats::for_now() } else { liyab_core::chats::Chats::open(paths.home.join(CHATS_FILE)) };
         let show_intro = !scripted && !settings.reduced_motion && !settings.skip_intro;
         // Ctrl and plus is for the text of the editor here, not for the whole window.
         cc.egui_ctx
@@ -683,6 +691,10 @@ impl App {
             places: HashMap::new(),
             asks: 0,
             pondering: None,
+            // A run that a script works begins with none and leaves none behind.
+            chats,
+            chat_page: Default::default(),
+            chat_at: None,
             monitor_again: None,
             monitor_tried: 0.0,
             monitor_was_open: false,
@@ -2632,6 +2644,7 @@ impl App {
         self.studio.reply = None;
         self.studio.asked.clear();
         self.studio.reset_caption();
+        self.chat_at = None;
     }
 
     /// Inspect the current buffer, without opening a port or changing its contents.
@@ -2642,6 +2655,7 @@ impl App {
             return;
         }
         self.asks += 1;
+        self.chat_page.open = false;
         // The box of Ask is for typing in, and nothing is ever typed into it for the
         // student. It used to be filled with whatever was asked, a button's question too,
         // and that had to be rubbed out before the next question could be typed: "it is a
@@ -2718,7 +2732,7 @@ impl App {
         }
         // What she had no note for is written down on this computer, and nowhere else,
         // so that whoever looks after her notes can see what is missing.
-        if reply.manner == liyab_core::answers::Manner::Unknown && !self.scripted {
+        if reply.manner == liyab_core::answers::Manner::Unknown && !self.scripted && self.settings.keep_chats {
             self.keep_unanswered();
         }
         self.give_an_answer(reply);
@@ -2727,16 +2741,27 @@ impl App {
     /// None of the things she offered was meant: she has no note on it, and the question is
     /// written down like any other she could not answer.
     pub(crate) fn none_of_these(&mut self) {
-        if !self.scripted {
+        if !self.scripted && self.settings.keep_chats {
             self.keep_unanswered();
         }
-        self.give_an_answer(liyab_core::tutor::none_of_these());
+        // The question stays one chat: what was offered is written down as not what was asked.
+        let at = self.chat_at;
+        if let Some(at) = at {
+            let _ = self.chats.mark(at, Some(false));
+        }
+        self.say_the_answer(liyab_core::tutor::none_of_these());
+        self.chat_at = at;
     }
 
     /// She thinks for a moment, and then says it: in her voice when the sound is on, and with
     /// movements that suit what it is about. The time it took to work it out counts as thinking. A run
     /// worked by a script hears nothing, and waits only as long as the script says.
     fn give_an_answer(&mut self, reply: liyab_core::tutor::Answer) {
+        self.say_the_answer(reply);
+        self.keep_said();
+    }
+
+    fn say_the_answer(&mut self, reply: liyab_core::tutor::Answer) {
         let now = self.now();
         // Round 25: of a guess she says that it is one. The words of the note itself are heard on a press.
         let spoken = if reply.guess { Some("ask/best-guess".to_string()) } else { reply.voice.clone() };
@@ -3313,6 +3338,45 @@ impl App {
                         self.start_fresh();
                         true
                     }
+                    // The page of the chats, and what its buttons do.
+                    "chats" => {
+                        self.open_chats();
+                        true
+                    }
+                    "chats-back" => std::mem::replace(&mut self.chat_page.open, false),
+                    "chats-on-disk" => {
+                        self.chats = liyab_core::chats::Chats::open(self.paths.home.join(CHATS_FILE));
+                        true
+                    }
+                    "chats-open-first" | "chats-delete-first" => match self.chats.all().last().map(|said| said.at) {
+                        Some(at) if key == "chats-open-first" => {
+                            self.open_said(at);
+                            true
+                        }
+                        Some(at) => {
+                            self.delete_chat(at);
+                            true
+                        }
+                        None => false,
+                    },
+                    "chats-undo" => {
+                        self.bring_chat_back();
+                        true
+                    }
+                    "chats-delete-all" => {
+                        self.delete_all_chats();
+                        true
+                    }
+                    "chats-copy" => {
+                        self.save_chats();
+                        true
+                    }
+                    "chats-earlier" => self.step_through_chats(false),
+                    "chats-later" => self.step_through_chats(true),
+                    "answer-helped" | "answer-not-this" => {
+                        self.mark_chat(key == "answer-helped");
+                        self.chat_at.is_some()
+                    }
                     "answer-sketch" => match self.studio.reply.as_ref().and_then(|r| r.practice.clone()) {
                         Some(draft) => {
                             self.open_coached_sketch(draft);
@@ -3753,6 +3817,7 @@ impl App {
                     )
                 })
                 .unwrap_or_default(),
+            "chats" => self.chats_say(),
             // What stands in the box of Ask, where only the student types, and the
             // question the answer is to.
             "ask.box" => format!(

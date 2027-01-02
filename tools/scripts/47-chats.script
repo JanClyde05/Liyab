@@ -1,0 +1,73 @@
+# The program that was asked for stands first, and every question is kept with its answer. Round 30, 1 January
+# 2027: the owner asked for the code of a servo and of an OLED, and for a history that is not lost.
+board esp32-c3-supermini
+wait 0.5
+side ask
+rail none
+think 0
+do chats-on-disk
+do chats-delete-all
+expect chats 0 kept, the page is shut
+ask make me a servo motor code using the liyab library
+wait 0.8
+expect ask Servo: wires and code
+expect ask Servo::new(PIN_A)
+expect ask (these lines can be put in)
+shot scratch\shots\1-servo.png
+ask show hello on the oled
+wait 0.8
+expect ask A text on the OLED
+expect ask screen.print("Hello");
+expect ask wire: display SDA to GPIO6
+shot scratch\shots\2-oled.png
+ask turn on a fan when it is above 30 degrees and show the temperature on the lcd
+wait 0.8
+expect ask When it is hotter than 30 degrees, the fan runs, with the number on the LCD
+expect ask if degrees > 30 {
+expect ask Lcd::new(&bus)
+shot scratch\shots\3-fan.png
+ask turn the servo to 90 degrees, wait 2 seconds and go back to 0
+wait 0.8
+expect ask servo.turn_to(90, 500);
+expect ask wait_ms(2000);
+shot scratch\shots\4-in-order.png
+ask when will the rain stop
+wait 0.8
+expect ask I have no note on that yet
+expect chats 5 kept, the page is shut: when will the rain stop | turn the servo to 90 degrees
+do chats-earlier
+wait 0.4
+expect ask servo.turn_to(90, 500);
+do answer-helped
+wait 0.4
+shot scratch\shots\5-helped.png
+do chats
+wait 1.0
+expect chats 5 kept, the page is open
+shot scratch\shots\6-history.png
+do chats-delete-first
+wait 0.5
+expect chats 4 kept, the page is open: turn the servo to 90 degrees
+expect chats deleted: when will the rain stop
+shot scratch\shots\7-deleted.png
+do chats-undo
+wait 0.3
+expect chats 5 kept, the page is open: when will the rain stop
+# What is on the disk is all there is after a restart.
+do chats-on-disk
+wait 0.3
+expect chats 5 kept
+do chats-open-first
+wait 0.6
+expect ask I have no note on that yet
+expect chats the page is shut
+do chats-delete-all
+wait 0.3
+expect chats 0 kept
+do chats-on-disk
+expect chats 0 kept
+do chats
+wait 0.8
+shot scratch\shots\8-empty.png
+do chats-back
+quit

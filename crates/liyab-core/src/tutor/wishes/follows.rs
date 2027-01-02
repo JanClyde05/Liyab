@@ -18,6 +18,8 @@ pub(super) struct Input {
     /// The legs that are used, where the part has more of them.
     #[serde(default)]
     legs: Vec<String>,
+    #[serde(default)]
+    bus: bool,
     setup: String,
     read: String,
     /// The middle is standing still, and each side of it a direction.
@@ -70,6 +72,16 @@ const JOINS: &str = "to with using use uses used by from based on via of off the
     rotate rotates turn turns turning follow follows following depend depends depending vary varies varying according match matches matching decide decides \
     then and up down it its pin analog power strength real time live smoothly smooth make makes pick picks select choose drive drives direct steer \
     glow glows light lights lit get gets goes go come comes more less i connect add main range ranges levels output direction use how";
+
+/// The input that some words name, whatever else they say.
+pub(super) fn input_in(words: &[String]) -> Option<&'static Input> {
+    pieces().input.iter().find(|input| is_said(&input.ways, words))
+}
+
+/// The first of the words for an input: "knob", "encoder", "ldr".
+pub(super) fn word_of(input: &Input) -> &str {
+    input.ways.split([' ', '|']).next().unwrap_or("knob")
+}
 
 /// An input and an output, where every word of the wish is known.
 pub(super) fn follows_in(question: &str) -> Option<(&'static Input, &'static Output)> {
@@ -130,7 +142,7 @@ fn plain_words(question: &str) -> Option<Vec<String>> {
 }
 
 pub(super) fn follow_made(input: &'static Input, output: &'static Output, draft: &mut Draft) -> Made {
-    draft.take_with(&input.setup, &input.part, &input.short, false, &input.legs);
+    draft.take_with(&input.setup, &input.part, &input.short, input.bus, &input.legs);
     draft.take(&output.setup, &output.part, &output.short, false);
     draft.say(&input.told);
     draft.say(&output.told);
@@ -239,7 +251,7 @@ fn stepper_in(words: &[String]) -> Option<Fixed> {
         Some(many) if has_a_length => Some(many * 360.0),
         Some(_) => return None,
         None if has_a_length => Some(360.0),
-        None if has(GOES_ON, words) || has("clockwise counterclockwise anticlockwise", words) => None,
+        None if has(GOES_ON, words) || has("clockwise counterclockwise anticlockwise backward backwards reverse forward forwards", words) => None,
         None => return None,
     };
     // "Ten steps" are ten of the 4096 that make a turn.
@@ -375,9 +387,8 @@ pub(super) fn fixed_made(fixed: Fixed, pin: Option<u8>, draft: &mut Draft) -> Ma
         }
         Fixed::Sweep { from, to, is_quick } => {
             draft.take_at("let mut servo = Servo::new({1});", "servo", "servo", false, &[], pin);
-            let step = if is_quick { 5 } else { 20 };
-            draft.say(&format!("It goes one degree every {step} ms: a larger number there is slower."));
-            let sweep = format!("for angle in ({from}..={to}).chain(({from}..{to}).rev()) {{\n    servo.turn_to(angle, {step});\n}}");
+            // A pulse takes 20 ms, so a quick one goes more than one degree at a time.
+            let sweep = turns::sweep_of(from, to, if is_quick { 4 } else { 20 });
             (format!("The servo sweeps from {from} to {to} degrees"), format!("loop {{\n{}}}", moved_in(&sweep, 1)), "a-servo")
         }
         Fixed::Beat { hertz, percent, is_light } => {
@@ -433,11 +444,11 @@ pub(super) fn fixed_made(fixed: Fixed, pin: Option<u8>, draft: &mut Draft) -> Ma
 }
 
 /// One program for every pair and for every kind of a fixed value, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     let mut programs = Vec::new();
     for input in &pieces().input {
         for output in &pieces().output {
-            let made = follow_made(input, output, &mut Draft::default());
+            let made = follow_made(input, output, &mut Draft::on(on));
             programs.push((format!("{} sets {}", input.name, output.name), made.code));
         }
     }
@@ -455,7 +466,7 @@ pub(super) fn every_kind() -> Vec<(String, String)> {
         ("steps of a stepper", Fixed::Stepper { degrees: None, steps: Some(200), is_slow: false, is_back: false }),
         ("a stepper that goes on", Fixed::Stepper { degrees: None, steps: None, is_slow: true, is_back: false }),
     ] {
-        programs.push((format!("set {name}"), fixed_made(fixed, None, &mut Draft::default()).code));
+        programs.push((format!("set {name}"), fixed_made(fixed, None, &mut Draft::on(on)).code));
     }
     programs
 }
@@ -476,7 +487,7 @@ mod tests {
             ("map joystick to motor speed", "The joystick sets how fast the motor turns", &["(amount as i32 - 500) / 5"][..]),
             ("move the servo based on joystick input", "The joystick sets where the servo stands", &["servo.turn_to(amount * 180 / 1000, 20);"][..]),
             ("use the knob to pick led color", "The knob sets the color of the light", &["board.led.color(red, 0, 255 - red);"][..]),
-            ("turn the knob to set the blink speed", "The knob sets how fast the light blinks", &["wait_ms(50 + amount);"][..]),
+            ("turn the knob to set the blink speed", "The knob sets how fast the light blinks", &["wait_ms(1050 - amount);"][..]),
             ("change the pitch of the buzzer with the distance", "The distance sets how high the tone is", &["Ultrasonic::new(PIN_A, PIN_B)", "Buzzer::new(PIN_C)"][..]),
             ("fan speed based on temperature", "The temperature sets how fast the motor turns", &["Dht::dht22(PIN_A)", "Motor::new(PIN_B, PIN_C)"][..]),
             ("make the light brighter when my hand comes closer", "The distance sets how bright the light is", &["scale(distance as i32, (5, 50), (1000, 0))"][..]),
@@ -513,7 +524,7 @@ mod tests {
             ("spin the dc motor forward slowly", "The motor at 35 percent", "motor.speed(35);"),
             // Round 24: what the sealed wishes asked for.
             ("sweep the servo motor from zero to ninety degrees", "The servo sweeps from 0 to 90 degrees", "for angle in (0..=90).chain((0..90).rev()) {\n        servo.turn_to(angle, 20);"),
-            ("make the servo turn back and forth fast", "The servo sweeps from 0 to 180 degrees", "servo.turn_to(angle, 5);"),
+            ("make the servo turn back and forth fast", "The servo sweeps fast from 0 to 180 degrees", ".rev()).step_by(5) {"),
             ("drive the servo motor to ninety degrees", "The servo at 90 degrees", "servo.turn_to(90, 500);"),
             ("move servo on pin 7 to 90", "The servo at 90 degrees", "Servo::new(7)"),
             ("pulse the led at 500 hertz using pwm", "A pin at 500 hertz", "output.hertz(500);"),
@@ -529,7 +540,7 @@ mod tests {
             assert_eq!(told.title, title, "{question}");
             assert!(told.more.contains(piece), "{question}: {}", told.more);
         }
-        for question in ["the led is red", "the light is always full brightness", "help me with the blue light", "why is the light red", "what does the red light mean", "set the baud rate to 9600", "red led", "turn on the light", "make the led go off", "set the time to 12", "run the motor forward and backward", "why does the motor run slowly", "the motor runs backwards"] {
+        for question in ["the led is red", "the light is always full brightness", "help me with the blue light", "why is the light red", "what does the red light mean", "set the baud rate to 9600", "red led", "turn on the light", "make the led go off", "set the time to 12", "why does the motor run slowly", "the motor runs backwards"] {
             assert!(on(question).is_none(), "{question}: {:?}", on(question).map(|told| told.title));
         }
     }

@@ -72,6 +72,7 @@ mod strip_show;
 mod studio;
 mod table;
 mod theme;
+mod ui_chats;
 mod ui_data;
 mod ui_editor;
 mod ui_find;

@@ -1,18 +1,21 @@
 # Releasing Liyab IDE 0.1.0 in the Microsoft Store
 
-**Status, 1 January 2027: not released, and the package of 22 December is older than the source.** Rounds 20 to 29 came after it: a
-bank of 91,253 answers, a judge that was taught anew, words for an error, tips before an upload, programs for a wish, a talk that goes
-on, a serial monitor that holds still, seven lessons, a library for LED strips. Each round ran the tests of the core, the guard set and
-the older contracts. What belongs to a release has not been run on this source: the whole window at four sizes, the lines of all
-examples and lessons for ten boards, the package, the certification kit, the clean Windows and the start without a network. The path
-is the one of 22 December below, some five hours of this computer.
+**Status, 2 January 2027: not released. The program is frozen, and its release checks are next.** On 1 January the owner said: "lets release it to ms store then. then lets just keep improving Lia". So 0.1.0 does not wait for the 90 of 100
+any more, and the listing says what Lia is. Rounds 20 to 30 came after the package of 22 December: a bank of 91,253 answers, a judge that was taught anew, words for an error, tips before an upload, programs for a wish and for a request
+with details, a talk that goes on, chats that are kept, a serial monitor that holds still, seven lessons, a library for LED strips, drawings on an OLED.
 
-Three of the older contracts are left failing on purpose ([TESTS.md](TESTS.md), its first section): three questions of daily life get
-a guess or a question back where a plain "I have no note on that" is wanted.
+| Gate | What it asks | Where it stands for this program |
+|---|---|---|
+| 1 | From install to a blinking board, with no terminal | passed on 22 December with the package of that day. Once more with the new package |
+| 2 | The package, Microsoft's certification kit, a clean Windows | the same |
+| 3 | The listing: texts, pictures, privacy policy | written anew on 1 January after Microsoft's pages were read again ([STORE-LISTING.md](STORE-LISTING.md)) |
+| 4 | What is said of Lia is true | the listing says that she picks from what is written, and that she can be wrong |
+| 5 | Five checks that only a person can do | the owner's, on the page he is given ([STORE-SUBMISSION.md](STORE-SUBMISSION.md)) |
+| 6 | The full verification, and a clean checkout that builds | next |
 
-**About Lia:** the owner's goal of 90 of 100 is not reached. What she says for sure is right 77 to 89 times of 100, and what she
-shows as her best guess 41 to 60 times, by strict grades of an AI and of no person. She picks from what is written and does not put an answer
-together ([study 43](research/43-what-is-stored-and-what-is-chosen.md)). The listing has to say that.
+**About Lia, in numbers that the listing has to bear:** what she says for sure is right 77 to 89 times of 100, and what she shows as her best guess 41 to 60 times ([study 43](research/43-what-is-stored-and-what-is-chosen.md)). Of 301 requests for a
+program that strangers had written, 32 of 100 get one that fits, and one in six gets nothing that helps ([study 44](research/44-what-was-asked-for-and-what-she-gave.md)). All of it was graded by an AI and by no person. She picks from what is written and
+puts programs together by rules, and no language model runs in Liyab.
 
 ## What was said on 22 December 2026
 

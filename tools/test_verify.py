@@ -5,6 +5,7 @@ import hashlib
 import io
 import json
 import math
+import re
 import struct
 import tarfile
 import tempfile
@@ -22,6 +23,8 @@ import lia_round11 as round11
 import lia_round12 as round12
 import lia_round13 as round13
 import lia_common as common
+import lia_asked_for as asked_for
+import lia_tables as tables
 import lia_formulas as formulas
 import lia_pieces as pieces
 import lia_strips as strips
@@ -73,6 +76,14 @@ def perfect_round12():
                            disagreements=[], keys={}, grades={}, baseline_keys={}, baseline={}, strata={},
                            strata_baseline={}, aspects={},
                            agreement=dict(dev=agreement, final=agreement, all=agreement)))
+
+
+def perfect_asked_for():
+    return dict(total=asked_for.TOTAL, got=dict(asked_for.KINDS), lost=[])
+
+
+def perfect_tables():
+    return dict(tables.FLOORS)
 
 
 def perfect_common():
@@ -708,6 +719,84 @@ class Guardrails(unittest.TestCase):
         self.assertTrue(common.engineering(summary))
         self.assertEqual(common.engineering(perfect_common()), [])
 
+    def test_the_requests_for_a_program_are_pinned_and_each_names_what_it_wants(self):
+        rows = asked_for.rows(v.CORE)
+        self.assertEqual(len(rows), asked_for.TOTAL)
+        for kind, question, patterns in rows:
+            with self.subTest(question=question):
+                self.assertEqual('\t' in question, kind == 'second')
+                self.assertTrue(all(len(pattern) > 1 and re.compile(pattern) for pattern in patterns))
+        with tempfile.TemporaryDirectory() as folder:
+            core = Path(folder)
+            (core / 'evaluation').mkdir()
+            changed = (v.CORE / 'evaluation' / asked_for.FILE).read_text(encoding='utf-8') + '# more\n'
+            (core / 'evaluation' / asked_for.FILE).write_text(changed, encoding='utf-8', newline='\n')
+            with self.assertRaises(ValueError):
+                asked_for.rows(core)
+
+    def test_a_program_counts_only_with_all_that_was_asked_for(self):
+        wanted = [r'Servo::new\(', r'turn_to\(90']
+        self.assertTrue(asked_for.has_all(wanted, dict(code='let s = Servo::new(pin);\ns.turn_to(90.deg());')))
+        self.assertFalse(asked_for.has_all(wanted, dict(code='let s = Servo::new(pin);\ns.turn_to(45.deg());')))
+        self.assertFalse(asked_for.has_all(wanted, dict(code='', text='Servo::new( turn_to(90')))
+        self.assertFalse(asked_for.has_all(wanted, dict()))
+        records = asked_for.evaluate(lambda *_: dict(voice='ask/unknown', related=[]), v.CORE)
+        summary = asked_for.score(v.CORE, records)
+        self.assertEqual(len(summary['lost']), asked_for.TOTAL)
+        self.assertTrue(asked_for.engineering(summary))
+        self.assertEqual(asked_for.engineering(perfect_asked_for()), [])
+
+    def test_a_number_has_to_be_in_the_lines_and_not_only_in_the_title(self):
+        plain = {question: patterns for table, question, patterns in tables.questions() if table == 'plain'}
+        self.assertEqual(len(plain), tables.TOTALS['plain'])
+        self.assertFalse(any('{' in question for question in plain))
+        wanted = plain['print hello 5 times']
+        self.assertTrue(tables.fits(wanted, 'for _ in 0..5 {\n    println!("hello");\n    wait_ms(500);\n}'))
+        self.assertFalse(tables.fits(wanted, 'println!("hello");  // 5 times'))
+        self.assertFalse(tables.fits(wanted, 'for _ in 0..50 {\n    println!("hello");\n}'))
+        # A wait on the other side of the deed is another program.
+        wanted = plain['turn on the relay after 8 seconds']
+        self.assertTrue(tables.fits(wanted, 'wait_ms(8000);\nrelay.high();'))
+        self.assertFalse(tables.fits(wanted, 'relay.high();\nwait_ms(8000);'))
+
+    def test_a_program_of_hers_that_does_not_build_is_no_pass(self):
+        v.write_json(self.path / 'lia.json', dict(
+            tables={'turn on the relay': 'relay.high();', 'the relay on': 'relay.high();', 'nothing': ''},
+            asked_for=[dict(question='beep\twith a relay', answer=dict(code='buzzer.beep();', put=True)),
+                       dict(question='what is a relay', answer=dict(code='relay', put=False))]))
+        with patch.object(tables, 'DIFFERENT', 2):
+            self.assertEqual(set(v.programs_of_hers(self.path)), {'relay.high();', 'buzzer.beep();'})
+            with self.assertRaises(ValueError):
+                v.check_given(self.path)
+            for board in v.GIVEN_BOARDS:
+                (self.path / 'boards' / board).mkdir(parents=True)
+                (self.path / 'boards' / board / 'given.log').write_text('Board: 2 different programs, 0 warnings, ok=true\n', encoding='utf-8')
+            self.assertEqual(v.check_given(self.path), dict(given=2, given_boards=3))
+            for bad in ('2 different programs, 0 warnings, ok=false', '2 different programs, 1 warnings, ok=true', '1 different programs, 0 warnings, ok=true'):
+                (self.path / 'boards' / board / 'given.log').write_text(f'Board: {bad}\n', encoding='utf-8')
+                with self.assertRaises(ValueError):
+                    v.check_given(self.path)
+        with self.assertRaises(ValueError):
+            v.programs_of_hers(self.path)
+
+    def test_the_tables_hold_every_combination_and_a_lost_one_is_seen(self):
+        rows = tables.questions()
+        self.assertEqual(len({question for _, question, _ in rows}), sum(tables.TOTALS.values()))
+        self.assertEqual(tables.fingerprint(), tables.SHA)
+        self.assertTrue(all(re.compile(pattern) for _, _, patterns in rows for pattern in patterns))
+        self.assertTrue(all(tables.FLOORS[table] <= tables.TOTALS[table] for table in tables.TOTALS))
+        self.assertEqual(tables.score({}), dict.fromkeys(tables.TOTALS, 0))
+        self.assertTrue(tables.engineering(tables.score({})))
+        self.assertEqual(tables.engineering(perfect_tables()), [])
+        self.assertEqual(len(tables.engineering(perfect_tables() | dict(together=223))), 1)
+
+    def test_a_servo_has_to_open_before_it_waits(self):
+        wanted = tables.DEEDS['open a servo and close it after 3 seconds']
+        opens = 'let mut servo = Servo::new(PIN_A);\nservo.turn_to(90, 500);\n    wait_ms(3000);\nservo.turn_to(0, 500);'
+        waits = 'let mut servo = Servo::new(PIN_A);\nwait_ms(3000);\nservo.turn_to(90, 500);'
+        self.assertTrue(tables.fits(wanted, opens))
+        self.assertFalse(tables.fits(wanted, waits))
+
     def test_the_drawn_sums_are_the_same_each_time_and_a_lost_sign_is_seen(self):
         drawn = list(formulas.cases())
         self.assertEqual(drawn, list(formulas.cases()))
@@ -835,6 +924,7 @@ class Guardrails(unittest.TestCase):
                                      correct_stops=76, false_refusals=0, unexpected_code=0),
                       round9=perfect_round9(), round10=perfect_round10(), round11=perfect_round11(),
                       round12=perfect_round12(), round13=perfect_round13(), common=perfect_common(),
+                      asked_for=perfect_asked_for(), tables=perfect_tables(),
                       formulas=perfect_formulas(), pieces=perfect_pieces(), strips=perfect_strips())
         stages['assistant']['metrics'] = {'lia': scores}
         gate = v.release_state(info)
@@ -894,6 +984,10 @@ class Guardrails(unittest.TestCase):
                              ('common', perfect_common() | dict(about=dict(right=common.ABOUT_FLOOR - 1, offered=61))),
                              ('common', perfect_common() | dict(talks=dict(right=common.TALKS_FLOOR - 1, offered=99))),
                              ('common', perfect_common() | dict(total=599)),
+                             ('asked_for', {}), ('asked_for', perfect_asked_for() | dict(total=3)),
+                             ('asked_for', perfect_asked_for() | dict(lost=['servo to 90 degrees'])),
+                             ('tables', {}), ('tables', perfect_tables() | dict(together=223)),
+                             ('tables', perfect_tables() | dict(controls=3647)),
                              ('formulas', {}), ('formulas', perfect_formulas() | dict(wrong=['-40 c in f: 104'])),
                              ('formulas', perfect_formulas() | dict(left=['10k and 4.7k in parallel'])),
                              ('formulas', perfect_formulas() | dict(total=3)),

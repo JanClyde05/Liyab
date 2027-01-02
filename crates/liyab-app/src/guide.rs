@@ -194,6 +194,7 @@ pub const PARTS: &[&str] = &[
     "side.lia",
     "side.ask",
     "side.board",
+    "ask.history",
     "explain",
     "step-through",
     "lesson.nav",

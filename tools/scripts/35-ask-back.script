@@ -8,11 +8,10 @@ wait 0.3
 rail none
 think 0
 side ask
-# On a page, on a keypad, or that of the Wi-Fi: she cannot know, so she asks.
-ask how do I ask for a password
+# A scan, a wire or an address: she cannot know, so she asks.
+ask help with i2c error
 wait 0.6
 expect ask Which of these do you mean?
-expect ask A page that asks for the Wi-Fi password
 shot scratch\shots\35-which-of-these.png
 # The pointer on the first of them, and a press: the note is said.
 point-lia choice
@@ -20,10 +19,10 @@ wait 0.4
 shot scratch\shots\35-the-first-one.png
 click
 wait 0.6
-expect ask Let the board ask on a page.
+expect ask I2C
 shot scratch\shots\35-the-one-that-was-meant.png
-# Of which bus, and to what? None of them: she says that she has no note, and no longer offers anything.
-ask is the wire too long
+# Which display, and what of it? None of them: she says that she has no note, and no longer offers anything.
+ask help with the display
 wait 0.4
 expect ask Which of these do you mean?
 point-lia none

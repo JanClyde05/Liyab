@@ -33,6 +33,7 @@ points = [
     "Is the number of a card enough to open a door?",
 ]
 say = "A tag is a chip with a coil and no battery. The reader makes a field, the tag lives on it and sends its number back over a few centimeters. With an RC522 on the SPI pins your board reads that number, the UID, and compares it with a list. A number can be copied, so it is good for a cupboard and not for a bank. Some cards also hold small blocks that can be read and written with a key."
+example = "rfid"
 manner = "wire"
 see = ["rc522", "spi", "security"]
 
@@ -549,6 +550,7 @@ points = [
     "Do I need two boards for Wi-Fi and sensors?",
 ]
 say = "One board does both. With Embassy each job is a task: one keeps the connection, one reads the sensor and hands the value on through a channel. Never wait with a delay that holds the processor, or the connection starves. On the older ESP32 the second converter cannot measure while Wi-Fi is on, so take a pin from 32 to 39. And readings may jump when the radio sends: take the middle of several."
+example = "mqtt-publish"
 lesson = "channels"
 manner = "radio"
 see = ["adc-wifi", "executor", "channels", "noise"]
@@ -658,6 +660,7 @@ points = [
     "Why can my board not open an ordinary website?",
 ]
 say = "The board sends a GET request and gets text back. Many sites offer their data for programs, an API, mostly as JSON: take that, and not the page for people, which is large and changes. Nearly all want HTTPS, and that needs much memory. Read only what you need, into a buffer that is large enough, and close the connection. Ask seldom, since most sites limit how often you may, and some want a key."
+example = "http-get"
 manner = "radio"
 see = ["http", "https", "json", "https-memory"]
 
@@ -816,6 +819,7 @@ points = [
     "How do I connect a motion sensor?",
 ]
 say = "A PIR sees warmth that moves. The HC-SR501 takes 5 volts and gives 3.3 to a pin: high means motion. After power on it needs about a minute, and reports nonsense until then. One knob sets how far it sees, the other how long it stays high, from some seconds to five minutes: turn that one all the way down first. With the jumper at H each motion starts this time anew, at L it does not. Sun, warm air and a radio close by wake it for nothing."
+example = "kit-pir"
 lesson = "a-motion-sensor"
 manner = "wire"
 see = ["wire-a-sensor", "levels", "sensor-needs-time", "interrupts"]
@@ -874,6 +878,7 @@ points = [
     "Why can I read the number of a card and not its blocks?",
 ]
 say = "The number of a card can be read by anybody. Its blocks are locked: a MIFARE Classic card has 16 sectors of four blocks, and each sector wants its key before you read or write it. The key of a new card is six bytes of 255. After a wrong key the card falls silent, so find and choose it again before you try once more. The last block of each sector holds the keys: write there by accident, and that sector is lost. Hold the card flat, within two centimeters."
+example = "rfid"
 lesson = "an-rfid-reader"
 manner = "fix"
 see = ["rfid", "rc522", "spi-wrong", "security"]
@@ -888,6 +893,7 @@ points = [
     "Can my board switch a television?",
 ]
 say = "A remote blinks its infrared LED 38,000 times a second, in long and short groups, and the lengths of the groups are the code. To read one take a receiver such as the VS1838B: it takes the fast blinking out and gives clean pulses, and the crate infrared turns them into numbers. To send, drive an infrared LED through a transistor in the same pattern: on an ESP32 the RMT does that. A television knows only its own codes, so read them from its remote first."
+example = "kit-ir-remote"
 lesson = "an-infrared-remote"
 manner = "radio"
 see = ["rmt", "transistor", "how-many-pulses", "timers"]
@@ -1564,6 +1570,7 @@ points = [
     "What does a board do to publish a value?",
 ]
 say = "First a broker: Mosquitto on your own computer, or a public one for a trial. Then the board joins the Wi-Fi, opens a connection to the broker on port 1883, says who it is, and publishes a text under a topic. Watch that topic on the computer, with MQTT Explorer for example, and you see it arrive. Give each device a name of its own, or the broker puts the older one out. The example for MQTT in Liyab goes these steps one by one."
+example = "mqtt-publish"
 lesson = "mqtt"
 manner = "radio"
 see = ["mqtt", "mqtt-fails", "mqtt-crate", "mqtt-or-http"]
@@ -1874,6 +1881,7 @@ points = [
     "Why does my phone leave the network of the board?",
 ]
 say = "After you have signed in, the phone asks for its test page again, to see whether the internet is there now. If the board still answers with its own page, the phone believes it has to sign in once more. So once the password is saved, answer the test as the phone hopes for: Android wants an empty reply with the number 204, Apple a page with the word Success. Better still, join the real network then and switch the network of the board off."
+example = "wifi-portal"
 lesson = "a-setup-page"
 manner = "fix"
 see = ["captive-portal", "setup-page", "wifi-credentials"]
@@ -1888,6 +1896,7 @@ points = [
     "Should I take server-sent events or a WebSocket?",
 ]
 say = "They let a board push news to a web page over plain HTTP. The page opens one request with EventSource, and the board never ends its answer. For each reading it sends a line that begins with data and a colon, and an empty line after it. If the line breaks, the browser joins again by itself. It goes one way, from the board to the page, which is all a live graph needs. When the page has to talk back often, take a WebSocket."
+example = "web-socket"
 lesson = "a-live-page"
 manner = "radio"
 see = ["websocket", "web-server", "http"]
@@ -2035,6 +2044,7 @@ async fn beat() {
 // In main, which is async and is handed the spawner:
 // spawner.spawn(beat().unwrap());
 """
+example = "async-ticker"
 lesson = "timers-and-tickers"
 manner = "code"
 see = ["async", "executor", "task-argument", "embassy-or-hal"]
@@ -2519,6 +2529,7 @@ points = [
     "How do I count how often my board woke up?",
 ]
 say = "In deep sleep the RAM of an ESP32 loses its power, and your variables with it. A small part stays on, the RTC memory: 8 kilobytes on an ESP32-C3. A static that is marked for it, with the attribute ram of esp-hal and rtc_fast, still has its value when the board wakes. It is gone when the power goes altogether, so what matters for months belongs in the flash. Look at the reason for the start first: after a fresh one the value holds nothing yet."
+example = "deep-sleep"
 lesson = "deep-sleep"
 manner = "chip"
 see = ["sleep", "light-or-deep-sleep", "flash-wear", "eeprom"]

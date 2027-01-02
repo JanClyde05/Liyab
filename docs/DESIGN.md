@@ -284,7 +284,7 @@ second, and Upload reads Sent.
 
 ### Her voice
 
-Every step of every lesson is recorded, and so are her greeting, the lines above and all she says in Ask: 5,777
+Every step of every lesson is recorded, and so are her greeting, the lines above and all she says in Ask: 5,798
 recordings, nearly 19 hours, in `assets/lia.bank`. They were made on this PC with Kokoro, the voice
 `af_heart` raised in pitch to sound younger, by `tools/make_lia.py`. Nothing is sent anywhere
 and the internet is not needed.
@@ -1262,6 +1262,60 @@ Between her own net, which knows the graded questions near by, and the judge, wh
 that stood there before, for the talk has some twenty bars on that scale.
 
 All of these nets have one form, `decide::Net`: signs brought to their middle and spread, one layer of units, one number.
+
+## A request with details (1 January)
+
+"Turn the servo to 45, wait 2 seconds and go back to 0" names a part, and the note on that part leaves out all that was wanted. Such a request has a
+small grammar: something that sets it off, something that is done, numbers with their units, an order, and a place where it is shown. It is read by rules, before any
+note is looked at (`wishes::in_detail`), and every word of the sentence has to be known to one of them. Where one is not, there is no program, and the old way goes on: a
+program that leaves out half of the request looks like an answer and is none.
+
+Each kind has a file under `tutor/wishes/`: `turns.rs` for a servo, `in_order.rs` for steps, `screens.rs` for a display, `shown_too.rs` for a display beside everything
+else and for several parts in one sentence, `colors.rs` and `matrix.rs`. What was understood stands in the title ("When it is hotter than 30 degrees, the fan runs, with
+the number on the LCD"), so that a misreading is seen at once.
+
+The words "using the Liyab library" say what a program is to be written with. They are taken off before the question is read (`tutor/with_the_library.rs`), unless the
+library is what is asked about.
+
+A program that was asked for stands above its wires. On a screen of 768 rows it had been out of sight, below the picture of the wires.
+
+"ESP32 uart code" names a subject and no part. Whoever writes "code" gets an answer with lines or with an example to open: a card with only words on it counts for less
+there, and a note can name its example (`example = "..."` in the notes).
+
+The pins are those of the board that is chosen. Behind the four spare ones come those that other parts use, and then any that nothing hangs on, so a keypad with its eight
+wires and a motor fit on an ESP32-C3 Super Mini. Where none is left there is no program. A test holds every program against the pins of each of the ten boards.
+
+People write such a request in everyday words, and with some that no list has: "press the button and the relay turns on for 2 seconds and then shuts off", "a PIR doggy door with a
+servo". Where the strict reading gives nothing, a looser one looks for three things wherever they stand: what sets it off, what is done, and how long. It puts them into one plain
+sentence, "turn on the relay for 2 seconds when the button is pressed", and that goes the strict way (`tutor/wishes/heard.rs`). So there is one place that writes programs, and the title
+says what she understood. Up to three words may be strange to her, and she says which ones she left out. A phone, a web page, a "not", or a part that the program would not have: then she
+does not guess. What nobody has said she puts in and says so ("For how long you did not say: 5 seconds stand here").
+
+Steppers (`steppers.rs`), the two directions of a motor (`motors.rs`) and several buttons, knobs or typed words (`by_hand.rs`) have files of their own. So have what is told from the computer (`typed.rs`), two keys for one thing (`two_keys.rs`),
+and lights, moves and displays that are more than one part switched on and off (`more_ways.rs`). An RGB LED that is named gets three pins of its own in every one of these programs, and the light of the board keeps its own way.
+Before any of them reads a request, three ways to say it are put right that each of them would read wrong (`reworded.rs`, `as_it_is_meant`): a servo that presses a button is not set off by one, "turn both off after 5 seconds" is how long
+they are on, and the name of an Arduino library stands for its part. What sets a thing off is never left out, a time behind "more than" belongs to the cause, and what is switched on for a while is switched off again, each thing of it.
+Who names one part and what it shall do gets the wires and the lines of that part below an answer that is words alone (`known.rs`, `with_its_lines`).
+Which of them has a program for a request is asked without the network (`liyab-check ask-each FILE --by-request`), so a table of thousands of requests takes a minute. What they know was taken from titles that
+people wrote, and a stepper is either the small one on four pins or one behind a driver, where somebody names an A4988 or a NEMA.
+
+Before a program is given, the numbers of the request are looked for in its lines: "10 seconds", "5 times", "45 degrees", "60 percent" (`tutor/wishes/read_again.rs`). A number may be shared out, as 30 minutes into 5 and 25, and may come
+out of a loop that waits. Where one is missing, "Not in these lines yet: 3 times" stands above what she says of the program. This look knows nothing of the rules that wrote the program, so it also holds for rules that are written later.
+
+What no board can tell is not guessed at: when the rain stops, what the voltage of an outlet is, a photo on paper (`tutor/elsewhere.rs`). Each is known by its form, and
+"tell me when the rain stops" is still a rain sensor.
+
+## The chats (1 January)
+
+Every question is kept with its answer, so that it is found again after a restart. **History**, at the top of Ask, opens the page: by the day, with a search, a bin beside each
+chat, and Undo for twelve seconds. Two small arrows over an answer go to the one before it and the next one. Under an answer stand **It helped** and **Not this**.
+
+They are lines of JSON in `chats.jsonl` in Liyab's home, one for each question, the newest last, 3,000 at the most. A new one is only added, so that a computer that loses
+power loses one at most. What is written down is the answer itself, and not the question alone: a newer Lia may say something else, and what somebody looks for is what he
+read. Nothing is sent. **Save a copy** writes text to read, or the lines themselves where the name ends in `.jsonl`, for whoever wants to hand them over:
+`tools/from_chats.py` makes a list of them that she can learn from, with addresses and long numbers taken out.
+
+Whoever does not want it takes the tick from **Keep my chats**, and **Delete all** deletes the list of unanswered questions as well.
 
 ## The serial monitor holds still (25 December)
 

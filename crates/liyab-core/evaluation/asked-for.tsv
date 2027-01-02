@@ -1,0 +1,708 @@
+# Who asks for a program gets one (docs/research/44-what-was-asked-for-and-what-she-gave.md): the kind of request, the question before it if there
+# was one, the request, and the patterns that the lines of its program have to have, with && between them. Written and read by the AI assistant that
+# develops Liyab, 1 and 2 January 2027. The titles of the kind forum are by people on the Arduino site of Stack Exchange, on Stack Overflow and on
+# Electronics (CC BY-SA 4.0), and docs/research/round30 names the question of each. They guard, and measure nothing any more.
+part		pano gamitin ang hc-sr04 sa liyab	Ultrasonic::
+part		sample code for hc sr501 liyab	let motion = board\.input\(
+part		how can i make a ir obstacle sensor work with liyab	let sensor = board\.input\(
+part		whats the liyab code to run line sensor	let sensor = board\.input\(
+part		how do you write a program for sw420 with liyab	let sensor = board\.input\(
+part		paano mag code ng magnetic switch gamit ang liyab library	board\.input_pullup\(
+part		liyab library hall sensor example	board\.input_pullup\(
+part		how do i write a program for touch pad with the liyab libraries	let pad = board\.input\(
+part		how to program a microswitch in rust using liyab	board\.input_pullup\(
+part		how would i write code for dht11 using liyab prelude	Dht::
+part		what is the code for ds18b20 probe in liyab	Ds18b20::
+part		how to make lm35 work using liyab library	let mut sensor = board\.analog\(
+part		can i get a code of tmp36 that works	let mut sensor = board\.analog\(
+part		example program of thermistor using the liyab library	let mut sensor = board\.analog\(
+part		how do you write a program for thermocouple with liyab	board\.output\( && board\.input\(
+part		i want to use bmp280 what code do i need	Bme280::
+part		help me write the code for sht3x	Sht31::
+part		write a code that uses aht21	Aht20::
+part		how to make gy 302 work using liyab library	Bh1750::
+part		can you make me a program for photoresistor	let mut light = board\.analog\(
+part		create a sketch for mq 2 with the liyab libraries	let mut gas = board\.analog\(
+part		how to make a code for soil moisture sensor using the liyab library	let mut probe = board\.analog\(
+part		can i get a code of rain sensor that works	let mut rain = board\.analog\(
+part		how can i make a water sensor work with liyab	board\.analog\( && board\.output\(
+part		basic code for flow sensor	let flow = board\.input\(
+part		turbidity meter sketch	let mut sensor = board\.analog\(
+part		how to make ph sensor work using liyab library	let mut probe = board\.analog\(
+part		make me a tds meter code	let mut sensor = board\.analog\(
+part		i want to use fire sensor what code do i need	let flame = board\.input\(
+part		teach me how to code a ky 037 with liyab's library	let sound = board\.input\(
+part		show me mpu 6050 example code	Mpu6050::
+part		whats the liyab code to run tcs3200	board\.output\( && board\.input\(
+part		can i get a code of current meter that works	Ina219::
+part		show me acs 712 example code	let mut sensor = board\.analog\(
+part		example program of sct-013 using the liyab library	let mut clamp = board\.analog\(
+part		pano gamitin ang load cell sa liyab	Hx711::
+part		i need a code for ky 039 please	let mut sensor = board\.analog\(
+part		how to make a code for ad8232 using the liyab library	board\.analog\( && board\.input\(
+part		can you make me a program for pushbutton	Button::
+part		help me write the code for joystick	board\.analog\( && board\.input_pullup\(
+part		write a code that uses ky 040	RotaryEncoder::
+part		how do you write a program for rotary selector switch with liyab	board\.input_pullup\(
+part		sample code for matrix keypad liyab	Keypad::
+part		liyab library ir receiver example	IrRemote::
+part		how to code led with resistor in liyab	Light::
+part		example program of rgb light using the liyab library	board\.pwm\(
+part		lia can you code a ws2812 for me	Strip::
+part		show me neopixel matrix example code	Strip::
+part		i want to use 12 volt led strip what code do i need	board\.pwm\(
+part		write a code that uses piezo	Buzzer::
+part		show me microphone example code	let mut microphone = board\.analog\(
+part		write a code that uses laser	let mut laser = board\.output\(
+part		oled ssd1306 tutorial with code liyab	Oled::
+part		what is the code for lcd display i2c in liyab	Lcd::
+part		how do i code a tm1637 using the liyab library	Tm1637::
+part		how do i write a program for 7 segment with the liyab libraries	board\.output\(
+part		how to program a max7219 in rust using liyab	Max7219::
+part		servo motor tutorial with code liyab	Servo::
+part		how do i write a program for stepper with the liyab libraries	Stepper::
+part		code for a4988 esp32 c3	let mut step = board\.output\(
+part		how to program a motor driver in rust using liyab	Motor::
+part		basic code for drv8833	Motor::
+part		make a simple tb6612 program using liyab ide	Motor::
+part		what is the code for ibt 2 in liyab	Motor::
+part		small motor tutorial with code liyab	board\.pwm\(
+part		how do i write a program for submersible pump with the liyab libraries	let mut pump = board\.output\(
+part		liyab library vibration motor example	let mut shake = board\.output\(
+part		liyab library brushless ac motor example	Servo::
+part		liyab library relay example	let mut relay = board\.output\(
+part		unsa ang code para sa ssr sa liyab	let mut relay = board\.output\(
+part		how do i code a irlz44n using the liyab library	let mut load = board\.output\(
+part		how do i code a transistor using the liyab library	let mut load = board\.output\(
+part		code for pc817 optocoupler esp32 c3	let mut signal = board\.output\(
+part		solenoid lock code using liyab library	board\.output\( && board\.button
+part		give an example on how to use heating pad with liyab library	let mut heater = board\.output\(
+part		i need a code for ultrasonic mist maker please	let mut mist = board\.output\(
+part		basic code for rtc	Ds3231::
+part		how to use ads 1115 with the liyab library	Ads1115::
+part		i need a code for mcp3008 please	board\.output\( && board\.input\(
+part		make me a 74hc 595 code	ShiftRegister::
+part		how do i write a program for pcf8574a with the liyab libraries	Pcf8574::
+part		liyab library cd4051 example	board\.analog\( && board\.output\(
+part		create a sketch for gps module with the liyab libraries	Gps::
+part		lia can you code a hc05 for me	board\.led && heard\(\)
+part		voltage sensor code using liyab library	let mut sensor = board\.analog\(
+part		how can i make a zmpt101b module work with liyab	let mut sensor = board\.analog\(
+part		how to make a code for bend sensor using the liyab library	let mut flex = board\.analog\(
+part		fsr tutorial with code liyab	let mut pad = board\.analog\(
+part		i want to use emg what code do i need	let mut muscle = board\.analog\(
+part		how do i write a program for wind vane with the liyab libraries	let mut vane = board\.analog\(
+part		how to make electric linear actuator work using liyab library	Motor::
+part		write a code that uses peltier module	let mut cooler = board\.output\(
+part		create a sketch for tilt switch with the liyab libraries	board\.input_pullup\(
+part		vl53l1x code using liyab library	board\.i2c\( && 0x29
+part		liyab library mlx90614 example	board\.i2c\( && 0x5A
+part		how to use co2 detector with the liyab library	board\.i2c\( && 0x62
+part		give me the code for mh-z19	board\.serial\(RX,\ TX,\ 9600\)
+part		how to make pms7003 work using liyab library	board\.serial\(RX,\ TX,\ 9600\)
+part		how do i code a gy 291 using the liyab library	board\.i2c\( && 0x53
+part		liyab library qmc5883l example	board\.i2c\( && 0x0D
+part		can you make me a program for tcs34725	board\.i2c\( && 0x29
+part		make me a gesture sensor code	board\.i2c\( && 0x39
+part		give me the code for pzem004t	board\.serial\(RX,\ TX,\ 9600\)
+part		create a sketch for max30100 with the liyab libraries	board\.i2c\( && 0x57
+part		how to make a code for potentiometer using the liyab library	analog\(
+part		teach me how to code a dfplayer mini with liyab's library	board\.serial\(RX,\ TX,\ 9600\)
+part		mcp23017 code using liyab library	board\.i2c\( && 0x20
+part		how to program a pca9685 in rust using liyab	board\.i2c\( && 0x40
+part		what is the code for at24c256 in liyab	board\.i2c\( && 0x50
+part		how do i write a program for pn532 with the liyab libraries	board\.i2c\( && 0x24
+part		write a code that uses gsm module	board\.serial\(RX,\ TX,\ 9600\)
+pair		code for potentiometer with oled using the liyab library	analog\(|Analog:: && Oled::
+pair		code for servo motor with potentiometer using the liyab library	analog\(|Analog:: && Servo::
+pair		can you make a code for potentiometer and relay	analog\(|Analog:: && output\(
+pair		control neopixel with potentiometer	analog\(|Analog:: && Strip::
+pair		how to display button value on oled using liyab library	board\.button|Button::|input_pullup\( && Oled::
+pair		how to make a button control the servo motor using liyab	board\.button|Button::|input_pullup\( && Servo::
+pair		button and relay code	board\.button|Button::|input_pullup\( && output\(
+pair		can you make a code for button and neopixel	board\.button|Button::|input_pullup\( && Strip::
+pair		ultrasonic sensor and oled code	Ultrasonic:: && Oled::
+pair		code for servo motor with ultrasonic sensor using the liyab library	Ultrasonic:: && Servo::
+pair		can you make a code for ultrasonic sensor and relay	Ultrasonic:: && output\(
+pair		control neopixel with ultrasonic sensor	Ultrasonic:: && Strip::
+pair		hc-sr04 and oled code	Ultrasonic:: && Oled::
+pair		how to control a servo motor using a hc-sr04	Ultrasonic:: && Servo::
+pair		how to make a hc-sr04 control the relay using liyab	Ultrasonic:: && output\(
+pair		hc-sr04 and neopixel code	Ultrasonic:: && Strip::
+pair		dht11 and oled code	Dht:: && Oled::
+pair		control servo motor with dht11	Dht:: && Servo::
+pair		can you make a code for dht11 and relay	Dht:: && output\(
+pair		control neopixel with dht11	Dht:: && Strip::
+pair		show the dht22 reading on the oled	Dht:: && Oled::
+pair		control servo motor with dht22	Dht:: && Servo::
+pair		how to make a dht22 control the relay using liyab	Dht:: && output\(
+pair		how to make a dht22 control the neopixel using liyab	Dht:: && Strip::
+pair		how to display temperature sensor value on oled using liyab library	Dht::|Ds18b20::|Bme280::|Aht20::|Sht31::|analog\( && Oled::
+pair		code for servo motor with temperature sensor using the liyab library	Dht::|Ds18b20::|Bme280::|Aht20::|Sht31::|analog\( && Servo::
+pair		control relay with temperature sensor	Dht::|Ds18b20::|Bme280::|Aht20::|Sht31::|analog\( && output\(
+pair		control neopixel with temperature sensor	Dht::|Ds18b20::|Bme280::|Aht20::|Sht31::|analog\( && Strip::
+pair		show the ldr reading on the oled	analog\( && Oled::
+pair		ldr and servo motor code	analog\( && Servo::
+pair		can you make a code for ldr and relay	analog\( && output\(
+pair		how to make a ldr control the neopixel using liyab	analog\( && Strip::
+pair		pir sensor and oled code	input\( && Oled::
+pair		how to control a servo motor using a pir sensor	input\( && Servo::
+pair		how to control a relay using a pir sensor	input\( && output\(
+pair		how to control a neopixel using a pir sensor	input\( && Strip::
+pair		how to display motion sensor value on oled using liyab library	input\( && Oled::
+pair		can you make a code for motion sensor and servo motor	input\( && Servo::
+pair		code for relay with motion sensor using the liyab library	input\( && output\(
+pair		control neopixel with motion sensor	input\( && Strip::
+pair		show the soil moisture sensor reading on the oled	analog\( && Oled::
+pair		how to make a soil moisture sensor control the servo motor using liyab	analog\( && Servo::
+pair		how to control a relay using a soil moisture sensor	analog\( && output\(
+pair		code for neopixel with soil moisture sensor using the liyab library	analog\( && Strip::
+pair		code for gas sensor with oled using the liyab library	analog\( && Oled::
+pair		how to make a gas sensor control the servo motor using liyab	analog\( && Servo::
+pair		code for relay with gas sensor using the liyab library	analog\( && output\(
+pair		code for neopixel with gas sensor using the liyab library	analog\( && Strip::
+pair		code for rotary encoder with oled using the liyab library	RotaryEncoder:: && Oled::
+pair		control servo motor with rotary encoder	RotaryEncoder:: && Servo::
+pair		rotary encoder and relay code	RotaryEncoder:: && output\(
+pair		how to make a rotary encoder control the neopixel using liyab	RotaryEncoder:: && Strip::
+pair		how to display ir remote value on oled using liyab library	IrRemote:: && Oled::
+pair		how to make a ir remote control the servo motor using liyab	IrRemote:: && Servo::
+pair		code for relay with ir remote using the liyab library	IrRemote:: && output\(
+pair		control neopixel with ir remote	IrRemote:: && Strip::
+pair		how to display keypad value on oled using liyab library	Keypad:: && Oled::
+pair		keypad and servo motor code	Keypad:: && Servo::
+pair		how to make a keypad control the relay using liyab	Keypad:: && output\(
+pair		can you make a code for keypad and neopixel	Keypad:: && Strip::
+pair		load cell and oled code	Hx711:: && Oled::
+pair		load cell and servo motor code	Hx711:: && Servo::
+pair		control relay with load cell	Hx711:: && output\(
+pair		code for neopixel with load cell using the liyab library	Hx711:: && Strip::
+pair		show the mpu6050 reading on the oled	Mpu6050:: && Oled::
+pair		how to make a mpu6050 control the servo motor using liyab	Mpu6050:: && Servo::
+pair		code for relay with mpu6050 using the liyab library	Mpu6050:: && output\(
+pair		control neopixel with mpu6050	Mpu6050:: && Strip::
+pair		how to display joystick value on oled using liyab library	analog\( && Oled::
+pair		how to make a joystick control the servo motor using liyab	analog\( && Servo::
+pair		can you make a code for joystick and relay	analog\( && output\(
+pair		can you make a code for joystick and neopixel	analog\( && Strip::
+pair		can you make a code for flame sensor and oled	input|analog\( && Oled::
+pair		control servo motor with flame sensor	input|analog\( && Servo::
+pair		how to make a flame sensor control the relay using liyab	input|analog\( && output\(
+pair		control neopixel with flame sensor	input|analog\( && Strip::
+pair		touch sensor and oled code	input && Oled::
+pair		touch sensor and servo motor code	input && Servo::
+pair		how to make a touch sensor control the relay using liyab	input && output\(
+pair		how to control a neopixel using a touch sensor	input && Strip::
+second	my board is not detected	code for hc-sr04 esp32 c3	Ultrasonic::
+second	how does an ultrasonic sensor work	show me ir obstacle sensor example code	let sensor = board\.input\(
+second	how do I code a servo motor using the liyab library	pano gamitin ang reed switch sa liyab	board\.input_pullup\(
+second	my board is not detected	show me touch sensor example code	let pad = board\.input\(
+second	what is ownership in rust	sample code for dht22 liyab	Dht::
+second	how do i connect to wifi	how can i make a lm35 work with liyab	let mut sensor = board\.analog\(
+second	how to use oled in liyab	show me thermistor example code	let mut sensor = board\.analog\(
+second	my board is not detected	make me a bme280 code	Bme280::
+second	code for dht11	can you make me a program for aht20	Aht20::
+second	make me a buzzer code	write a code that uses bh1750	Bh1750::
+second	what is ownership in rust	make me a gas sensor code	let mut gas = board\.analog\(
+second	make me a buzzer code	how to code soil moisture sensor in liyab	let mut probe = board\.analog\(
+second	code for dht11	how to program a water level sensor in rust using liyab	board\.analog\( && board\.output\(
+second	how do I code a servo motor using the liyab library	i want to use turbidity sensor what code do i need	let mut sensor = board\.analog\(
+second	my board is not detected	pano gamitin ang tds sensor sa liyab	let mut sensor = board\.analog\(
+second	code for dht11	what is the code for sound sensor in liyab	let sound = board\.input\(
+second	how to use oled in liyab	acs712 sketch	let mut sensor = board\.analog\(
+second	what is ownership in rust	code for ad8232 esp32 c3	board\.analog\( && board\.input\(
+second	what is pwm	write a code that uses rotary encoder	RotaryEncoder::
+second	how to use oled in liyab	give me the code for keypad	Keypad::
+second	how do I code a servo motor using the liyab library	how to program a led in rust using liyab	Light::
+second	what is pwm	give me the code for ws2812 strip	Strip::
+second	how does an ultrasonic sensor work	can you make me a program for 12 volt led strip	board\.pwm\(
+second	what is ownership in rust	how to code microphone in liyab	let mut microphone = board\.analog\(
+second	code for dht11	i need a code for laser module please	let mut laser = board\.output\(
+second	what is a resistor	how to code lcd 1602 in liyab	Lcd::
+second	how do i connect to wifi	sample code for 7 segment display liyab	board\.output\(
+second	how does an ultrasonic sensor work	how to program a servo in rust using liyab	Servo::
+second	how do I code a servo motor using the liyab library	code for a4988 esp32 c3	let mut step = board\.output\(
+second	how to use oled in liyab	i want to use drv8833 what code do i need	Motor::
+second	how do I code a servo motor using the liyab library	can you make me a program for bts7960	Motor::
+second	how to use oled in liyab	make me a water pump code	let mut pump = board\.output\(
+second	how do I code a servo motor using the liyab library	how can i make a brushless motor work with liyab	Servo::
+second	how do I code a servo motor using the liyab library	how to code solid state relay in liyab	let mut relay = board\.output\(
+second	how do I code a servo motor using the liyab library	code for transistor esp32 c3	let mut load = board\.output\(
+second	what is pwm	pano gamitin ang solenoid lock sa liyab	board\.output\( && board\.button
+second	what is ownership in rust	give me the code for mist maker	let mut mist = board\.output\(
+second	what is ownership in rust	what is the code for ads1115 in liyab	Ads1115::
+second	how do i connect to wifi	make me a shift register code	ShiftRegister::
+second	code for dht11	can you make me a program for zmpt101b	let mut sensor = board\.analog\(
+second	make me a buzzer code	pano gamitin ang force sensor sa liyab	let mut pad = board\.analog\(
+second	what is ownership in rust	how to code wind vane in liyab	let mut vane = board\.analog\(
+second	how do I code a servo motor using the liyab library	how to code peltier module in liyab	let mut cooler = board\.output\(
+second	what is pwm	vl53l0x sketch	board\.i2c\( && 0x29
+second	what is a resistor	i need a code for mh-z19 please	board\.serial\(RX,\ TX,\ 9600\)
+second	how do I code a servo motor using the liyab library	can you make me a program for adxl345	board\.i2c\( && 0x53
+second	make me a buzzer code	can you make me a program for tcs34725	board\.i2c\( && 0x29
+second	how do I code a servo motor using the liyab library	make me a apds9960 code	board\.i2c\( && 0x39
+second	how does an ultrasonic sensor work	can you make me a program for pzem-004t	board\.serial\(RX,\ TX,\ 9600\)
+second	how does an ultrasonic sensor work	what is the code for max30102 in liyab	board\.i2c\( && 0x57
+second	what is ownership in rust	i want to use potentiometer what code do i need	analog\(
+second	how does an ultrasonic sensor work	can you make me a program for mcp23017	board\.i2c\( && 0x20
+second	code for dht11	i want to use pca9685 what code do i need	board\.i2c\( && 0x40
+second	what is ownership in rust	pn532 sketch	board\.i2c\( && 0x24
+second	how to use oled in liyab	make me a sim800l code	board\.serial\(RX,\ TX,\ 9600\)
+second	how do I code a servo motor using the liyab library	how can i make a esp-01 work with liyab	board\.serial\(RX,\ TX,\ 115_200\)
+details		move the servo to 90 degrees	Servo::new\( && turn_to\(90
+details		set servo angle to 120	Servo::new\( && turn_to\(120
+details		how to rotate a servo to 45 degrees in liyab	Servo::new\( && turn_to\(45
+details		turn servo to 45 then wait 2 seconds then go back to 0	Servo::new\( && 45 && 2000 && turn_to\(0|, 0
+details		move servo to 0, wait 1 second, move to 180, wait 1 second and repeat	Servo::new\( && 180 && 1000 && loop
+details		servo goes to 30 then 60 then 90	Servo::new\( && 30 && 60 && 90
+details		sweep servo 3 times then stop	Servo::new\( && 0\.\.3 && turn_to\(
+details		sweep the servo from 20 to 160 degrees	Servo::new\( && 20\.\.=?160
+details		move servo slowly from 0 to 90	Servo::new\( && 0\.\.=?90
+details		make the servo move slowly	Servo::new\( && 0\.\.=?\d+
+details		servo sweep fast	Servo::new\( && turn_to\(
+details		servo on pin 5	Servo::new\((board\.pin\()?5\)
+details		control servo on pin 4 using liyab library	Servo::new\((board\.pin\()?4\)
+details		code for two servos	(?s)Servo::new.*Servo::new
+details		move two servos at the same time	(?s)Servo::new.*Servo::new
+details		press button to open servo, press again to close	Servo::new\( && was_pressed && is_open \{ 90 \} else \{ 0 \}
+details		servo moves when motion is detected	Servo::new\( && \.input\w*\( && turn_to\(
+details		servo opens when distance is less than 10 cm	Servo::new\( && Ultrasonic::new && 10
+details		open the gate with servo when a car is near and close it after 5 seconds	Servo::new\( && Ultrasonic::new && 5000
+details		move servo when it is dark	Servo::new\( && \.analog\(
+details		servo controlled by joystick	Servo::new\( && \.analog\(
+details		type the angle in the serial monitor to move the servo	Servo::new\( && heard\(\)
+details		move servo with ir remote	Servo::new\( && IrRemote
+details		show the servo angle on the oled while i turn a potentiometer	Servo::new\( && Oled:: && \.analog\(
+details		control servo with potentiometer and display the angle on lcd	Servo::new\( && Lcd:: && \.analog\(
+details		servo moves 10 degrees every time i press the button	Servo::new\( && was_pressed && 10
+details		set the servo to 90 for 3 seconds then back to 0	Servo::new\( && 90 && 3000 && turn_to\(0|, 0
+details		rotate servo left and right	Servo::new\( && turn_to\(
+details		servo and oled show the angle	Servo::new\( && Oled::
+details		show hello world on the oled	Oled:: && Hello
+details		oled code that shows hello world using the liyab library	Oled:: && Hello
+details		show my name on the oled	Oled:: && print
+details		display "JC" on the oled	Oled:: && \"JC\"
+details		print the text Liyab IDE on the oled	Oled:: && Liyab IDE
+details		show welcome in the center of the oled	Oled:: && [Ww]elcome && go_to\([1-9]
+details		how to center text on the oled	Oled:: && go_to\([1-9]
+details		write big text on oled	Oled:: && print_big
+details		show hello in big letters on the oled	Oled:: && print_big && [Hh]ello
+details		show hello on the first line and world on the second line of the oled	Oled:: && [Hh]ello && [Ww]orld && go_to|\\n
+details		clear the oled screen	Oled:: && \.clear\(\)
+details		how to clear the oled before writing new text	Oled:: && \.clear\(\)
+details		display a counter on the oled that goes up every second	Oled:: && count && 1000
+details		count from 0 to 100 on the oled	Oled:: && 100\b
+details		countdown from 10 on the oled	Oled:: && 10 && rev\(\)|-= 1
+details		countdown timer 60 seconds on oled	Oled:: && 60 && rev\(\)|-= 1
+details		stopwatch on the oled with a button	Oled:: && milsec\(\) && button|Button
+details		blink text on the oled	Oled:: && \.clear\(\) && loop
+details		scroll text on the oled	Oled:: && loop
+details		show the temperature on the oled	Oled:: && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20
+details		show temperature and humidity from dht11 on oled	Oled:: && dht11 && humidity
+details		show the distance on the oled using hc-sr04	Oled:: && Ultrasonic::new
+details		show soil moisture on the oled	Oled:: && \.analog\(
+details		show light level on the oled	Oled:: && \.analog\(|Bh1750
+details		show battery voltage on the oled	Oled:: && \.analog\(|Ina219
+details		show the button state on the oled	Oled:: && button|Button
+details		show potentiometer value as a bar on the oled	Oled:: && \.analog\( && for |bar|rectangle|block
+details		draw a circle on the oled	Oled:: && circle\(
+details		draw a line on oled	Oled:: && line\(
+details		draw a rectangle on the oled	Oled:: && rectangle\(
+details		show a smiley face on the oled	Oled:: && circle\(|stamp\(|:\)
+details		show a heart on the oled	Oled:: && stamp\(|bitmap\(|disc\(
+details		show a bitmap logo on the oled	Oled:: && stamp\(|bitmap\(
+details		show an image on the oled	Oled:: && stamp\(|bitmap\(
+details		invert the oled colors	Oled:: && invert\(
+details		turn off the oled	Oled:: && \.(off|clear|sleep)\(
+details		change the brightness of the oled	Oled:: && brightness\(
+details		show ON when button is pressed and OFF when released on the oled	Oled:: && is_pressed && ON && OFF
+details		show motion detected on the oled when pir is triggered	Oled:: && \.input\w*\( && [Mm]otion
+details		show a menu on the oled	Oled:: && button|Button
+details		show the time from ds3231 on oled	Oled:: && Ds3231
+details		show date and time on the oled	Oled:: && Ds3231
+details		show random number on oled every second	Oled:: && random\( && 1000
+details		display two sensors on the oled, dht22 and ldr	Oled:: && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && \.analog\(
+details		show temperature on the oled and turn on a fan when it is above 30	Oled:: && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && 30 && fan|relay
+details		make an oled clock	Oled:: && Ds3231
+details		bouncing ball animation on the oled	Oled:: && loop && circle\(|disc\(|print
+details		print hello on the first row of the lcd	Lcd:: && [Hh]ello
+details		show temperature on lcd and humidity on the second row	Lcd:: && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && go_to\(0, 1\)
+details		scroll text on the lcd	Lcd:: && loop
+details		count up on the lcd	Lcd:: && count
+details		turn off the lcd backlight	Lcd:: && backlight\(false\)
+details		welcome message on lcd for 3 seconds then show temperature	Lcd:: && 3000 && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20
+details		traffic light with red yellow green led	(?s)Light::at.*Light::at.*Light::at && loop
+details		red led for 5 seconds then green led for 3 seconds then repeat	(?s)Light::at.*Light::at && 5000 && 3000 && loop
+details		turn relay on for 5 seconds and off for 10 seconds	output\( && 5000 && 10_?000 && loop
+details		blink led 5 times then stop	0\.\.5
+details		play a 1000 hz tone for 2 seconds	tone\(1000, 2000
+details		beep 3 times when button is pressed	Buzzer:: && 0\.\.3 && button|Button
+details		play happy birthday on the buzzer	Buzzer:: && tone\(
+details		motor forward 2 seconds then backward 2 seconds	Motor::new && speed\(\d && speed\(- && 2000
+details		dc motor half speed for 5 seconds then stop	Motor::new && speed\(50 && 5000 && stop\(\)
+details		stepper one turn clockwise then one turn back	Stepper::new && turn\(360 && turn\(-360
+details		stepper 90 degrees every second	Stepper::new && turn\(90 && 1000
+details		rgb led red green blue one second each	255, 0, 0|100, 0, 0 && 0, 255, 0|0, 100, 0 && 0, 0, 255|0, 0, 100 && 1000
+details		neopixel strip all blue	Strip::new && 0, 0, 255
+details		neopixel rainbow	Strip::new
+details		fade led in and out	brightness\(
+details		relay on when temperature is above 35 and off when below 30	Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && 35 && 30 && output\(
+details		buzzer alarm when gas is detected and show warning on oled	Buzzer:: && Oled:: && \.analog\(|input
+details		turn on the led and show ON in the oled when button is pressed	led && Oled:: && button|Button && ON
+details		show number 42 on 4 digit display	Tm1637:: && 42
+details		count up on the tm1637 every second	Tm1637:: && 1000
+details		show temperature on the 4 digit display	Tm1637:: && Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20
+details		led matrix show a heart	Max7219::
+details		automatic trash bin with servo and ultrasonic sensor	Servo::new\( && Ultrasonic::new
+details		smart parking with servo ir sensor and oled	Servo::new\( && input|Ultrasonic
+details		door lock with keypad and servo	Servo::new\( && Keypad::
+details		make a program that reads a dht11 and moves a servo when temperature is above 30	Servo::new\( && dht11 && 30
+details		read potentiometer and show value on oled and serial monitor	\.analog\( && Oled:: && println!
+details		pir sensor, buzzer and led alarm	\.input\w*\( && Buzzer:: && led|Light
+details		ultrasonic distance with buzzer that beeps faster when closer	Ultrasonic::new && Buzzer::
+details		soil moisture with relay pump and lcd	\.analog\( && output\( && Lcd::
+details		temperature controlled fan with oled display	Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && fan|relay|Motor && Oled::
+details		turn on led when dark and show status on oled	\.analog\( && Oled:: && led|Light
+details		please write a program that turns my servo to 135 degrees	Servo::new\( && 135
+details		i want the sg90 to go to 60 degrees, stay there for 4 seconds and return to 0	Servo::new\( && 60 && 4000 && \b0\b
+details		servo: 0 degrees, then 90 degrees, then 180 degrees, one second between each	Servo::new\( && 90 && 180 && 1000
+details		how can i make a servo sweep between 30 and 150 using liyab	Servo::new\( && 30\.\.=?150
+details		repeat the servo sweep 5 times	Servo::new\( && 0\.\.5
+details		gently move the servo to 180	Servo::new\( && 180
+details		the servo is on gpio 6, turn it to 30 degrees	Servo::new\((board\.pin\()?6\) && 30
+details		i have two sg90 servos, give me the code to run both	(?s)Servo::new.*Servo::new
+details		servo motor turns 180 when pir detects a person	Servo::new\( && \.input\w*\( && 180
+details		open the lid with a servo if my hand is closer than 15 cm	Servo::new\( && Ultrasonic::new && 15
+details		close the curtain with a servo when it gets bright	Servo::new\( && \.analog\(
+details		turn the servo by hand with a rotary knob	Servo::new\( && \.analog\(|RotaryEncoder
+details		send the servo angle from the computer	Servo::new\( && heard\(\)
+details		potentiometer moves the servo and the oled shows how many degrees	Servo::new\( && Oled:: && \.analog\(
+details		each button press turns the servo 20 degrees further	Servo::new\( && was_pressed && 20
+details		put "Good morning" on the oled display	Oled:: && Good morning
+details		write my name JUAN on the oled	Oled:: && JUAN
+details		display WELCOME in large letters in the middle of the oled	Oled:: && print_big && WELCOME
+details		i want hello at the top and bye at the bottom of the oled	Oled:: && [Hh]ello && [Bb]ye
+details		erase what is on the oled	Oled:: && \.clear\(\)
+details		number on the oled that increases by one each second	Oled:: && count && 1000
+details		count down from 30 to 0 on the oled display	Oled:: && 30 && rev\(\)|-= 1
+details		how to make a timer on the oled that counts seconds	Oled:: && 1000|milsec
+details		make hello flash on the oled	Oled:: && [Hh]ello && \.clear\(\)
+details		moving text on the oled display	Oled:: && loop
+details		oled that shows room temperature and humidity using a dht22	Oled:: && dht22 && humidity
+details		ultrasonic sensor with oled showing the cm	Oled:: && Ultrasonic::new
+details		display the reading of my ldr on the oled	Oled:: && \.analog\(
+details		show how full the tank is as a bar on the oled	Oled:: && Ultrasonic::new|\.analog\(
+details		oled draw circle with radius 20	Oled:: && circle\(.*20
+details		draw a box around the text on the oled	Oled:: && rectangle\(
+details		display a happy face on the oled	Oled:: && circle\(|stamp\(
+details		how do i put my school logo on the oled	Oled:: && stamp\(|bitmap\(
+details		make the oled black on white	Oled:: && invert\(
+details		make the oled less bright	Oled:: && brightness\(
+details		display PRESSED on the oled as long as i hold the button	Oled:: && is_pressed && PRESSED
+details		show intruder on the oled if the pir sees someone	Oled:: && \.input\w*\( && [Ii]ntruder
+details		oled and ds3231 clock code	Oled:: && Ds3231
+details		dice on the oled when i press a button	Oled:: && random\( && button|Button
+details		dht11 on the oled with a red led when it is hotter than 32	Oled:: && dht11 && 32 && led|Light
+details		write hi on row 1 and hello on row 2 of the lcd 16x2	Lcd:: && [Hh]i && [Hh]ello && go_to\(0, 1\)|\\n
+details		lcd that says starting for 2 seconds and then the distance	Lcd:: && 2000 && Ultrasonic::new
+details		make the lcd light go off	Lcd:: && backlight\(false\)
+details		count the button presses on the lcd	Lcd:: && button|Button && count
+details		red for 4 seconds, yellow for 1 second, green for 4 seconds traffic light	(?s)Light::at.*Light::at.*Light::at && 4000 && 1000
+details		green led 2 seconds, then red led 2 seconds, forever	(?s)Light::at.*Light::at && 2000 && loop
+details		pump on for 10 seconds, off for one minute, again and again	output\( && 10_?000 && 60_?000 && loop
+details		buzzer 500 hertz for one second	tone\(500, 1000
+details		motor runs forward for 3 seconds, stops for 1 second and then reverses	Motor::new && 3000 && speed\(-
+details		run the dc motor at 80 percent for 10 seconds	Motor::new && speed\(80 && 10_?000
+details		turn the stepper half a turn, wait a second, then turn it back	Stepper::new && turn\(180 && turn\(-180
+details		cycle the rgb light through red, green and blue	255, 0, 0|100, 0, 0 && 0, 255, 0|0, 100, 0 && 0, 0, 255|0, 0, 100
+details		ws2812 strip red	Strip::new && 255, 0, 0
+details		heater on below 18 degrees and off above 22	Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && 18 && 22 && output\(
+details		when smoke is detected sound the buzzer and write FIRE on the lcd	Buzzer:: && Lcd:: && FIRE
+details		press the button to turn on the light and show it on the lcd	Lcd:: && button|Button && led|Light
+details		show 1234 on the tm1637	Tm1637:: && 1234
+details		humidity on the 4 digit display	Tm1637:: && humidity
+details		touchless trash can code with sg90 and hcsr04	Servo::new\( && Ultrasonic::new
+details		parking sensor with ultrasonic, buzzer and oled	Ultrasonic::new && Buzzer:: && Oled::
+details		lock that opens with a code from a keypad using a servo	Servo::new\( && Keypad::
+details		read the dht22 and switch on a relay above 28 degrees	dht22 && 28 && output\(
+details		show the knob value on the oled and on the computer	\.analog\( && Oled:: && println!
+details		plant watering with soil sensor, pump and oled	\.analog\( && output\( && Oled::
+details		fan that starts at 30 degrees and the lcd shows the temperature	Dht::dht(11|22)|Sht31|Aht20|Bme280|Ds18b20 && 30 && Lcd::
+details		burglar alarm with pir, buzzer and lcd	\.input\w*\( && Buzzer:: && Lcd::
+details		night light with ldr and the state on the oled	\.analog\( && Oled::
+details		servo to 90 when button pressed and back to 0 when released	Servo::new\( && is_pressed\(\) \{ 90 \} else \{ 0 \}
+details		servo random angle every 2 seconds	Servo::new\( && random\(181\) && wait_ms\(1500\)
+details		show uptime on oled	Oled:: && count \+= 1 && wait_ms\(1000\)
+details		hold the button to keep the servo at 90, let go and it goes back	Servo::new\( && is_pressed\(\) \{ 90 \} else \{ 0 \}
+forum		display one text on the LCD when i send '1' as serial data and another text if i send '2'	(Lcd|LcdScreen|TextLcd|Lcd\w*):: && heard\w*\( && ['\"]1 && ['\"]2
+forum		LCD displaying 4 different texts when 4 different buttons are pressed	(Lcd|LcdScreen|TextLcd|Lcd\w*):: && (?s)((is_pressed|was_pressed|is_low).*(is_pressed|was_pressed|is_low).*(is_pressed|was_pressed|is_low).*(is_pressed|was_pressed|is_low)|\[.*\].*(is_pressed|was_pressed|is_low))
+forum		push button down counter from 500 to 000	(is_pressed|was_pressed|is_low|is_high|is_on)\( && \b500\b && - ?=? ?1|saturating_sub|\.rev\(
+forum		print speed of a dc motor on lcd using encoder	(Lcd|LcdScreen|TextLcd|Lcd\w*):: && Encoder|encoder|turns|pulses|edges|falls|count
+forum		display the position of the servo on the ssd1306	Servo::new\( && Oled:: && (?s)write!|text|say|print
+forum		turn servo 90 degrees anti-clockwise when a switch is pressed and then turn back	Servo::new\( && (is_pressed|was_pressed|is_low|is_high|is_on)\( && \b90\b
+forum		with a single pushbutton the servo goes to one position, push again to go back	Servo::new\( && was_pressed\(
+forum		how to run a servo 180 degrees and stop	Servo::new\( && \b180\b
+forum		PIR motion sensor doggy door with servo	Servo::new\( && \.input\w*\( && turn_to\(
+forum		sweeping servo 90 degrees	Servo::new\( && \b90\b
+forum		how can I display text on OLED	Oled:: && (say|text|write|print|line)\w*!?\(
+forum		scroll text on an OLED	Oled:: && loop|for 
+forum		digital clock on a 16x2 lcd	(Lcd|LcdScreen|TextLcd|Lcd\w*):: && (?i)clock|rtc|seconds|minute
+forum		show 23 ºC on the lcd with the degree sign	(Lcd|LcdScreen|TextLcd|Lcd\w*):: && \b23\b|23 && °|º|\\u\{b0\}|\\u\{df\}|0xDF|\\xdf|degree
+forum		relay on for 3 seconds every 20 minutes	\.output\w*\(|Relay && \b(3_?000|3 ?\* ?1_?000)\b && \b(1200_?000|1200|20 ?\* ?60|60 ?\* ?20|minutes?|mins?)\b|\b1_?197_?000\b
+forum		feed the fish once a day for 3 seconds with a servo	Servo::new\( && \b(3_?000|3 ?\* ?1_?000)\b && \b(86_?400_?000|86_?397_?000|86_?400|24 ?\* ?60|24|day)\b
+forum		turn on a relay when a limit switch is activated, for 10 seconds, then cut out	\.output\w*\(|Relay && \.(input\w*|button)\w*\(|is_pressed|was_pressed && \b(10_?000|10 ?\* ?1_?000)\b
+forum		activate a relay from a reed switch for a few seconds and then deactivate	\.output\w*\(|Relay && \.(input\w*|button)\w*\(|is_pressed|was_pressed|is_low && wait_ms\(|_ms
+forum		turn on a light for 1 minute when the lid is closed	\.output\w*\(|led|Led && \.(input\w*|button)\w*\(|is_pressed|was_pressed|is_low && \b(60_?000|60|1 ?\* ?60|60 ?\* ?1|minutes?|mins?)\b
+forum		DHT20 and OLED together	(?i)dht20|aht && Oled::
+forum		temperature and humidity from a DHT11 on an OLED	(?i)dht && Oled:: && (?i)humid
+forum		rotary angle sensor with the voltage shown as a small bar on a 0.96 oled	Oled:: && \.analog\w*\( && (?i)bar|rectangle|block|millivolts|line
+forum		when I hold down the button the servo moves forward	Servo::new\( && is_pressed\(
+forum		turn a relay on between 9:30am and 6:00pm	\.output\w*\(|Relay && \b9\b.*\b30\b|\b570\b|9:30|\(9, 30 && \b18\b|\b1080\b
+forum		the horn relay follows the push button	\.output\w*\(|Relay && is_pressed\(|is_low\(
+forum		press the button and the relay turns on for 2 seconds and then shuts off	\.output\w*\(|Relay && was_pressed\(|is_pressed\( && \b(2_?000|2 ?\* ?1_?000)\b
+forum		Changing direction of DC motor	Motor::
+forum		How to change brightness of LED light?	board\.led
+forum		Arduino Temperature Display	Dht:: && Oled::
+forum		LED brightness control using rotary encoder	RotaryEncoder:: && board\.led
+forum		How to stop LED from lighting up above distance with arduino?	Ultrasonic:: && board\.led
+forum		Driving multiple stepper motors	Stepper::
+forum		How to control a stepper motor using Infrared IR Receiver?	IrRemote:: && Stepper::
+forum		Changing stepper Motor speed	Stepper::
+forum		How to write to the second line of a display?	Oled::
+forum		How to make Built in LED blink systematically?	board\.led
+forum		Arduino push button relay control	board\.output\( && board\.button
+forum		DC Motor speed control by using pwm	Motor:: && board\.analog\(
+forum		how to make this work auto on off led with fading	board\.led
+forum		LED Blinking Using Push button	board\.button && board\.led
+forum		Control Fan Speed Using ESP8266	Motor:: && board\.analog\(
+forum		Arduino Tower Pro SG90 Continuous rotation servo Control	Servo::
+forum		Using PIR to activate electromagnets on a relay module	board\.output\( && board\.input\(
+forum		Arduino PWM fading led	board\.led
+forum		Arduino push button relay control and led	Light:: && board\.output\( && board\.button
+forum		Blink Adafruit_NeoPixel	Strip::
+forum		Stepper Motor button control with A4988 Driver	board\.output\( && board\.button
+forum		How can I put this display SSD1306 to sleep?	Oled::
+forum		How to turn led ON when pushing the boot button on an esp32	board\.button && board\.led
+forum		DC Motor control with an Arduino	board\.pwm\(
+forum		Arduino stepper control by program	Stepper::
+forum		How can I make motor vibrate using arduino depending on the ultrasonic distance?	Ultrasonic:: && board\.output\(
+forum		Arduino : How to Print Data (character) From Serial on LCD Screen?	Lcd:: && heard\(\)
+forum		How to turn on Solenoid based on Soil Moisture value?	board\.analog\( && board\.output\(
+forum		How can I stop my Servo rotating?	Servo::
+forum		Controlling DC motor with joystick using Arduino	Motor:: && board\.analog\(
+forum		Button Relay Control	board\.output\( && board\.button
+forum		Control motor DC with buttons	Motor:: && Button::
+forum		How to toggle LED and motor on button press?	board\.output\( && board\.button && board\.led
+forum		Using L298N to control DC Motor	Motor::
+forum		Simultaneous servo control	Servo::
+forum		How to get LED code to run from Keypad presses	Keypad:: && board\.led
+forum		Controlling a servo motor with a touch sensor	Servo:: && board\.input\(
+forum		Arduino Servo with Serial	Servo:: && heard\(\)
+forum		RGB LED strip with Arduino	Strip::
+forum		RGB LED Strips with Arduino	Strip::
+forum		Using a relay to control a lamp	let mut relay = board\.output\(
+forum		Arduino Temperature sensor with a LED	Dht:: && board\.led
+forum		Turning on led every half hour	board\.led
+forum		Arduino using LCD	Lcd::
+forum		Controlling 3 stepper motors simultaneously	let mut first = board\.output\(
+forum		Random Blink LEDs	board\.led
+forum		Trying to print text on LCD display from Arduino trinket	Lcd::
+forum		7 segment with arduino	board\.output\(
+forum		Relay for controlling a water pump motor	let mut pump = board\.output\(
+forum		7-segment display code	board\.output\(
+forum		Making three led's blink at different times in Arduino	Light:: && Every::
+forum		Multiple tones with one piezo buzzer	Buzzer::
+forum		Toggle a led with a switch	board\.input_pullup\( && board\.led
+forum		Stepper motor control	Stepper::
+forum		Using a button to toggle an LED ON/OFF	board\.button && board\.led
+forum		Stop Buzzer after some seconds/time?	Buzzer::
+forum		Controlling DC motor with Pololu shield Arduino	board\.pwm\(
+forum		Turn on LEDS one after another	Light::
+forum		Make system with ultrasonic sensor and servo	Ultrasonic:: && Servo::
+forum		Using pushbutton to make Stepper motor rotate 90 degrees	Stepper:: && board\.button
+forum		DC Motor Control L298N	Motor::
+forum		Using an Arduino to rotate a DC motor once a minute (edited)	let mut motor = board\.output\(
+forum		DC motor fan speed control with Temperature Sensor	Dht:: && Motor::
+forum		DC Motor driver with Arduino	Motor::
+forum		Using a TIP122 to control a motor	board\.pwm\(
+forum		H-Bridge motor with Arduino	Motor::
+forum		Controlling a DC motor speed with Arduino	Motor:: && board\.analog\(
+forum		Control the relay using an arduino	let mut relay = board\.output\(
+forum		Turning on and off two set of Leds with two tactile button (push buttons)	Button:: && Light::
+forum		How to write a program that controls a motor	board\.pwm\(
+forum		Arduino scroll on sparkfun 2x16 LCD	Lcd::
+forum		I want to control my motor using an arduino serial monitor	Motor:: && heard\(\)
+forum		slider to control an LED	board\.analog\( && board\.led
+forum		Arduino with servo and RTC	Ds3231:: && Servo::
+forum		Arduino Button with LED	Light:: && board\.button
+forum		Scroll long text on OLED display	Oled::
+forum		Get value from a slider to control a servo with Arduino	Servo:: && board\.analog\(
+forum		Servo with Arduino	Servo::
+forum		C++ buzzer to play piano notes for an Arduino	Buzzer::
+forum		How to turn motor on/ff automatically using Arduino	let mut pump = board\.output\(
+forum		arduino accelerometer with servo motor	Mpu6050:: && Servo::
+forum		FastLED - How to Control specific LEDs	Strip::
+forum		Motor control using arduino board	board\.pwm\(
+forum		Trying to move servo motor via 3 buttons	Button:: && Servo::
+forum		LED blink & delay period	Every:: && board\.button && board\.led
+forum		Control multiple LEDs with multiple buttons	Button:: && Light::
+forum		Gradual change of PWM motor control	Servo::
+forum		Change the backlight of 2x16 LCD	Lcd::
+forum		RGB Led - mixing colors using analogWrite	board\.pwm\(
+forum		PIR Sensor that turns on DC Motors	board\.output\( && board\.input\(
+forum		Serial LED control	board\.led && heard\(\)
+forum		Using Arduino to allow continuous servo to go in the opposite direction	Servo::
+forum		Switching LED on and off using microcontroller	board\.led
+forum		Controlling 16x2 LCD backlight (I2C module)	Lcd::
+forum		Stopping motor DC with 2 limit switches	Motor:: && board\.input_pullup\(
+forum		how to function the dc motor for every 5 minutes	board\.output\( && wait_ms\(295_000\)
+forum		relay that triggers for 10 min every hour	board\.output\( && wait_ms\(10 \* 60_000\) && wait_ms\(50 \* 60_000\)
+forum		turn on a relay every 30 minutes for 5 minutes	board\.output\( && wait_ms\(5 \* 60_000\) && wait_ms\(25 \* 60_000\)
+forum		fan on every 30 mins and run for 5 mins	board\.output\( && wait_ms\(5 \* 60_000\) && wait_ms\(25 \* 60_000\)
+forum		fan goes on while the PIR senses activity and runs for 5 mins	board\.input\( && board\.output\( && wait_ms\(5 \* 60_000\)
+forum		relay 1 on for 1 hour then off for half an hour	board\.output\( && wait_ms\(60 \* 60_000\) && wait_ms\(30 \* 60_000\)
+forum		three push buttons and a servo: button one 45 to 90, button two 45 to 0, button three 45 to 25	Servo::new\( && first, 90\) && second, 0\) && third, 25\)
+table		Controlling LED using a button	board\.led|Light::at|lamp|\.pwm\( && button|Button::at
+table		LED control with LDR	board\.led|Light::at|lamp|\.pwm\( && analog\(|input
+table		Using the serial monitor to control LED	board\.led|Light::at|lamp|\.pwm\( && heard\(
+table		How to control a LED with a flame sensor?	board\.led|Light::at|lamp|\.pwm\( && input|analog
+table		IR sensor controlled LED	board\.led|Light::at|lamp|\.pwm\( && input\(|IrRemote
+table		relay with joystick	relay && analog\(
+table		Turn on a relay using a touch sensor	relay && input\(
+table		tilt sensor and relay	relay && input|Mpu6050
+table		water level sensor activated relay	relay && analog\(|input
+table		servo based on button	Servo::new && button|Button::at
+table		Controlling servo using a temperature sensor	Servo::new && Dht|Ds18b20|temperature
+table		servo control with soil moisture sensor	Servo::new && analog\(
+table		Using a gas sensor to control servo	Servo::new && analog\(|input
+table		How to control a servo with a timer?	Servo::new && wait_ms|Every|milsec
+table		ultrasonic sensor controlled DC motor	Motor::new|motor && Ultrasonic::new
+table		DC motor with IR remote	Motor::new|motor && IrRemote::new
+table		Turn on a DC motor using a reed switch	Motor::new|motor && input
+table		MPU6050 and DC motor	Motor::new|motor && Mpu6050::new
+table		stepper motor based on temperature sensor	Stepper::new|steps\( && Dht|Ds18b20|temperature
+table		Controlling stepper motor using a rotary encoder	Stepper::new|steps\( && RotaryEncoder::new
+table		stepper motor control with rain sensor	Stepper::new|steps\( && analog\(|input
+table		How to control a fan with a PIR sensor?	fan|Motor::new && motion|input\(
+table		keypad controlled fan	fan|Motor::new && Keypad::new
+table		fan with hall effect sensor	fan|Motor::new && input
+table		Turn on a fan using a DHT11	fan|Motor::new && Dht
+table		potentiometer and water pump	pump|Motor::new && analog\(
+table		sound sensor activated water pump	pump|Motor::new && analog\(|input\(
+table		water pump based on rotary encoder	pump|Motor::new && RotaryEncoder::new
+table		Controlling water pump using a water level sensor	pump|Motor::new && analog\(|input
+table		buzzer control with button	Buzzer::new|buzzer && button|Button::at
+table		Using an LDR to control buzzer	Buzzer::new|buzzer && analog\(|input
+table		How to control a buzzer with the serial monitor?	Buzzer::new|buzzer && heard\(
+table		flame sensor controlled buzzer	Buzzer::new|buzzer && input|analog
+table		buzzer with IR sensor	Buzzer::new|buzzer && input\(|IrRemote
+table		Turn on a LED strip using a joystick	Strip::new && analog\(
+table		touch sensor and LED strip	Strip::new && input\(
+table		tilt sensor activated LED strip	Strip::new && input|Mpu6050
+table		LED strip based on water level sensor	Strip::new && analog\(|input
+table		Controlling RGB LED using a switch	color\(|Strip::new && input_pullup|button|Button::at
+table		RGB LED control with temperature sensor	color\(|Strip::new && Dht|Ds18b20|temperature
+table		Using a soil moisture sensor to control RGB LED	color\(|Strip::new && analog\(
+table		How to control a RGB LED with a gas sensor?	color\(|Strip::new && analog\(|input
+table		solenoid with ultrasonic sensor	valve|solenoid|lock && Ultrasonic::new
+table		Turn on a solenoid using an IR remote	valve|solenoid|lock && IrRemote::new
+table		reed switch and solenoid	valve|solenoid|lock && input
+table		MPU6050 activated solenoid	valve|solenoid|lock && Mpu6050::new
+table		Controlling LCD using a sound sensor	Lcd::new && analog\(|input\(
+table		LCD control with rotary encoder	Lcd::new && RotaryEncoder::new
+table		Using a rain sensor to control LCD	Lcd::new && analog\(|input
+table		How to control a LCD with an RTC?	Lcd::new && Ds3231::new
+table		PIR sensor controlled OLED	Oled::new && motion|input\(
+table		OLED with keypad	Oled::new && Keypad::new
+table		Turn on a OLED using a hall effect sensor	Oled::new && input
+table		DHT11 and OLED	Oled::new && Dht
+table		potentiometer activated 7 segment display	Tm1637::new && analog\(
+table		7 segment display based on sound sensor	Tm1637::new && analog\(|input\(
+table		Controlling 7 segment display using a tilt sensor	Tm1637::new && input|Mpu6050
+table		7 segment display control with water level sensor	Tm1637::new && analog\(|input
+table		Blink an LED when a button is pressed	toggle\(\)|led\.on|lamp && wait_ms|Every|milsec && button|Button
+table		When the soil is dry, blink an LED	toggle\(\)|led\.on|lamp && wait_ms|Every|milsec && analog\(
+table		How to blink an LED if a flame is detected?	toggle\(\)|led\.on|lamp && wait_ms|Every|milsec && analog|input
+table		Blink an LED when a magnet is near	toggle\(\)|led\.on|lamp && wait_ms|Every|milsec && input
+table		When a sound is detected, fade an LED	brightness\(|percent\( && input|analog
+table		How to fade an LED if gas is detected?	brightness\(|percent\( && analog|input
+table		Fade an LED when the humidity is above 80 percent	brightness\(|percent\( && Dht
+table		When the distance is less than 10 cm, turn an LED red	color\( && Ultrasonic::new
+table		How to turn an LED red if the water level is low?	color\( && analog|input
+table		Turn an LED red when the joystick is pushed up	color\( && analog\(
+table		When it gets dark, sweep a servo	Servo::new && for angle|angle \+= && analog\(|input
+table		Sweep a servo when the potentiometer is above half	Servo::new && for angle|angle \+= && analog\(
+table		When the temperature is above 30 degrees, open a servo and close it after 3 seconds	Servo::new && turn_to\(90, 500\);\s*wait_ms\(3_?000\) && Dht|Ds18b20
+table		How to open a servo and close it after 3 seconds if a button on the remote is pressed?	Servo::new && turn_to\(90, 500\);\s*wait_ms\(3_?000\) && IrRemote::new
+table		Open a servo and close it after 3 seconds when the door opens	Servo::new && turn_to\(90, 500\);\s*wait_ms\(3_?000\) && input
+table		When motion is detected, reverse a DC motor	Motor::new|motor && input\(
+table		How to reverse a DC motor if a touch sensor is touched?	Motor::new|motor && input\(
+table		Reverse a DC motor when vibration is detected	Motor::new|motor && input
+table		When a button is pressed, stop a DC motor	motor && button|Button
+table		How to stop a DC motor if the soil is dry?	motor && analog\(
+table		Stop a DC motor when rain is detected	motor && analog|input
+table		When a magnet is near, stop a DC motor	motor && input
+table		How to turn a stepper motor one revolution if a sound is detected?	Stepper::new && turn\(360\) && input|analog
+table		Turn a stepper motor one revolution when a flame is detected	Stepper::new && turn\(360\) && analog|input
+table		When the humidity is above 80 percent, turn a stepper motor one revolution	Stepper::new && turn\(360\) && Dht
+table		How to beep a buzzer 3 times if the distance is less than 10 cm?	Buzzer::new && 0\.\.3 && Ultrasonic::new
+table		Beep a buzzer 3 times when gas is detected	Buzzer::new && 0\.\.3 && analog|input
+table		When the joystick is pushed up, beep a buzzer 3 times	Buzzer::new && 0\.\.3 && analog\(
+table		How to turn on a relay for 5 seconds if the temperature is above 30 degrees?	relay && 5000 && Dht|Ds18b20
+table		Turn on a relay for 5 seconds when a key on the keypad is pressed	relay && 5000 && Keypad::new
+table		When the door opens, turn on a relay for 5 seconds	relay && 5000 && input
+table		How to turn on a fan and an LED if motion is detected?	fan && led|lamp && input\(
+table		Turn on a fan and an LED when a button on the remote is pressed	fan && led|lamp && IrRemote::new
+table		When vibration is detected, turn on a fan and an LED	fan && led|lamp && input
+table		How to show a message on the LCD if a button is pressed?	Lcd::new && button|Button
+table		Show a message on the LCD when a touch sensor is touched	Lcd::new && input\(
+table		When rain is detected, show a message on the LCD	Lcd::new && analog|input
+table		How to show a message on the LCD if a magnet is near?	Lcd::new && input
+table		Count it on the OLED when the soil is dry	Oled::new && \+= 1 && analog\(
+table		When a flame is detected, count it on the OLED	Oled::new && \+= 1 && analog|input
+table		Print a message to the serial monitor when a sound is detected	println! && input|analog
+table		When gas is detected, print a message to the serial monitor	println! && analog|input
+table		How to print a message to the serial monitor if the joystick is pushed up?	println! && analog\(
+table		turn on the LED and the relay for 5 seconds	board\.led\.on\(\) && board\.led\.off\(\) && relay\.high\(\) && relay\.low\(\) && 5000
+table		turn on the LED and the fan when I press the button, then turn both off after 5 seconds	board\.led\.on\(\) && board\.led\.off\(\) && fan\.high\(\) && fan\.low\(\) && 5000
+table		When motion is detected, turn on the LED and the valve for 5 seconds	board\.led\.on\(\) && board\.led\.off\(\) && valve\.high\(\) && valve\.low\(\) && 5000
+table		Turn the relay and the pump on for 5 seconds when the button is pressed	relay\.high\(\) && relay\.low\(\) && pump\.high\(\) && pump\.low\(\) && 5000
+table		turn on the relay and the motor for 5 seconds	relay\.high\(\) && relay\.low\(\) && motor\.(high|speed)\( && motor\.(low|stop)\( && 5000
+table		turn on the relay and the heater when I press the button, then turn both off after 5 seconds	relay\.high\(\) && relay\.low\(\) && heater\.high\(\) && heater\.low\(\) && 5000
+table		When motion is detected, turn on the pump and the fan for 5 seconds	pump\.high\(\) && pump\.low\(\) && fan\.high\(\) && fan\.low\(\) && 5000
+table		Turn the pump and the valve on for 5 seconds when the button is pressed	pump\.high\(\) && pump\.low\(\) && valve\.high\(\) && valve\.low\(\) && 5000
+table		turn on the fan and the relay for 5 seconds	fan\.high\(\) && fan\.low\(\) && relay\.high\(\) && relay\.low\(\) && 5000
+table		turn on the fan and the buzzer when I press the button, then turn both off after 5 seconds	fan\.high\(\) && fan\.low\(\) && buzzer\.(tone|beep)\( && buzzer\.(tone|beep)\( && 5000
+table		When motion is detected, turn on the fan and the heater for 5 seconds	fan\.high\(\) && fan\.low\(\) && heater\.high\(\) && heater\.low\(\) && 5000
+table		Turn the buzzer and the pump on for 5 seconds when the button is pressed	buzzer\.(tone|beep)\( && buzzer\.(tone|beep)\( && pump\.high\(\) && pump\.low\(\) && 5000
+table		turn on the buzzer and the valve for 5 seconds	buzzer\.(tone|beep)\( && buzzer\.(tone|beep)\( && valve\.high\(\) && valve\.low\(\) && 5000
+table		turn on the motor and the LED when I press the button, then turn both off after 5 seconds	motor\.(high|speed)\( && motor\.(low|stop)\( && board\.led\.on\(\) && board\.led\.off\(\) && 5000
+table		When motion is detected, turn on the motor and the fan for 5 seconds	motor\.(high|speed)\( && motor\.(low|stop)\( && fan\.high\(\) && fan\.low\(\) && 5000
+table		Turn the motor and the heater on for 5 seconds when the button is pressed	motor\.(high|speed)\( && motor\.(low|stop)\( && heater\.high\(\) && heater\.low\(\) && 5000
+table		turn on the valve and the pump for 5 seconds	valve\.high\(\) && valve\.low\(\) && pump\.high\(\) && pump\.low\(\) && 5000
+table		turn on the valve and the buzzer when I press the button, then turn both off after 5 seconds	valve\.high\(\) && valve\.low\(\) && buzzer\.(tone|beep)\( && buzzer\.(tone|beep)\( && 5000
+table		When motion is detected, turn on the heater and the LED for 5 seconds	heater\.high\(\) && heater\.low\(\) && board\.led\.on\(\) && board\.led\.off\(\) && 5000
+table		Turn the heater and the fan on for 5 seconds when the button is pressed	heater\.high\(\) && heater\.low\(\) && fan\.high\(\) && fan\.low\(\) && 5000
+table		turn on the heater and the valve for 5 seconds	heater\.high\(\) && heater\.low\(\) && valve\.high\(\) && valve\.low\(\) && 5000
+table		Turn on the LED if a button is pressed for more than 20 seconds	board\.led\.on\(\) && button|Button && since && 20_000
+table		If the soil is dry for longer than 20 seconds then turn on the LED	board\.led\.on\(\) && analog\( && since && 20_000
+table		When the door opens for 20 seconds, turn on the LED	board\.led\.on\(\) && input && since && 20_000
+table		Sound the buzzer if the temperature is above 30 degrees for more than 20 seconds	buzzer\.(tone|beep)\( && Dht|Ds18b20 && since && 20_000
+table		If the water level is low for longer than 20 seconds then sound the buzzer	buzzer\.(tone|beep)\( && analog|input && since && 20_000
+table		When the humidity is above 80 percent for 20 seconds, sound the buzzer	buzzer\.(tone|beep)\( && Dht && since && 20_000
+table		Turn on the relay if the distance is less than 10 cm for more than 20 seconds	relay\.high\(\) && Ultrasonic::new && since && 20_000
+table		If a flame is detected for longer than 20 seconds then turn on the relay	relay\.high\(\) && analog|input && since && 20_000
+table		When a button is pressed for 20 seconds, turn off the fan	fan\.low\(\) && button|Button && since && 20_000
+table		Turn off the fan if a touch sensor is touched for more than 20 seconds	fan\.low\(\) && input\( && since && 20_000
+table		If the door opens for longer than 20 seconds then turn off the fan	fan\.low\(\) && input && since && 20_000
+table		When the temperature is above 30 degrees for 20 seconds, print a message	println! && Dht|Ds18b20 && since && 20_000
+table		Print a message if gas is detected for more than 20 seconds	println! && analog|input && since && 20_000
+table		If the humidity is above 80 percent for longer than 20 seconds then print a message	println! && Dht && since && 20_000
+table		When the distance is less than 10 cm for 20 seconds, turn on the pump	pump\.high\(\) && Ultrasonic::new && since && 20_000
+table		Turn on the pump if rain is detected for more than 20 seconds	pump\.high\(\) && analog|input && since && 20_000
+table		If a button is pressed for longer than 20 seconds then show a message on the LCD	Lcd::new && button|Button && since && 20_000
+table		When a touch sensor is touched for 20 seconds, show a message on the LCD	Lcd::new && input\( && since && 20_000
+table		Show a message on the LCD if the potentiometer is above half for more than 20 seconds	Lcd::new && analog\( && since && 20_000
+table		If the temperature is above 30 degrees for longer than 20 seconds then open the servo	Servo::new && Dht|Ds18b20 && since && 20_000
+table		When gas is detected for 20 seconds, open the servo	Servo::new && analog|input && since && 20_000
+table		Open the servo if a magnet is near for more than 20 seconds	Servo::new && input && since && 20_000

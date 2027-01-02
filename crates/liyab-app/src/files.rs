@@ -24,11 +24,15 @@ static OWNER: AtomicIsize = AtomicIsize::new(0);
 pub const TITLE_OPEN: &str = "Open a sketch";
 pub const TITLE_SAVE: &str = "Save the sketch as";
 pub const TITLE_WRITE: &str = "Write what the board said into a file";
+pub const TITLE_CHATS: &str = "Save a copy of my chats with Lia";
 /// The kinds of file each of them shows: a name and a pattern, each ended by a nought, and the list by
 /// one more. The first is the one that is chosen, and its end is put on a name that has none.
 const SKETCHES: (&str, &str) = ("Rust sketches (*.rs)\0*.rs\0All files (*.*)\0*.*\0\0", "rs");
 const WRITTEN: (&str, &str) =
     ("Text, as it came (*.txt)\0*.txt\0The numbers, as a table (*.csv)\0*.csv\0All files (*.*)\0*.*\0\0", "txt");
+
+const CHATS: (&str, &str) =
+    ("Text to read (*.txt)\0*.txt\0Lines for a program to learn from (*.jsonl)\0*.jsonl\0All files (*.*)\0*.*\0\0", "txt");
 
 /// The largest file Liyab opens as a sketch. A program for a microcontroller is a few
 /// thousand letters, and a file of many millions is something else that ends in `.rs`.
@@ -58,6 +62,11 @@ pub fn choose_to_save(folder: &Path, name: &str) -> Option<PathBuf> {
 /// Has a person say where the lines of the serial monitor are written, and as text or as a table.
 pub fn choose_to_write(folder: &Path, name: &str) -> Option<PathBuf> {
     os::choose(OWNER.load(Ordering::Relaxed), TITLE_WRITE, folder, name, true, WRITTEN)
+}
+
+/// Has a person say where a copy of the chats with Lia is written, and as what.
+pub fn choose_to_keep_chats(folder: &Path, name: &str) -> Option<PathBuf> {
+    os::choose(OWNER.load(Ordering::Relaxed), TITLE_CHATS, folder, name, true, CHATS)
 }
 
 /// Opens the folder of a file in File Explorer, with the file marked.

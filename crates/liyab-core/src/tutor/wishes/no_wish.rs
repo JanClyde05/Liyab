@@ -7,7 +7,24 @@
 use super::*;
 
 /// Words in a row that make a question, a complaint or another thing of it.
-const PHRASES: [&str; 53] = [
+const PHRASES: [&str; 69] = [
+    // Round 30: out of titles that people wrote. Something goes wrong, and nothing is wished for.
+    "stops working",
+    "stop working",
+    "stopped working",
+    "seems to",
+    "just oscillates",
+    "just vibrates",
+    "just beeps",
+    "takes time to",
+    "breaks oled",
+    "affecting lcd",
+    "affecting oled",
+    "vibration motor",
+    "vibration motors",
+    "sd card file",
+    "sharp memory",
+    "similar to",
     // Whether something is needed is no order.
     "do i need",
     "do i have to",

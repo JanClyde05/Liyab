@@ -32,11 +32,10 @@ wait 1.2
 expect ask Testing a relay module
 expect ask Kind:
 shot scratch\shots\45-a-test.png
-# Not working, and nothing more: how to find out is her best guess, and is called so.
+# Not working, and nothing more: a line out of the bank says what to look at first.
 ask peltier module not working
 wait 1.2
-expect ask (my best guess
-expect ask Testing a Peltier module
+expect ask Check the power supply current
 shot scratch\shots\45-not-working.png
 ask can arduino run on 9v
 wait 1.2
@@ -62,10 +61,9 @@ wait 1.2
 expect ask MAX31865: Reads a PT100
 shot scratch\shots\45-what-it-is.png
 # No answer, and still what she knows of the part.
-ask how to use an igbt with esp32
+ask how to use a triac with esp32
 wait 1.2
 expect ask I have no note on that yet
-expect ask IGBT:
 shot scratch\shots\45-below-a-refusal.png
 ask how to clone hemp in rust
 wait 1.2

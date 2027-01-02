@@ -2308,3 +2308,77 @@ hours of packaging, certifying and verifying it.
 - **A program between two builds answers like an old one.** Her numbers of the declared questions belong to the questions as they are, and where they do not fit she does without them, silently. Answers of such a build were read and wondered at. *Rule: ask a program whether it is whole before its answers are read.*
 - **Functions that live in a session die with it.** A call past its limit ended the session, and what had been written in it was gone. *Rule: what is used a second time is a file.*
 - **A copy that kept its date.** The recordings of her voice are one large file that is not in Git. A new one was copied into the second worktree with its old date, Cargo goes by the date, and for a night every program was built with the recordings of the day before: in one lesson she would have shown one step and spoken the next. All the files agreed with each other, only the program did not. One red test in the last whole run said so. *Rule: what is built in and is not in Git gets a new date when it is copied, and a test compares the program with the file (`the_bank_in_the_program_is_the_one_in_the_folder`). At the end of a round all tests are run, and not only those of the part that was worked on.*
+
+## From the thirtieth round, 1 January 2027: what was asked for and what she gave
+
+- **What the owner wanted had never been measured.** Twenty-nine rounds counted right answers to questions. He asked for the code of a servo and of an OLED, did not get it, and no list had such a request in it. *Rule: a list begins with what somebody who uses the program says he wanted. Two sentences of his showed more than 4,800 made ones.*
+- **The word for the tool was taken for the thing.** "How do I write a program for a servo with the Liyab libraries" was read as a question about a library, and 7 of 46 such questions got their program. *Rule: what says how an answer is to be made is taken off before the question is read.*
+- **"Fits" by a rule is not yet "fits".** A rule looked for the part and the numbers, and passed a program that asked whether something is near and then did nothing. Reading each program showed it, in an hour for 185. *Rule: a rule grades the answers, and one reading of all of them grades the rule.*
+- **Every program was built, and nobody had looked at its pins.** The list of her programs was checked with the names of the pins, and on a small board two names are one pin. The key of a keypad over a serial port had two wires on one. *Rule: what is checked is what somebody gets, with the board he has, and not the general form of it. All programs are held against the pins of all ten boards now.*
+- **A number of the wrong kind stood in a program nobody had built.** "Random number on the 4 digit display" passed its unit test and did not compile. *Rule: whatever writes programs is built for a board before its tests are believed.*
+- **A button on a card changed the talks.** The cards of the parts got a sketch to open, and a rule in the talk took every answer with a sketch for a program that was put together, and trusted it less. Behind "line follower robot", "what parts do I need" came to a shopping list. Only the guard set saw it. *Rule: before a field is filled in, look who else reads it.*
+- **A measure was taken with half of her switched off.** A note had been added, so the table of sentences was older than the notes, so her networks did not speak. The list looked as if the new rules had done harm. *Rule: every measure begins with `liyab-check gate`, and says what was at work.*
+- **A sealed list was spoiled by its own author.** Some of 68 kept requests went into the unit tests while the rules were written. The list counts as seen now, and a new one was made of titles out of forums, with its rules written before anybody asked them. *Rule: a sealed list lies in a file that no script opens before the day, and its mark is written down.*
+- **46 scripts press the buttons of the window, and nobody had pressed since Round 27.** Three rounds had changed what Lia says, and 8 of the scripts waited for words that are no
+  longer said. Six were only stale. Two showed something that had been lost: "esp32 uart code" came without code, and "how do I connect a ws2812b strip" without the wires. *Rule: the
+  scripts of the window run at the end of each round that touches an answer, and a stale one is read before it is mended.*
+- **On the lists I had written she was at 100 of 100, and on 36 titles that people had written at 31.** I knew which words the rules know, and wrote with them. The sealed list of titles out of forums
+  showed it in one reading. *Rule: a list written by whoever builds the thing says that it is built, and not that it helps. Beside it stands one that strangers wrote, and that one counts.*
+- **8,839 titles were an hour away.** The public interface of Stack Exchange gives them, 100 at a time, with what was asked in the very words of whoever asked. 1,401 of them want a program. Half were
+  read and worked on, and half stayed sealed. *Rule: before wishes are made up, look whether somebody has written them down already.*
+- **"Each word has to be known" was too strict by half.** It kept her from saying a wrong thing, and from saying a right one: people tell what it is for ("a doggy door", "the horn", "my sun shade"). Now what
+  sets it off, what is done and how long are looked for, and she says which words she left out. What stays strict are the words that change the wish: a phone, a web page, "not", a part that is named. *Rule:
+  know which words matter, and be strict with those.*
+- **The looser reading was right on the 528 titles beside it, and wrong on search words.** "Can LED lights cause a fire", "how to fix a motion sensor light", "night light parts": the words of a wish stand in them, and nobody
+  wants a program. 134,000 collected questions of earlier rounds went through the rules alone, which takes minutes and no network, and showed some 300 such answers. Now a deed has to be named, and a word that
+  joins it to what sets it off, or a time. Of 40,000 questions 23 get a program from it, and each of them wants one. *Rule: a rule that speaks more often is held against all that is stored before it is held against a list.*
+- **A light that was to blink faster blinked slower.** "The knob sets how fast the light blinks" had waited longer the farther the knob was turned, since Round 24, and its own test held the line as it was.
+  Reading the program beside the sentence showed it. *Rule: a test that is written from the program proves that it does what it does. The expected line is written from the sentence.*
+- **Steppers were asked for in 28 of 240 titles, and she had four programs for them.** What a class builds and what the notes are about are two lists, and nobody had laid one over the other. *Rule: count what is asked for by part,
+  and look for the part with many questions and few answers.*
+- **A tool without its home wrote into the home of the owner.** The checker was started by hand once, without the folder for tests, and built in the Liyab folder of the account. Nothing was lost. *Rule: every start goes through the one function that sets the folder.*
+- **A search through 140 GB cost five minutes and found nothing.** The path had been written down in a script weeks before. *Rule: ask the notes before the disk.*
+- **What was learned from a list was the list.** On 240 open titles the programs of her own rose from 27 to 109 in an evening, and on 113 sealed ones of the same people fitting programs rose from 29 to 38. Seven of those
+  113 ask for a part to be told from the serial monitor, and one got its program, for the one open title about it had a servo in it. *Rule: a list shows holes, and a mend for one sentence closes one of them. Ask what
+  kind of sentence it was, and how many others of that kind there are.*
+- **A table finds what no list shows.** 14 things times 27 causes times 10 ways to say it: an RGB LED had no program with any cause, a timer and a clock module set off nothing, and "a button on the remote" failed in each
+  of 45 sentences. No title had shown them as whole rows. *Rule: where a thing is made of two or three choices, write all of them down and ask them all. It takes a minute by machine.*
+- **A table was wrong first, and the program was blamed.** Two of the five ways an answer is found were not counted, and "how to control an LED with a button" stood there as a hole. *Rule: before a red table is believed, ask one
+  of its cells by hand.*
+- **A turn of a motor was half a turn.** The library counts 4,096 half steps, and a program written the evening before counted 2,048. Another promised "slowly" in its title and did not do it. Both had passed every rule, for the rules look for words.
+  *Rule: a number that comes from a part stands in one place, with the name of what it counts, and is read beside the library.*
+- **The wrong way round is worse than nothing.** "Use a limit switch to stop the stepper" had got a program that starts it, and "stop the servo when I press" one that turns it. *Rule: words that turn a wish round (stop, until,
+  from, without) are looked for first.*
+- **Helpers that stood only in memory were lost.** The program that runs the tools restarted at night, and with it went seventeen small functions and lists. The results were on the disk, and the way to read them was not. *Rule: what is
+  used twice is written to a file the same minute.*
+- **Everything slowed to a fifth.** Two renders of another project took the processor, and a build took 30 minutes in place of 5. What helped was not waiting better but asking less: of 1,476 guard questions only 37 are touched
+  by the rules that had changed, and those took three minutes. *Rule: before a long list is asked again, find out which of its questions can have changed at all.*
+- **A table called sixty wrong programs right.** "Open a servo and close it after 3 seconds" had `Servo::new` and `3000` in it, so the table counted it, with each of 20 causes. Read by eye, all of them waited three seconds
+  first and opened the servo then. *Rule: a mark says in which order the lines stand, and not only that they are there. And one program of each sort is read before a table is believed.*
+- **A time went to the wrong half of the sentence.** "If the door is open for more than a minute, sound the buzzer" had got a beep of one minute, and no door. Of 360 such sentences none was right, and no list had one. All are now.
+  *Rule: what sets a thing off may never be left out. A time that stands behind "more than", or between the cause and the deed, belongs to the cause.*
+- **Two things for ten seconds, and one of them ran on.** "Turn on the pump and the valve for 10 seconds" switched the valve off and left the pump running. Of 224 such sentences 21 were right, and now all. *Rule: what a program
+  switches on for a while it switches off as well. That is checked for each thing, and not for the last one.*
+- **`!degrees > 30` compiles.** In Rust it turns the bits of the number round and compares then. The line was put together out of two pieces that are right by themselves. *Rule: a compiler knows what is allowed, and not what is meant.
+  Where lines are put together, one of each sort is read.*
+- **A knob "above half" was a twentieth.** `kilo` counts from 0 to 1000, and "above 50" had stood there as 50. The relay switched on at the first touch. *Rule: a number has a scale, and where the words say percent the lines say so too.*
+- **A word that was learned broke what had worked.** "One revolution" had been read by the looser rules, as 360 degrees. Once the strict ones knew the word "revolution" they took the "one" for the angle. The stricter mark of the table
+  showed it within a minute. *Rule: when a word becomes known, look at the number that stands beside it.*
+- **A stepper turned all night.** "Turn the stepper when it is dark" turned it again and again for as long as it was dark. A beep may do that, and a motor may not. *Rule: ask of each deed whether once is meant.*
+- **Motion is not always a motion sensor.** "Smooth motion with a servo" got a program with a PIR. It took a list of strangers to show it, for nobody writes that into a table. *Rule: a word that is a thing in one sentence and a way
+  of moving in another needs a second word before it counts.*
+- **Tables make safe what she can do, and do not make her able to do more.** After the second sealed list (30 before the round, 43 of 125 then) four tables were cleaned up, and a third list of strangers went from 13 to 14 of 63. *Rule: when
+  a method has closed its holes, the next gain is somewhere else. Here it is the variety of what people build.*
+- **Two calls of ten minutes ended the desk, and everything in its memory was gone.** Both asked a long list in the foreground, and one of them an old program that does not know the short way. *Rule: what may take longer than five minutes
+  runs in the background, and every call to another program has a limit.*
+- **The laptop slept for eight hours in the middle of a build.** Nobody had touched it, and it did what it is set to. *Rule: for the time of a long job the desk asks Windows to stay awake, and changes no setting.*
+- **The quick tests left out the one that mattered.** In the third pass only the tests named `tutor::` were run, for they are the ones of Lia. The test that holds every program against the pins of each board has its home elsewhere (`slips::put_in`).
+  It was red for hours, and a build had already been called the final one. The fault was real: put into a loop that runs already, one stepper program would have taken the pin of its switch again in every round, and the board stops there. *Rule: a build is
+  called final after all tests, and the quick ones are chosen by what they read, and not by where they stand.*
+- **The wrong file went to the shelf.** The checker that was kept under the new letters came from the folder of an older build. Its own sum and its date said so, and the run on it was ended. *Rule: what is measured is named by its sum, and the sum is
+  compared with the build it is meant to be.*
+- **What was counted as right did not build.** The table of causes that last looked for the name `since` in the lines. Eight programs used it, no line had made it, and the table stood at 360 of 360. Building every program of every table takes half a
+  minute, and nobody had thought of it, for the recipes were built and they are a list of their own. *Rule: whatever is counted as a program is built first. The full verification builds every program that she gives.*
+- **The title knew more than the program.** "The stepper turns 5 times", and it turned once. "It tells the computer 5 times", and it told it once. The count was read from the sentence, put into the title, and the deed had no use for it. Of 2,537 programs 303
+  had lost a number. *Rule: what a thing promises is held against the thing, by itself and every time. She reads her own program now before she gives it, with a look that knows nothing of the rules that wrote it.*
+- **The simplest requests had never been asked.** Lists of strangers, tables of 5,264, and "print hello 5 times" was wrong. Everybody had taken it for too simple to ask. *Rule: a list begins with what a student writes on the first day.*

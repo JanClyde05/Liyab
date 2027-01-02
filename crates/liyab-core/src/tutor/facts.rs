@@ -12,9 +12,10 @@ use super::syntax::belongs_to_another;
 use super::wires::is_in;
 use super::*;
 use crate::boards::{Family, PinKind, Upload};
+use serde::{Deserialize, Serialize};
 
 /// A row of a small table under an answer: what it is, and what there is to say of it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Row {
     pub name: String,
     pub value: String,
@@ -22,7 +23,8 @@ pub struct Row {
 }
 
 /// What a row is, for whoever draws it.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Sign {
     Plain,
     /// It has that, and the next one has not.

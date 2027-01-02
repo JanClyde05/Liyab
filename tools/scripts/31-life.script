@@ -32,7 +32,7 @@ type // The light on my board keeps time while I write my first embedded Rust sk
 wait 3.5
 expect scene Jellyfish cove: coding
 shot scratch\shots\31-desk.png
-wait 9.5
+wait 13.0
 expect scene Jellyfish cove: standing
 view rain
 story tea

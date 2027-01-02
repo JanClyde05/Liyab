@@ -225,7 +225,7 @@ fn let_be(test: &str) -> String {
 }
 
 /// One program of each kind, for whoever builds them.
-pub(super) fn every_kind() -> Vec<(String, String)> {
+pub(super) fn every_kind(on: Option<Board>) -> Vec<(String, String)> {
     [
         "turn on the relay at five pm",
         "run the pump at 6 am for 10 seconds",
@@ -237,7 +237,7 @@ pub(super) fn every_kind() -> Vec<(String, String)> {
         "fade the light from 8 pm to 10 pm",
     ]
     .into_iter()
-    .filter_map(|wish| Some((wish.to_string(), daily_made(&daily_in(wish)?, &mut Draft::default())?.code)))
+    .filter_map(|wish| Some((wish.to_string(), daily_made(&daily_in(wish)?, &mut Draft::on(on))?.code)))
     .collect()
 }
 

@@ -782,14 +782,14 @@ A reading of `700` microamps is `0` whole milliamps. To keep small currents, rea
 
 #### Oled (`Oled`)
 
-Text on a small screen (SSD1306).
+Text and drawings on a small screen.
 
 - Wiring: SDA and SCL.
 - Example: **Text on an OLED** (`kit-oled`), in the Examples list.
 
 An OLED screen of 128 by 64 dots with an SSD1306, for text: 21 letters on 8 rows.
 
-Text goes onto it with `print`, or with `write!` as onto any writer. For drawing, the crates `ssd1306` and `embedded-graphics` are the next step.
+Text goes onto it with `print`, or with `write!` as onto any writer. Lines, circles and logos are drawn in a `Picture`, and `show` puts it on the screen.
 
     let bus = board.i2c(SDA, SCL);
     if let Some(mut screen) = Oled::new(&bus) {
@@ -804,6 +804,13 @@ Text goes onto it with `print`, or with `write!` as onto any writer. For drawing
 | `oled.go_to(column: u8, row: u8)` | Moves to a column from 0 to 20 and a row from 0 to 7. |
 | `oled.print(text: &str)` | Writes text from where the screen is. A new line goes to the start of the next row. It has the letters of plain English and the degree sign, and a question mark for any other. |
 | `oled.print_big(what: impl fmt::Display)` | The same in letters twice as wide and twice as high: ten of them on a line, and four lines. It takes whatever `println!` takes: a text, a number, a reading. |
+| `oled.show(picture: &Picture)` | Puts a picture on the whole screen, in place of what stood there. |
+| `oled.invert(on: bool)` | With true, dark letters on a lit screen. With false, lit letters on a dark one again. |
+| `oled.brightness(percent: u32)` | How bright the dots are, from 0 to 100. At 0 they can still be seen: `off` makes it dark. |
+| `oled.off()` | Switches the screen off. What stands on it is kept, and `on` shows it again. |
+| `oled.on()` | Switches the screen on again, with what stood there. |
+
+It gives a `Picture`: see section 4.
 
 #### Lcd (`Lcd`)
 
@@ -1101,6 +1108,26 @@ What an MPU6050 feels at one moment.
 | `reading.pull: [i32; 3]` | The pull along x, y and z, in thousandths of the pull of the Earth. Lying flat and still, z reads about 1000. |
 | `reading.turn: [i32; 3]` | How fast it turns round x, y and z, in degrees a second. |
 | `reading.temperature: Tenths` | The temperature of the chip itself, in degrees Celsius. |
+
+#### `Picture`
+
+A picture for an OLED screen, 128 dots wide and 64 high. You draw it in the memory of the board, and `show` of the screen puts it there at once.
+
+The dot 0, 0 is the upper left one, and 127, 63 the lower right one. What lies outside is left out. A picture takes 1 KB of memory.
+
+| Written | What it does |
+|---|---|
+| `Picture::new() -> Picture` | A dark picture. |
+| `picture.clear()` | Makes all of it dark again. |
+| `picture.dot(x: i32, y: i32)` | Lights one dot: how far it is to the right, and how far down. |
+| `picture.line(x: i32, y: i32, to_x: i32, to_y: i32)` | A line from one dot to another. |
+| `picture.rectangle(x: i32, y: i32, width: i32, height: i32)` | The outline of a rectangle: its upper left corner, its width and its height. |
+| `picture.block(x: i32, y: i32, width: i32, height: i32)` | A rectangle that is filled: for a bar, its width says how much. |
+| `picture.circle(x: i32, y: i32, radius: i32)` | The outline of a circle: its middle and its radius. |
+| `picture.disc(x: i32, y: i32, radius: i32)` | A circle that is filled: a ball, or an eye. |
+| `picture.text(x: i32, y: i32, what: impl fmt::Display)` | Letters of 5 by 7 dots, with the upper left corner of the first at a dot. It takes whatever `println!` takes: a text, a number, a reading. |
+| `picture.stamp(x: i32, y: i32, rows: &[&str])` | A small drawing, row by row as on squared paper: every `#` is a lit dot, and every other sign a dark one. |
+| `picture.bitmap(x: i32, y: i32, width: i32, bytes: &[u8])` | A logo as a converter such as image2cpp writes it, "horizontal, 1 bit per pixel": its corner, its width in dots, and its bytes. |
 
 #### `Weather`
 

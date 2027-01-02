@@ -610,6 +610,7 @@ points = [
     "Does a capacitor across a button stop the bounce?",
 ]
 say = "The contacts of a button bounce for a few thousandths of a second, and a fast chip sees each bounce as a press. Debouncing is taking a change only when it has stayed for a while: read, wait ten to twenty milliseconds, read again. A small capacitor across the button does it in hardware."
+example = "debounce"
 lesson = "debouncing"
 manner = "time"
 see = ["button", "noise", "interrupts"]
@@ -627,6 +628,7 @@ points = [
     "Can I use a delay inside an interrupt handler?",
 ]
 say = "An interrupt makes the chip drop what it is doing the moment something happens, run a short function, and go back. It catches events too brief to find by looking now and then. A pin can raise one on a rising edge, as it goes from low to high, or on a falling one. Keep the function tiny, and never wait or print in it: set a flag or note a time, and let the main loop do the work. What it shares with the loop must be guarded."
+example = "button-interrupt"
 lesson = "a-button-by-interrupt"
 manner = "chip"
 see = ["static-mut", "polling", "debounce"]
@@ -902,6 +904,7 @@ points = [
     "Why is my I2C device at a different address than expected?",
 ]
 say = "A scan asks every address on the bus in turn whether anyone is there, and lists those that answer. No answer at all means wiring: SDA and SCL swapped, no power, or no ground. An answer at another address than you expected means the module has an address jumper, or is another part."
+example = "i2c-scan"
 lesson = "scanning-the-bus"
 manner = "fix"
 see = ["i2c", "common-ground"]
@@ -1032,6 +1035,7 @@ points = [
     "How often can I write to EEPROM?",
 ]
 say = "What is in RAM is gone when the power goes. To keep a setting, write it to memory that holds: an EEPROM chip on the I2C bus, or a part of the chip's own flash set aside for it. Such memory wears out after many thousands of writes, so save when a value changes, not every time round the loop."
+example = "eeprom"
 lesson = "memory-that-survives"
 manner = "chip"
 see = ["flash-ram", "i2c"]

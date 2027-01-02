@@ -28,7 +28,7 @@ expect ask The sound sets how many lights of the strip are on
 shot scratch\shots\46-the-sound.png
 ask how do i connect a ws2812b strip
 wait 1.2
-expect ask Wiring: WS2812 strip
+expect ask WS2812 strip: wires and code
 expect ask wire: DIN
 expect ask a strip: 8 of 8 lights on
 shot scratch\shots\46-its-wires.png
@@ -45,7 +45,7 @@ expect ask A4 and A5: I2C
 shot scratch\shots\46-uno-pins.png
 ask how many pins does a potentiometer have
 wait 1.2
-expect ask Pins: 3: two ends
+expect ask 3 pins
 shot scratch\shots\46-legs.png
 ask how many 18650 batteries to make 12v
 wait 1.2

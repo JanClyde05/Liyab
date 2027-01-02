@@ -18,12 +18,12 @@
 //! answers be spoken; a recorded voice can only say what was written beforehand, so what
 //! that comes to is many notes, each of them true.
 
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
 /// How she holds herself while she says a thing. The window has a few movements for each,
 /// so that an answer about a radio does not look like an answer about a mistake.
-#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Deserialize)]
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Manner {
     /// An idea, said plainly.
@@ -117,6 +117,9 @@ pub struct Note {
     /// The lesson that goes further, by its id.
     #[serde(default)]
     pub lesson: Option<String>,
+    /// Round 30: the whole program for it in the Examples list, by its id, where the lines are too many for a note.
+    #[serde(default)]
+    pub example: String,
     #[serde(default)]
     pub manner: Manner,
     /// The notes beside this one, by their ids.

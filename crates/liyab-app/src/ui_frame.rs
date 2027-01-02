@@ -1357,7 +1357,7 @@ impl App {
                 // A title that is too long for one line has two, and its row is so much higher. Of the lessons on a
                 // shelf two in three were cut off before the word that tells them apart.
                 let ink = if fits { theme::TEXT } else { theme::TEXT_FAINT };
-                let title = widgets::in_two_lines(ui, &lesson.title, theme::medium(12.5), ink, ui.available_width() - 39.0);
+                let title = widgets::in_lines(ui, &lesson.title, theme::medium(12.5), ink, ui.available_width() - 39.0, 2);
                 let more = if title.rows.len() > 1 { title.size().y / 2.0 } else { 0.0 };
                 let (rect, response) = ui.allocate_exact_size(
                     vec2(ui.available_width(), 48.0 + more),

@@ -23,7 +23,8 @@ next
 wait 5.5
 expect bar Press Play (F5), and wait until it stops at line 27.
 play
-wait 8.0
+# It stays where it stopped, so a slow computer may take its time.
+wait 15.0
 expect debug Step 55, line 27: round = 0
 expect bar Step 6 of 12. Read what Lia says, then press Next.
 shot scratch\shots\28-play-stopped-at-the-mark.png

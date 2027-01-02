@@ -203,6 +203,7 @@ is = "timer-interrupt"
 [[subject]]
 names = "timer|timers|hardware timer|hardware timers"
 is = "timers"
+use = "how-every"
 
 [[subject]]
 names = "pwm|pwm signal|pwm output|pulse width modulation|analogwrite|analog write|ledc|led pwm"
@@ -1025,7 +1026,7 @@ names = "counter with button|counter with push button|button press counter"
 is = "how-count-presses"
 
 [[subject]]
-names = "timer function|timer library|digital timer|timer code"
+names = "timer function|timer library|digital timer"
 is = "timers"
 
 [[subject]]

@@ -16,6 +16,7 @@
 #            space between words of which one is enough. ">" and "<" stand for "above" and "below" in all their words.
 #   beside   words that may stand beside them
 #   part     the part, by its name in wires.toml: its wires are shown. Nothing for what is on the board.
+#   legs     the legs that are used, where the part has more of them
 #   short    how the table of wires calls it
 #   setup    the lines that make it. {1} and {2} are its pins.
 #   read     the lines that read it, each time round
@@ -28,6 +29,164 @@
 #
 # `liyab-check recipes` builds them for a board, with everything else that Lia writes. They have not been run with the parts.
 
+# Round 30, 1 January 2027. Five parts that a class joins with others and that set nothing off until then: "keypad and servo", "how do I control a
+# relay with a load cell". They stand before the others, for an encoder is a knob as well, and a tilt is told by a switch too.
+
+[[cause]]
+name = "in-front"
+said = "something is in front of the IR sensor"
+kind = "state"
+ways = "ir infrared + sensor sensors module obstacle + front object objects obstacle obstacles something someone car hand blocked blocks detects detected sees person"
+beside = "something someone in front of the an object objects obstacle obstacles car hand person blocked blocks sees detected stands comes avoidance fc 51 proximity close near it"
+part = "IR obstacle sensor"
+short = "IR sensor"
+setup = "let sensor = board.input({1});  // it goes low when something is in front of it"
+test = "sensor.is_low()"
+look = 50
+sign = "Something there"
+lesson = "modules-with-a-threshold"
+
+[[cause]]
+name = "encoder"
+said = "the encoder is turned"
+kind = "moment"
+ways = "encoder encoders ky040 + turned turns turn turning moved moves moving changes changed click clicks"
+beside = "rotary knob wheel position value one way either"
+part = "rotary encoder"
+short = "encoder"
+legs = ["CLK: PIN_A", "DT: PIN_B", "+: 3V3", "GND: GND"]
+setup = "let mut encoder = RotaryEncoder::new({1}, {2});"
+test = "encoder.poll() != 0"
+look = 1
+told = "It is looked at a thousand times a second, so that no click is missed. What takes longer than that, and the clicks of that time are lost."
+sign = "Turned"
+lesson = "a-rotary-encoder"
+
+[[cause]]
+name = "code"
+said = "the right code is typed on the keypad"
+kind = "moment"
+ways = "keypad keypads + code password pin passcode combination|password passcode + right correct typed entered"
+beside = "right correct is typed entered put in on the keys key pad 4x4 matrix membrane secret"
+part = "keypad"
+short = "keypad"
+setup = """const CODE: [char; 4] = ['1', '2', '3', '4'];  // put your own code here
+let mut keys = Keypad::new([{1}, {2}, {3}, {4}], [{5}, {6}, {7}, {8}]);
+let mut right = 0;  // how many keys of the code were right so far"""
+read = """let key = keys.wait_for_key();  // it waits here until one is pressed
+right = if key == CODE[right] { right + 1 } else { 0 };"""
+test = "right == CODE.len()"
+after = "right = 0;"
+look = 0
+told = "The code is 1234 until you put in your own. A wrong key begins it again from its first number."
+sign = "Open"
+lesson = "a-keypad"
+
+[[cause]]
+name = "key"
+said = "a key of the keypad is pressed"
+kind = "moment"
+ways = "keypad keypads"
+beside = "key keys number button press pressed presses is any a 4x4 matrix membrane on of the"
+part = "keypad"
+short = "keypad"
+setup = "let mut keys = Keypad::new([{1}, {2}, {3}, {4}], [{5}, {6}, {7}, {8}]);"
+test = "keys.key().is_some()"
+after = """while keys.key().is_some() {
+    wait_ms(20);  // until the key is let go
+}"""
+look = 20
+told = "Any key does it. `if keys.key() == Some('1')` takes that one only."
+sign = "A key"
+lesson = "a-keypad"
+
+[[cause]]
+name = "heavy"
+said = "more than {limit} grams lie on the scale"
+kind = "level"
+ways = "weight load scale grams heavy heavier + >|hx711|load + cell"
+beside = "weight load cell scale on it the more than grams gram g heavy heavier sensor object lie lies"
+part = "HX711"
+short = "HX711"
+setup = """const COUNTS_PER_GRAM: i32 = 420;  // find yours with a weight you know
+let mut cell = Hx711::new({1}, {2});
+cell.tare();  // begin with an empty scale"""
+read = "let Some(grams) = cell.grams(COUNTS_PER_GRAM) else { continue };  // no answer: try again"
+test = "grams > {limit}"
+within = "({limit}..={high}).contains(&grams)"
+said_within = "between {limit} and {high} grams lie on the scale"
+over = "grams < {back}"
+limit = 500
+gap = -20
+units = "grams gram g"
+look = 100
+shown = "{} g"
+value = "grams"
+sign = "Too heavy"
+lesson = "a-load-cell"
+
+[[cause]]
+name = "leans"
+said = "the sensor is tilted"
+kind = "state"
+ways = "mpu6050 mpu gyro gyroscope accelerometer imu + tilt tilted tilts tilting leans lean moves moved moving"
+beside = "6050 angle sensor position orientation is"
+part = "MPU6050"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Mpu6050::new(&bus);"
+read = """let Some(motion) = sensor.read() else { continue };  // no answer: try again
+let up = motion.pull[2];  // lying flat it is about 1000, and on its side about 0"""
+test = "up < 700"
+look = 50
+told = "Below 700 it leans by 45 degrees or more. A larger number notices a smaller tilt."
+sign = "It leans"
+lesson = "mpu6050"
+
+[[cause]]
+name = "stick"
+said = "the joystick is pushed up"
+kind = "level"
+ways = "joystick joysticks + pushed push pushes up moved moves"
+beside = "stick forward forwards above all the way is"
+part = "joystick"
+short = "joystick"
+legs = ["VRy: ANALOG", "+5V: 3V3", "GND: GND"]
+setup = "let mut stick = board.analog(ANALOG);"
+read = "let up = stick.kilo();  // from 0 to 1000, and about 500 in the middle"
+test = "up > {limit}"
+over = "up < {back}"
+limit = 800
+gap = -200
+units = "none"
+look = 20
+told = "Some joysticks count the other way: then `up < 200` is up."
+shown = "stick {}"
+value = "up"
+sign = "Up"
+lesson = "a-joystick"
+
+[[cause]]
+name = "force"
+said = "the force sensor is pressed"
+kind = "level"
+ways = "force fsr|pressure + press presses pressed pushed squeezed steps stepped stands sits"
+beside = "sensor pad mat resistor pressure press presses pressed pushed pushes squeezed steps stepped stands sits seat chair on someone somebody hard something"
+part = "force sensor"
+short = "force sensor"
+setup = "let mut pad = board.analog(ANALOG);"
+read = "let force = pad.kilo();  // from 0 to 1000, and more is harder"
+test = "force > {limit}"
+over = "force < {back}"
+limit = 300
+gap = -100
+units = "none"
+look = 20
+shown = "force {}"
+value = "force"
+sign = "Pressed"
+lesson = "analog-input"
+
 [[cause]]
 name = "switch-open"
 said = "the switch is open"
@@ -39,6 +198,7 @@ short = "switch"
 setup = "let switch = board.input_pullup({1});  // the switch joins the pin to ground"
 test = "switch.is_high()"
 look = 20
+sign = "Open"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -53,6 +213,7 @@ setup = "let door = board.input_pullup({1});  // a magnet holds the switch close
 test = "door.is_high()"
 look = 20
 told = "The switch is a reed switch, with its magnet on the part that moves."
+sign = "Open"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -60,13 +221,14 @@ name = "shut"
 said = "the {thing} is shut"
 kind = "state"
 ways = "closes closed closing shut shuts|door doors window windows fridge refrigerator freezer drawer gate cabinet cupboard box mailbox lid + close|safe + close"
-beside = "someone somebody front back main safe shed garage shop cage"
+beside = "someone somebody front back main safe shed garage shop cage reed magnetic switch contact"
 part = "reed switch"
 short = "switch"
 setup = "let door = board.input_pullup({1});  // a magnet holds the switch closed while it is shut"
 test = "door.is_low()"
 look = 20
 told = "The switch is a reed switch, with its magnet on the part that moves."
+sign = "Shut"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -82,6 +244,11 @@ test = "sonar.distance_cm().is_none_or(|distance| distance > {limit})"
 limit = 20
 units = "cm centimeter centimeters centimetre centimetres"
 look = 100
+shown = "{} cm"
+value = "distance"
+read_shown = "let distance = sonar.distance_cm().unwrap_or(400);  // 400 stands for nothing in sight"
+test_shown = "distance > {limit}"
+sign = "Far away"
 lesson = "distance-by-sound"
 
 [[cause]]
@@ -99,6 +266,11 @@ said_within = "something is between {limit} and {high} cm away"
 limit = 20
 units = "cm centimeter centimeters centimetre centimetres"
 look = 100
+shown = "{} cm"
+value = "distance"
+read_shown = "let distance = sonar.distance_cm().unwrap_or(400);  // 400 stands for nothing in sight"
+test_shown = "distance < {limit}"
+sign = "Something near"
 lesson = "distance-by-sound"
 
 [[cause]]
@@ -113,6 +285,7 @@ setup = "let motion = board.input({1});"
 test = "motion.is_high()"
 look = 50
 told = "Give the motion sensor a minute after it gets power."
+sign = "Somebody there"
 lesson = "a-motion-sensor"
 
 [[cause]]
@@ -126,6 +299,7 @@ short = "touch sensor"
 setup = "let pad = board.input({1});"
 test = "pad.is_high()"
 look = 20
+sign = "Touched"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -138,6 +312,7 @@ part = ""
 test = "board.button.is_pressed()"
 look = 10
 told = "The button is the one on the board."
+sign = "Pressed"
 lesson = "the-button"
 
 [[cause]]
@@ -150,6 +325,7 @@ part = ""
 test = "board.button.was_pressed()"
 look = 10
 told = "The button is the one on the board."
+sign = "Pressed"
 lesson = "the-button"
 
 [[cause]]
@@ -164,6 +340,7 @@ setup = "let mut remote = IrRemote::new({1});"
 test = "remote.code(200).is_some()"
 look = 0
 told = "Any key does it. To take one key only, print the command of the code and compare it."
+sign = "A key"
 lesson = "an-infrared-remote"
 
 [[cause]]
@@ -180,6 +357,7 @@ test = "sound.is_high() != quiet"
 after = "wait_ms(300);  // one clap makes it jump many times"
 look = 0
 told = "Turn the screw of the sensor until its small light just goes out in a quiet room."
+sign = "A clap"
 lesson = "modules-with-a-threshold"
 
 [[cause]]
@@ -195,6 +373,7 @@ let still = sensor.is_high();"""
 test = "sensor.is_high() != still"
 after = "wait_ms(300);  // one knock makes it jump many times"
 look = 0
+sign = "Shaken"
 lesson = "modules-with-a-threshold"
 
 [[cause]]
@@ -210,6 +389,7 @@ let upright = tilt.is_high();  // so it stands at the start"""
 test = "tilt.is_high() != upright"
 look = 50
 told = "The switch is a tilt switch with a small ball in it, such as the SW-520D. Let it stand straight while the program starts."
+sign = "Tilted"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -224,6 +404,7 @@ setup = "let flame = board.input({1});"
 test = "flame.is_low()"
 look = 100
 told = "It is good for learning, and takes the place of no smoke alarm."
+sign = "Fire!"
 lesson = "modules-with-a-threshold"
 
 [[cause]]
@@ -245,6 +426,9 @@ gap = 100
 units = "none"
 look = 500
 told = "It begins in clean air, and 300 millivolts more count as gas here. It takes the place of no alarm that was tested."
+shown = "gas {} mV"
+value = "more"
+sign = "Gas!"
 lesson = "a-gas-sensor"
 
 [[cause]]
@@ -264,6 +448,9 @@ gap = 100
 units = "none"
 look = 500
 told = "Below 600 of 1000 counts as wet. Print the number, dry and wet, and set it."
+shown = "dry {}"
+value = "dry"
+sign = "A leak!"
 lesson = "modules-with-a-threshold"
 
 [[cause]]
@@ -283,6 +470,9 @@ gap = 100
 units = "none"
 look = 1000
 told = "Below 600 of 1000 counts as wet. Print the number, dry and wet, and set it."
+shown = "dry {}"
+value = "dry"
+sign = "Rain"
 lesson = "modules-with-a-threshold"
 
 [[cause]]
@@ -304,6 +494,9 @@ gap = 15
 units = "percent"
 look = 1000
 told = "Put in your own two numbers for dry and wet."
+shown = "soil {} %"
+value = "percent"
+sign = "Too dry"
 lesson = "soil-moisture"
 
 [[cause]]
@@ -325,6 +518,9 @@ gap = -15
 units = "percent"
 look = 1000
 told = "Put in your own two numbers for dry and wet."
+shown = "soil {} %"
+value = "percent"
+sign = "Wet"
 lesson = "soil-moisture"
 
 [[cause]]
@@ -346,6 +542,9 @@ limit = 70
 gap = -5
 units = "percent"
 look = 2000
+shown = "{} %"
+value = "climate.humidity"
+sign = "Humid"
 lesson = "a-dht22"
 
 [[cause]]
@@ -365,6 +564,9 @@ limit = 40
 gap = 5
 units = "percent"
 look = 2000
+shown = "{} %"
+value = "climate.humidity"
+sign = "Dry air"
 lesson = "a-dht22"
 
 [[cause]]
@@ -384,6 +586,9 @@ limit = 18
 gap = 2
 units = "degrees degree c celsius"
 look = 2000
+shown = "{} C"
+value = "climate.temperature"
+sign = "Cold"
 lesson = "a-dht22"
 
 [[cause]]
@@ -405,6 +610,9 @@ limit = 30
 gap = -2
 units = "degrees degree c celsius"
 look = 2000
+shown = "{} C"
+value = "climate.temperature"
+sign = "Hot"
 lesson = "a-dht22"
 
 [[cause]]
@@ -424,6 +632,9 @@ gap = 100
 units = "none"
 look = 200
 told = "Below {limit} of 1000 counts as dark here. Print the number at your place, and set it."
+shown = "light {}"
+value = "bright"
+sign = "Dark"
 lesson = "a-light-sensor"
 
 [[cause]]
@@ -443,6 +654,9 @@ gap = -100
 units = "none"
 look = 200
 told = "Above {limit} of 1000 counts as bright here. Print the number at your place, and set it."
+shown = "light {}"
+value = "bright"
+sign = "Bright"
 lesson = "a-light-sensor"
 
 [[cause]]
@@ -456,6 +670,7 @@ short = "switch"
 setup = "let switch = board.input_pullup({1});  // the switch joins the pin to ground"
 test = "switch.is_low()"
 look = 20
+sign = "On"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -470,6 +685,7 @@ setup = "let reed = board.input_pullup({1});  // the magnet holds the switch clo
 test = "reed.is_high()"
 look = 20
 told = "The switch is a reed switch, and the magnet sits on the part that moves."
+sign = "No magnet"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -484,6 +700,7 @@ setup = "let hall = board.input_pullup({1});"
 test = "hall.is_low()"
 look = 5
 told = "The sensor is a Hall switch such as the A3144. It feels one pole of the magnet only: turn the magnet round if nothing happens."
+sign = "A magnet"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -501,6 +718,7 @@ test = "now.abs_diff(last) > 30"
 after = "last = now;"
 look = 50
 told = "The number changes by itself a little, so a change of 30 or less does not count."
+sign = "Turned"
 lesson = "a-knob"
 
 [[cause]]
@@ -518,6 +736,7 @@ test = "now.abs_diff(last) > 100"
 after = "last = now;"
 look = 100
 told = "The number changes by itself a little, so a change of 100 or less does not count."
+sign = "Another light"
 lesson = "a-light-sensor"
 
 [[cause]]
@@ -535,6 +754,7 @@ test = "now.abs_diff(last) > 5"
 after = "last = now;"
 look = 100
 told = "A change of 5 cm or less does not count."
+sign = "It moved"
 lesson = "distance-by-sound"
 
 [[cause]]
@@ -552,6 +772,7 @@ test = "now != last"
 after = "last = now;"
 look = 20
 told = "It happens each time the switch goes over, this way or that."
+sign = "Switched"
 lesson = "switches-of-other-kinds"
 
 [[cause]]
@@ -572,6 +793,9 @@ limit = 500
 gap = -50
 units = "none"
 look = 50
+shown = "knob {}"
+value = "turned"
+sign = "High"
 lesson = "a-knob"
 
 [[cause]]
@@ -590,6 +814,9 @@ limit = 500
 gap = 50
 units = "none"
 look = 50
+shown = "knob {}"
+value = "turned"
+sign = "Low"
 lesson = "a-knob"
 
 [[cause]]
@@ -613,6 +840,9 @@ gap = 50
 units = "none"
 look = 1000
 told = "Below {limit} of 1000 counts as low here. Dip the sensor in, print the number, and set the limit to it."
+shown = "water {}"
+value = "water"
+sign = "Nearly empty"
 lesson = "analog-input"
 
 [[cause]]
@@ -636,6 +866,9 @@ gap = -50
 units = "none"
 look = 1000
 told = "Above {limit} of 1000 counts as high here. Dip the sensor in, print the number, and set the limit to it."
+shown = "water {}"
+value = "water"
+sign = "Full"
 lesson = "analog-input"
 
 [[cause]]
@@ -649,6 +882,7 @@ setup = "let input = board.input({1});"
 test = "input.is_high()"
 look = 10
 told = "Nothing may be left hanging there: a pin that no part holds reads by chance, so a part has to drive it high or low."
+sign = "High"
 lesson = "pins-by-number"
 
 [[cause]]
@@ -661,6 +895,7 @@ part = ""
 setup = "let input = board.input_pullup({1});  // it reads high until something pulls it to ground"
 test = "input.is_low()"
 look = 10
+sign = "Low"
 lesson = "pins-by-number"
 
 [[cause]]
@@ -687,6 +922,9 @@ gap = 3
 units = "hpa mbar millibar"
 look = 2000
 told = "It is about 1013 hPa at the sea, and one less for every 8 meters up: print the number at your place first."
+shown = "{} hPa"
+value = "pressure"
+sign = "Low pressure"
 lesson = "bme280"
 
 [[cause]]
@@ -713,6 +951,9 @@ gap = -3
 units = "hpa mbar millibar"
 look = 2000
 told = "It is about 1013 hPa at the sea, and one less for every 8 meters up: print the number at your place first."
+shown = "{} hPa"
+value = "pressure"
+sign = "High pressure"
 lesson = "bme280"
 
 [[cause]]
@@ -731,6 +972,9 @@ gap = 100
 units = "mv millivolts"
 look = 1000
 told = "The pin takes 3.3 volts and no more, so the battery goes there over two equal resistors of 100 kilo-ohms, which halve it. A full lithium cell has 4200 millivolts, and one of 3300 is empty."
+shown = "battery {} mV"
+value = "battery"
+sign = "Battery low"
 lesson = "reading-a-battery"
 
 [[cause]]
@@ -743,6 +987,7 @@ part = ""
 test = "let Some(line) = heard()"
 look = 20
 told = "Type something in the Serial tab and press Enter: the board hears it."
+sign = "A line came"
 lesson = "the-board-listens"
 
 [[cause]]
@@ -762,6 +1007,9 @@ gap = 50
 units = "none"
 look = 200
 told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin. Print the reading and set the limit to it."
+shown = "sensor {}"
+value = "reading"
+sign = "Low"
 lesson = "analog-input"
 
 [[cause]]
@@ -783,6 +1031,9 @@ gap = -50
 units = "none"
 look = 200
 told = "Which sensor you have you did not say, so a knob stands in for it. Any part that gives a voltage goes to the same pin. Print the reading and set the limit to it."
+shown = "sensor {}"
+value = "reading"
+sign = "High"
 lesson = "analog-input"
 
 # What can be read and shown.
@@ -793,6 +1044,56 @@ lesson = "analog-input"
 #   sensors       names of the part: with one of them in the wish, this is the one that is meant
 #   by_name       and without one of them it never is
 #   bus           it hangs on the I2C bus
+
+[[reading]]
+name = "the encoder"
+ways = "encoder encoders ky040"
+beside = "rotary knob position count value clicks click number of the turned"
+sensors = "encoder encoders ky040"
+part = "rotary encoder"
+short = "encoder"
+legs = ["CLK: PIN_A", "DT: PIN_B", "+: 3V3", "GND: GND"]
+setup = "let mut encoder = RotaryEncoder::new({1}, {2});"
+read = """if encoder.poll() == 0 { continue; }  // nothing has moved: look again
+let clicks = encoder.position();"""
+text = "{} clicks"
+plot = "clicks={}"
+value = "clicks"
+digits = "clicks"
+look = 1
+told = "The number comes with the first click. Turned back, it counts down."
+lesson = "a-rotary-encoder"
+
+[[reading]]
+name = "the key of the keypad"
+ways = "keypad keypads"
+beside = "key keys number pressed button typed value input which of the 4x4 matrix membrane"
+sensors = "keypad keypads"
+part = "keypad"
+short = "keypad"
+setup = "let mut keys = Keypad::new([{1}, {2}, {3}, {4}], [{5}, {6}, {7}, {8}]);"
+read = "let key = keys.wait_for_key();  // it waits here until one is pressed"
+text = "key {}"
+value = "key"
+digits = "key.to_digit(10).unwrap_or(0) as i32"
+look = 0
+lesson = "a-keypad"
+
+[[reading]]
+name = "the key of the remote"
+ways = "remote infrared ir"
+beside = "key keys code codes command number pressed button value signal receiver tv control which of the"
+sensors = "remote infrared ir"
+part = "IR receiver"
+short = "receiver"
+setup = "let mut remote = IrRemote::new({1});"
+read = "let Some(code) = remote.code(1000) else { continue };  // nothing was pressed: wait again"
+text = "key {}"
+value = "code.command"
+digits = "i32::from(code.command)"
+look = 0
+told = "Each key has a number of its own. Press the keys of your remote and write them down."
+lesson = "an-infrared-remote"
 
 [[reading]]
 name = "the temperature and the humidity"
@@ -1055,6 +1356,23 @@ look = 500
 lesson = "a-load-cell"
 
 [[reading]]
+name = "the date and the time"
+ways = "date + time clock|date + ds3231 rtc|date + show display print"
+beside = "current of day today real month year on the time hour module digital and"
+sensors = "ds3231 rtc clock date"
+part = "DS3231"
+short = "clock"
+bus = true
+setup = "let mut clock = Ds3231::new(&bus);\n// Take the strokes away for one upload, with the day and the time it is now, and then put them back.\n// clock.set_date(2027, 1, 31);\n// clock.set_time(9, 30, 0);"
+read = "let (Some(date), Some(time)) = (clock.date(), clock.time()) else { continue };  // no answer: try again"
+text = "{} {}"
+value = "date, time"
+on_lcd = "screen.go_to(0, 0);\nlet _ = write!(screen, \"{}\", date);\nscreen.go_to(0, 1);\nlet _ = write!(screen, \"{}\", time);"
+look = 1000
+told = "The board alone does not know the day, so a clock with a coin cell keeps it."
+lesson = "a-real-time-clock"
+
+[[reading]]
 name = "the time"
 ways = "clock ds3231 rtc|time + show display print tell update"
 beside = "current of day real on the time hour hours minutes run runs running ticking module digital"
@@ -1254,7 +1572,7 @@ lesson = "time-and-printing"
 
 [[reading]]
 name = "the seconds"
-ways = "seconds + count counting since run running passed"
+ways = "seconds + count counting since run running passed|uptime"
 told = "It counts one each second. For another count, put your own number in the place of count."
 beside = "number up since start running on that counts value from 0 one zero numbers by every second"
 sensors = ""
@@ -1406,6 +1724,33 @@ screen.print_big({value});"""
 #   has_a_middle     the middle is standing still, and each side of it a direction: then `write_both_ways` is taken
 
 [[input]]
+name = "the encoder"
+ways = "encoder encoders ky040"
+beside = "rotary knob position turn turned wheel"
+part = "rotary encoder"
+short = "encoder"
+legs = ["CLK: PIN_A", "DT: PIN_B", "+: 3V3", "GND: GND"]
+setup = "let mut encoder = RotaryEncoder::new({1}, {2});"
+read = """if encoder.poll() == 0 { continue; }  // nothing has moved: look again
+let amount = encoder.position().clamp(0, 20) as u32 * 50;  // twenty clicks from nothing to all of it"""
+look = 1
+lesson = "a-rotary-encoder"
+
+[[input]]
+name = "the tilt"
+ways = "mpu6050 mpu gyro gyroscope accelerometer imu|tilt + sensor board hand"
+beside = "tilt tilting angle 6050 sensor position orientation of"
+part = "MPU6050"
+short = "sensor"
+bus = true
+setup = "let mut sensor = Mpu6050::new(&bus);"
+read = """let Some(motion) = sensor.read() else { continue };  // no answer: try again
+let amount = (motion.pull[0].clamp(-1000, 1000) + 1000) as u32 / 2;  // flat is 500, and each side goes to one end"""
+has_a_middle = true
+look = 20
+lesson = "mpu6050"
+
+[[input]]
 name = "the knob"
 ways = "knob knobs potentiometer potentiometers pot dial slider"
 beside = "position analog"
@@ -1491,6 +1836,23 @@ told = "Which sensor you have you did not say, so a knob stands in for it. Any p
 lesson = "analog-input"
 
 [[output]]
+name = "where the stepper stands"
+ways = "stepper steppers 28byj uln2003"
+beside = "position angle motor motors degrees 48 step steps"
+part = "stepper motor"
+short = "stepper"
+setup = """let mut stepper = Stepper::new([{1}, {2}, {3}, {4}]);
+let mut at = 0;  // the angle it stands at"""
+write = """let angle = amount as i32 * 360 / 1000;
+if (angle - at).abs() > 4 {
+    stepper.turn(angle - at);
+    stepper.release();  // off, so that it stays cool
+    at = angle;
+}"""
+look = 20
+told = "A stepper does not know where it stands when the program begins: that place counts as 0 degrees."
+
+[[output]]
 name = "the color of the strip"
 ways = "strip strips neopixels ring + color colors hue rainbow"
 beside = "led leds light lights rgb neopixel neopixels ws2812 ws2812b addressable whole all every pixel pixels as of on by"
@@ -1552,7 +1914,7 @@ name = "how fast the light blinks"
 ways = "blink blinks blinking flash flashes flashing|led light lamp + speed fast faster rate"
 beside = "led light lamp speed fast faster rate how delay time"
 write = """board.led.toggle();
-wait_ms(50 + amount);"""
+wait_ms(1050 - amount);  // the more there is of it, the shorter the pause"""
 told = "The light is the one on the board."
 
 [[output]]
@@ -1571,6 +1933,15 @@ part = "servo"
 short = "servo"
 setup = "let mut servo = Servo::new({1});"
 write = "servo.turn_to(amount * 180 / 1000, 20);"
+
+[[output]]
+name = "how fast it beeps"
+ways = "beep beeps beeping buzzer + fast faster quick quicker often speed"
+beside = "buzzer a that sound piezo alarm distance as it"
+part = "buzzer"
+short = "buzzer"
+setup = "let mut buzzer = Buzzer::new({1});"
+write = "buzzer.tone(2000, 40);\nwait_ms(1000 - amount * 95 / 100);  // the more there is of it, the shorter the pause"
 
 [[output]]
 name = "how high the tone is"

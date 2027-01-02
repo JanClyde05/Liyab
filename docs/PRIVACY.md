@@ -1,7 +1,7 @@
 # Privacy policy of Liyab IDE
 
 Liyab IDE is made by Jan Clyde T. Talosig. This policy is for Liyab IDE 0.1.0 for Windows,
-and holds from 19 December 2026.
+and holds from 1 January 2027.
 
 ## In short
 
@@ -33,8 +33,12 @@ internet connection and the file asked for. What they do with it is in their own
   folder. When Liyab came from the Microsoft Store, Windows removes that folder when Liyab is
   uninstalled.
 - What your boards send over USB, shown in the serial monitor. Liyab does not keep it.
-- Your questions to Lia. Lia works on your computer only. Her answers come from notes and code
-  builders inside Liyab, and nothing you ask her leaves the computer.
+- Your chats with Lia: what you asked, what she answered, and whether you pressed It helped or
+  Not this. Lia works on your computer only, and nothing you ask her leaves it. The chats are kept
+  so that you find an answer again, in the file `chats.jsonl` in Liyab's own folder. In Ask, the
+  page of your chats deletes one of them or all of them, writes a copy for you, or stops keeping
+  new ones. A question she had no note for also goes into `unanswered.txt` beside it, and deleting
+  all chats deletes that list as well.
 
 ## Telling us about a wrong answer
 

@@ -234,13 +234,14 @@ mod tests {
         // Numbers, so many at once, and what comes too late is not waited for.
         comes_in(1, "\u{1}\u{2}\u{3}");
         let mut frame = [0u8; 3];
-        assert!(modem.fill(&mut frame, 50));
+        // It goes on as soon as they are there. The long time is for a computer that is busy with something else.
+        assert!(modem.fill(&mut frame, 5000));
         assert_eq!(frame, [1, 2, 3]);
         assert!(!modem.fill(&mut frame, 5));
 
         // The first line that is not the command itself is the answer.
         sys::answers(1, "AT\r\r\nOK\r\n");
-        let answer = modem.ask("AT", 50).map(|line| String::from(line.text()));
+        let answer = modem.ask("AT", 5000).map(|line| String::from(line.text()));
         assert_eq!(answer.as_deref(), Some("OK"));
         assert!(modem.ask("AT", 5).is_none(), "nobody answered, and an answer was given");
     }

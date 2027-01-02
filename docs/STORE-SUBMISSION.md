@@ -1,183 +1,75 @@
-# Submitting Liyab IDE 0.1.0 to the Microsoft Store: what to click, in order
+# Submitting Liyab IDE 0.1.0 to the Microsoft Store
 
-Liyab IDE | Created by Jan Clyde T. Talosig | written on 21 December 2026
+Liyab IDE | Created by Jan Clyde T. Talosig | 1 January 2027
 
-This is the owner's list. The texts to paste are in [STORE-LISTING.md](STORE-LISTING.md), and where
-each gate stands is in [RELEASE-0.1.0.md](RELEASE-0.1.0.md). The steps follow Microsoft's own pages
-as they were read on 21 December 2026; their addresses are at the end. Partner Center changes its
-screens now and then, so a button may have another name than here: the fields are the same.
+The way through Partner Center is a page to open in a browser: every step, every text beside a button that copies it, and the pictures in their order. It is made with
 
-## What only you can do, and what is already done
+```text
+python packaging\store_page.py --online --program <the program of the package>
+```
+
+and stands in `scratch\store-upload\upload-guide.html`, with the package and the pictures beside it. Before it is written, each text is counted against the limits of Partner Center, each picture is
+measured, the package is opened and its name, publisher and version are read, and the privacy policy is fetched from its address. Where something does not fit, no page is made. Its texts come from
+[STORE-LISTING.md](STORE-LISTING.md): a word is changed there, and the page is made again.
+
+Where each gate of the release stands is in [RELEASE-0.1.0.md](RELEASE-0.1.0.md), and what was run in [TESTS.md](TESTS.md).
+
+## Who does what
 
 | Step | Who | About how long |
 |---|---|---|
-| 1. Open the developer account | you (an identity document and a selfie) | 15 minutes, then Microsoft's check |
-| 2. Reserve the name "Liyab IDE" | you | 2 minutes |
-| 3. Copy three values into the chat | you | 1 minute |
-| 4. Make the Store package with those values, and test it on a clean Windows | the developer | about 50 minutes, with 4 GB of memory free |
-| 5. Say "push", so that the privacy policy has its address | you, then the developer | 1 minute |
-| 6. Fill in the submission and upload the package | you, pasting from STORE-LISTING.md | 20 minutes |
-| 7. Submit for certification | you | Microsoft: up to three business days |
+| The developer account | open since Kislap | |
+| The package, tested on a clean Windows, and the guide page | the developer | some five hours of the laptop |
+| Reserve the name "Liyab IDE" | the owner | 2 minutes |
+| Compare three lines on the page Product identity with the page | the owner | 1 minute |
+| Fill in the six parts and upload the package | the owner | 25 minutes |
+| Five checks that only a person can do | the owner | 5 minutes |
+| Submit for certification | the owner | Microsoft takes up to three business days |
 
-## 1. Open the developer account
+The name in the package is the one that Partner Center makes of "Liyab IDE" for this account, `JanClydeJC.LiyabIDE`, as it made the one of Kislap. That is expected and not yet seen: if Product
+identity says something else, the package is made again with those words, which takes some minutes.
 
-1. Go to https://storedeveloper.microsoft.com and press **Get started for free**. Microsoft says this is the
-   only way into the new sign-up, which has no fee. Starting from Partner Center itself shows the older one.
-2. Choose **Individual developer**. Liyab is a personal, noncommercial project, which is what that kind of
-   account is for. It cannot be changed into a company account later.
-3. Sign in with your personal Microsoft account, the one that will own the app.
-4. The identity check: a government-issued document and a selfie, taken with the phone in good light, with
-   the original document.
-5. Check the profile it fills in. The publisher name that customers see should be **Jan Clyde T. Talosig**.
-6. Press **Go to Partner Center dashboard** and choose the same account. If the tile **Apps and games** is
-   not there yet, wait five minutes and refresh.
-
-## 2. Reserve the name
-
-1. In Partner Center open **Apps and games**, then **New product**, then **MSIX or PWA app**.
-2. Type `Liyab IDE`, press **Check availability**, then **Reserve product name**.
-
-A reserved name is kept for three months. If the name is taken, stop and say so in the chat: the
-name in the package has to be a reserved name, letter for letter.
-
-## 3. Copy three values into the chat
-
-On the page of the app, under **Product management**, open **Product identity**. Copy these three
-lines into the chat exactly as they stand. Capitals, spaces and punctuation count.
-
-```text
-Package/Identity/Name
-Package/Identity/Publisher
-Package/Properties/PublisherDisplayName
-```
-
-## 4. The Store package (the developer)
-
-With the three values the developer makes the package from the program the full verification worked.
-`-Run` names that verification: the script takes the very file its window stage worked, and refuses
-when the run did not pass or the file is not the one the run wrote down.
+## The package
 
 ```text
 powershell -NoProfile -ExecutionPolicy Bypass -File packaging\make-msix.ps1 `
-    -Run 20261222-081852 `
-    -IdentityName "<Package/Identity/Name>" -Publisher "<Package/Identity/Publisher>" `
-    -PublisherDisplayName "<Package/Properties/PublisherDisplayName>" -Out scratch\msix\store
+    -Run <ID of the full verification> `
+    -IdentityName "JanClydeJC.LiyabIDE" -Publisher "CN=F7C8CE3C-64FB-4130-8632-68FAB51710D9" `
+    -PublisherDisplayName 'Jan Clyde "JC"' -Out scratch\msix\store
 ```
 
-It is not signed: the Store signs what it publishes. Its version is 1.1.0.0, because the Store takes
-no package whose first number is 0. Liyab itself still says 0.1.0. The developer checks that its
-manifest says what Partner Center says, and makes a second copy signed for testing (the same command
-with `-TestSign` and without `-Out`). On that copy, in Windows Sandbox, the developer runs the
-certification kit (`packaging\sandbox-wack.ps1`, about ten minutes) and the clean-PC test
-(`packaging\sandbox-test.ps1`: a first start from the Start menu, Get ready and Verify for two
-boards, then once more with no network, about thirty minutes), as on 21 December with the test
-package, and only then names the file to upload. The sandbox needs about 4 GB of memory free: no
-other heavy work on the computer meanwhile.
+`-Run` names a full verification. The script takes the very program that its window stage worked, and refuses when that run did not pass or when the file is another one.
 
-## 5. The privacy policy needs its address
+- **It is not signed.** The Store signs what it publishes.
+- **Its version is 1.1.0.0,** for the Store takes no package whose first number is 0. Liyab itself says 0.1.0. A version that was sent in once is never taken again: after a rejection that needs another
+  package it becomes 1.1.1.0.
+- **A second copy** is signed for testing (`-TestSign`, without `-Out`). On it the certification kit runs (`packaging\sandbox-wack.ps1`), and the test on a clean Windows
+  (`packaging\sandbox-test.ps1`), with and without a network. Windows Sandbox wants 4 GB of free memory.
 
-A packaged desktop program must give a privacy policy, also when it collects nothing. Liyab's is
-`docs/PRIVACY.md`, and its address will be
-https://github.com/JanClyde05/Liyab/blob/main/docs/PRIVACY.md once the branch `main` on GitHub holds
-it. That takes a push, and nothing is pushed without your word. Say "push" in the chat and the
-developer brings `main` up to the release, puts the tag `v0.1.0` on it and pushes both. Then open
-the address once to see that the page is there.
+## What was learned from Microsoft's pages
 
-## 6. Fill in the submission
+Read on 1 January 2027, and built into the page:
 
-On the page of the app press **Start submission**. A draft opens with six parts. Each can be saved
-by itself, in any order.
+- **The name.** A product name holds the name and nothing else. "Liyab IDE: Embedded Rust, made simple" can be taken for a tagline in the name, so the tagline stands in the description.
+- **What is new** stays empty at a first submission.
+- **The description** is plain text: no HTML, no code, and no web address in place of words. What Liyab needs from outside (the tools of a board, a download at the first use) stands in its first lines, as
+  policy 10.2.4 wants.
+- **Privacy.** Every packaged desktop program has to give a privacy policy, also one that sends nothing.
+- **Declarations.** "Tested to meet accessibility guidelines" and "Incorporates generative AI features" stay unticked. The first was not tested with a screen reader. The second is about programs that make
+  text or pictures with a model while they run. Lia picks from what is written, and the description says that her answers can be wrong.
+- **Live generative AI, policy 11.16,** asks for a way to report what a model made. Nothing is made by a model here. Under each answer stands "Not this" all the same.
+- **Certification** takes up to three business days. Afterwards Liyab is in the Store within some fifteen minutes, and a search finds it later than its address does.
 
-### Pricing and availability
+## If it is rejected
 
-| Field | What to choose |
-|---|---|
-| Markets | all (as it stands) |
-| Audience | Public audience |
-| Discoverability | Make this product available and discoverable in the Microsoft Store |
-| Schedule | as soon as possible; never stop |
-| Base price | Free |
-| Free trial, sale pricing, organizational licensing | none |
-
-### Properties
-
-| Field | What to enter |
-|---|---|
-| Category | Developer tools |
-| Subcategory | Development kits |
-| Secondary category | Education |
-| Does this product access, collect or transmit personal information? | No |
-| Privacy policy URL | from STORE-LISTING.md (give it all the same: a desktop program must) |
-| Website | from STORE-LISTING.md |
-| Support contact info | from STORE-LISTING.md |
-| Product declarations | as STORE-LISTING.md says: accessibility and generative AI stay unticked |
-| System requirements | keyboard and mouse required; memory 4 GB at least, 8 GB recommended |
-
-### Age ratings
-
-Answer the questionnaire as STORE-LISTING.md says: a tool, and no to every question. Press **Save
-and generate**. Microsoft passes the publisher name and the e-mail address of the account to IARC,
-which sends the rating certificate by e-mail when the app is published.
-
-### Packages
-
-Upload the file the developer names in the chat, `scratch\msix\store\Liyab_1.1.0.0_x64.msix`, and
-wait until it says **Validated**. If Partner Center complains about the name, the publisher or the
-version, copy its words into the chat: those three are what this check is about.
-
-### Store listings
-
-Add the listing for **English (United States)** and paste from STORE-LISTING.md: the description,
-the features (one a line), what is new, the search terms, the copyright line, the additional licence
-terms and "Developed by". Upload the screenshots in the order they are numbered, each with its
-caption. The 1:1 app tile icon of 300 x 300 is with them.
-
-### Submission options
-
-| Field | What to enter |
-|---|---|
-| Publishing hold options | publish as soon as it passes certification |
-| Notes for certification | from STORE-LISTING.md, with the date of the day |
-| Restricted capabilities, runFullTrust | from STORE-LISTING.md |
-
-## 7. Before you press Submit for certification
-
-Five things only a person can see. None takes long, and the first two are the ones a tester at
-Microsoft will meet first.
-
-1. Start Liyab once and watch the intro and the full-screen start.
-2. Listen to Lia read two steps of a lesson through the speakers.
-3. Use the menus and the editor with the keyboard and the mouse for a minute.
-4. Upload a blink to the RP2040-Zero and to the ESP32-C3 SuperMini (never the thesis ESP32-S3).
-5. Read the description once as a stranger would.
-
-Then press **Submit for certification**. Microsoft tests for security, for technical compliance and
-for content, and says this can take up to three business days. If it fails, the report names a
-policy number: copy the report into the chat.
+The report names a policy with its number. Copy it into the chat whole. Nothing is lost by a rejection: the submission keeps its texts, and a new one starts from them.
 
 ## What stands behind the package
 
-As of 22 December 2026, after the deep check the owner asked for on 21 December and the tests on a clean
-Windows. [TESTS.md](TESTS.md) has the record, and [RELEASE-0.1.0.md](RELEASE-0.1.0.md) says where each gate
-stands.
+The package of this program is not made yet. It is made when the full verification on the release commit has passed, and then its run, its hash and what the certification kit said stand here.
 
-| What | Result |
-|---|---|
-| The source | Commit `2423e9b`: Round 19 (`80eae9a`), the release commits of 21 December, the two commits of the deep check, `3c301bd` and `68118cd`, which mend 26 faults with their tests, and the two mends the tests on a clean Windows called for, `13c1ff5` (a Windows set to light) and `2423e9b` (what Get ready says curl said). The commits after it change only `docs/`, `packaging/` and `README.md`. Source mark `39f5d9c9...`. |
-| Full verification `20261222-081852` | Passed every stage, 22 December 08:19 to 10:22: 430 workspace, 29 kit and 65 verifier tests; 401 lessons; 3,101 clips; Lia's contracts and guards; 124 runs of the window at four sizes, 1,816 assertions; 2,904 firmware builds for ten boards. |
-| The program in the package | `liyab.exe`, SHA-256 `a47821e2a50366e7c6df4aa3e762f1290fa6e376fa62ecf0c7469befecf1153c`: the very file the window stage of that run worked. `make-msix.ps1 -Run` refuses any other. |
-| Lia | The checker of that run (`8d04f424...`) gives the 2,528 questions of Round 19 the replies that were graded, byte for byte. |
-| A clean checkout | The 1,002 tracked files of `2423e9b` build, without her voice and encoder, which are not in Git. |
-| The package | Version 1.1.0.0 (the Store takes no first number 0). Test-signed copy of 22 December, 10:24: 275.6 MB, SHA-256 `5de9e0f0...`. The one to upload is made in step 4, with the Store's names. |
-| Windows App Certification Kit | **PASS** on that package, 24 tests, on a clean Windows 10 in Windows Sandbox (10:27 to 10:33), as on each package before it (21 and 22 December). Only the optional "Blocked executables" does not pass: S mode, which the description names. Run again in step 4 on the package with the Store's names. |
-| On a clean Windows, from the package | 10:35 to 10:45, Windows Sandbox, a Windows set to light as Windows comes: installed in 7 s; started from the Start menu with no options, the intro plays, the window fills the screen, the program answers Windows throughout and closes when asked; Get ready and Verify for the RP2040-Zero and the ESP32-C3 SuperMini, each "Verified". First done on 19 December with the package of that day. |
-| With no network | 10:46 to 10:48, Windows Sandbox with no network: the same first start; Get ready says "Could not fetch ... Is the computer online? ... It said: curl: (6) Could not resolve host: static.rust-lang.org" and offers "Get ready again"; Verify says what is missing; the program ends when asked. |
-| The pictures | Nine, 1366 x 768, the program's own, taken again on 22 December by the program of that run. Each was looked at. |
-| Not run | The five checks of step 7. The ESP32, S2 and S3 on a clean PC. A computer in S mode. A screen reader. A second grader for Lia's answers. |
+## Microsoft's pages
 
-## Microsoft's pages these steps come from
-
-- Opening an account: https://learn.microsoft.com/windows/apps/publish/partner-center/open-a-developer-account
 - Getting started and reserving a name: https://learn.microsoft.com/windows/apps/publish/get-started
 - The readiness checklist for MSIX: https://learn.microsoft.com/windows/apps/publish/store-readiness-checklist
 - The parts of a submission: https://learn.microsoft.com/windows/apps/publish/publish-your-app/msix/create-app-submission

@@ -9,7 +9,7 @@
 use super::*;
 use crate::boards::{Pin, PinKind};
 use crate::project::KIT_LIBRARIES;
-use serde::Deserialize;
+use serde::{Deserialize, Serialize};
 
 #[derive(Deserialize)]
 struct File {
@@ -81,6 +81,11 @@ impl Part {
         self.parts.iter().any(|part| names.contains(&part.as_str())).then_some(self.parts.len())
     }
 
+    /// Whether there is a whole loop that uses it.
+    pub(super) fn has_lines(&self) -> bool {
+        !self.lines.is_empty()
+    }
+
     /// Whether its lines are those of this Liyab library.
     pub(super) fn is_of_the_library(&self, word: &str) -> bool {
         !self.kit.is_empty() && self.kit == word
@@ -88,7 +93,8 @@ impl Part {
 }
 
 /// What a wire carries: the window colors it so, as people do on the table.
-#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+#[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
 pub enum Carries {
     Plus,
     Ground,
@@ -112,7 +118,7 @@ impl Carries {
 }
 
 /// One wire: a leg of the part, where it goes, and what to know beside it.
-#[derive(Clone, Debug, PartialEq, Eq)]
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Wire {
     pub leg: String,
     pub to: String,
@@ -204,6 +210,11 @@ fn has_a_figure(words: &[String]) -> bool {
 pub(super) fn parts() -> &'static Table {
     static READ: OnceLock<Table> = OnceLock::new();
     READ.get_or_init(|| Table::read("wires.toml", include_str!("../../answers/wires.toml")))
+}
+
+/// Whether a word stands in the name of a part: "ssr", "fsr", "atomizer". No list of English words has those.
+pub(super) fn is_of_a_name(word: &str) -> bool {
+    parts().names.iter().any(|(name, _)| name.iter().any(|part| part == word))
 }
 
 /// The words of a name or a question: small letters and figures, and everything else a gap.
@@ -389,7 +400,9 @@ fn wanted(question: &str) -> Option<&'static Part> {
     // Round 28: to install a sensor is to join it, and to install a library is something else.
     let asks_for_the_library = says("library libraries") && (says("install installing") || !says(CONNECTS));
     // "How do I use the value of a knob" is past that.
-    let asks_how_to_use = says("use using") && says("how") && !part.lines.is_empty() && !says("value values reading readings number output");
+    // Round 30: and "how can I make a PIR sensor work" is the same question.
+    let makes_it_work = says("make get") && says("work working");
+    let asks_how_to_use = (says("use using") || makes_it_work) && says("how") && !part.lines.is_empty() && !says("value values reading readings number output");
     let asks = (says(CONNECTS) || asks_for_legs || asks_for_code || asks_how_to_use) && !asks_for_the_library;
     let is_known = |word: &String| may_stand_beside(word, part) || asks_for_legs && is_in(word, BESIDE_PINOUT);
     (asks && rest.iter().all(is_known)).then_some(part)
@@ -406,12 +419,59 @@ fn is_in_the_chip(part: &Part, words: &[String]) -> bool {
 pub(super) fn may_stand_beside(word: &str, part: &Part) -> bool {
     let has_leg = |name: &str| part.legs.iter().any(|leg| leg.split(": ").nth(1).is_some_and(|target| target.starts_with(name)));
     let is_the_bus = (word == "i2c" && has_leg("SDA")) || (word == "spi" && has_leg("SCK")) || (word == "uart" && has_leg("RX"));
-    is_the_bus || is_in(word, &part.gives) || [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list))
+    // "A WS2812B strip": the strip is in its name already.
+    let is_of_its_name = word.len() > 3 && part.name.split(' ').any(|own| own.eq_ignore_ascii_case(word));
+    is_the_bus || is_of_its_name || is_in(word, &part.gives) || [CONNECTS, LEGS, A_LEG, CODE, BESIDE, DEEDS].iter().any(|list| is_in(word, list))
 }
 
 /// The card of a part, its wires and its code, when a question asks for one of the two and for nothing else.
 pub(super) fn answer(question: &str, chosen: &Board) -> Option<Answer> {
     wanted(question).map(|part| shown(part, question, chosen))
+}
+
+/// Round 30: a question with the name of a part that somebody wrote in two pieces, "gy 521", under the name that is one.
+pub(super) fn in_one_piece(question: &str) -> String {
+    let tokens: Vec<&str> = question.split_whitespace().collect();
+    let (mut said, mut at) = (Vec::with_capacity(tokens.len()), 0);
+    while at < tokens.len() {
+        let pair = tokens.get(at..at + 2).map(|pair| plain(&pair.join(" "))).filter(|words| {
+            let is_a_number = |word: &String| word.bytes().all(|sign| sign.is_ascii_digit());
+            words.len() == 2 && is_a_number(&words[1]) && !is_a_number(&words[0])
+        });
+        let card = pair.and_then(|words| parts().named_in(&words).filter(|(card, rest, _)| rest.is_empty() && !card.name.contains(' ')).map(|(card, ..)| card.name.clone()));
+        at += if card.is_some() { 2 } else { 1 };
+        said.push(card.unwrap_or_else(|| tokens[at - 1].to_string()));
+    }
+    said.join(" ")
+}
+
+/// Round 30: the card of the one part that is named where something shall be done with it, and nothing is asked about it: "rotating a motor
+/// with an L293D", "activating a relay". An answer in words alone gets its lines from there, where it is about that part: "controlling an LED
+/// from a web server" is told of the server, and the lines of a lone LED would be half of it.
+pub(super) fn beside_words(question: &str, title: &str, chosen: &Board) -> Option<Answer> {
+    const ASKS: &str = "what whats which why when where who whose is are was does did will should vs versus or difference best better library libraries error errors not no wont dont doesnt cant isnt wrong problem \
+        voltage current resistor price buy weak burn burnt hot noise wire wiring connect connecting wires pin pins pinout datasheet power powering supply issue issues trouble itself weird strange random randomly garbage jumping unstable \
+        noisy flicker flickering fail fails failing stuck broken stops stopped";
+    const DOES: &str = "control controlling controls turn turning rotate rotating drive driving activate activating run running use using move moving switch switching operate operating play playing program programming code make \
+        making read reading display displaying print printing blink blinking spin spinning set setting trigger triggering";
+    let words = plain(question);
+    let is_a_request = words.iter().any(|word| is_in(word, DOES)) && !words.iter().any(|word| is_in(word, ASKS));
+    if question.len() > 140 || question.contains(['`', '{', '(', '=', ';']) || !is_a_request {
+        return None;
+    }
+    let (part, rest, _) = parts().named_in(&words).map(with_what_drives_it)?;
+    // Two parts want a program for both, and the lines of one of them would be half of it. So do two of one part: "blink a second led".
+    const SEVERAL: &str = "both multiple several many another other second two three four five six";
+    const COUNTED: &str = "seconds secs minutes mins hours days times steps degrees turns volts pin pins wire wires digit digits segment segments channel channels";
+    let is_more_than_one = |word: &str| word.parse::<u32>().is_ok_and(|many| (2..=12).contains(&many));
+    let is_of_its_name = |word: &str| plain(&part.name).iter().any(|name| is_it(word, name));
+    let is_counted = |pair: &[String]| is_more_than_one(&pair[0]) && (pair[1].ends_with('s') || is_of_its_name(&pair[1])) && !is_in(&pair[1], COUNTED);
+    // And with a word between: "4 LED strips".
+    let is_counted_further_on = |three: &[String]| is_more_than_one(&three[0]) && !is_in(&three[1], COUNTED) && three[2].ends_with('s') && is_of_its_name(&three[2]);
+    let are_several = words.iter().any(|word| is_in(word, SEVERAL)) || words.windows(2).any(is_counted) || words.windows(3).any(is_counted_further_on);
+    let is_alone = !are_several && parts().named_in(&rest).is_none();
+    let is_told_of = parts().named_in(&plain(title)).map(with_what_drives_it).is_some_and(|(told, ..)| told.name == part.name) || words.iter().any(|word| is_in(word, "code program sketch example"));
+    (is_alone && is_told_of && part.has_lines() && !is_in_the_chip(part, &words)).then(|| shown(part, question, chosen))
 }
 
 /// The card of a part where no note is sure: "TDS sensor", "how do I use a DRV8833". What asks why, when or which is
@@ -553,6 +613,9 @@ pub(super) fn shown(part: &'static Part, question: &str, chosen: &Board) -> Answ
     // The lines of its card let a rainbow run along the strip.
     answer.on_a_strip = (part.kit == "Strip").then(|| wishes::strips::show_of("rainbow")).flatten();
     answer.put = !answer.more.is_empty();
+    answer.example = crate::examples::find(chosen.family, &part.example).map(|example| example.id);
+    // Round 30: and all of it as a sketch of its own, for whoever has nothing open that it could go into.
+    answer.practice = Some(chosen).filter(|board| board.can_build() && crate::project::has_kit(board) && part.has_lines()).and_then(|board| coach::whole_sketch(&part.lines, board, false));
     answer.lesson = part.lesson.as_deref();
     let its_parts = part.parts.iter().filter_map(|name| parts().find(name)).map(|part| (title_of(part), format!("how do I connect a {}", part.name)));
     let notes = part.see.iter().filter_map(|id| answers::find(id)).map(|note| (note.title.clone(), note.title.clone()));

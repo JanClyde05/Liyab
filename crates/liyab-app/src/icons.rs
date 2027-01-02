@@ -143,6 +143,10 @@ pub enum Icon {
     Scale,
     /// A sun.
     Sun,
+    /// A hand with its thumb up: it helped.
+    ThumbUp,
+    /// The same, turned over: not this.
+    ThumbDown,
 }
 
 /// A point inside the square of an icon, from nought to one both ways.
@@ -604,6 +608,17 @@ pub fn paint(painter: &Painter, rect: Rect, icon: Icon, color: Color32) {
                     (0.11, 0.6),
                     (0.28, 0.43),
                 ],
+                stroke,
+            );
+        }
+        Icon::ThumbUp | Icon::ThumbDown => {
+            let is_up = icon == Icon::ThumbUp;
+            let turned = |points: &[(f32, f32)]| -> Vec<(f32, f32)> { points.iter().map(|&(x, y)| (x, if is_up { y } else { 1.0 - y })).collect() };
+            line(painter, rect, &turned(&[(0.1, 0.45), (0.26, 0.45), (0.26, 0.87), (0.1, 0.87), (0.1, 0.45)]), stroke);
+            line(
+                painter,
+                rect,
+                &turned(&[(0.26, 0.5), (0.43, 0.13), (0.53, 0.13), (0.58, 0.23), (0.54, 0.42), (0.85, 0.42), (0.91, 0.51), (0.83, 0.8), (0.75, 0.87), (0.26, 0.87)]),
                 stroke,
             );
         }

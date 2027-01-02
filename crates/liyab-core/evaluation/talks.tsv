@@ -27,7 +27,7 @@ what is deep sleep	does it lose the variables	kept-in-sleep
 make a traffic light	add a button for people	how-crossing
 how do i save my sketch	how do i open it again	rule:in-there
 string in rust	how do i add two	rule:wish-piece
-how to use an oled	can i draw a circle	draw-target
+how to use an oled	can i draw a circle	how-draw,draw-target
 how to measure distance	show it on an lcd	rule:wish-reading
 when it is dark turn on the light	use a relay instead	rule:wish-level
 paano mag connect sa wifi	ayaw kumonekta	wifi-fails
@@ -65,7 +65,7 @@ what is i2c	how many devices can i connect	i2c-limits
 what is a variable	show me one	rule:its-lines
 what is a variable	and a constant	rule:term-variable-constant
 paano gumamit ng servo	bakit nanginginig	rule:next-servo-shakes
-make a traffic light	how many resistors	rule:in-there
+make a traffic light	how many resistors	rule:in-there,how-traffic-light
 how to measure distance	how far can it see	rule:next-sound-range
 when someone passes, beep	twice	rule:wish-state
 how do i use a keypad	how do i make a password with it	door-code
@@ -234,7 +234,7 @@ how do i use a dht22	whats wrong with it	dht-reads
 how do i use a dht22	it does not update	rule:next-reading-same,dht-reads
 how do i use a led matrix	how to use it	rule:its-lines,max7219
 how do i use an hc-sr04	why do we add delay when using it	rule:next-sound-often
-how do i use a stepper motor	it with limit switches	rule:next-stepper-zero
+how do i use a stepper motor	it with limit switches	rule:next-stepper-zero,rule:wish-
 how do i use a servo	how to run it 180 degrees and stop	how-servo-sweep
 how do i use an hc-05	how to identify connection lost on it	rule:next-blue-lost
 how do i use an nrf24l01	using signal strength feature of it	rssi
@@ -398,10 +398,10 @@ how do i use an lcd 16x2	can it show pictures	rule:next-lcd-pictures
 how do i use an lcd 16x2	what is its address	rule:next-lcd-address
 how do i use an oled display	how do i clear it	rule:next-screen-clear
 how do i use an oled display	how do i make the text bigger	how-big-text
-how do i use an oled display	can it show a picture	draw-target
+how do i use an oled display	can it show a picture	how-draw,draw-target
 how do i use an oled display	it stays black	oled-nothing
 how do i use an oled display	can i use two	rule:next-oled-two
-how do i use an oled display	how do i draw a line	draw-target
+how do i use an oled display	how do i draw a line	how-draw,draw-target
 how do i use a relay	can it switch 220 volts	rule:next-relay-mains
 how do i use a relay	it is on when it should be off	rule:next-relay-inverted
 how do i use a relay	why does it click	rule:next-relay-click
@@ -528,7 +528,7 @@ how to use an oled	show the temperature	sensor-on-screen
 how to read a button	do i need a resistor for that	rule:next-button-resistor
 if statement	is there a switch	match
 what is a pull up resistor	is there one inside the chip	rule:in-there
-how do i use a servo	make it go back and forth	how-servo-sweep
+how do i use a servo	make it go back and forth	how-servo-sweep,rule:wish-time
 when it is dark turn on the light	what if it flickers	light-flickers
 blink an led	with a button	how-button-light,rule:wish-moment
 blink an led	every 2 seconds	how-blink
